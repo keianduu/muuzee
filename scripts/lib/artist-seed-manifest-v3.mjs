@@ -227,6 +227,7 @@ function categorySchedule(maximum, targets) {
 export function selectArtistSeedCandidatesV3(candidates, options = {}) {
   const maximum = Math.max(1, Math.min(ARTIST_SEED_V3_MAX, Math.floor(options.maxArtists || ARTIST_SEED_V3_MAX)));
   const excluded = new Set([...(options.acquiredQids || []), ...(options.excludeQids || [])]);
+  const allowed = options.allowedQids ? new Set(options.allowedQids) : null;
   const requestedTargets = { ...ARTIST_SEED_V3_CATEGORY_TARGETS, ...(options.categoryTargets || {}) };
   const existingCategories = options.cumulativeCoverage?.categories || {};
   const categoryTargets = Object.fromEntries(CATEGORY_ORDER.map((category) => [
@@ -244,7 +245,7 @@ export function selectArtistSeedCandidatesV3(candidates, options = {}) {
   const compareForSelection = (left, right) => regionalScore(right) - regionalScore(left) || compareCandidates(left, right);
   const buckets = Object.fromEntries(CATEGORY_ORDER.map((category) => [category, []]));
   for (const candidate of candidates) {
-    if (excluded.has(candidate.qid) || !selectionEligibility(candidate).eligible) continue;
+    if ((allowed && !allowed.has(candidate.qid)) || excluded.has(candidate.qid) || !selectionEligibility(candidate).eligible) continue;
     buckets[primaryCategory(candidate)].push(candidate);
   }
   for (const category of CATEGORY_ORDER) buckets[category].sort(compareForSelection);
@@ -382,6 +383,7 @@ function prefixMetrics(artists, benchmarks = {}) {
       return Number.isInteger(year) ? `${Math.floor(year / 10) * 10}s` : "unknown";
     }))),
     mustHaveReference: coverage(benchmarks.mustHaveReference),
+    collectionBreadth: coverage(benchmarks.collectionBreadth),
     independentFamous: coverage(benchmarks.independentFamous),
     exhibitionBenchmarks: Object.fromEntries(Object.entries(benchmarks.exhibition || {}).map(([key, value]) => [key, exhibitionCoverage(value, key)])),
   };
@@ -440,6 +442,7 @@ export function buildArtistSeedManifestV3(input) {
     quality: {
       sizeComparison,
       mustHaveReference: prefixMetrics(artists, input.benchmarks).mustHaveReference,
+      collectionBreadth: prefixMetrics(artists, input.benchmarks).collectionBreadth,
       independentFamous: prefixMetrics(artists, input.benchmarks).independentFamous,
       benchmarkMethod: input.benchmarks?.method || null,
     },

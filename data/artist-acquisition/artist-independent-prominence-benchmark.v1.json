@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "name": "Independent cross-era Artist prominence benchmark",
+  "selectionInput": false,
+  "method": "A frozen, stratified 24-Artist identity set spanning Japanese and overseas classical, modern, and contemporary practice. It is evaluation-only and is never passed to the selector.",
+  "sources": [
+    {
+      "name": "Wikimedia Vital Articles — Artists",
+      "url": "https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level/4/People/Artists",
+      "role": "Independent cross-era prominence reference"
+    },
+    {
+      "name": "Cultural Heritage Online",
+      "url": "https://bunka.nii.ac.jp/",
+      "role": "Independent Japanese cultural-history reference"
+    }
+  ],
+  "artists": [
+    { "qid": "Q5586", "name": "Katsushika Hokusai", "group": "japan_classical" },
+    { "qid": "Q200798", "name": "Utagawa Hiroshige", "group": "japan_classical" },
+    { "qid": "Q272045", "name": "Kitagawa Utamaro", "group": "japan_classical" },
+    { "qid": "Q952938", "name": "Ogata Kōrin", "group": "japan_classical" },
+    { "qid": "Q261846", "name": "Tsuguharu Foujita", "group": "japan_modern" },
+    { "qid": "Q698256", "name": "On Kawara", "group": "japan_modern" },
+    { "qid": "Q231121", "name": "Yayoi Kusama", "group": "japan_modern" },
+    { "qid": "Q117012", "name": "Yoko Ono", "group": "japan_modern" },
+    { "qid": "Q352437", "name": "Takashi Murakami", "group": "japan_contemporary" },
+    { "qid": "Q2015324", "name": "Yoshitomo Nara", "group": "japan_contemporary" },
+    { "qid": "Q2071137", "name": "Chiharu Shiota", "group": "japan_contemporary" },
+    { "qid": "Q919236", "name": "Hiroshi Sugimoto", "group": "japan_contemporary" },
+    { "qid": "Q762", "name": "Leonardo da Vinci", "group": "overseas_classical" },
+    { "qid": "Q5592", "name": "Michelangelo", "group": "overseas_classical" },
+    { "qid": "Q5598", "name": "Rembrandt", "group": "overseas_classical" },
+    { "qid": "Q41264", "name": "Johannes Vermeer", "group": "overseas_classical" },
+    { "qid": "Q5582", "name": "Vincent van Gogh", "group": "overseas_modern" },
+    { "qid": "Q296", "name": "Claude Monet", "group": "overseas_modern" },
+    { "qid": "Q5593", "name": "Pablo Picasso", "group": "overseas_modern" },
+    { "qid": "Q61064", "name": "Wassily Kandinsky", "group": "overseas_modern" },
+    { "qid": "Q5603", "name": "Andy Warhol", "group": "overseas_contemporary" },
+    { "qid": "Q159409", "name": "Louise Bourgeois", "group": "overseas_contemporary" },
+    { "qid": "Q164351", "name": "Gerhard Richter", "group": "overseas_contemporary" },
+    { "qid": "Q229455", "name": "Cindy Sherman", "group": "overseas_contemporary" }
+  ]
+}

@@ -5,20 +5,23 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { buildMomaArtistCandidates, parseCsv } from "./lib/artist-seed-manifest.mjs";
+import { buildUnambiguousAuthorityMap, classifyMetCreatorRole } from "./lib/artist-eligibility-audit.mjs";
+import { incrementalManifestOptions } from "./lib/artist-manifest-cli.mjs";
 import {
   ARTIST_SEED_V3_MAX,
-  ARTIST_SEED_V3_VERSION,
   buildArtistSeedManifestV3,
   mergeArtistEvidenceV3,
   selectionEligibility,
 } from "./lib/artist-seed-manifest-v3.mjs";
 
 const DATA_DIR = resolve("data/artist-acquisition");
-const OUTPUT = resolve(DATA_DIR, "mvp-artist-seed-manifest.v3.json");
-const COLLECTION_OUTPUT = resolve(DATA_DIR, "museum-collection-evidence.v3.json");
+const OUTPUT = resolve(DATA_DIR, "mvp-artist-seed-manifest.v4.json");
+const COLLECTION_OUTPUT = resolve(DATA_DIR, "museum-collection-evidence.v4.json");
 const MOMA_OUTPUT = resolve(DATA_DIR, "moma-exhibition-evidence.v3.json");
-const BENCHMARK_OUTPUT = resolve(DATA_DIR, "artist-quality-benchmark.v3.json");
-const REPORT_OUTPUT = resolve(DATA_DIR, "artist-selection-size-comparison.v3.json");
+const BENCHMARK_OUTPUT = resolve(DATA_DIR, "artist-quality-benchmark.v4.json");
+const REPORT_OUTPUT = resolve(DATA_DIR, "artist-selection-size-comparison.v4.json");
+const CURRENT_VERSION = "2026-11-29.4";
+const CURRENT_ALLOWED_QIDS = resolve(DATA_DIR, "artist-eligibility-allowed-qids.v4.json");
 const USER_AGENT = "MuuzeeArtistSeedManifest/3.0 (+https://github.com/keianduu/muuzee)";
 const PINNED = Object.freeze({
   met: "529e5730e811439e1900429da21d8ea6486688f0",
@@ -115,7 +118,9 @@ function collectionRow(map, identity) {
   };
   if (row.name === row.qid && identity.name) row.name = identity.name;
   if (row.nameEn === row.qid && identity.nameEn) row.nameEn = identity.nameEn;
-  Object.assign(row.identifiers, identity.identifiers || {});
+  for (const [key, value] of Object.entries(identity.identifiers || {})) {
+    if (value) row.identifiers[key] = value;
+  }
   map.set(identity.qid, row);
   return row;
 }
@@ -133,6 +138,7 @@ function addCollection(map, identity, evidence) {
     const value = String(classification || "").trim();
     if (value) current.classificationCounts[value] = (current.classificationCounts[value] || 0) + 1;
   }
+  current.creatorRoles = [...new Set([...(current.creatorRoles || []), ...(evidence.creatorRoles || [])].filter(Boolean))].sort();
   row.collections.set(key, current);
 }
 
@@ -141,9 +147,11 @@ async function metEvidence(path, target) {
     const qids = splitPipe(row["Artist Wikidata URL"]);
     const names = splitPipe(row["Artist Display Name"]);
     const identifiers = splitPipe(row["Constituent ID"]);
+    const roles = splitPipe(row["Artist Role"]);
     for (let index = 0; index < qids.length; index += 1) {
       const artistQid = qid(qids[index]);
-      if (!artistQid) continue;
+      const role = roles[index] || "";
+      if (!artistQid || classifyMetCreatorRole(role) !== "creator") continue;
       addCollection(target, {
         qid: artistQid,
         name: names[index],
@@ -157,6 +165,7 @@ async function metEvidence(path, target) {
         url: identifiers[index] ? `https://www.metmuseum.org/art/collection/search#!?artist=${encodeURIComponent(names[index] || identifiers[index])}` : "https://www.metmuseum.org/art/collection",
         license: "CC0-1.0",
         classifications: [row.Classification],
+        creatorRoles: [role],
       });
     }
   }
@@ -194,10 +203,11 @@ function tateIdFromExternal(value) {
 
 async function tateEvidence(artistsPath, artworksPath, mappingPath, target) {
   const mapping = await readJson(mappingPath);
-  const idToQid = new Map((mapping.results?.bindings || []).map((row) => [
-    tateIdFromExternal(row.external?.value),
-    qid(row.item?.value),
-  ]).filter(([id, artistQid]) => id && artistQid));
+  const authorityMapping = buildUnambiguousAuthorityMap(
+    mapping.results?.bindings || [],
+    (row) => tateIdFromExternal(row.external?.value),
+  );
+  const idToQid = authorityMapping.resolved;
   const names = new Map();
   for await (const row of csvRows(artistsPath)) names.set(row.id, row);
   const counts = new Map();
@@ -220,8 +230,10 @@ async function tateEvidence(artistsPath, artworksPath, mappingPath, target) {
       objectCount,
       url: row.url || "https://www.tate.org.uk/art/artists",
       license: "CC0-1.0",
+      creatorRoles: ["Artist"],
     });
   }
+  return { ambiguousAuthorityIds: [...authorityMapping.ambiguous].map(([externalId, qids]) => ({ externalId, qids })) };
 }
 
 function collectionSnapshot(collections, inputChecksums) {
@@ -272,7 +284,7 @@ function heldOutPool(pool, source, fromYear) {
   return values;
 }
 
-function buildIndependentBenchmark(candidates, limit = 250) {
+function buildCollectionBreadthBenchmark(candidates, limit = 250) {
   return [...candidates]
     .filter((candidate) => {
       const eligible = selectionEligibility(candidate);
@@ -285,18 +297,19 @@ function buildIndependentBenchmark(candidates, limit = 250) {
       return score(rightCollections) - score(leftCollections) || left.qid.localeCompare(right.qid, "en", { numeric: true });
     })
     .slice(0, limit)
-    .map((candidate) => ({ qid: candidate.qid, name: candidate.name, basis: "independent official-collection breadth benchmark" }));
+    .map((candidate) => ({ qid: candidate.qid, name: candidate.name, basis: "official-collection breadth proxy; not an independent art-historical prominence measure" }));
 }
 
 function benchmarkSnapshot(input) {
   return {
     schemaVersion: 1,
-    independence: "The famous-Artist list is derived before selection and is never passed as a selector preference. Held-out exhibition rows are excluded from the selection pools.",
+    independence: "The cross-era prominence benchmark is frozen outside the selector and never passed as a preference. The 250-Artist collection-breadth proxy is explicitly not a prominence benchmark. Held-out exhibition rows are excluded from selection pools.",
     caveats: [
       "Held-out exhibition inputs contain only source rows with exact QID resolution; unresolved source participants are not available in the committed derived snapshots and therefore are reported as unavailable rather than excluded from a claimed all-participant rate.",
       "No eligible independent Europe exhibition archive was adopted in Phase B.2 after SIKART rights review; Europe held-out coverage remains unmeasured.",
     ],
     importantReference: input.mustHaveReference.artists,
+    collectionBreadth: input.collectionBreadth,
     independentFamous: input.independentFamous,
     heldOutExhibition: input.heldOutExhibition,
   };
@@ -348,6 +361,11 @@ async function wikidataMetadata(qids) {
 }
 
 async function main() {
+  const cli = await incrementalManifestOptions(process.argv.slice(2), {
+    output: OUTPUT,
+    version: CURRENT_VERSION,
+  });
+  const allowedQids = cli.allowedQids || (!cli.incremental && !cli.revision ? await readJson(CURRENT_ALLOWED_QIDS) : null);
   const paths = {
     met: resolve(option("--met-csv", "/tmp/muuzee-met-objects.csv")),
     ngaConstituents: resolve(option("--nga-constituents", "/tmp/muuzee-nga-constituents.csv")),
@@ -357,6 +375,9 @@ async function main() {
     tateQidMap: resolve(option("--tate-qid-map", "/tmp/muuzee-tate-qid-map.json")),
     moma: resolve(option("--moma-csv", "/tmp/muuzee-moma-exhibitions.csv")),
   };
+  const collectionOutput = resolve(option("--collection-output", COLLECTION_OUTPUT));
+  const benchmarkOutput = resolve(option("--benchmark-output", BENCHMARK_OUTPUT));
+  const reportOutput = resolve(option("--report-output", REPORT_OUTPUT));
   let collections;
   if (flag("--refresh-collection-sources")) {
     const collectionMap = new Map();
@@ -368,15 +389,16 @@ async function main() {
     const checksums = Object.fromEntries(await Promise.all(Object.entries(paths).filter(([key]) => key !== "moma").map(async ([key, path]) => [key, await fileChecksum(path)])));
     collections = collectionSnapshot(collectionMap, checksums);
   } else {
-    collections = await readJson(COLLECTION_OUTPUT);
+    collections = await readJson(collectionOutput);
   }
   const moma = flag("--refresh-moma") ? await momaPool(paths.moma) : await readJson(MOMA_OUTPUT);
-  const [apj, aic, mustHaveReference, significanceEvidence, previousManifest] = await Promise.all([
+  const [apj, aic, mustHaveReference, significanceEvidence, previousManifest, prominenceBenchmark] = await Promise.all([
     readJson(resolve(DATA_DIR, "apj-exhibition-evidence.v2.json")),
     readJson(resolve(DATA_DIR, "aic-exhibition-evidence.v2.json")),
     readJson(resolve(DATA_DIR, "artist-must-have-reference.v3.json")),
     readJson(resolve(DATA_DIR, "authoritative-artist-evidence.v3.json")),
     readJson(resolve(DATA_DIR, "mvp-artist-seed-manifest.v2.json")),
+    readJson(resolve(DATA_DIR, "artist-independent-prominence-benchmark.v1.json")),
   ]);
   const heldOutExhibition = {
     japan: heldOutPool(apj, "art-platform-japan", 2018),
@@ -385,10 +407,12 @@ async function main() {
   };
   const selectionPools = [removeHeldOut(apj, 2018), removeHeldOut(aic, 2018), moma];
   const preliminaryCandidates = mergeArtistEvidenceV3({ exhibitionPools: selectionPools, collectionEvidence: collections.artists, significanceEvidence: significanceEvidence.artists, mustHaveReference });
-  const independentFamous = buildIndependentBenchmark(preliminaryCandidates);
-  const benchmark = benchmarkSnapshot({ mustHaveReference, independentFamous, heldOutExhibition });
+  const collectionBreadth = buildCollectionBreadthBenchmark(preliminaryCandidates);
+  const independentFamous = prominenceBenchmark.artists;
+  const benchmark = benchmarkSnapshot({ mustHaveReference, collectionBreadth, independentFamous, heldOutExhibition });
   const benchmarkInput = {
     mustHaveReference: mustHaveReference.artists,
+    collectionBreadth,
     independentFamous,
     exhibition: heldOutExhibition,
     method: benchmark.independence,
@@ -400,7 +424,11 @@ async function main() {
     mustHaveReference,
     previousManifest,
     benchmarks: benchmarkInput,
-    maxArtists: Number(option("--max", ARTIST_SEED_V3_MAX)),
+    maxArtists: cli.maxArtists || Number(option("--max", ARTIST_SEED_V3_MAX)),
+    acquiredQids: cli.acquiredQids,
+    excludeQids: cli.excludeQids,
+    cumulativeCoverage: cli.cumulativeCoverage,
+    allowedQids,
   });
   const metadata = await wikidataMetadata(preliminary.artists.map((artist) => artist.qid));
   const sources = [
@@ -419,8 +447,12 @@ async function main() {
     benchmarks: benchmarkInput,
     wikidataMetadata: metadata,
     sources,
-    maxArtists: Number(option("--max", ARTIST_SEED_V3_MAX)),
-    version: ARTIST_SEED_V3_VERSION,
+    maxArtists: cli.maxArtists || Number(option("--max", ARTIST_SEED_V3_MAX)),
+    version: cli.version,
+    acquiredQids: cli.acquiredQids,
+    excludeQids: cli.excludeQids,
+    cumulativeCoverage: cli.cumulativeCoverage,
+    allowedQids,
   });
   const report = {
     schemaVersion: 1,
@@ -448,14 +480,14 @@ async function main() {
     },
     measurementBoundary: "Coverage is measured from deterministic committed snapshots. Processing time and review workload are explicitly modeled from prior LOCAL observations and must be recalibrated by Phase C STG canary.",
   };
-  await Promise.all([
-    flag("--refresh-collection-sources") ? writeJson(COLLECTION_OUTPUT, collections) : Promise.resolve(),
-    flag("--refresh-moma") ? writeJson(MOMA_OUTPUT, moma) : Promise.resolve(),
-    writeJson(BENCHMARK_OUTPUT, benchmark),
-    writeJson(OUTPUT, manifest),
-    writeJson(REPORT_OUTPUT, report),
-  ]);
-  console.log(JSON.stringify({ output: OUTPUT, selected: manifest.counts.selected, checksum: manifest.checksum, categories: manifest.counts.selectionCategories, reference: manifest.quality.mustHaveReference, benchmark: manifest.quality.independentFamous }));
+  const writes = [writeJson(cli.output, manifest)];
+  if (!cli.incremental) {
+    if (flag("--refresh-collection-sources")) writes.push(writeJson(collectionOutput, collections));
+    if (flag("--refresh-moma")) writes.push(writeJson(MOMA_OUTPUT, moma));
+    writes.push(writeJson(benchmarkOutput, benchmark), writeJson(reportOutput, report));
+  }
+  await Promise.all(writes);
+  console.log(JSON.stringify({ output: cli.output, selected: manifest.counts.selected, checksum: manifest.checksum, categories: manifest.counts.selectionCategories, reference: manifest.quality.mustHaveReference, benchmark: manifest.quality.independentFamous }));
 }
 
 await main();

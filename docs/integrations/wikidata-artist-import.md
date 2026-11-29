@@ -2,7 +2,58 @@
 
 Status: Draft. Artist MasterのCurrent MVP acquisition contractと旧検証履歴を記録する。
 
-## Current contract (Order 343 Phase B.2, 2026-11-29)
+## Current contract (Order 343 Phase C.0, 2026-11-29)
+
+Production候補はManifest v3を直接使わず、全5,000 QIDのbounded eligibility auditを通過し、MetのCreator roleとTate authority mappingを修正した**Manifest v4**を使う。
+
+Current Source of Truth:
+
+- Production candidate: `data/artist-acquisition/mvp-artist-seed-manifest.v4.json`
+- Eligibility audit: `data/artist-acquisition/artist-eligibility-audit.v3.json`
+- Eligible allowlist / exclusions: `data/artist-acquisition/artist-eligibility-allowed-qids.v4.json`, `artist-eligibility-exclusions.v4.json`
+- Corrected official collection aggregate: `data/artist-acquisition/museum-collection-evidence.v4.json`
+- Independent evaluation benchmark: `data/artist-acquisition/artist-independent-prominence-benchmark.v1.json`
+- Quality / size artifacts: `artist-quality-benchmark.v4.json`, `artist-selection-size-comparison.v4.json`
+- Generator / incremental CLI: `scripts/build-artist-seed-manifest-v3.mjs`
+- Manifest immutability: `supabase/migrations/202611290003_artist_seed_manifest_immutability.sql`
+
+### Eligibility and identity result
+
+v3の5,000件は50 QIDずつWikidata Entity APIで存在、redirect、P31 / P106 / P101を確認し、pinned official source snapshotのCreator roleとauthority identifierを照合した。結果はeligible 4,750、Review 158、ineligible 92、redirect 0。補助authority ID collisionは759 Artistにあり、うち749はexact source QID + 公式Creator roleが別に成立するため、衝突IDをIdentity根拠に使わずeligibleとした。補助IDだけではIdentityを確定できない場合はReviewとする。
+
+Metでは`Artist Role`を必須にし、Sitter / Subject / Publisher / Retailer等をCollection creator evidenceから除外した。George Washington等の被写体混入を含む92件をineligibleへ分類した。作家集団・工房10件、その他non-human 112件、Artist根拠不足26件はpolicyを推測せずReviewへ隔離した。Tate external ID `2222` / `13198`は各2 QIDへ対応するためlast-write-winsを廃止し、mapping自体を曖昧として採用しない。
+
+Manifest v4は4,715 unique QIDs、version `2026-11-29.4`、checksum `bc96a9c0a4991fda19ca5152980e696eed97a6dbc2d86f6f592013fc78a59688`。v3から4,715維持、追加0、除外285。監査Review/ineligible 250件に加え、Met role correctionで選定Evidenceがなくなった35件を補充せず除外した。primary categoryはMust-have 1,752 / Exhibition 1,639 / Discovery 1,324。重要Artist 16名は16/16を維持する。
+
+Must-haveのうち、official collection evidenceだけで成立し、展覧会 / significance evidenceを持たないArtistは761人。これは所蔵breadthの指標であり、美術史上の重要性と同義ではない。従来の250人評価は`collectionBreadth` proxyへ改称した。selectorへ入力しない24人のcross-era prominence benchmarkは、日本/海外 × classical/modern/contemporaryの6区分各4人で、v4 coverageは24/24。小規模なsanity benchmarkであり、世界的な重要Artist母集団の完全性は主張しない。
+
+Source coverageはMet 3,013 / NGA 1,956 / MoMA 1,819 / Tate 983 / APJ 689 / AIC 358で、North America系Collectionへの偏りが残る。展示地域EvidenceはJapan 689 / North America 1,993 / Europe unmeasured。SIKART v2 snapshotは権利監査履歴として保持するがv3/v4の入力・benchmarkへ使わない。APJは帰属可能なQID-resolved派生Evidenceのみを保持し、DB全体を再配布しない。Europe拡張は後続課題でありPhase C.0ではSourceを増やしていない。
+
+### Incremental CLI
+
+追加Manifestは既存正式fileを上書きせず、取得済みCanonicalとhistorical membershipを分離する。
+
+```bash
+node scripts/build-artist-seed-manifest-v3.mjs --incremental \
+  --version 2026-11-29.5 \
+  --output /explicit/new-manifest.json \
+  --additional 1000 \
+  --acquired-qids /path/acquired-qids.json \
+  --exclude-qids /path/excluded-qids.json \
+  --cumulative-coverage /path/cumulative-coverage.json
+```
+
+`--output`が存在する場合は拒否する。1 Manifestの上限は5,000で、Master全体の上限ではない。監査済みrevision生成時だけ`--allowed-qids`を使い、未監査replacementを混入させない。
+
+### Persistence safety and STG rollout plan
+
+追加Migrationはscope/version advisory transaction lockを取得し、同一checksum再適用をmembership無変更のno-opにする。異checksum、同checksum異membership、異metadata、異data sourceをfail closedで拒否し、membershipのdelete/reinsertを廃止した。LOCALでexact reapply、異checksum、異membership、2-session concurrency、active claim保持を確認した。claim上限50 / settlement chunk 5 / Manifest ID-version-checksum isolationは変更していない。
+
+次PhaseはSTG `steibqgeoqcsfsafaqcv`のremote migration historyをread-only確認後、`202611290001` / `202611290002` / `202611290003`を順序確認する。v1の150 Draft Artistsと850 pending Inventoryは保持する。初回canaryは最大50件で、top 50ではなくMust-have / Exhibition / Discovery、主要Source、exact source / new Canonical / Review経路を層化抽出する。処理時間、Review / Invalid率、source/provenance、out-of-manifest mutation、payload、statement timeout、retry/resume、cleanupを測定し、Production時間とHuman Review負荷を再推定する。
+
+Phase C.0はLOCALのみ。STG / Production access、remote migration、Artist acquisition、画像取得、Rights承認、Publishは0。
+
+## Historical contract (Order 343 Phase B.2, superseded by Phase C.0)
 
 Phase B.2は初期Artist Masterを**最大5,000 exact QIDs**へ拡張する。人数は品質条件を緩和するquotaではなく、今後のExhibition / Works関係解決と手動登録を減らす共通基盤の上限である。選定は次の3つのprimary categoryを持ち、複数条件を満たすEvidenceはすべて保持する。Selection categoryは既存の運用品質Tier A / B / Cとは別概念である。
 

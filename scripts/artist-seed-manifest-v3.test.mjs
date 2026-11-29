@@ -85,6 +85,14 @@ describe("Artist seed manifest v3", () => {
     expect(selected.map((item) => item.qid)).toEqual(["Q2", "Q3"]);
   });
 
+  it("can constrain a revision to a pre-audited QID allowlist", () => {
+    const candidates = mergeArtistEvidenceV3({
+      collectionEvidence: ["Q1", "Q2", "Q3"].map((artistQid) => ({ qid: artistQid, collections: [collection("met", 1)] })),
+    });
+    const selected = selectArtistSeedCandidatesV3(candidates, { allowedQids: ["Q1", "Q3"], maxArtists: 3 });
+    expect(selected.map((item) => item.qid).sort()).toEqual(["Q1", "Q3"]);
+  });
+
   it("is deterministic and produces nested 1k/3k/5k prefixes", () => {
     const collectionEvidence = Array.from({ length: 5_000 }, (_, index) => ({
       qid: `Q${index + 1}`,
@@ -111,5 +119,26 @@ describe("Artist seed manifest v3", () => {
     const selected = new Set(manifest.artists.map((artist) => artist.qid));
     expect(reference.artists.every((artist) => selected.has(artist.qid))).toBe(true);
     expect(manifest.sources.some((source) => /sikart/i.test(source.key))).toBe(false);
+  });
+
+  it("keeps v3 historical and publishes only the audited v4 eligibility set", () => {
+    const v3 = JSON.parse(readFileSync("data/artist-acquisition/mvp-artist-seed-manifest.v3.json", "utf8"));
+    const v4 = JSON.parse(readFileSync("data/artist-acquisition/mvp-artist-seed-manifest.v4.json", "utf8"));
+    const audit = JSON.parse(readFileSync("data/artist-acquisition/artist-eligibility-audit.v3.json", "utf8"));
+    const allowed = new Set(audit.records.filter((record) => record.status === "eligible").map((record) => record.qid));
+    expect(v3.checksum).toBe("8c507031d0dbcf0d7cda9e9aafea8a73c1c4057b8f28434ea17647cc03b3dac3");
+    expect(v4).toMatchObject({ version: "2026-11-29.4", checksum: "bc96a9c0a4991fda19ca5152980e696eed97a6dbc2d86f6f592013fc78a59688" });
+    expect(v4.artists).toHaveLength(4_715);
+    expect(v4.artists.every((artist) => allowed.has(artist.qid))).toBe(true);
+    expect(v4.artists.some((artist) => artist.qid === "Q23")).toBe(false);
+    expect(new Set(v4.artists.map((artist) => artist.qid)).size).toBe(v4.artists.length);
+    const important = JSON.parse(readFileSync("data/artist-acquisition/artist-must-have-reference.v3.json", "utf8"));
+    const selected = new Set(v4.artists.map((artist) => artist.qid));
+    expect(important.artists.every((artist) => selected.has(artist.qid))).toBe(true);
+    expect(v4.quality).toMatchObject({
+      mustHaveReference: { total: 16, covered: 16 },
+      independentFamous: { total: 24, covered: 24 },
+      collectionBreadth: { total: 250, covered: 249 },
+    });
   });
 });

@@ -1,0 +1,2261 @@
+{
+  "schemaVersion": 1,
+  "sourceAudit": {
+    "scope": "mvp-museum-artist-foundation",
+    "version": "2026-11-29.3",
+    "checksum": "8c507031d0dbcf0d7cda9e9aafea8a73c1c4057b8f28434ea17647cc03b3dac3",
+    "count": 5000
+  },
+  "records": [
+    {
+      "qid": "Q186652",
+      "name": "Marquis de Lafayette",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q312567",
+      "name": "William Lamb, 2nd Viscount Melbourne",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q877056",
+      "name": "Christofle",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 組織"
+      ]
+    },
+    {
+      "qid": "Q1239095",
+      "name": "Pierre Jean-Baptiste Legrand d'Aussy",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q2853443",
+      "name": "Antoine Augustin Renouard",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q11359906",
+      "name": "上田薫",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: ウィキメディアの曖昧さ回避ページ"
+      ]
+    },
+    {
+      "qid": "Q18671644",
+      "name": "James Sibbald",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q162269",
+      "name": "Jefferson Davis",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q217595",
+      "name": "Oxford University Press",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 大学出版局, 書籍出版社, 組織, 出版社, オープンアクセスの出版社, 学術出版社"
+      ]
+    },
+    {
+      "qid": "Q334207",
+      "name": "Sir Francis Burdett, 5th Baronet",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q538587",
+      "name": "Cartier",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 宝石店チェーン, 組織"
+      ]
+    },
+    {
+      "qid": "Q4352055",
+      "name": "Edmund Spenser",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q5297408",
+      "name": "Dora Greenwell",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q5538164",
+      "name": "George William Coventry, 6th earl of Coventry",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q56439451",
+      "name": "Van Briggle Pottery Company",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q87097134",
+      "name": "Linthorpe Pottery Works",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: pottery manufactory"
+      ]
+    },
+    {
+      "qid": "Q69339",
+      "name": "Nathaniel Hawthorne",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q165792",
+      "name": "The Right Honorable Edmund Burke",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q170509",
+      "name": "Henry James",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q234746",
+      "name": "Sarah Siddons",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q11329379",
+      "name": "パラモデル",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: デュオ"
+      ]
+    },
+    {
+      "qid": "Q356283",
+      "name": "Tobias Smollett",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q7318097",
+      "name": "Revere Copper and Brass, Inc., Rome, NY",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q11194530",
+      "name": "CHIM↑POM",
+      "status": "review",
+      "reasonCode": "collective_policy_unresolved",
+      "reasons": [
+        "Artist collective/workshop policy is not yet explicit"
+      ]
+    },
+    {
+      "qid": "Q3568935",
+      "name": "William Schaus",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q64821335",
+      "name": "Babani",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q152513",
+      "name": "Henry Wadsworth Longfellow",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q167433",
+      "name": "Caroline of Brunswick",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q194091",
+      "name": "Farid al-Din `Attar",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q207817",
+      "name": "Amir Khusrau Dihlavi",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q333496",
+      "name": "Edward Smith-Stanley, 12th Earl of Derby",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q2868823",
+      "name": "アトリエ・ワン",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 建築設計事務所"
+      ]
+    },
+    {
+      "qid": "Q454840",
+      "name": "William Cullen Bryant",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q536012",
+      "name": "Myrtle Reed",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q558781",
+      "name": "Reclam Verlag",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 出版社, 企業, 書籍出版社"
+      ]
+    },
+    {
+      "qid": "Q839975",
+      "name": "Thaddeus William Harris",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q951830",
+      "name": "The Royal Mint",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 造幣局, 国有企業"
+      ]
+    },
+    {
+      "qid": "Q5842736",
+      "name": "Corning Glass Works",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, 事業者, 公開会社, 組織"
+      ]
+    },
+    {
+      "qid": "Q4256058",
+      "name": "Pierre de La Mésangère",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q4849347",
+      "name": "Bakewell, Page & Bakewell",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: glassworks"
+      ]
+    },
+    {
+      "qid": "Q5249776",
+      "name": "Dedham Pottery",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q7017622",
+      "name": "Newcomb Pottery",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q486269",
+      "name": "Eastman Kodak Company, Rochester, NY",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, 事業者, カメラメーカー, 公開会社, 持株会社"
+      ]
+    },
+    {
+      "qid": "Q23068023",
+      "name": "Grueby Faience Company",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: ceramics factory, マニュファクチュア"
+      ]
+    },
+    {
+      "qid": "Q31407686",
+      "name": "Leo Castelli Gallery",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: ギャラリー"
+      ]
+    },
+    {
+      "qid": "Q64355147",
+      "name": "Onondaga Silk Company, Inc.",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q6240",
+      "name": "Hafiz",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q6694",
+      "name": "Alexander von Humbolt",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q6701",
+      "name": "Jacob Ludwig Carl Grimm",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q6714",
+      "name": "Wilhelm Carl Grimm",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q26681",
+      "name": "Charles Marie de la Condamine",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q40946",
+      "name": "Daniel Defoe",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q76579",
+      "name": "Giorgio Agricola",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q131454",
+      "name": "Library of Congress",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 国立図書館, 国際連合寄託図書館, parliamentary archives, legislative branch agency"
+      ]
+    },
+    {
+      "qid": "Q210278",
+      "name": "Gibson Mandolin-Guitar Manufacturing Co., Ltd.",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, 楽器メーカー"
+      ]
+    },
+    {
+      "qid": "Q3287022",
+      "name": "Q3287022",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: マニュファクチュア"
+      ]
+    },
+    {
+      "qid": "Q2079595",
+      "name": "Charles Howard, 11th Duke of Norfolk",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q2331155",
+      "name": "Dinah Maria Craik",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q5498292",
+      "name": "Frederick Locker-Lampson",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q7162455",
+      "name": "Pendleton's Lithography",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 印刷会社"
+      ]
+    },
+    {
+      "qid": "Q17050332",
+      "name": "清水六兵衛, 八代",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 家族, 名跡"
+      ]
+    },
+    {
+      "qid": "Q7526164",
+      "name": "Sir Cecil Wray",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q135325",
+      "name": "Aluminum Company of America, Pittsburgh, Pennsylvania",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: コングロマリット, 公開会社, 企業"
+      ]
+    },
+    {
+      "qid": "Q64514383",
+      "name": "Wesley Simpson, Inc.",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q459464",
+      "name": "Skidmore Owings & Merrill",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 建築設計事務所"
+      ]
+    },
+    {
+      "qid": "Q7750",
+      "name": "Louis Stanislas Xavier de Bourbon",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q34743",
+      "name": "Rudyard Kipling",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q106231",
+      "name": "Daniel Webster",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q168539",
+      "name": "Carl Friedrich Abel",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q332623",
+      "name": "Samuel Hood, 1st Viscount Hood",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q436790",
+      "name": "Horace Greeley",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q704385",
+      "name": "Edmund Kean",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q3662238",
+      "name": "Castellani",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 家族, 企業"
+      ]
+    },
+    {
+      "qid": "Q6925914",
+      "name": "Atelier Mourlot",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 印刷会社"
+      ]
+    },
+    {
+      "qid": "Q7368742",
+      "name": "Roseville Pottery",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q10421187",
+      "name": "Atelier 17",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: スタジオ, 美術学校"
+      ]
+    },
+    {
+      "qid": "Q18587929",
+      "name": "Lowestoft",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 陶器工場"
+      ]
+    },
+    {
+      "qid": "Q4926064",
+      "name": "Blenko Glass Co., Inc., Milton, WV",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q5323238",
+      "name": "Ekco Products Co., Chicago, IL",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, radio manufacturer, 事業者"
+      ]
+    },
+    {
+      "qid": "Q11087746",
+      "name": "明和電機",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 会社, 株式会社"
+      ]
+    },
+    {
+      "qid": "Q1994938",
+      "name": "Georgii Stenberg",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: designer duo, 二人兄弟"
+      ]
+    },
+    {
+      "qid": "Q5168054",
+      "name": "Coors Porcelain Co., Golden, CO",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q11816",
+      "name": "John Quincy Adams",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q368790",
+      "name": "Artemide S.p.A.",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, 事業者"
+      ]
+    },
+    {
+      "qid": "Q458372",
+      "name": "John Greenleaf Whittier",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q636942",
+      "name": "International Center of Photography",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 美術学校, 美術館, 非営利団体"
+      ]
+    },
+    {
+      "qid": "Q520002",
+      "name": "ダムタイプ",
+      "status": "review",
+      "reasonCode": "collective_policy_unresolved",
+      "reasons": [
+        "Artist collective/workshop policy is not yet explicit"
+      ]
+    },
+    {
+      "qid": "Q951122",
+      "name": "Jacob Abbott",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q11293927",
+      "name": "カオス*ラウンジ",
+      "status": "review",
+      "reasonCode": "collective_policy_unresolved",
+      "reasons": [
+        "Artist collective/workshop policy is not yet explicit"
+      ]
+    },
+    {
+      "qid": "Q6132656",
+      "name": "James Dixon & Sons",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q107341894",
+      "name": "ザ・プレイ",
+      "status": "review",
+      "reasonCode": "collective_policy_unresolved",
+      "reasons": [
+        "Artist collective/workshop policy is not yet explicit"
+      ]
+    },
+    {
+      "qid": "Q6486180",
+      "name": "Langlands and Bell, Ben and Nikki",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 芸術家のデュオ, 男性デュオ"
+      ]
+    },
+    {
+      "qid": "Q7738375",
+      "name": "昭和40年会",
+      "status": "review",
+      "reasonCode": "collective_policy_unresolved",
+      "reasons": [
+        "Artist collective/workshop policy is not yet explicit"
+      ]
+    },
+    {
+      "qid": "Q7794938",
+      "name": "Thomas Webb & Sons",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, glassworks"
+      ]
+    },
+    {
+      "qid": "Q7945902",
+      "name": "W.R. Case & Sons Cutlery Co., Bradford, PA",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q1200427",
+      "name": "Q1200427",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 地域文化, 時代, スタイル, 文化"
+      ]
+    },
+    {
+      "qid": "Q11220",
+      "name": "U.S. Navy",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 海軍"
+      ]
+    },
+    {
+      "qid": "Q28567",
+      "name": "Q28567",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: かつて存在した国家, 文明, 群, 古代文明, 先コロンブス期"
+      ]
+    },
+    {
+      "qid": "Q283498",
+      "name": "General Idea",
+      "status": "review",
+      "reasonCode": "collective_policy_unresolved",
+      "reasons": [
+        "Artist collective/workshop policy is not yet explicit"
+      ]
+    },
+    {
+      "qid": "Q901198",
+      "name": "Q901198",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 文明, 考古学における文化"
+      ]
+    },
+    {
+      "qid": "Q108266",
+      "name": "Q108266",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 民族"
+      ]
+    },
+    {
+      "qid": "Q66085116",
+      "name": "House of Drecoll",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: fashion house"
+      ]
+    },
+    {
+      "qid": "Q11223",
+      "name": "U.S. Army Air Force",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 空軍, アメリカ合衆国の連邦機関"
+      ]
+    },
+    {
+      "qid": "Q75712233",
+      "name": "John McKendry",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q134936",
+      "name": "Q134936",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 民族, 民族, エクアドルの先住民, ペルーの先住民, ボリビアの先住民, アルゼンチンの先住民"
+      ]
+    },
+    {
+      "qid": "Q178484",
+      "name": "Q178484",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 先住民"
+      ]
+    },
+    {
+      "qid": "Q317874",
+      "name": "Ant Farm",
+      "status": "review",
+      "reasonCode": "collective_policy_unresolved",
+      "reasons": [
+        "Artist collective/workshop policy is not yet explicit"
+      ]
+    },
+    {
+      "qid": "Q97054971",
+      "name": "Joseph Meeks & Sons",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q1127723",
+      "name": "Q1127723",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 考古学における文化"
+      ]
+    },
+    {
+      "qid": "Q310192",
+      "name": "General George B. McClellan",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q319630",
+      "name": "Henry Clay",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q351287",
+      "name": "John Horne Tooke",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q942370",
+      "name": "Goupil et Cie",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q109402",
+      "name": "Q109402",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 民族, ペルーの先住民, アルゼンチンの先住民, チリの先住民, ボリビアの先住民"
+      ]
+    },
+    {
+      "qid": "Q1701422",
+      "name": "John Philip Kemble",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q2105534",
+      "name": "Ansbach Pottery and Porcelain Manufactory",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, 陶器工場"
+      ]
+    },
+    {
+      "qid": "Q2141938",
+      "name": "William Cobbett",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q1144898",
+      "name": "Currier and Ives",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, 男性デュオ"
+      ]
+    },
+    {
+      "qid": "Q1132647",
+      "name": "Q1132647",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 民族"
+      ]
+    },
+    {
+      "qid": "Q3471218",
+      "name": "Samuel Rogers",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q18394319",
+      "name": "Wagner Mfg. Co., Sidney, OH",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q318394",
+      "name": "Q318394",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 地理的地域における芸術"
+      ]
+    },
+    {
+      "qid": "Q4246634",
+      "name": "Q4246634",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 地域文化"
+      ]
+    },
+    {
+      "qid": "Q5440506",
+      "name": "Q5440506",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: アメリカ合衆国の連邦機関"
+      ]
+    },
+    {
+      "qid": "Q208188",
+      "name": "Q208188",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 考古学における文化, スタイル, 文化, 文明"
+      ]
+    },
+    {
+      "qid": "Q9212",
+      "name": "U.S. Army",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 陸軍"
+      ]
+    },
+    {
+      "qid": "Q54173",
+      "name": "Edison Company",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 多国籍企業"
+      ]
+    },
+    {
+      "qid": "Q4233718",
+      "name": "Anonymous Artist",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 人, ヒトのグループまたはクラス"
+      ]
+    },
+    {
+      "qid": "Q5530648",
+      "name": "Gemini G.E.L.",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: printery, 出版社, ギャラリー"
+      ]
+    },
+    {
+      "qid": "Q757258",
+      "name": "Q757258",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 民族"
+      ]
+    },
+    {
+      "qid": "Q822407",
+      "name": "Meissen Manufactory",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 商品"
+      ]
+    },
+    {
+      "qid": "Q46739",
+      "name": "Octavio Paz",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q48226",
+      "name": "Ralph Waldo Emerson",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q124754",
+      "name": "Pope Pius VII",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q157491",
+      "name": "Empress Marie Louise of France",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q177854",
+      "name": "Lorenzo de' Medici",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q2074797",
+      "name": "Q2074797",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 会社"
+      ]
+    },
+    {
+      "qid": "Q187192",
+      "name": "Erik Satie",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q233265",
+      "name": "Robert Browning",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q235597",
+      "name": "Victoria, Princess Royal",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q2529982",
+      "name": "The New York Times",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, 事業者, 公開会社, 出版社"
+      ]
+    },
+    {
+      "qid": "Q3484009",
+      "name": "Q3484009",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: デザイン事務所"
+      ]
+    },
+    {
+      "qid": "Q518359",
+      "name": "William Harrison Ainsworth",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q641028",
+      "name": "Sir Henry Wotton",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q7305237",
+      "name": "Red Wing Pottery, MN",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q1450536",
+      "name": "George Steevens",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q2013828",
+      "name": "Georges Montorgueil",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q3172348",
+      "name": "Jean Goudezki",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q3372504",
+      "name": "Paul de Rapin de Thoyras",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q3384095",
+      "name": "Pierre Bost",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q24238356",
+      "name": "Unknown",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 結果"
+      ]
+    },
+    {
+      "qid": "Q66734555",
+      "name": "W. Duke, Sons & Co.",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 会社, cigarette card publisher"
+      ]
+    },
+    {
+      "qid": "Q4731490",
+      "name": "Allen & Ginter",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: manufacturing company, ブランド, 企業"
+      ]
+    },
+    {
+      "qid": "Q467075",
+      "name": "American Tobacco Company",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, 事業者"
+      ]
+    },
+    {
+      "qid": "Q5583666",
+      "name": "Goodwin & Company",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 製作者, 企業"
+      ]
+    },
+    {
+      "qid": "Q1200079",
+      "name": "WPA",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: アメリカ合衆国政府の独立機関"
+      ]
+    },
+    {
+      "qid": "Q241338",
+      "name": "Wiener Werkstätte",
+      "status": "review",
+      "reasonCode": "collective_policy_unresolved",
+      "reasons": [
+        "Artist collective/workshop policy is not yet explicit"
+      ]
+    },
+    {
+      "qid": "Q19587243",
+      "name": "Tiffany Studios",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: スタジオ"
+      ]
+    },
+    {
+      "qid": "Q542767",
+      "name": "House of Dior",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, perfume brand"
+      ]
+    },
+    {
+      "qid": "Q653307",
+      "name": "Sèvres Manufactory",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 工場, 学校施設, Royal Manufactory, 教育機関, 博物館, 陶器工場"
+      ]
+    },
+    {
+      "qid": "Q1530892",
+      "name": "House of Balenciaga",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 組織"
+      ]
+    },
+    {
+      "qid": "Q7794394",
+      "name": "Thomas Tegg",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q3678920",
+      "name": "Hill & Adamson",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 写真スタジオ"
+      ]
+    },
+    {
+      "qid": "Q8013555",
+      "name": "William Jennings Demorest",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q28402687",
+      "name": "International Silver Co., Wilcox Silver Plate Co. Division, Meriden, Connecticut",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q28403704",
+      "name": "Meriden Britannia Company",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q3298614",
+      "name": "Mathieu-Guillaume-Thérèse de Villenave",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q53115453",
+      "name": "A. F. Vandevorst",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q98065799",
+      "name": "Unger Brothers",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q32500",
+      "name": "Charles V, Holy Roman Emperor",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q38337",
+      "name": "Alexandre-Davy-de-la-Pailleterie Dumas",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q45546",
+      "name": "William Wordsworth",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q153408",
+      "name": "Sir Joseph Banks",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q157130",
+      "name": "Empress Eugénie de Montijo",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q232916",
+      "name": "Abraham Ortelius",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q236596",
+      "name": "Christina Georgina Rossetti",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q2282172",
+      "name": "Yves Saint Laurent",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 商標, ファッションブランド"
+      ]
+    },
+    {
+      "qid": "Q3089420",
+      "name": "Dalziel Brothers",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 印刷会社, 二人兄弟"
+      ]
+    },
+    {
+      "qid": "Q218115",
+      "name": "House of Chanel",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q448174",
+      "name": "Comte de Toulouse",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q449574",
+      "name": "Maria Anne Fitzherbert",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q2390547",
+      "name": "Taller de Gráfica Popular, Mexico City",
+      "status": "review",
+      "reasonCode": "collective_policy_unresolved",
+      "reasons": [
+        "Artist collective/workshop policy is not yet explicit"
+      ]
+    },
+    {
+      "qid": "Q668894",
+      "name": "Worcester factory",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q3127696",
+      "name": "Harper & Brothers",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 出版社, インプリント"
+      ]
+    },
+    {
+      "qid": "Q711326",
+      "name": "Marchese Carlo Ginori",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q131412",
+      "name": "Mary, Queen of Scots",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q2492951",
+      "name": "Underwood & Underwood",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 写真スタジオ, 写真代理店, 組織"
+      ]
+    },
+    {
+      "qid": "Q2079507",
+      "name": "Frederick Howard, 5th Earl of Carlisle",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q2958183",
+      "name": "Charles Louis Fleury Panckoucke",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q98580161",
+      "name": "Universal Limited Art Editions",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q4115520",
+      "name": "Hafiz-i Abru",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q2072152",
+      "name": "Chelsea Porcelain Manufactory",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: マニュファクチュア, 陶器工場"
+      ]
+    },
+    {
+      "qid": "Q5217819",
+      "name": "Francis Cowley Burnand",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q5473873",
+      "name": "Fostoria Glass Company",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q5497166",
+      "name": "Frederic Edward Weatherly",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q5992003",
+      "name": "Thomas Spring Rice, 1st Baron Monteagle",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q6784981",
+      "name": "William Henry West Betty",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q515658",
+      "name": "Guerrilla Girls",
+      "status": "review",
+      "reasonCode": "collective_policy_unresolved",
+      "reasons": [
+        "Artist collective/workshop policy is not yet explicit"
+      ]
+    },
+    {
+      "qid": "Q1066858",
+      "name": "Tiffany & Co.",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 公開会社, 宝石店チェーン, 企業"
+      ]
+    },
+    {
+      "qid": "Q1624295",
+      "name": "Knoll Associates, New York, NY",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, 事業者, 公開会社, 子会社"
+      ]
+    },
+    {
+      "qid": "Q14516046",
+      "name": "Asprey",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, チェーンストア"
+      ]
+    },
+    {
+      "qid": "Q18530943",
+      "name": "Vere Foster",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q605568",
+      "name": "Antonio Vanegas Arroyo",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q684974",
+      "name": "Gilbert & George",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 芸術家のデュオ, 男性デュオ"
+      ]
+    },
+    {
+      "qid": "Q3127693",
+      "name": "Harper's Weekly",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 雑誌"
+      ]
+    },
+    {
+      "qid": "Q47518059",
+      "name": "Arnaud de Vresse",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q53096959",
+      "name": "Xuly Bët",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: ファッションブランド, fashion house"
+      ]
+    },
+    {
+      "qid": "Q90156733",
+      "name": "Merton Abbey Tapestry Works",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: tapestry manufactory, 繊維工場, stained glass studio"
+      ]
+    },
+    {
+      "qid": "Q99632136",
+      "name": "Tobey Furniture Company",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q105270105",
+      "name": "Illman and Sons",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q307",
+      "name": "Galileo Galilei",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q38370",
+      "name": "Henry VIII, King of England and Ireland",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q157208",
+      "name": "William Cavendish-Bentinck, 3rd Duke of Portland",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q314558",
+      "name": "Ferdinando II de' Medici, Grand Duke of Tuscany",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q333136",
+      "name": "John Singleton Copley, Lord Lyndhurst",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q463090",
+      "name": "Smith & Wesson",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, 事業者, 公開会社"
+      ]
+    },
+    {
+      "qid": "Q707652",
+      "name": "John Wolcot",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q705085",
+      "name": "Becher, Prof. Bernd",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 既婚のカップル, デュオ"
+      ]
+    },
+    {
+      "qid": "Q948531",
+      "name": "Céline",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: fashion house, perfume brand"
+      ]
+    },
+    {
+      "qid": "Q2106610",
+      "name": "Pottier and Stymus Manufacturing Company",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q2446366",
+      "name": "The \"Greek A\" Factory",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: ceramics factory, 企業"
+      ]
+    },
+    {
+      "qid": "Q23",
+      "name": "George Washington",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q3056957",
+      "name": "Ernest Flammarion",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q3163657",
+      "name": "Jean-Aimar Piganiol de La Force",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q3638083",
+      "name": "Benedetto Giovio",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q595544",
+      "name": "Josiah Wedgwood and Sons",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, earthenware factory"
+      ]
+    },
+    {
+      "qid": "Q5339644",
+      "name": "Edmund Lodge",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q6547469",
+      "name": "Lila Karp",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q3278330",
+      "name": "Mainbocher",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: ファッションブランド, 企業"
+      ]
+    },
+    {
+      "qid": "Q18356506",
+      "name": "Union Porcelain Works",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 工場"
+      ]
+    },
+    {
+      "qid": "Q5915543",
+      "name": "House of Worth",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, fashion house"
+      ]
+    },
+    {
+      "qid": "Q70787734",
+      "name": "Dobbs",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, ブランド, ブリック・アンド・モルタル"
+      ]
+    },
+    {
+      "qid": "Q1331639",
+      "name": "Elkington & Co.",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, 事業者"
+      ]
+    },
+    {
+      "qid": "Q98937720",
+      "name": "Dyottville Glass Works",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業"
+      ]
+    },
+    {
+      "qid": "Q104553256",
+      "name": "Cundall, Downes & Co.",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 写真スタジオ, 企業"
+      ]
+    },
+    {
+      "qid": "Q44197",
+      "name": "Maximilien-François-Marie-Isidore de Robespierre",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q62663",
+      "name": "Willibald Pirckheimer",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q130834",
+      "name": "Francis II, Holy Roman Emperor",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q153522",
+      "name": "Gebhard Leberecht von Blücher",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q6913576",
+      "name": "Morris & Company",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 企業, 事業者"
+      ]
+    },
+    {
+      "qid": "Q154751",
+      "name": "Nicholas of Cusa",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q228494",
+      "name": "Elizabeth Barrett Browning",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q312569",
+      "name": "Robert Banks Jenkinson, 2nd Earl of Liverpool",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q314897",
+      "name": "Kenneth Grahame",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q337737",
+      "name": "John Scott, 1st Earl of Eldon",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q464471",
+      "name": "Andrea Alciato",
+      "status": "review",
+      "reasonCode": "insufficient_artist_evidence",
+      "reasons": [
+        "Artist eligibility is not established by source role or Wikidata classification"
+      ]
+    },
+    {
+      "qid": "Q1136048",
+      "name": "Cosimo Bartoli",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    },
+    {
+      "qid": "Q759210",
+      "name": "House of Givenchy",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: fashion house, perfume brand"
+      ]
+    },
+    {
+      "qid": "Q793430",
+      "name": "Bergdorf Goodman",
+      "status": "review",
+      "reasonCode": "non_human_entity",
+      "reasons": [
+        "Non-human instance: 百貨店, 企業"
+      ]
+    },
+    {
+      "qid": "Q2307274",
+      "name": "Vincent Lunardi",
+      "status": "ineligible",
+      "reasonCode": "non_creator_role_only",
+      "reasons": [
+        "Only non-creator source roles were found"
+      ]
+    }
+  ]
+}
