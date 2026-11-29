@@ -56,15 +56,20 @@ describe("POST /api/admin/artists/import/wikidata", () => {
   });
 
   it("requires both the hosted feature flag and exact Supabase project target for manifest inventory", async () => {
+    const manifest = {
+      manifestId: "00000000-0000-4000-8000-000000000001",
+      manifestVersion: "2026-11-29.2",
+      manifestChecksum: "a".repeat(64),
+    };
     vi.stubEnv("VERCEL", "1");
     vi.stubEnv("ARTIST_INITIAL_ACQUISITION_ENABLED", "true");
     vi.stubEnv("ARTIST_INITIAL_ACQUISITION_PROJECT_REF", "steibqgeoqcsfsafaqcv");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://different-project.supabase.co");
-    expect((await POST(request({ mode: "manifest_inventory", count: 50 }))).status).toBe(403);
+    expect((await POST(request({ mode: "manifest_inventory", count: 50, ...manifest }))).status).toBe(403);
     expect(runArtistInitialAcquisition).not.toHaveBeenCalled();
 
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://steibqgeoqcsfsafaqcv.supabase.co");
-    expect((await POST(request({ mode: "manifest_inventory", count: 80 }))).status).toBe(200);
-    expect(runArtistInitialAcquisition).toHaveBeenCalledWith(expect.anything(), { limit: 80 });
+    expect((await POST(request({ mode: "manifest_inventory", count: 80, ...manifest }))).status).toBe(200);
+    expect(runArtistInitialAcquisition).toHaveBeenCalledWith(expect.anything(), { limit: 80, ...manifest });
   });
 });

@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { consumeArtistDiscoveryInventoryBatch } from "./artist-discovery-inventory";
+import type { ArtistManifestContract } from "./artist-discovery-inventory";
 
 function errorMessage(error: unknown, fallback: string) {
   if (error instanceof Error) return error.message;
@@ -11,24 +12,35 @@ function errorMessage(error: unknown, fallback: string) {
 
 export async function runArtistInitialAcquisition(
   db: SupabaseClient,
-  input: { limit?: number },
+  input: ArtistManifestContract & { limit?: number },
 ) {
   const limit = Math.max(1, Math.min(50, Math.floor(input.limit ?? 50)));
-  const { data: source, error: sourceError } = await db
-    .from("data_sources")
-    .select("id")
-    .eq("key", "wikidata")
+  if (!/^[0-9a-f]{64}$/.test(input.manifestChecksum) || !input.manifestVersion.trim()) {
+    throw new Error("Artist manifest contract is invalid");
+  }
+  const { data: manifest, error: manifestError } = await db
+    .from("artist_seed_manifests")
+    .select("id,data_source_id,version,checksum")
+    .eq("id", input.manifestId)
+    .eq("version", input.manifestVersion)
+    .eq("checksum", input.manifestChecksum)
     .single();
-  if (sourceError || !source) throw sourceError || new Error("Wikidata data source is missing");
+  if (manifestError || !manifest) throw manifestError || new Error("Artist seed manifest is missing");
 
   const { data: run, error: runError } = await db
     .from("import_runs")
     .insert({
-      data_source_id: source.id,
+      data_source_id: manifest.data_source_id,
       operation_type: "wikidata_artist_initial_acquisition",
       status: "running",
       requested_count: limit,
-      metrics: { mode: "manifest_inventory", imageDiscoveryExecuted: false },
+      metrics: {
+        mode: "manifest_inventory",
+        manifestId: manifest.id,
+        manifestVersion: manifest.version,
+        manifestChecksum: manifest.checksum,
+        imageDiscoveryExecuted: false,
+      },
     })
     .select("id")
     .single();
@@ -36,7 +48,11 @@ export async function runArtistInitialAcquisition(
 
   try {
     const result = await consumeArtistDiscoveryInventoryBatch(db, {
-      dataSourceId: source.id,
+      manifest: {
+        manifestId: manifest.id,
+        manifestVersion: manifest.version,
+        manifestChecksum: manifest.checksum,
+      },
       runId: run.id,
       limit,
     });

@@ -2,39 +2,44 @@
 
 Status: Draft. Artist MasterのCurrent MVP acquisition contractと旧検証履歴を記録する。
 
-## Current contract (Order 343 Phase B, 2026-11-28)
+## Current contract (Order 343 Phase B.1, 2026-11-29)
 
 MVP初回取得は、737,777件のWikidata Visual Artist occupation tree全量Discoveryを行わない。美術館の展覧会参加記録を起点に、出展者Role、異なる展覧会2件以上、再現可能なranking、exact QID Identityを満たす最大1,000人のversioned Seed Manifestを作り、Manifestから`artist_discovery_inventory`へ投入する。Wikidataは選定Sourceではなく、選定後のIdentity確認とCanonical基本情報取得に使う。
 
 Current Source of Truth:
 
-- Selection / ranking: `scripts/lib/artist-seed-manifest.mjs`
-- Reproducible generator: `scripts/build-artist-seed-manifest.mjs`
-- Manifest: `data/artist-acquisition/mvp-artist-seed-manifest.v1.json`
+- Selection / ranking: `scripts/lib/artist-seed-manifest-v2.mjs`
+- Reproducible generator: `scripts/build-artist-seed-manifest-v2.mjs`
+- Manifest: `data/artist-acquisition/mvp-artist-seed-manifest.v2.json`
+- Source evidence snapshots: `data/artist-acquisition/*-exhibition-evidence.v2.json`
 - Manifest persistence / mixed settlement: `supabase/migrations/202611280002_artist_seed_manifest.sql`
+- Exact Manifest claim / settlement isolation: `supabase/migrations/202611290001_artist_manifest_inventory_isolation.sql`
 - Target-guarded persistence: `scripts/apply-artist-seed-manifest.mjs`
 - Bounded consumer / hosted route: `src/lib/wikidata/artist-discovery-inventory.ts`, `src/app/api/admin/artists/import/wikidata/route.ts`
 
 ### Selection sources and evidence boundary
 
-v1は少数の信頼できるSourceに限定する。
+v2は、日本・欧州・北米の展覧会から独立した候補母集団を作る。Artist IdentityはSource側authority IDとWikidata external-ID propertyのexact一致に限定し、name / alias matchを候補生成に使わない。
 
-- MoMA Exhibition History: official GitHub datasetの固定commit `5e1ce97416613068832255bdc4ddccc0fec7c508`、CC0、`ExhibitionRole=Artist`のみ。
-- Art Platform Japan: MoMA条件を満たす日本人候補について、APJ Artist authorityのWikidata QIDがexact一致した場合だけboundedに展覧会Evidenceを追加。APJ全DBは複製しない。
+- Art Platform Japan: 10,852展覧会、APJ authority `wikiID` exactの日本所在展覧会。732 Artistが異なる企画2件以上。
+- SIKART Art Exhibitions 1945–2020: 49,249展覧会、SIKART Artist IDとWikidata `P781` exact。4,505 Artistが異なる企画2件以上。
+- Art Institute of Chicago: official CC0 APIの6,263展覧会、AIC `artist_ids`とWikidata `P6295` exact。493 Artistが異なる企画2件以上。
+- MoMA Exhibition History: official GitHub固定commit `5e1ce97416613068832255bdc4ddccc0fec7c508`、CC0、`ExhibitionRole=Artist`。北米の唯一の候補生成元ではなくhistorical補完Sourceとして使う。
 - Wikidata Entity API: 展覧会Evidenceで選定した後のQID label / occupation / field-of-work補足だけ。
 
-Art Commons / Japan Searchは現行MapperにArtist participant relationがなく、所蔵Worksを展覧会参加の代用にしないためv1には含めない。欧州Open Data候補も調査したが、Artist participantを一貫して取得できないSourceは採用しない。同一Source内の巡回展はtour rootで重複排除し、Sourceを跨ぐ自動同一展判定は行わずEvidenceを保存する。
+Art Commons / Japan Searchは現行MapperにArtist participant relationがなく、所蔵Worksを展覧会参加の代用にしないためv2にも含めない。国籍は活動地域のproxyに使わず、展覧会Venueの地域だけをCoverageに数える。APJの明示tour rootを優先し、それがない場合はnormalized title + yearを保守的な企画KeyとしてSource横断で重複排除する。個展は、Sourceが返す全出展者数1名または明示的metadataがある場合だけ認める。`screening` / `film program` / `film series` / 映画上映 / 上映会 / 映画祭として明示されたEvidenceは除外し、curator / organizerをArtist参加として数えない。
 
-### Manifest v1 result
+### Manifest v2 result
 
-Committed Manifestは1,000人、checksum `8db8f383d02fab2386fe489b6da0bbd68605e2a28ed67afa74bc5820a6b80317`。全件QID確認済み、Identity Review 0、各Artistは異なる展覧会Evidenceを2件以上持つ。MoMA由来で北米展示接点1,000人、APJ augmentationで日本展示接点27人、欧州展示接点15人。活動/国籍cohortでは欧州431人、日本30人、主要NationalitiesはAmerican 512 / French 128 / German 74 / British 61 / Italian 40 / Japanese 30。代表上位は横尾忠則、池田満寿夫、棟方志功、菅井汲、靉嘔、篠原有司男、河原温、北大路魯山人、Pablo Picasso、Henri Matisse。
+Committed Manifestは1,000人、checksum `0168cb4ac81e9690e6a60f75a610289bd0e9882fe2a91a8c0c155fa459fbd607`。全件QID確認済み、Identity Review 0、各Artistは異なる展覧会企画を2件以上持つ。展示Evidenceは日本400、欧州401、北米306で、地域間重複は日本+欧州1、日本+北米42、欧州+北米64。Source coverageはAPJ 400 / SIKART 401 / AIC 137 / MoMA 294。v1比は追加727、維持273、除外727。
 
-このCoverage値はSource由来のFactであり、世界全体のArtist分布推定ではない。地域CoverageはManifest全体として確保し、各Artistが3地域すべてで展示したという意味ではない。欧州館Evidenceはv1 Sourceの制約で15人に限られるため、追加SourceはArtist participantが明示された公式Open Dataだけを別versionで検討する。
+代表上位には東松照明、草間彌生、横尾忠則、荒川修作、靉嘔、菅井汲、池田満寿夫、河原温、篠原有司男、田中敦子、イサム・ノグチ、杉本博司が含まれる。Wikidata classification上位は画家635、芸術家493、彫刻家315、写真家233、挿画家219、版画家186、グラフィック・アーティスト182、美術家167。年代Coverageは1920sから2020sまであり、2000s 822 / 2010s 862 / 2020s 202 ArtistのEvidenceを含む。このCoverageは取得Source由来のFactであり、世界全体のArtist分布推定ではない。400は厳密quotaではなく品質条件を緩和しないtargetで、北米306は300–500の目安内で無理に水増ししていない。
 
 ### Runtime and safety contract
 
-- Manifestはscope / version / checksum / count / ranked evidenceをDBへ保存する。
+- Manifestはscope / version / checksum / count / ranked evidenceをDBへ保存する。v1 Manifest / Inventoryは履歴として保持する。
 - Manifest generationは無関係なInventoryをinactivateしない。
+- hosted claim / settlementはManifest ID / version / checksumをrun metricsと照合し、`artist_seed_manifest_items` membershipがあるInventoryだけを対象にする。v1 / v2の重複はprocessed stateを共有でき、非重複の古いpending Inventoryはv2 runからclaimされない。
 - exact QID/sourceだけを自動Identity authorityとし、name / alias collisionはReviewへ隔離する。
 - validとterminal-invalidを同一transactionでsettleし、1件のlabel欠落でbatch全体を無限retryしない。
 - provider omission / unknown responseはtransientとしてbatchをreleaseし、fail closedする。
@@ -45,9 +50,13 @@ Committed Manifestは1,000人、checksum `8db8f383d02fab2386fe489b6da0bbd68605e2
 
 ### Rollout boundary
 
-LOCAL migration / Manifest persistence / batch 20・50の検証後、exact STG `steibqgeoqcsfsafaqcv`だけへmigrationと最大150 Artist canaryを行う。Production `lqinmolonctddovltujy`へのmigration / mutationはPhase B対象外。STG canaryは専用generationで識別し、Venueを変更しない。
+Phase B.1はManifest v2生成、LOCAL migration / isolation fixture / validationまで。STG追加mutationとProduction `lqinmolonctddovltujy`へのmigration / mutationは対象外。次のremote rolloutではexact Manifest ID / version / checksumを明示し、古いpending Inventoryを混在claimしないことを確認する。
 
-LOCAL実測では20件batchが約24.1秒、50件batchが約37.7秒で、いずれもReview / invalid 0、Draft Canonical作成とsource / provenance / Inventory settlementが完了した。50件batchは1件あたり約0.75秒で、1,000件はprovider待ち・retry余裕を含めて約13〜25分を初期計画範囲とする。Manifest再適用後もprocessed 70 / pending 930を維持し、無関係なInventoryの無効化や重複Manifest生成はなかった。Production値はSTG canary実測で再補正し、Phase BではProductionへ適用しない。
+Phase BのLOCAL実測では20件batchが約24.1秒、50件batchが約37.7秒で、いずれもReview / invalid 0、Draft Canonical作成とsource / provenance / Inventory settlementが完了した。50件batchは1件あたり約0.75秒で、1,000件はprovider待ち・retry余裕を含めて約13〜25分を初期計画範囲とする。Production値はremote canary実測で再補正する。
+
+## Historical Manifest v1 (superseded for selection by Phase B.1)
+
+`data/artist-acquisition/mvp-artist-seed-manifest.v1.json`と旧generatorは再現・監査のため保持する。v1はMoMA 1929–1989を母集団とし、APJは既存MoMA候補のaugmentationだった。1,000人、checksum `8db8f383d02fab2386fe489b6da0bbd68605e2a28ed67afa74bc5820a6b80317`、北米展示接点1,000 / 日本27 / 欧州15で、Phase B.1の独立地域母集団要件を満たさないためCurrent selectionではない。
 
 ## Historical contract (Order 343 Phase A, superseded by Phase B)
 

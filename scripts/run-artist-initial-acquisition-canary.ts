@@ -1,5 +1,7 @@
 #!/usr/bin/env -S npx vite-node
 import { createClient } from "@supabase/supabase-js";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
 import { runArtistInitialAcquisition } from "../src/lib/wikidata/artist-initial-acquisition";
 import { validateArtistCanaryTarget } from "./lib/artist-canary-target";
 
@@ -20,11 +22,25 @@ const { count, batch } = validateArtistCanaryTarget({
 });
 if (!serviceRole) throw new Error("SUPABASE_SERVICE_ROLE_KEY is required.");
 const db = createClient(supabaseUrl, serviceRole, { auth: { persistSession: false, autoRefreshToken: false } });
+const manifestPath = resolve(option("--manifest", "data/artist-acquisition/mvp-artist-seed-manifest.v2.json"));
+const manifestFile = JSON.parse(await readFile(manifestPath, "utf8")) as { version: string; checksum: string };
+const { data: manifest, error: manifestError } = await db
+  .from("artist_seed_manifests")
+  .select("id,version,checksum")
+  .eq("version", manifestFile.version)
+  .eq("checksum", manifestFile.checksum)
+  .single();
+if (manifestError || !manifest) throw manifestError || new Error("Exact Artist manifest has not been persisted.");
 const started = performance.now();
 let claimed = 0;
 const totals = { created: 0, exactSource: 0, review: 0, invalid: 0 };
 while (claimed < count) {
-  const result = await runArtistInitialAcquisition(db, { limit: Math.min(batch, count - claimed) });
+  const result = await runArtistInitialAcquisition(db, {
+    manifestId: manifest.id,
+    manifestVersion: manifest.version,
+    manifestChecksum: manifest.checksum,
+    limit: Math.min(batch, count - claimed),
+  });
   if (!result.claimed) break;
   claimed += result.claimed;
   totals.created += result.created;

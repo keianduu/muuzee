@@ -9,7 +9,10 @@ import {
 } from "./lib/artist-seed-manifest-persistence.mjs";
 
 const stg = process.argv.includes("--stg");
-const path = resolve("data/artist-acquisition/mvp-artist-seed-manifest.v1.json");
+const manifestOption = process.argv.indexOf("--manifest");
+const path = resolve(manifestOption >= 0
+  ? process.argv[manifestOption + 1]
+  : "data/artist-acquisition/mvp-artist-seed-manifest.v2.json");
 const manifest = validateArtistManifest(JSON.parse(await readFile(path, "utf8")));
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
 const serviceRole = process.env.SUPABASE_SERVICE_ROLE_KEY || "";

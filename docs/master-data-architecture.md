@@ -8,7 +8,7 @@ Venue Master Source AはWikidata。Japanのmuseum / art gallery系QIDをDiscover
 
 ## Artist Source A
 
-Artist Master初回取得はOrder 343 Phase BのHuman Decisionにより、737,777件のWikidata occupation tree全量Discoveryを廃止した。美術館展覧会参加Evidenceから最大1,000人のversioned / checksummed Seed Manifestを作り、exact QIDを確認後に`artist_discovery_inventory`へ投入する。`artist_seed_manifests` / itemsがscope、version、ranking、Evidence、completenessを保持し、Manifest生成は無関係なInventoryを無効化しない。Phase Aのlease / retry / indexed collision search / atomic settlementを再利用し、name / alias一致や別QID collisionはReviewへ隔離する。画像探索はCanonical構築経路から分離し、P18 / Commons / Wikipedia hintのみraw source payloadへ保持する。詳細は[`docs/integrations/wikidata-artist-import.md`](./integrations/wikidata-artist-import.md)を参照。
+Artist Master初回取得はOrder 343 Phase BのHuman Decisionにより、737,777件のWikidata occupation tree全量Discoveryを廃止した。Phase B.1ではAPJ / SIKART / Art Institute of Chicago / MoMAの独立した展覧会Evidenceから最大1,000人のversioned / checksummed Seed Manifest v2を作り、Source authority IDによるexact QID確認後に`artist_discovery_inventory`へ投入する。活動地域は国籍ではなく展覧会Venueに基づく。`artist_seed_manifests` / itemsがscope、version、ranking、Evidence、completenessを保持し、Manifest生成は無関係なInventoryを無効化しない。claim / settlementはManifest ID / version / checksumのexact contractに固定し、旧Manifestのpending Inventoryを誤取得しない。Phase Aのlease / retry / indexed collision search / atomic settlementを再利用し、name / alias一致や別QID collisionはReviewへ隔離する。画像探索はCanonical構築経路から分離し、P18 / Commons / Wikipedia hintのみraw source payloadへ保持する。詳細は[`docs/integrations/wikidata-artist-import.md`](./integrations/wikidata-artist-import.md)を参照。
 
 ## 1. Core masters
 

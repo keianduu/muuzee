@@ -28,7 +28,12 @@ export async function POST(request: Request) {
         return NextResponse.json(ARTIST_INITIAL_ACQUISITION_DISABLED, { status: 403 });
       }
       const db = createSupabaseAdminClient();
-      const result = await runArtistInitialAcquisition(db, { limit: Number(body.count) || 50 });
+      const result = await runArtistInitialAcquisition(db, {
+        manifestId: String(body.manifestId || ""),
+        manifestVersion: String(body.manifestVersion || ""),
+        manifestChecksum: String(body.manifestChecksum || ""),
+        limit: Number(body.count) || 50,
+      });
       revalidatePath("/admin/artists");
       revalidatePath("/admin/imports");
       return NextResponse.json(result);

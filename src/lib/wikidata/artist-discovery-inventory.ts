@@ -29,6 +29,12 @@ export type ArtistInventoryInvalidSettlement = {
   reason: string;
 };
 
+export type ArtistManifestContract = {
+  manifestId: string;
+  manifestVersion: string;
+  manifestChecksum: string;
+};
+
 function sanitizedError(error: unknown, fallback: string) {
   const message = error instanceof Error
     ? error.message
@@ -82,11 +88,13 @@ export function buildArtistInventorySettlement(
 
 export async function claimArtistDiscoveryInventory(
   db: SupabaseClient,
-  input: { dataSourceId: string; runId: string; limit: number },
+  input: ArtistManifestContract & { runId: string; limit: number },
 ) {
   const limit = Math.max(1, Math.min(100, Math.floor(input.limit)));
-  const { data, error } = await db.rpc("claim_artist_discovery_inventory", {
-    p_data_source_id: input.dataSourceId,
+  const { data, error } = await db.rpc("claim_artist_seed_manifest_inventory", {
+    p_manifest_id: input.manifestId,
+    p_manifest_version: input.manifestVersion,
+    p_manifest_checksum: input.manifestChecksum,
     p_run_id: input.runId,
     p_limit: limit,
     p_lease_seconds: 300,
@@ -99,6 +107,7 @@ export async function applyArtistDiscoveryInventoryBatch(
   db: SupabaseClient,
   input: {
     runId: string;
+    manifest: ArtistManifestContract;
     items: ArtistInventorySettlement[];
     invalid?: ArtistInventoryInvalidSettlement[];
   },
@@ -107,7 +116,10 @@ export async function applyArtistDiscoveryInventoryBatch(
   if (input.items.length + invalid.length < 1 || input.items.length + invalid.length > 100) {
     throw new Error("Artist mixed settlement batch must contain 1 to 100 items");
   }
-  const { data, error } = await db.rpc("settle_wikidata_artist_inventory_batch", {
+  const { data, error } = await db.rpc("settle_wikidata_artist_manifest_batch", {
+    p_manifest_id: input.manifest.manifestId,
+    p_manifest_version: input.manifest.manifestVersion,
+    p_manifest_checksum: input.manifest.manifestChecksum,
     p_run_id: input.runId,
     p_items: input.items,
     p_invalid: invalid,
@@ -150,7 +162,7 @@ export async function releaseArtistDiscoveryInventoryClaims(
 export async function consumeArtistDiscoveryInventoryBatch(
   db: SupabaseClient,
   input: {
-    dataSourceId: string;
+    manifest: ArtistManifestContract;
     runId: string;
     limit?: number;
     cache?: ArtistReferenceEntityCache;
@@ -158,7 +170,7 @@ export async function consumeArtistDiscoveryInventoryBatch(
   },
 ) {
   const candidates = await claimArtistDiscoveryInventory(db, {
-    dataSourceId: input.dataSourceId,
+    ...input.manifest,
     runId: input.runId,
     limit: input.limit ?? RECOMMENDED_ARTIST_INVENTORY_BATCH_SIZE,
   });
@@ -198,6 +210,7 @@ export async function consumeArtistDiscoveryInventoryBatch(
       const chunk = prepared.slice(offset, offset + ARTIST_INVENTORY_SETTLEMENT_CHUNK_SIZE);
       const chunkResult = await applyArtistDiscoveryInventoryBatch(db, {
         runId: input.runId,
+        manifest: input.manifest,
         items: chunk.flatMap((entry) => entry.item ? [entry.item] : []),
         invalid: chunk.flatMap((entry) => entry.invalid ? [entry.invalid] : []),
       });
