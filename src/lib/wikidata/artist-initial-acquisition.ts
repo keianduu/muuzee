@@ -15,14 +15,20 @@ export async function runArtistInitialAcquisition(
   input: ArtistManifestContract & { limit?: number },
 ) {
   const limit = Math.max(1, Math.min(50, Math.floor(input.limit ?? 50)));
+  const manifestRankMin = input.manifestRankMin == null
+    ? 1
+    : Math.floor(input.manifestRankMin);
   const manifestRankMax = input.manifestRankMax == null
     ? null
     : Math.floor(input.manifestRankMax);
   if (!/^[0-9a-f]{64}$/.test(input.manifestChecksum) || !input.manifestVersion.trim()) {
     throw new Error("Artist manifest contract is invalid");
   }
-  if (manifestRankMax != null && (!Number.isInteger(manifestRankMax) || manifestRankMax < 1)) {
-    throw new Error("Artist manifest rank boundary is invalid");
+  if (!Number.isInteger(manifestRankMin) || manifestRankMin < 1
+    || manifestRankMax == null
+    || !Number.isInteger(manifestRankMax)
+    || manifestRankMax < manifestRankMin) {
+    throw new Error("Artist manifest rank window is invalid");
   }
   const { data: manifest, error: manifestError } = await db
     .from("artist_seed_manifests")
@@ -45,7 +51,8 @@ export async function runArtistInitialAcquisition(
         manifestId: manifest.id,
         manifestVersion: manifest.version,
         manifestChecksum: manifest.checksum,
-        ...(manifestRankMax == null ? {} : { manifestRankMax }),
+        manifestRankMin,
+        manifestRankMax,
         imageDiscoveryExecuted: false,
       },
     })
@@ -59,7 +66,8 @@ export async function runArtistInitialAcquisition(
         manifestId: manifest.id,
         manifestVersion: manifest.version,
         manifestChecksum: manifest.checksum,
-        ...(manifestRankMax == null ? {} : { manifestRankMax }),
+        manifestRankMin,
+        manifestRankMax,
       },
       runId: run.id,
       limit,
@@ -68,7 +76,8 @@ export async function runArtistInitialAcquisition(
       manifestId: manifest.id,
       manifestVersion: manifest.version,
       manifestChecksum: manifest.checksum,
-      ...(manifestRankMax == null ? {} : { manifestRankMax }),
+      manifestRankMin,
+      manifestRankMax,
       claimed: result.claimed,
       created: result.settled?.created ?? 0,
       exactSource: result.settled?.exactSource ?? 0,

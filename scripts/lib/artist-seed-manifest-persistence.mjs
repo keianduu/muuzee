@@ -1,8 +1,10 @@
 import { createHash } from "node:crypto";
 
 export const APPROVED_ARTIST_STG_PROJECT_REF = "steibqgeoqcsfsafaqcv";
+export const APPROVED_ARTIST_PROD_PROJECT_REF = "lqinmolonctddovltujy";
 export const ARTIST_MANIFEST_OPERATION = "artist_seed_manifest_generation";
 export const ARTIST_MANIFEST_PERSISTENCE_MAX = 5_000;
+export const ARTIST_MANIFEST_STAGE_BATCH_SIZE = 50;
 
 export function manifestChecksum(manifest) {
   const payload = { ...manifest };
@@ -38,40 +40,104 @@ export function validateArtistManifest(manifest) {
 
 export function validateArtistManifestTarget(input) {
   const api = new URL(input.supabaseUrl);
-  if (input.stg) {
+  const target = input.target ?? (input.stg ? "stg" : "local");
+  if (target === "stg") {
     if (input.projectRef !== APPROVED_ARTIST_STG_PROJECT_REF) throw new Error("STG project ref is not the approved Artist canary target.");
     if (api.protocol !== "https:" || api.hostname !== `${APPROVED_ARTIST_STG_PROJECT_REF}.supabase.co`) {
       throw new Error("Supabase URL does not identify the approved Artist STG target.");
     }
-  } else if (!/^(127\.0\.0\.1|localhost)$/.test(api.hostname)) {
-    throw new Error("Remote Artist manifest persistence requires the explicit --stg target.");
+  } else if (target === "prod") {
+    if (input.projectRef !== APPROVED_ARTIST_PROD_PROJECT_REF) throw new Error("Production project ref is not the approved Artist acquisition target.");
+    if (api.protocol !== "https:" || api.hostname !== `${APPROVED_ARTIST_PROD_PROJECT_REF}.supabase.co`) {
+      throw new Error("Supabase URL does not identify the approved Artist Production target.");
+    }
+  } else if (target !== "local" || !/^(127\.0\.0\.1|localhost)$/.test(api.hostname)) {
+    throw new Error("Remote Artist manifest persistence requires an explicit approved target.");
   }
   return api;
 }
 
-export async function persistArtistManifest(db, manifest) {
+async function must(promise, fallback) {
+  const { data, error } = await promise;
+  if (error) throw error;
+  if (data == null) throw new Error(fallback);
+  return data;
+}
+
+export async function persistArtistManifest(db, manifest, options = {}) {
+  const startedAt = performance.now();
   const { data: source, error: sourceError } = await db.from("data_sources").select("id").eq("key", "wikidata").single();
   if (sourceError || !source) throw sourceError || new Error("Wikidata data source is missing.");
-  const { data: run, error: runError } = await db.from("import_runs").insert({
-    data_source_id: source.id,
-    operation_type: ARTIST_MANIFEST_OPERATION,
-    status: "running",
-    requested_count: manifest.artists.length,
-    metrics: { scope: manifest.scope, version: manifest.version, checksum: manifest.checksum },
-  }).select("id").single();
-  if (runError || !run) throw runError || new Error("Artist manifest generation run creation failed.");
-  const { data, error } = await db.rpc("record_artist_seed_manifest", {
-    p_data_source_id: source.id,
-    p_generation_id: run.id,
-    p_scope: manifest.scope,
-    p_version: manifest.version,
-    p_checksum: manifest.checksum,
-    p_items: manifest.artists,
-    p_metadata: { criteria: manifest.criteria, ranking: manifest.ranking, sources: manifest.sources, counts: manifest.counts },
-  });
-  if (error) {
-    await db.from("import_runs").update({ status: "failed", error_count: 1, finished_at: new Date().toISOString() }).eq("id", run.id);
-    throw error;
+
+  const contract = { scope: manifest.scope, version: manifest.version, checksum: manifest.checksum };
+  let run = null;
+  if (options.resumeRunId) {
+    run = await must(
+      db.from("import_runs")
+        .select("id,data_source_id,status,operation_type,requested_count,metrics")
+        .eq("id", options.resumeRunId)
+        .single(),
+      "Artist manifest generation resume run is missing.",
+    );
+  } else {
+    const resumable = await must(
+      db.from("import_runs")
+        .select("id,data_source_id,status,operation_type,requested_count,metrics")
+        .eq("data_source_id", source.id)
+        .eq("operation_type", ARTIST_MANIFEST_OPERATION)
+        .eq("status", "running")
+        .contains("metrics", contract)
+        .order("started_at", { ascending: false })
+        .limit(2),
+      "Artist manifest generation resume lookup failed.",
+    );
+    if (resumable.length > 1) throw new Error("Multiple resumable Artist manifest runs exist.");
+    run = resumable[0] ?? null;
   }
-  return { runId: run.id, ...data };
+  if (run && (run.data_source_id !== source.id
+    || run.status !== "running"
+    || run.operation_type !== ARTIST_MANIFEST_OPERATION
+    || run.requested_count !== manifest.artists.length
+    || run.metrics?.scope !== contract.scope
+    || run.metrics?.version !== contract.version
+    || run.metrics?.checksum !== contract.checksum)) {
+    throw new Error("Artist manifest generation resume contract mismatch.");
+  }
+  if (!run) {
+    run = await must(
+      db.from("import_runs").insert({
+        data_source_id: source.id,
+        operation_type: ARTIST_MANIFEST_OPERATION,
+        status: "running",
+        requested_count: manifest.artists.length,
+        metrics: contract,
+      }).select("id,data_source_id,status,operation_type,requested_count,metrics").single(),
+      "Artist manifest generation run creation failed.",
+    );
+  }
+
+  const stagingStartedAt = performance.now();
+  let stageBatches = 0;
+  for (let offset = 0; offset < manifest.artists.length; offset += ARTIST_MANIFEST_STAGE_BATCH_SIZE) {
+    await must(db.rpc("stage_artist_seed_manifest_items", {
+      p_generation_id: run.id,
+      p_items: manifest.artists.slice(offset, offset + ARTIST_MANIFEST_STAGE_BATCH_SIZE),
+    }), "Artist manifest staging failed.");
+    stageBatches += 1;
+  }
+
+  const stagingDurationMs = Math.round(performance.now() - stagingStartedAt);
+  const finalizationStartedAt = performance.now();
+  const data = await must(db.rpc("finalize_artist_seed_manifest", {
+    p_generation_id: run.id,
+    p_metadata: { criteria: manifest.criteria, ranking: manifest.ranking, sources: manifest.sources, counts: manifest.counts },
+  }), "Artist manifest finalization failed.");
+  return {
+    runId: run.id,
+    ...data,
+    stageBatches,
+    stagingDurationMs,
+    finalizationDurationMs: Math.round(performance.now() - finalizationStartedAt),
+    durationMs: Math.round(performance.now() - startedAt),
+  };
 }

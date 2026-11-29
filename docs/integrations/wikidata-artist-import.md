@@ -2,7 +2,7 @@
 
 Status: Draft. Artist MasterのCurrent MVP acquisition contractと旧検証履歴を記録する。
 
-## Current contract (Order 343 Phase C.0, 2026-11-29)
+## Current contract (Order 343 Phase C.2, 2026-11-29)
 
 Production候補はManifest v3を直接使わず、全5,000 QIDのbounded eligibility auditを通過し、MetのCreator roleとTate authority mappingを修正した**Manifest v4**を使う。
 
@@ -45,13 +45,19 @@ node scripts/build-artist-seed-manifest-v3.mjs --incremental \
 
 `--output`が存在する場合は拒否する。1 Manifestの上限は5,000で、Master全体の上限ではない。監査済みrevision生成時だけ`--allowed-qids`を使い、未監査replacementを混入させない。
 
-### Persistence safety and STG rollout plan
+### Production persistence and acquisition readiness
 
-追加Migrationはscope/version advisory transaction lockを取得し、同一checksum再適用をmembership無変更のno-opにする。異checksum、同checksum異membership、異metadata、異data sourceをfail closedで拒否し、membershipのdelete/reinsertを廃止した。LOCALでexact reapply、異checksum、異membership、2-session concurrency、active claim保持を確認した。claim上限50 / settlement chunk 5 / Manifest ID-version-checksum isolationは変更していない。
+Phase C.1はSTGでManifest v4 4,715件を永続化し、rank 1–50のCanaryで49 Draft Canonical / Review 0 / Invalid 0 / ownership mismatch 0 / out-of-bound mutation 0を確認した。取得は22.786秒（2.15 records/sec）、provider responseは約26.8MB / 49 QIDだった。追加200件のSTG Scale Validationは行わず、次のscale validationをProductionの段階取得と兼ねる。STG dataをProductionへコピーしない。
 
-次PhaseはSTG `steibqgeoqcsfsafaqcv`のremote migration historyをread-only確認後、`202611290001` / `202611290002` / `202611290003`を順序確認する。v1の150 Draft Artistsと850 pending Inventoryは保持する。初回canaryは最大50件で、top 50ではなくMust-have / Exhibition / Discovery、主要Source、exact source / new Canonical / Review経路を層化抽出する。処理時間、Review / Invalid率、source/provenance、out-of-manifest mutation、payload、statement timeout、retry/resume、cleanupを測定し、Production時間とHuman Review負荷を再推定する。
+Production Manifest永続化は`202611290004_artist_production_readiness.sql`のstaging tableへ最大50件ずつ投入し、scope/version advisory transaction lock下の`finalize_artist_seed_manifest`で一度だけ原子的にManifest、Inventory、membershipへ反映する。これにより約23MBの単一SQL API requestと通常8秒statement timeoutへの依存を避ける。exact staging replayと同一Manifest replayはidempotent、異なるevidence / membership / metadataはfail closed。active claim、既存Inventory、既存Canonicalは保持する。LOCAL v4実測は95 staging batches、staging 5.832秒、finalize 0.091秒、合計5.983秒で、global role timeout変更は不要だった。
 
-Phase C.0はLOCALのみ。STG / Production access、remote migration、Artist acquisition、画像取得、Rights承認、Publishは0。
+Production consumerは`run-artist-production-acquisition.ts --prod --phase D1|D2|D3`を使う認証済みresumable workerとし、Hosted synchronous full syncは使わない。exact Production ref `lqinmolonctddovltujy`、Manifest v4のscope/version/count/checksum、phase rank windowをhard-bindする。D1はrank 1–50、D2は51–250、D3は251–4,715。1 claimは最大50、settlementは最大5で、前phaseのterminal状態と境界外sentinel不変を毎phaseで確認する。retryは同一rank window内だけ、completed QIDは再claimしない。通常失敗はclaimをreleaseし、プロセス中断でrunだけが残った場合も、全lease失効後に限り`202611290005_artist_acquisition_stale_recovery.sql`がrunをfailedへ閉じてclaimを解放する。active leaseがあれば再開を拒否する。
+
+STG実測を単純外挿したprovider/DB処理時間は約36.6分だが、Productionのrate limit、retry、phase reconciliationを含む計画範囲は45〜90分とする。通信量の単純外挿は約2.6GBであり、source evidenceを削らずbatch 50で順次処理する。実測と推定は区別し、各phaseでduration、throughput、created/exact-source/review/invalid、retry、running run、ownership mismatchを記録する。
+
+Phase C.2のProduction read-only baselineはArtist / Artist source / Artist provenance / running Artist import / duplicate QID ownership / multi-QID Artistがすべて0で、Artist Inventory / Manifest tableは未適用。Production remote migrationは`202611020002`までで、`202611280001`、`202611280002`、`202611290001`〜`202611290005`が順序どおりpending。最新確認時のbackupはWAL-G有効、PITR無効、最新daily backup completed。Vercel `muuzee-prod`はmain SHAのstaged READY buildを持つがlive domainはなく、Promoteされていない。
+
+次の単一Approval Envelopeは、上記7 migrations、Manifest membership最大4,715、D1〜D3の最大4,715 unique QIDs、D4 read-only reconciliation、exact Production target、batch/settlement上限、retry/resume/cleanupを対象にする。各phaseのintegrity validationがPASSならD4まで連続実行し、target mismatch、unexpected migration、active lease、out-of-bound mutation、ownership mismatch、Security incidentでは停止する。Phase C.2自身はProduction/STG data mutation、remote migration、deploy/promote、画像取得、Rights承認、Publishを行わない。
 
 ## Historical contract (Order 343 Phase B.2, superseded by Phase C.0)
 

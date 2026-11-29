@@ -29,8 +29,11 @@
     "db:manifest:artist:build:v2": "node scripts/build-artist-seed-manifest-v2.mjs",
     "db:manifest:artist:local": "node --env-file=.env.local scripts/apply-artist-seed-manifest.mjs",
     "db:manifest:artist:stg": "node scripts/apply-artist-seed-manifest.mjs --stg",
+    "db:manifest:artist:prod": "node scripts/apply-artist-seed-manifest.mjs --prod",
     "db:canary:artist:local": "node --env-file=.env.local node_modules/vite-node/vite-node.mjs -c vitest.config.ts scripts/run-artist-initial-acquisition-canary.ts",
     "db:canary:artist:stg": "vite-node -c vitest.config.ts scripts/run-artist-initial-acquisition-canary.ts --stg",
+    "db:acquire:artist:local": "node --env-file=.env.local node_modules/vite-node/vite-node.mjs -c vitest.config.ts scripts/run-artist-production-acquisition.ts",
+    "db:acquire:artist:prod": "vite-node -c vitest.config.ts scripts/run-artist-production-acquisition.ts --prod",
     "vercel:env:metadata": "node scripts/safe-vercel-env-metadata.mjs",
     "db:docs": "node scripts/generate-database-docs.mjs",
     "db:docs:check": "node scripts/generate-database-docs.mjs --check"

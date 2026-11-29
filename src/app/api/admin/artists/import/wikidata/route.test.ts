@@ -60,6 +60,8 @@ describe("POST /api/admin/artists/import/wikidata", () => {
       manifestId: "00000000-0000-4000-8000-000000000001",
       manifestVersion: "2026-11-29.2",
       manifestChecksum: "a".repeat(64),
+      manifestRankMin: 1,
+      manifestRankMax: 50,
     };
     vi.stubEnv("VERCEL", "1");
     vi.stubEnv("ARTIST_INITIAL_ACQUISITION_ENABLED", "true");

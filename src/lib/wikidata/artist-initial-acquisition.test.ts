@@ -55,13 +55,32 @@ describe("Artist initial acquisition run boundary", () => {
 
     expect(inserted[0]).toMatchObject({
       requested_count: 50,
-      metrics: { manifestRankMax: 50 },
+      metrics: { manifestRankMin: 1, manifestRankMax: 50 },
     });
     expect(rpc).toHaveBeenCalledWith("claim_artist_seed_manifest_inventory", expect.any(Object));
     expect(updated.at(-1)).toMatchObject({
       status: "completed",
-      metrics: { manifestRankMax: 50, claimed: 0 },
+      metrics: { manifestRankMin: 1, manifestRankMax: 50, claimed: 0 },
     });
-    expect(result).toMatchObject({ manifestRankMax: 50, claimed: 0 });
+    expect(result).toMatchObject({ manifestRankMin: 1, manifestRankMax: 50, claimed: 0 });
+  });
+
+  it("rejects an open-ended or inverted rank window before creating a run", async () => {
+    const db = { from: vi.fn() };
+    await expect(runArtistInitialAcquisition(db as never, {
+      manifestId: "00000000-0000-4000-8000-000000000001",
+      manifestVersion: "2026-11-29.4",
+      manifestChecksum: "a".repeat(64),
+      limit: 50,
+    })).rejects.toThrow("rank window");
+    await expect(runArtistInitialAcquisition(db as never, {
+      manifestId: "00000000-0000-4000-8000-000000000001",
+      manifestVersion: "2026-11-29.4",
+      manifestChecksum: "a".repeat(64),
+      manifestRankMin: 51,
+      manifestRankMax: 50,
+      limit: 50,
+    })).rejects.toThrow("rank window");
+    expect(db.from).not.toHaveBeenCalled();
   });
 });

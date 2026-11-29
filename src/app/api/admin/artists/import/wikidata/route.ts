@@ -32,6 +32,8 @@ export async function POST(request: Request) {
         manifestId: String(body.manifestId || ""),
         manifestVersion: String(body.manifestVersion || ""),
         manifestChecksum: String(body.manifestChecksum || ""),
+        manifestRankMin: Number(body.manifestRankMin),
+        manifestRankMax: Number(body.manifestRankMax),
         limit: Number(body.count) || 50,
       });
       revalidatePath("/admin/artists");

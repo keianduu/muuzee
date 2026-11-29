@@ -1,6 +1,6 @@
 // GENERATED FILE — DO NOT EDIT DIRECTLY
 // Source of Truth: supabase/migrations/*.sql
-// Applied migrations: 202609040001_admin_v0.sql .. 202611290003_artist_seed_manifest_immutability.sql
+// Applied migrations: 202609040001_admin_v0.sql .. 202611290005_artist_acquisition_stale_recovery.sql
 // Regenerate: npm run db:docs
 
 Table artist_discovery_inventory {
@@ -87,6 +87,21 @@ Table artist_seed_manifest_items {
 
   indexes {
     (manifest_id, rank) [pk]
+  }
+}
+
+Table artist_seed_manifest_staging_items {
+  generation_id uuid [not null, ref: > import_runs.id]
+  rank integer [not null]
+  external_id text
+  identity_status text [not null]
+  artist_name text [not null]
+  evidence jsonb [not null]
+  created_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (generation_id, rank) [pk]
+    (generation_id, external_id) [unique]
   }
 }
 
