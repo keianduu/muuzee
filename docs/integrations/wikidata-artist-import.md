@@ -2,7 +2,79 @@
 
 Status: Draft. Artist MasterのCurrent MVP acquisition contractと旧検証履歴を記録する。
 
-## Current contract (Order 343 Phase B.1, 2026-11-29)
+## Current contract (Order 343 Phase B.2, 2026-11-29)
+
+Phase B.2は初期Artist Masterを**最大5,000 exact QIDs**へ拡張する。人数は品質条件を緩和するquotaではなく、今後のExhibition / Works関係解決と手動登録を減らす共通基盤の上限である。選定は次の3つのprimary categoryを持ち、複数条件を満たすEvidenceはすべて保持する。Selection categoryは既存の運用品質Tier A / B / Cとは別概念である。
+
+- `must_have`: 主要美術館の複数Collection Source、20件以上の所蔵、複数の権威あるArtist record、またはHuman承認済みreference + 独立した公式Evidence。
+- `exhibition`: 異なる適格な美術館展覧会企画2件以上。国籍ではなく実際のVenue地域を使い、巡回・重複企画と上映のみを除外する。
+- `discovery`: 適格展覧会1件以上、または公式美術館Collection / Artist record。所蔵Evidenceを展覧会実績として数えない。
+
+Current Source of Truth:
+
+- Selection / ranking / incremental selection: `scripts/lib/artist-seed-manifest-v3.mjs`
+- Reproducible generator: `scripts/build-artist-seed-manifest-v3.mjs`
+- Manifest: `data/artist-acquisition/mvp-artist-seed-manifest.v3.json`
+- Official collection aggregate: `data/artist-acquisition/museum-collection-evidence.v3.json`
+- MoMA exhibition aggregate: `data/artist-acquisition/moma-exhibition-evidence.v3.json`
+- Quality benchmarks: `data/artist-acquisition/artist-quality-benchmark.v3.json`
+- Size comparison: `data/artist-acquisition/artist-selection-size-comparison.v3.json`
+- 5,000-item / immutable-version migration: `supabase/migrations/202611290002_artist_seed_manifest_v3.sql`
+- Exact Manifest isolation: `supabase/migrations/202611290001_artist_manifest_inventory_isolation.sql`
+
+### v3 Source and rights boundary
+
+採用Sourceは、権利とIdentity境界を確認できた公式Sourceだけである。
+
+- Met Open Access: pinned commit `529e5730e811439e1900429da21d8ea6486688f0`。Object / constituent dataはCC0。exact `Artist Wikidata URL`を使う。
+- National Gallery of Art Open Data: pinned commit `343e6d65fc7d3e8f7ab6465af6e1a93ea30d8f38`。CC0。`constituents.wikidataid`とArtist-role object relationを使う。
+- Tate Collection: pinned commit `a51d8afc988ed083557e2950f4d0b644e7719f4a`。metadataはCC0。Tate Artist IDとWikidata `P2741`のexact mappingを使う。
+- Art Platform Japan: 利用規約に従い、帰属可能なQID-resolved派生Evidenceだけを保持する。サイト/DB全体の複製は行わない。
+- Art Institute of Chicago: official CC0 APIの展覧会Evidence。
+- MoMA Exhibition History: pinned commit `5e1ce97416613068832255bdc4ddccc0fec7c508`の公式historical exhibition dataset。
+- Tokyo National Museum / National Museum of Art collection search / Bristol Museums: 重要referenceのうちCollection snapshotにない3 QIDへ、URL単位の公式Artist significance Evidenceだけを保持する。本文や画像は再配布しない。
+
+SIKARTの既存v2 snapshotは監査履歴として保持するが、展覧会DB componentの保存・再配布条件がv3のGit保存/選定用途に十分でないため、**v3選定入力とEurope benchmarkから除外**した。Git履歴の書き換えや既存snapshot削除は行わない。これによりEurope展示CoverageはPhase B.2では`unmeasured`であり、0%と解釈しない。
+
+### Manifest v3 result
+
+Committed v3は5,000 unique QIDs、checksum `8c507031d0dbcf0d7cda9e9aafea8a73c1c4057b8f28434ea17647cc03b3dac3`。同じ固定snapshotから2回生成し同一checksumを確認した。候補Universe / eligibleは26,824、primary categoryはMust-have 1,815 / Exhibition 1,685 / Discovery 1,500。500 / 3,000 / 1,500は目安であり、Evidenceが成立するcategoryを無理に入れ替えていない。
+
+Source別eligible candidateはMet 20,139 / NGA 8,751 / Tate 3,128 / MoMA 2,084 / APJ 730 / AIC 438。選定5,000のSource coverageはMet 3,266 / NGA 1,969 / MoMA 1,842 / Tate 987 / APJ 699 / AIC 377。v2比は追加4,334、維持666、除外334で、v2の存在だけを取得済みとは扱わない。
+
+Human承認済み重要16 QIDsは16/16。黒田清輝・岸田劉生・Banksyは、Collection snapshotに存在しなかったため、それぞれ東京国立博物館・独立行政法人国立美術館・Bristol Museumsの公式recordを汎用`significanceEvidence`入力として補完した。名称一致やWikipedia存在だけでは選定しない。
+
+### Quality benchmark and size comparison
+
+Independent famous benchmarkは、selectorへ入力しないofficial Collection breadth上位250 QIDsをManifest生成前に固定する。5,000 prefixは250/250、3,000は144/250、1,000は60/250。重要referenceは5,000 / 3,000で16/16、1,000で15/16。
+
+2018年以降をselection inputから外したheld-out QID-resolved exhibition benchmarkでは、次の結果だった。snapshotにQID未解決participantが含まれないため、全participant母集団のQID解決率やambiguous件数は`unavailable`と明記し、Coverage達成を過大主張しない。
+
+| Prefix | Japan unique / occurrence | North America unique / occurrence | Europe |
+| ---: | ---: | ---: | --- |
+| 1,000 | 71.91% / 79.80% | 23.24% / 25.17% | unmeasured |
+| 3,000 | 93.62% / 95.62% | 54.93% / 55.24% | unmeasured |
+| 5,000 | 94.04% / 96.13% | 78.52% / 76.46% | unmeasured |
+
+Japanは3,000→5,000で限界改善が小さい。一方、independent benchmarkとNorth America Coverageは5,000で大きく改善する。Europeの独立評価Source不足とgenre classificationの粗さが残るため、5,000をProduction確定値ではなくPhase C canary候補とする。詳細と5/10/15分の未登録Artist対応感度分析はsize comparison artifactを参照する。
+
+held-out Japan + North Americaの未収録unique Artistは1,000 / 3,000 / 5,000で284 / 143 / 75。1人5 / 10 / 15分の手動対応なら、5,000 prefixは375 / 750 / 1,125分、3,000 prefixは715 / 1,430 / 2,145分の将来作業モデルとなる。一方、Phase A synthetic review率6.7%をそのまま用いた初期Review推定は67 / 201 / 335人、Phase B.1の50件LOCAL batch実測からの取得時間モデルは12.6 / 37.7 / 62.8分である。これはremote実測ではなく、Phase C STG canaryで再補正する。
+
+### Incremental and persistence contract
+
+- Selectorは`maxArtists`、category targets、累計category / region coverage、`acquiredQids`をparameterとして受け取る。既存Canonical / processed QIDだけを取得済み除外とし、historical Manifestに選定された未取得QIDは一律除外しない。
+- 通常の`npm run db:manifest:artist:build`はcommit済みの派生snapshotだけを読み、networkなしで同一checksumを再生成する。公式raw datasetを更新する場合だけ`--refresh-collection-sources` / `--refresh-moma`を明示し、pinned commitと入力checksumを更新する。Wikidata metadata refreshも`--refresh-wikidata`を明示した時だけ行う。
+- QIDはcategory横断で一意。primary categoryは1つ、全適格categoryとEvidenceは保持する。
+- Manifest v1 / v2は同じvalidatorで後方互換を維持する。v3はMust-have / DiscoveryのCollection / significance適格性を明示的に検証する。
+- 同一scope / versionの異なるchecksumはDB functionがfail closedで拒否する。
+- LOCALで5,000件persistenceは0.66〜1.01秒、50件claimは14ms、5件rollback settlementは9ms。v1 / v2 / v3 membershipとprocessed stateを共有し、旧Manifestのpending Inventoryはexact membership外ならclaimしない。
+- application claim上限50、atomic settlement chunk 5、lease / retry / ownership / out-of-manifest guardは変更しない。
+
+### Rollout boundary
+
+Phase B.2はLOCALのみ。STG / Production migration、Artist acquisition、画像取得、Rights承認、Publishは行っていない。Phase Cは5,000件を一括承認せず、exact v3 checksumでSTG canary、provider/DB時間、Review率、Europe/genre残課題を再評価してからProduction件数を決定する。
+
+## Historical contract (Order 343 Phase B.1, superseded by Phase B.2)
 
 MVP初回取得は、737,777件のWikidata Visual Artist occupation tree全量Discoveryを行わない。美術館の展覧会参加記録を起点に、出展者Role、異なる展覧会2件以上、再現可能なranking、exact QID Identityを満たす最大1,000人のversioned Seed Manifestを作り、Manifestから`artist_discovery_inventory`へ投入する。Wikidataは選定Sourceではなく、選定後のIdentity確認とCanonical基本情報取得に使う。
 

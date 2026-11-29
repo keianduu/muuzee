@@ -1,0 +1,7503 @@
+{
+  "schemaVersion": 1,
+  "independence": "The famous-Artist list is derived before selection and is never passed as a selector preference. Held-out exhibition rows are excluded from the selection pools.",
+  "caveats": [
+    "Held-out exhibition inputs contain only source rows with exact QID resolution; unresolved source participants are not available in the committed derived snapshots and therefore are reported as unavailable rather than excluded from a claimed all-participant rate.",
+    "No eligible independent Europe exhibition archive was adopted in Phase B.2 after SIKART rights review; Europe held-out coverage remains unmeasured."
+  ],
+  "importantReference": [
+    {
+      "qid": "Q5586",
+      "name": "葛飾北斎",
+      "nameEn": "Katsushika Hokusai",
+      "group": "japan_classical"
+    },
+    {
+      "qid": "Q200798",
+      "name": "歌川広重",
+      "nameEn": "Utagawa Hiroshige",
+      "group": "japan_classical"
+    },
+    {
+      "qid": "Q1240575",
+      "name": "伊藤若冲",
+      "nameEn": "Itō Jakuchū",
+      "group": "japan_classical"
+    },
+    {
+      "qid": "Q952938",
+      "name": "尾形光琳",
+      "nameEn": "Ogata Kōrin",
+      "group": "japan_classical"
+    },
+    {
+      "qid": "Q2034441",
+      "name": "横山大観",
+      "nameEn": "Yokoyama Taikan",
+      "group": "japan_modern"
+    },
+    {
+      "qid": "Q910913",
+      "name": "黒田清輝",
+      "nameEn": "Kuroda Seiki",
+      "group": "japan_modern"
+    },
+    {
+      "qid": "Q3021493",
+      "name": "岸田劉生",
+      "nameEn": "Kishida Ryūsei",
+      "group": "japan_modern"
+    },
+    {
+      "qid": "Q762",
+      "name": "レオナルド・ダ・ヴィンチ",
+      "nameEn": "Leonardo da Vinci",
+      "group": "overseas_classical"
+    },
+    {
+      "qid": "Q41264",
+      "name": "ヨハネス・フェルメール",
+      "nameEn": "Johannes Vermeer",
+      "group": "overseas_classical"
+    },
+    {
+      "qid": "Q5598",
+      "name": "レンブラント",
+      "nameEn": "Rembrandt",
+      "group": "overseas_classical"
+    },
+    {
+      "qid": "Q5432",
+      "name": "フランシスコ・デ・ゴヤ",
+      "nameEn": "Francisco Goya",
+      "group": "overseas_classical"
+    },
+    {
+      "qid": "Q155407",
+      "name": "ジャン＝ミシェル・バスキア",
+      "nameEn": "Jean-Michel Basquiat",
+      "group": "overseas_contemporary"
+    },
+    {
+      "qid": "Q485635",
+      "name": "キース・ヘリング",
+      "nameEn": "Keith Haring",
+      "group": "overseas_contemporary"
+    },
+    {
+      "qid": "Q133600",
+      "name": "バンクシー",
+      "nameEn": "Banksy",
+      "group": "overseas_contemporary"
+    },
+    {
+      "qid": "Q164351",
+      "name": "ゲルハルト・リヒター",
+      "nameEn": "Gerhard Richter",
+      "group": "overseas_contemporary"
+    },
+    {
+      "qid": "Q297525",
+      "name": "ジェフ・クーンズ",
+      "nameEn": "Jeff Koons",
+      "group": "overseas_contemporary"
+    }
+  ],
+  "independentFamous": [
+    {
+      "qid": "Q159758",
+      "name": "Joseph Mallord William Turner",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q467574",
+      "name": "Robert Frank",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q318584",
+      "name": "Rowlandson, Thomas",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q155057",
+      "name": "Jasper Johns",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q1281597",
+      "name": "Richard Diebenkorn",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q203643",
+      "name": "James McNeill Whistler",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q1939454",
+      "name": "Epstein, Mitch",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q164683",
+      "name": "Max Beckmann",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q160149",
+      "name": "Mark Rothko",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q666171",
+      "name": "John Marin",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q5541159",
+      "name": "Jones, George",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q5593",
+      "name": "Pablo Picasso",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q3703382",
+      "name": "Cameron, Sir David",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q155626",
+      "name": "John Singer Sargent",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q170076",
+      "name": "Jean Dubuffet",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q957538",
+      "name": "Legros, Alphonse",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q711391",
+      "name": "Lee Friedlander",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q5603",
+      "name": "Andy Warhol",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q151097",
+      "name": "Henry Moore",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q719614",
+      "name": "Jean-Louis Forain",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q41513",
+      "name": "William Blake",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q171344",
+      "name": "William Hogarth",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q708629",
+      "name": "Daniell, William",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q164358",
+      "name": "Robert Rauschenberg",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q153965",
+      "name": "Joseph Beuys",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q5599",
+      "name": "Rubens, Peter Paul",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q170071",
+      "name": "Josef Albers",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q82445",
+      "name": "Henri de Toulouse-Lautrec",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q26408",
+      "name": "Pierre Bonnard",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q586141",
+      "name": "Stephen Shore",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q151679",
+      "name": "Roy Lichtenstein",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q518406",
+      "name": "André Dunoyer de Segonzac",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q231861",
+      "name": "Berenice Abbott",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q159297",
+      "name": "John Constable",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q2601617",
+      "name": "Leonard Baskin",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q318604",
+      "name": "Irving Penn",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q93284",
+      "name": "Marc Chagall",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q946578",
+      "name": "Haden, Sir Francis Seymour",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q2714574",
+      "name": "Milton Avery",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q531234",
+      "name": "Jim Dine",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q5581681",
+      "name": "Bone, Sir Muirhead",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q46373",
+      "name": "Hilaire-Germain-Edgar Degas",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q41406",
+      "name": "Edvard Munch",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q544899",
+      "name": "Ellsworth Kelly",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q165397",
+      "name": "Eduardo Paolozzi",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q366066",
+      "name": "Flaxman, John",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q836743",
+      "name": "Richard Tuttle",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q159907",
+      "name": "David Hockney",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q168587",
+      "name": "Sol LeWitt",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q229272",
+      "name": "Ernst Ludwig Kirchner",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q234608",
+      "name": "Diane Arbus",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q5589",
+      "name": "Henri Matisse",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q981197",
+      "name": "Gravelot, Hubert François",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q375268",
+      "name": "Frank Stella",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q430967",
+      "name": "Edward Ruscha",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q150679",
+      "name": "Anthony van Dyck",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q153920",
+      "name": "Aristide Maillol",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q1383354",
+      "name": "Harry Callahan",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q360466",
+      "name": "Cruikshank, George",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q194402",
+      "name": "Reynolds, Sir Joshua",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q2427494",
+      "name": "Stothard, Thomas",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q569505",
+      "name": "R. B. Kitaj",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q157610",
+      "name": "Lovis Corinth",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q2470482",
+      "name": "John Raphael Smith",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q30755",
+      "name": "Auguste Rodin",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q165275",
+      "name": "Robert Motherwell",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q37693",
+      "name": "Paul Gauguin",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q302714",
+      "name": "Aaron Siskind",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q152384",
+      "name": "Joan Miró",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q2610149",
+      "name": "Cozens, Alexander",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q156128",
+      "name": "Georges Rouault",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q266637",
+      "name": "Sandby, Paul",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q156567",
+      "name": "Henri Cartier-Bresson",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q328369",
+      "name": "Landseer, Sir Edwin Henry",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q159465",
+      "name": "Richard Hamilton",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q230673",
+      "name": "Dorothea Lange",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q3133158",
+      "name": "Bunbury, Henry William",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q40599",
+      "name": "Édouard Manet",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q641304",
+      "name": "Stanley William Hayter",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q159606",
+      "name": "Millais, Sir John Everett, Bt",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q4890595",
+      "name": "Spruance, Benton",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q216406",
+      "name": "Edward Burne-Jones",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q192720",
+      "name": "Gainsborough, Thomas",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q7144042",
+      "name": "Pat Steir",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q154349",
+      "name": "Odilon Redon",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q4363211",
+      "name": "John Piper",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q239394",
+      "name": "Édouard Vuillard",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q448845",
+      "name": "James Rosenquist",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q376691",
+      "name": "Hullmandel, Charles Joseph",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q706041",
+      "name": "Théophile-Alexandre Steinlen",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q61746879",
+      "name": "Ruwedel, Mark",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q526470",
+      "name": "Sam Francis",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q2405815",
+      "name": "Terry Winters",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q3336784",
+      "name": "Dance-Holland, Sir Nathaniel",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q35548",
+      "name": "Paul Cézanne",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q1288248",
+      "name": "John Sell Cotman",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q3161458",
+      "name": "Van Der Zee, James",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q321245",
+      "name": "Richard Serra",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q353266",
+      "name": "Lewis Baltz",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q39931",
+      "name": "Pierre-Auguste Renoir",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q4208518",
+      "name": "Mortimer, John Hamilton",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q37571",
+      "name": "Jackson Pollock",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q44007",
+      "name": "Paul Klee",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q156731",
+      "name": "Claes Oldenburg",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q698667",
+      "name": "Francesco Clemente",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q2405427",
+      "name": "Morland, George",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q919265",
+      "name": "Alex Katz",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q2687759",
+      "name": "Cipriani, Giovanni Battista",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q46139",
+      "name": "Man Ray",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q324571",
+      "name": "John Walker",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q41402",
+      "name": "Gilbert Stuart",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q7341656",
+      "name": "Austin, Robert",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q551426",
+      "name": "Eric Gill",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q535343",
+      "name": "Sean Scully",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q698275",
+      "name": "Wayne Thiebaud",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q714243",
+      "name": "Thomas Girtin",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q374492",
+      "name": "Franz Kline",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q1970087",
+      "name": "De Loutherbourg, Philip James",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q134741",
+      "name": "Camille Pissarro",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q381031",
+      "name": "Sidney Nolan",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q153793",
+      "name": "Georges Braque",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q154260",
+      "name": "Oskar Kokoschka",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q475416",
+      "name": "Brice Marden",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q347194",
+      "name": "Lewis W. Hine",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q686615",
+      "name": "Robert Mangold",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q361396",
+      "name": "Kossoff, Leon",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q235281",
+      "name": "Helen Frankenthaler",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q2575649",
+      "name": "Elisabeth Frink",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q14633979",
+      "name": "Christo (Christo Javacheff)",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q168665",
+      "name": "Bruce Nauman",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q664291",
+      "name": "Larry Rivers",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q63184",
+      "name": "Bill Brandt",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q234109",
+      "name": "Barbara Hepworth",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q2057288",
+      "name": "Varley, John",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q703369",
+      "name": "Walter Richard Sickert",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q151580",
+      "name": "Alexander Calder",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q160252",
+      "name": "Leighton, Lord Frederic",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q433471",
+      "name": "Vito Acconci",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q4684075",
+      "name": "Adolf Dehn",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q180727",
+      "name": "John Cage",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q562540",
+      "name": "Augustus John",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q156890",
+      "name": "Ernst Barlach",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q354804",
+      "name": "Brassaï (Gyula Halász)",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q663175",
+      "name": "Lucas Samaras",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q660917",
+      "name": "Crane, Walter",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q701952",
+      "name": "Philip Guston",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q3336745",
+      "name": "Nathan Oliveira",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q164775",
+      "name": "Georg Baselitz",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q943757",
+      "name": "Keene, Charles Samuel",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q7531",
+      "name": "Louise Nevelson",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q439856",
+      "name": "Dennis Oppenheim",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q2150623",
+      "name": "Richard Smith",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q158062",
+      "name": "Liebermann, Max",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q2580416",
+      "name": "William Rothenstein",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q316016",
+      "name": "John Singleton Copley",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q12957182",
+      "name": "Short, Sir Frank",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q7793956",
+      "name": "Boys, Thomas Shotter",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q312786",
+      "name": "Robert Mapplethorpe",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q698256",
+      "name": "河原温",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q313498",
+      "name": "Benjamin West",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q7346494",
+      "name": "Robert Kushner",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q259538",
+      "name": "Edwin Austin Abbey",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q65317",
+      "name": "Sir Godfrey Kneller",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q123098",
+      "name": "Angelica Kauffmann",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q695239",
+      "name": "Ben Shahn",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q467462",
+      "name": "Per Kirkeby",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q321527",
+      "name": "Jonathan Borofsky",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q1288454",
+      "name": "Muniz, Vik",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q902759",
+      "name": "Wilkie, Sir David",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q25591768",
+      "name": "Roth, Dieter",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q581763",
+      "name": "Graham Sutherland",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q371280",
+      "name": "Romney, George",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q272566",
+      "name": "Aubrey Beardsley",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q327293",
+      "name": "Anish Kapoor",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q950746",
+      "name": "Howard Hodgkin",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q3503915",
+      "name": "Crome, John",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q4310042",
+      "name": "Müller, William James",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q309759",
+      "name": "Edward Lear",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q515658",
+      "name": "Guerrilla Girls",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q1354660",
+      "name": "Hunt, William Henry",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q250732",
+      "name": "Linnell, John",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q122382",
+      "name": "Fuseli, Henry",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q380395",
+      "name": "Bonington, Richard Parkes",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q45205",
+      "name": "Raoul Dufy",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q310715",
+      "name": "Henri Fantin-Latour",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q123740",
+      "name": "Félix Vallotton",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q214062",
+      "name": "Joseph Wright (Wright of Derby)",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q6289749",
+      "name": "Cristall, Joshua",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q57470329",
+      "name": "Crutchfield, William",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q465777",
+      "name": "Vija Celmins",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q170344",
+      "name": "Anselm Kiefer",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q346988",
+      "name": "Edward Weston",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q374504",
+      "name": "Barnett Newman",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q159566",
+      "name": "Cy Twombly",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q186748",
+      "name": "Dante Gabriel Rossetti",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q215919",
+      "name": "Frank Auerbach",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q281637",
+      "name": "Ben Nicholson",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q701564",
+      "name": "Allen Jones",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q380426",
+      "name": "Jacques Lipchitz",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q708763",
+      "name": "Philip Pearlstein",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q159409",
+      "name": "Louise Bourgeois",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q381248",
+      "name": "Tissot, James",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q666092",
+      "name": "Kentridge, William",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q132305",
+      "name": "Willem de Kooning",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q453883",
+      "name": "Chuck Close",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q21461812",
+      "name": "John Hill",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q937096",
+      "name": "Martin, John",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q1707243",
+      "name": "Highmore, Joseph",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q296",
+      "name": "Claude Monet",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q770625",
+      "name": "Augustus Saint-Gaudens",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q312096",
+      "name": "Lawrence, Sir Thomas",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q560115",
+      "name": "Brangwyn, Sir Frank",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q982251",
+      "name": "Palmer, Samuel",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q270388",
+      "name": "Holzer, Jenny",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q312635",
+      "name": "Adam, Robert",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q107194",
+      "name": "George Grosz",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q471387",
+      "name": "Wilson, Richard",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q294326",
+      "name": "Hirst, Damien",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q447300",
+      "name": "Smith, Kiki",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q212426",
+      "name": "Elizabeth Murray",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q2547129",
+      "name": "Strang, William",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q3081300",
+      "name": "Barlow, Francis",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q156272",
+      "name": "André Derain",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q964608",
+      "name": "Pissarro, Lucien",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q357126",
+      "name": "Goldsworthy, Andy",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q558432",
+      "name": "Michael Heizer",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q61530",
+      "name": "August Sander",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q157183",
+      "name": "Fernand Léger",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q926308",
+      "name": "Henri Gaudier-Brzeska",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q1042892",
+      "name": "Barry, James",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q157194",
+      "name": "Alberto Giacometti",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q183245",
+      "name": "Watts, George Frederic",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q250293",
+      "name": "Donald Judd",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q683378",
+      "name": "John Baldessari",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q1157532",
+      "name": "森山大道",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q152788",
+      "name": "Emil Nolde",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q469934",
+      "name": "Joan Mitchell",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q4757068",
+      "name": "Geddes, Andrew",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q522783",
+      "name": "Struth, Thomas",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q79067",
+      "name": "Lisette Model",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q319569",
+      "name": "Levine, Sherrie",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q2361741",
+      "name": "Pavel Tchelitchew",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q2662652",
+      "name": "Downman, John",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q5078832",
+      "name": "Shannon, Charles",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q5482749",
+      "name": "Wheatley, Francis",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q158840",
+      "name": "James Ensor",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q182589",
+      "name": "William Morris",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q211763",
+      "name": "Hunt, William Holman",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q694774",
+      "name": "Joseph Cornell",
+      "basis": "independent official-collection breadth benchmark"
+    },
+    {
+      "qid": "Q5582",
+      "name": "Vincent van Gogh",
+      "basis": "independent official-collection breadth benchmark"
+    }
+  ],
+  "heldOutExhibition": {
+    "japan": [
+      {
+        "qid": "Q117012",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E100721"
+      },
+      {
+        "qid": "Q117012",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300024"
+      },
+      {
+        "qid": "Q139752",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q139752",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E112613"
+      },
+      {
+        "qid": "Q139752",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E117189"
+      },
+      {
+        "qid": "Q139752",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300016"
+      },
+      {
+        "qid": "Q139752",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300024"
+      },
+      {
+        "qid": "Q139752",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300198"
+      },
+      {
+        "qid": "Q139752",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q208220",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q208220",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q231121",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q231121",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q231121",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q231121",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q231121",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q231121",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300023"
+      },
+      {
+        "qid": "Q231121",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q231121",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q231121",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q253350",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q253350",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q272814",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q272814",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q272814",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q272814",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q274945",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q274945",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q274945",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q274945",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q297935",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q297935",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q317135",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q317135",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q317135",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q321715",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q325697",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q325697",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q369645",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q369645",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q399775",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E100721"
+      },
+      {
+        "qid": "Q399775",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q399775",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q399775",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q399775",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q399775",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q438703",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q450696",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118813"
+      },
+      {
+        "qid": "Q467297",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105457"
+      },
+      {
+        "qid": "Q467297",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q467297",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q478264",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E100721"
+      },
+      {
+        "qid": "Q526725",
+        "source": "art-platform-japan",
+        "year": "2023",
+        "exhibitionId": "E300208"
+      },
+      {
+        "qid": "Q595342",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q595342",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E112613"
+      },
+      {
+        "qid": "Q595342",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E117189"
+      },
+      {
+        "qid": "Q698256",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q698256",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q698256",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q698256",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q698256",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q698256",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q698256",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q698256",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q698256",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300223"
+      },
+      {
+        "qid": "Q737536",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q737536",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q834449",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q834449",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q880910",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q880910",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q880910",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E112613"
+      },
+      {
+        "qid": "Q880910",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E117189"
+      },
+      {
+        "qid": "Q919236",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q919236",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q930462",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q965472",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q965472",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q965472",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q965472",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q965472",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q965472",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q981942",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q981942",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q983942",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105457"
+      },
+      {
+        "qid": "Q1108665",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q1108665",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q1157532",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q1157532",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q1157532",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q1157532",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118813"
+      },
+      {
+        "qid": "Q1157532",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q1373158",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q1373158",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q1373158",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118813"
+      },
+      {
+        "qid": "Q1421445",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q1421445",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q1421445",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q1421445",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q1737904",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q1737904",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q1765202",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q1765202",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q1786653",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118813"
+      },
+      {
+        "qid": "Q1949758",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300207"
+      },
+      {
+        "qid": "Q1949758",
+        "source": "art-platform-japan",
+        "year": "2023",
+        "exhibitionId": "E300208"
+      },
+      {
+        "qid": "Q1964844",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q1969558",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300024"
+      },
+      {
+        "qid": "Q1971542",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300308"
+      },
+      {
+        "qid": "Q2015324",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300010"
+      },
+      {
+        "qid": "Q2015324",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300011"
+      },
+      {
+        "qid": "Q2015324",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300012"
+      },
+      {
+        "qid": "Q2015324",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300013"
+      },
+      {
+        "qid": "Q2015324",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300223"
+      },
+      {
+        "qid": "Q2044914",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q2044914",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q2044914",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q2044914",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q2044914",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q2071137",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q2071137",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300203"
+      },
+      {
+        "qid": "Q2071137",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300207"
+      },
+      {
+        "qid": "Q2071137",
+        "source": "art-platform-japan",
+        "year": "2023",
+        "exhibitionId": "E300208"
+      },
+      {
+        "qid": "Q2071137",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300223"
+      },
+      {
+        "qid": "Q2178400",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q2178416",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q2303860",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q2303860",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q2303860",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q2303860",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q2396209",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300203"
+      },
+      {
+        "qid": "Q2396209",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300227"
+      },
+      {
+        "qid": "Q2396209",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300228"
+      },
+      {
+        "qid": "Q2551656",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q2551656",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q2551656",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q2551656",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q2564831",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q2564831",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q2596176",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300024"
+      },
+      {
+        "qid": "Q2600925",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300125"
+      },
+      {
+        "qid": "Q2600925",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300198"
+      },
+      {
+        "qid": "Q2600925",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q2600925",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300212"
+      },
+      {
+        "qid": "Q2600925",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300272"
+      },
+      {
+        "qid": "Q2600925",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300276"
+      },
+      {
+        "qid": "Q2739984",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300207"
+      },
+      {
+        "qid": "Q2874830",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q2902578",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300016"
+      },
+      {
+        "qid": "Q3082929",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E100721"
+      },
+      {
+        "qid": "Q3082929",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105457"
+      },
+      {
+        "qid": "Q3082929",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q3082929",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q3082929",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q3082929",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q3082929",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q3082929",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q3082929",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118813"
+      },
+      {
+        "qid": "Q3108327",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q3108327",
+        "source": "art-platform-japan",
+        "year": "2023",
+        "exhibitionId": "E300208"
+      },
+      {
+        "qid": "Q3124643",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118813"
+      },
+      {
+        "qid": "Q3124643",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300023"
+      },
+      {
+        "qid": "Q3133118",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E108296"
+      },
+      {
+        "qid": "Q3133118",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q3133118",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300207"
+      },
+      {
+        "qid": "Q3133118",
+        "source": "art-platform-japan",
+        "year": "2023",
+        "exhibitionId": "E300208"
+      },
+      {
+        "qid": "Q3133118",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q3133118",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q3133614",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300024"
+      },
+      {
+        "qid": "Q3133614",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q3133614",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q3148431",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118813"
+      },
+      {
+        "qid": "Q3156475",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300235"
+      },
+      {
+        "qid": "Q3192785",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q3192785",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118813"
+      },
+      {
+        "qid": "Q3193919",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300016"
+      },
+      {
+        "qid": "Q3194396",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q3196558",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q3196558",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q3196558",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q3196558",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q3196930",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q3197570",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q3200723",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q3200723",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q3200723",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q3200723",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q3280944",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q3280944",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q3299361",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q3299381",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E100721"
+      },
+      {
+        "qid": "Q3299381",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q3299381",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q3314701",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q3317303",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q3317303",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q3317303",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q3317303",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q3335333",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E100721"
+      },
+      {
+        "qid": "Q3335333",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q3335333",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q3335333",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E110981"
+      },
+      {
+        "qid": "Q3335333",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E113648"
+      },
+      {
+        "qid": "Q3335333",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q3335333",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118813"
+      },
+      {
+        "qid": "Q3335831",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300010"
+      },
+      {
+        "qid": "Q3335831",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300207"
+      },
+      {
+        "qid": "Q3342580",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q3342580",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q3342580",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q3342580",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q3453977",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300125"
+      },
+      {
+        "qid": "Q3453977",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q3512706",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300275"
+      },
+      {
+        "qid": "Q3513688",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q3513688",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q3513688",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105457"
+      },
+      {
+        "qid": "Q3513688",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q3513688",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q3513688",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q3513688",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E112613"
+      },
+      {
+        "qid": "Q3513688",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q3513688",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q3513688",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E117189"
+      },
+      {
+        "qid": "Q3513688",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q3513688",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q3513688",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q3514131",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300096"
+      },
+      {
+        "qid": "Q3516100",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q3516100",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q3516100",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q3516100",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300207"
+      },
+      {
+        "qid": "Q3516100",
+        "source": "art-platform-japan",
+        "year": "2023",
+        "exhibitionId": "E300208"
+      },
+      {
+        "qid": "Q3519205",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E100721"
+      },
+      {
+        "qid": "Q3519205",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q3519205",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q3519205",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q3519205",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q3519205",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q3519209",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q3573153",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q3661643",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q3661643",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300203"
+      },
+      {
+        "qid": "Q3661643",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300207"
+      },
+      {
+        "qid": "Q3661643",
+        "source": "art-platform-japan",
+        "year": "2023",
+        "exhibitionId": "E300208"
+      },
+      {
+        "qid": "Q4026984",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q4495688",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q4495688",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q4495688",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q4495688",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q4495688",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q4495688",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q4495688",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q4700905",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q4700905",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q4783007",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300273"
+      },
+      {
+        "qid": "Q5507426",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q5546908",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q5771042",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q5771042",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q5972607",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q5972607",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q6022148",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300024"
+      },
+      {
+        "qid": "Q6022148",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q6126884",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300023"
+      },
+      {
+        "qid": "Q6358238",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q6358238",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q6361148",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300016"
+      },
+      {
+        "qid": "Q6389393",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q6389393",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E110981"
+      },
+      {
+        "qid": "Q6389393",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E112613"
+      },
+      {
+        "qid": "Q6389393",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E113648"
+      },
+      {
+        "qid": "Q6389393",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E117189"
+      },
+      {
+        "qid": "Q6843723",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300223"
+      },
+      {
+        "qid": "Q7506250",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105457"
+      },
+      {
+        "qid": "Q7678562",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q7678562",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q7678562",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118813"
+      },
+      {
+        "qid": "Q7688582",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300016"
+      },
+      {
+        "qid": "Q7688582",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300125"
+      },
+      {
+        "qid": "Q7820157",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q7820157",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q7827769",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E100721"
+      },
+      {
+        "qid": "Q7827769",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q7827769",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q7901950",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q7901950",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105457"
+      },
+      {
+        "qid": "Q7901950",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q7901950",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q7901950",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q7901950",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q7901950",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q7901950",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q11087746",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300275"
+      },
+      {
+        "qid": "Q11253420",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q11253420",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q11261238",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q11261238",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q11307950",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q11307950",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q11315672",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q11315672",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105457"
+      },
+      {
+        "qid": "Q11315672",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q11315672",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q11315672",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q11315672",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q11315672",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q11315672",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q11354477",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q11354477",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q11355202",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300016"
+      },
+      {
+        "qid": "Q11355203",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300016"
+      },
+      {
+        "qid": "Q11355603",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q11356735",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300228"
+      },
+      {
+        "qid": "Q11356735",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q11363166",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q11363166",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q11363166",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E112613"
+      },
+      {
+        "qid": "Q11363166",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E117189"
+      },
+      {
+        "qid": "Q11365511",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E100721"
+      },
+      {
+        "qid": "Q11365511",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q11365511",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q11365511",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q11365511",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q11365511",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q11365511",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q11368247",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E110981"
+      },
+      {
+        "qid": "Q11368247",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E113648"
+      },
+      {
+        "qid": "Q11380016",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300023"
+      },
+      {
+        "qid": "Q11380016",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300273"
+      },
+      {
+        "qid": "Q11394540",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q11394540",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q11394540",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q11412733",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q11415317",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300023"
+      },
+      {
+        "qid": "Q11415317",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q11415317",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q11415317",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q11420129",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q11420129",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q11423235",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q11427894",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E110981"
+      },
+      {
+        "qid": "Q11427894",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E113648"
+      },
+      {
+        "qid": "Q11436964",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q11436964",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E108296"
+      },
+      {
+        "qid": "Q11438412",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q11438412",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q11438412",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E112613"
+      },
+      {
+        "qid": "Q11438412",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q11438412",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q11438412",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E117189"
+      },
+      {
+        "qid": "Q11438412",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q11438412",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q11449408",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q11454138",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E112613"
+      },
+      {
+        "qid": "Q11454138",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E117189"
+      },
+      {
+        "qid": "Q11454138",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q11454138",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q11462366",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q11462366",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q11466056",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E100721"
+      },
+      {
+        "qid": "Q11466056",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q11466056",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q11466711",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q11466711",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q11473843",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300016"
+      },
+      {
+        "qid": "Q11473962",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E108296"
+      },
+      {
+        "qid": "Q11477050",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300023"
+      },
+      {
+        "qid": "Q11477050",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300198"
+      },
+      {
+        "qid": "Q11477050",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300240"
+      },
+      {
+        "qid": "Q11477050",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300308"
+      },
+      {
+        "qid": "Q11487904",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q11487904",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q11496612",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E112613"
+      },
+      {
+        "qid": "Q11496612",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E117189"
+      },
+      {
+        "qid": "Q11496612",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300125"
+      },
+      {
+        "qid": "Q11501159",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300184"
+      },
+      {
+        "qid": "Q11509594",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q11509594",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E112613"
+      },
+      {
+        "qid": "Q11509594",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E117189"
+      },
+      {
+        "qid": "Q11509594",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300198"
+      },
+      {
+        "qid": "Q11509594",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q11509594",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300203"
+      },
+      {
+        "qid": "Q11509594",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300272"
+      },
+      {
+        "qid": "Q11509594",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q11509594",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q11513138",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300203"
+      },
+      {
+        "qid": "Q11517308",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q11517308",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q11518887",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q11518887",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q11522755",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105457"
+      },
+      {
+        "qid": "Q11523176",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q11534156",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q11534312",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q11534312",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q11534312",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q11534312",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q11534312",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q11534312",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q11534312",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q11534470",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q11534470",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q11538608",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300023"
+      },
+      {
+        "qid": "Q11538608",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300024"
+      },
+      {
+        "qid": "Q11538608",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300096"
+      },
+      {
+        "qid": "Q11538608",
+        "source": "art-platform-japan",
+        "year": "2023",
+        "exhibitionId": "E300208"
+      },
+      {
+        "qid": "Q11540621",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E100721"
+      },
+      {
+        "qid": "Q11540621",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q11540621",
+        "source": "art-platform-japan",
+        "year": "2023",
+        "exhibitionId": "E300208"
+      },
+      {
+        "qid": "Q11541783",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300235"
+      },
+      {
+        "qid": "Q11541783",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300273"
+      },
+      {
+        "qid": "Q11542632",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300276"
+      },
+      {
+        "qid": "Q11550012",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q11550012",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q11559124",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q11559124",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q11559124",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q11559124",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q11565791",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q11575342",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300222"
+      },
+      {
+        "qid": "Q11576633",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q11576633",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q11576633",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q11577216",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q11580944",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q11595061",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q11595061",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q11604614",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q11604614",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q11613805",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q11616480",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q11616480",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118813"
+      },
+      {
+        "qid": "Q11626633",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300276"
+      },
+      {
+        "qid": "Q11645095",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E108296"
+      },
+      {
+        "qid": "Q11646122",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q11646122",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q11646122",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q11646122",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q11646122",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118080"
+      },
+      {
+        "qid": "Q11649073",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E110981"
+      },
+      {
+        "qid": "Q11649073",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E113648"
+      },
+      {
+        "qid": "Q11659558",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q11659558",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300016"
+      },
+      {
+        "qid": "Q11661891",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q11661891",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300203"
+      },
+      {
+        "qid": "Q11661891",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300207"
+      },
+      {
+        "qid": "Q11661891",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q11661891",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q11666497",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q11666769",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E113959"
+      },
+      {
+        "qid": "Q11670443",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E100721"
+      },
+      {
+        "qid": "Q11670443",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q11670443",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105457"
+      },
+      {
+        "qid": "Q11670443",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q11670443",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q11674238",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300223"
+      },
+      {
+        "qid": "Q11675961",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q11675961",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q15435459",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300016"
+      },
+      {
+        "qid": "Q15435459",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300308"
+      },
+      {
+        "qid": "Q15919506",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q16234436",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q16234436",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q16254183",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q16263644",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300010"
+      },
+      {
+        "qid": "Q16263644",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300011"
+      },
+      {
+        "qid": "Q16263644",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300012"
+      },
+      {
+        "qid": "Q16263644",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300013"
+      },
+      {
+        "qid": "Q16263644",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300023"
+      },
+      {
+        "qid": "Q16263644",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q16263644",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q16263965",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105457"
+      },
+      {
+        "qid": "Q16263965",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q16263965",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E108296"
+      },
+      {
+        "qid": "Q16263965",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q16263965",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q16263965",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q16265279",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300024"
+      },
+      {
+        "qid": "Q16265279",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300222"
+      },
+      {
+        "qid": "Q16266701",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E110981"
+      },
+      {
+        "qid": "Q16266701",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E113648"
+      },
+      {
+        "qid": "Q16336065",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q16336065",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q17057897",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q17057897",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300203"
+      },
+      {
+        "qid": "Q17057897",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q17159330",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E113959"
+      },
+      {
+        "qid": "Q17159330",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300023"
+      },
+      {
+        "qid": "Q17160791",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q17160791",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q17160791",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q17160791",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E112613"
+      },
+      {
+        "qid": "Q17160791",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q17160791",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q17160791",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E117189"
+      },
+      {
+        "qid": "Q17226695",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E100721"
+      },
+      {
+        "qid": "Q17285405",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300203"
+      },
+      {
+        "qid": "Q17285405",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300222"
+      },
+      {
+        "qid": "Q17349648",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300024"
+      },
+      {
+        "qid": "Q17350146",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300227"
+      },
+      {
+        "qid": "Q18233370",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q18233370",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q18234202",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q18234202",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E112613"
+      },
+      {
+        "qid": "Q18234202",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E117189"
+      },
+      {
+        "qid": "Q18608391",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q18608391",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q18608391",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q18608391",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q19964275",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q19964275",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q19964609",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q19964609",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E112613"
+      },
+      {
+        "qid": "Q19964609",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E117189"
+      },
+      {
+        "qid": "Q20039949",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q20039949",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q20040695",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q20041150",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300222"
+      },
+      {
+        "qid": "Q20041301",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q20041301",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q20042514",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300198"
+      },
+      {
+        "qid": "Q20042514",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q20042514",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300207"
+      },
+      {
+        "qid": "Q20042514",
+        "source": "art-platform-japan",
+        "year": "2023",
+        "exhibitionId": "E300208"
+      },
+      {
+        "qid": "Q20042514",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q20042514",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q21699427",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300016"
+      },
+      {
+        "qid": "Q21699427",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300222"
+      },
+      {
+        "qid": "Q21702703",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q21702703",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q21702703",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q22120308",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q22120308",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q22120308",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q22120308",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q22124157",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q22124157",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q22997386",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300024"
+      },
+      {
+        "qid": "Q23978047",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q23978047",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q26856952",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300223"
+      },
+      {
+        "qid": "Q26856952",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300308"
+      },
+      {
+        "qid": "Q27150760",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300240"
+      },
+      {
+        "qid": "Q27150760",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300354"
+      },
+      {
+        "qid": "Q28955545",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300198"
+      },
+      {
+        "qid": "Q28955545",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q28955545",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300207"
+      },
+      {
+        "qid": "Q29098468",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300016"
+      },
+      {
+        "qid": "Q29959388",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300082"
+      },
+      {
+        "qid": "Q29959388",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300083"
+      },
+      {
+        "qid": "Q30933898",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300222"
+      },
+      {
+        "qid": "Q41694827",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q43134508",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      },
+      {
+        "qid": "Q43134870",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q52157249",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q55051075",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q55527003",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300198"
+      },
+      {
+        "qid": "Q59639170",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300096"
+      },
+      {
+        "qid": "Q59639170",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q59639170",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q60230170",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E100721"
+      },
+      {
+        "qid": "Q60230170",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q60230170",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300023"
+      },
+      {
+        "qid": "Q60230171",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101666"
+      },
+      {
+        "qid": "Q60230171",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E110981"
+      },
+      {
+        "qid": "Q60230171",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E113648"
+      },
+      {
+        "qid": "Q61959471",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105950"
+      },
+      {
+        "qid": "Q61959471",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111602"
+      },
+      {
+        "qid": "Q61959471",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E115561"
+      },
+      {
+        "qid": "Q61959471",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E116372"
+      },
+      {
+        "qid": "Q78119880",
+        "source": "art-platform-japan",
+        "year": "2020",
+        "exhibitionId": "E300016"
+      },
+      {
+        "qid": "Q84175872",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E111097"
+      },
+      {
+        "qid": "Q87866217",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300024"
+      },
+      {
+        "qid": "Q87866217",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300308"
+      },
+      {
+        "qid": "Q92924614",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300222"
+      },
+      {
+        "qid": "Q92924614",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q92924614",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q94359573",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q94428893",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q94682930",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E105946"
+      },
+      {
+        "qid": "Q99517127",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300203"
+      },
+      {
+        "qid": "Q102246931",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E106257"
+      },
+      {
+        "qid": "Q102246931",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E118019"
+      },
+      {
+        "qid": "Q105274473",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300222"
+      },
+      {
+        "qid": "Q108840900",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q115105235",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E300198"
+      },
+      {
+        "qid": "Q115105235",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300199"
+      },
+      {
+        "qid": "Q115105235",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q115105235",
+        "source": "art-platform-japan",
+        "year": "2022",
+        "exhibitionId": "E300326"
+      },
+      {
+        "qid": "Q119924275",
+        "source": "art-platform-japan",
+        "year": "2019",
+        "exhibitionId": "E300325"
+      },
+      {
+        "qid": "Q133330213",
+        "source": "art-platform-japan",
+        "year": "2021",
+        "exhibitionId": "E300207"
+      },
+      {
+        "qid": "Q133330213",
+        "source": "art-platform-japan",
+        "year": "2023",
+        "exhibitionId": "E300208"
+      },
+      {
+        "qid": "Q139028979",
+        "source": "art-platform-japan",
+        "year": "2018",
+        "exhibitionId": "E101657"
+      }
+    ],
+    "north_america": [
+      {
+        "qid": "Q296",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9036"
+      },
+      {
+        "qid": "Q4724",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q5432",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10194"
+      },
+      {
+        "qid": "Q5577",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2023",
+        "exhibitionId": "9713"
+      },
+      {
+        "qid": "Q5577",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10397"
+      },
+      {
+        "qid": "Q5580",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10194"
+      },
+      {
+        "qid": "Q5582",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q5582",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2023",
+        "exhibitionId": "9639"
+      },
+      {
+        "qid": "Q5582",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10094"
+      },
+      {
+        "qid": "Q5589",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q5589",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9662"
+      },
+      {
+        "qid": "Q5589",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10557"
+      },
+      {
+        "qid": "Q5593",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q5593",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2023",
+        "exhibitionId": "10095"
+      },
+      {
+        "qid": "Q5598",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9244"
+      },
+      {
+        "qid": "Q5598",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q5598",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10194"
+      },
+      {
+        "qid": "Q5599",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q5599",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q5603",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "2937"
+      },
+      {
+        "qid": "Q5603",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9249"
+      },
+      {
+        "qid": "Q5603",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2021",
+        "exhibitionId": "2930"
+      },
+      {
+        "qid": "Q7824",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q23380",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q26408",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9662"
+      },
+      {
+        "qid": "Q28567",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9313"
+      },
+      {
+        "qid": "Q30755",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q34013",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q34013",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9662"
+      },
+      {
+        "qid": "Q34013",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2023",
+        "exhibitionId": "9639"
+      },
+      {
+        "qid": "Q35548",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q35548",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9288"
+      },
+      {
+        "qid": "Q37571",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q37571",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q37693",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9288"
+      },
+      {
+        "qid": "Q37693",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10094"
+      },
+      {
+        "qid": "Q40116",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q40599",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "2822"
+      },
+      {
+        "qid": "Q40823",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10194"
+      },
+      {
+        "qid": "Q41406",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9662"
+      },
+      {
+        "qid": "Q41406",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10094"
+      },
+      {
+        "qid": "Q41508",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9328"
+      },
+      {
+        "qid": "Q41554",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q41554",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q42740",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9313"
+      },
+      {
+        "qid": "Q44007",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9662"
+      },
+      {
+        "qid": "Q46139",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "9120"
+      },
+      {
+        "qid": "Q46139",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q46139",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10397"
+      },
+      {
+        "qid": "Q46139",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10521"
+      },
+      {
+        "qid": "Q46373",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q46408",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "9539"
+      },
+      {
+        "qid": "Q60809",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "9120"
+      },
+      {
+        "qid": "Q60809",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9038"
+      },
+      {
+        "qid": "Q60809",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q73085",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9251"
+      },
+      {
+        "qid": "Q73085",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10773"
+      },
+      {
+        "qid": "Q74518",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9313"
+      },
+      {
+        "qid": "Q83155",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q83158",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10397"
+      },
+      {
+        "qid": "Q86078",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9198"
+      },
+      {
+        "qid": "Q86078",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9251"
+      },
+      {
+        "qid": "Q86078",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10773"
+      },
+      {
+        "qid": "Q108266",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9313"
+      },
+      {
+        "qid": "Q109402",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9122"
+      },
+      {
+        "qid": "Q122382",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10194"
+      },
+      {
+        "qid": "Q124354",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9251"
+      },
+      {
+        "qid": "Q124354",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10773"
+      },
+      {
+        "qid": "Q127171",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q130777",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q132305",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q132305",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "9993"
+      },
+      {
+        "qid": "Q134936",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9122"
+      },
+      {
+        "qid": "Q142472",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10094"
+      },
+      {
+        "qid": "Q143595",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q146776",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9780"
+      },
+      {
+        "qid": "Q146776",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q146776",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2023",
+        "exhibitionId": "9998"
+      },
+      {
+        "qid": "Q151580",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10397"
+      },
+      {
+        "qid": "Q151679",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q151803",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2021",
+        "exhibitionId": "2931"
+      },
+      {
+        "qid": "Q151803",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9662"
+      },
+      {
+        "qid": "Q152233",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "9120"
+      },
+      {
+        "qid": "Q152384",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q153048",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q153048",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10397"
+      },
+      {
+        "qid": "Q153739",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10397"
+      },
+      {
+        "qid": "Q153793",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2023",
+        "exhibitionId": "10095"
+      },
+      {
+        "qid": "Q154349",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q154349",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10094"
+      },
+      {
+        "qid": "Q154448",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q154842",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q154842",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10397"
+      },
+      {
+        "qid": "Q156731",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9249"
+      },
+      {
+        "qid": "Q156731",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q157183",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q158056",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q159566",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q159566",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q160149",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q160448",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "9120"
+      },
+      {
+        "qid": "Q160448",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q160448",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10311"
+      },
+      {
+        "qid": "Q164720",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10397"
+      },
+      {
+        "qid": "Q164720",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q165275",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q165367",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q165367",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q165367",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10194"
+      },
+      {
+        "qid": "Q165648",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q167414",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10094"
+      },
+      {
+        "qid": "Q168587",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q168587",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q168665",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q169984",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10094"
+      },
+      {
+        "qid": "Q170071",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q170076",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q170344",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q173223",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10487"
+      },
+      {
+        "qid": "Q180932",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "6266"
+      },
+      {
+        "qid": "Q180932",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q180932",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10194"
+      },
+      {
+        "qid": "Q182589",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2021",
+        "exhibitionId": "9325"
+      },
+      {
+        "qid": "Q183221",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10194"
+      },
+      {
+        "qid": "Q188740",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9198"
+      },
+      {
+        "qid": "Q188740",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9328"
+      },
+      {
+        "qid": "Q192720",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10194"
+      },
+      {
+        "qid": "Q213703",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q214062",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10194"
+      },
+      {
+        "qid": "Q214381",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10311"
+      },
+      {
+        "qid": "Q214564",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10094"
+      },
+      {
+        "qid": "Q215457",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q216406",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2021",
+        "exhibitionId": "9325"
+      },
+      {
+        "qid": "Q230120",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "9120"
+      },
+      {
+        "qid": "Q231121",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q231861",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9202"
+      },
+      {
+        "qid": "Q231861",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9167"
+      },
+      {
+        "qid": "Q235281",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "2962"
+      },
+      {
+        "qid": "Q235281",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q237959",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q241754",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "9120"
+      },
+      {
+        "qid": "Q241754",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2021",
+        "exhibitionId": "2931"
+      },
+      {
+        "qid": "Q247183",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q247183",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q250293",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q259594",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q262284",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2021",
+        "exhibitionId": "2930"
+      },
+      {
+        "qid": "Q270658",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q271676",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q271918",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2021",
+        "exhibitionId": "2930"
+      },
+      {
+        "qid": "Q271918",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q272045",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "2823"
+      },
+      {
+        "qid": "Q272045",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10487"
+      },
+      {
+        "qid": "Q272566",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10094"
+      },
+      {
+        "qid": "Q274945",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q276372",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "8931"
+      },
+      {
+        "qid": "Q276372",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q290331",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10220"
+      },
+      {
+        "qid": "Q299565",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q302714",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9328"
+      },
+      {
+        "qid": "Q302714",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q302714",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10311"
+      },
+      {
+        "qid": "Q307693",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q310715",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "2822"
+      },
+      {
+        "qid": "Q312392",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9249"
+      },
+      {
+        "qid": "Q312392",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q312392",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q312631",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q313055",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9038"
+      },
+      {
+        "qid": "Q313055",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q313055",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "9539"
+      },
+      {
+        "qid": "Q313194",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9244"
+      },
+      {
+        "qid": "Q313194",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q313899",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q315996",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9244"
+      },
+      {
+        "qid": "Q315996",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q318394",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9167"
+      },
+      {
+        "qid": "Q318604",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2021",
+        "exhibitionId": "2930"
+      },
+      {
+        "qid": "Q318604",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9780"
+      },
+      {
+        "qid": "Q318604",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q319819",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "8932"
+      },
+      {
+        "qid": "Q324030",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q329811",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q344166",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9894"
+      },
+      {
+        "qid": "Q346988",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2021",
+        "exhibitionId": "2930"
+      },
+      {
+        "qid": "Q346988",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9780"
+      },
+      {
+        "qid": "Q347194",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q358860",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9344"
+      },
+      {
+        "qid": "Q359421",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q359421",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10194"
+      },
+      {
+        "qid": "Q363308",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9038"
+      },
+      {
+        "qid": "Q363308",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9202"
+      },
+      {
+        "qid": "Q363308",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9167"
+      },
+      {
+        "qid": "Q365682",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9038"
+      },
+      {
+        "qid": "Q365682",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q365682",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "2749"
+      },
+      {
+        "qid": "Q365682",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9324"
+      },
+      {
+        "qid": "Q369416",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10094"
+      },
+      {
+        "qid": "Q373948",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q374492",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q374492",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q374504",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q376062",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q378129",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10094"
+      },
+      {
+        "qid": "Q389912",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9038"
+      },
+      {
+        "qid": "Q389912",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q420237",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q420237",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q430967",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q444277",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10587"
+      },
+      {
+        "qid": "Q448555",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10194"
+      },
+      {
+        "qid": "Q449156",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q449758",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2021",
+        "exhibitionId": "9325"
+      },
+      {
+        "qid": "Q450236",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q453839",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "9120"
+      },
+      {
+        "qid": "Q453839",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q457341",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "6266"
+      },
+      {
+        "qid": "Q457341",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9313"
+      },
+      {
+        "qid": "Q462325",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9308"
+      },
+      {
+        "qid": "Q462325",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q463639",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q465168",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q465168",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q475416",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q504685",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9344"
+      },
+      {
+        "qid": "Q520806",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9313"
+      },
+      {
+        "qid": "Q526470",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q526470",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q539036",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q539074",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q541644",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9244"
+      },
+      {
+        "qid": "Q541644",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q541789",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q544899",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2023",
+        "exhibitionId": "9663"
+      },
+      {
+        "qid": "Q544899",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q550146",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q550146",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q551417",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "9120"
+      },
+      {
+        "qid": "Q551417",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q551491",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q604340",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q604340",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q661176",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9038"
+      },
+      {
+        "qid": "Q663175",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "9120"
+      },
+      {
+        "qid": "Q663175",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9780"
+      },
+      {
+        "qid": "Q671527",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q671527",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10390"
+      },
+      {
+        "qid": "Q686615",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q695239",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9202"
+      },
+      {
+        "qid": "Q701952",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q712262",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q712262",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10397"
+      },
+      {
+        "qid": "Q721633",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9328"
+      },
+      {
+        "qid": "Q721633",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10311"
+      },
+      {
+        "qid": "Q726169",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q732468",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q732526",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10397"
+      },
+      {
+        "qid": "Q736247",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q836743",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q897552",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q924618",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q952233",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q962520",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9038"
+      },
+      {
+        "qid": "Q962958",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q962958",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10390"
+      },
+      {
+        "qid": "Q969714",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "6266"
+      },
+      {
+        "qid": "Q973668",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9780"
+      },
+      {
+        "qid": "Q973668",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q981631",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9244"
+      },
+      {
+        "qid": "Q981631",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q999233",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q1045182",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10558"
+      },
+      {
+        "qid": "Q1087061",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q1108665",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q1113970",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9328"
+      },
+      {
+        "qid": "Q1113970",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10311"
+      },
+      {
+        "qid": "Q1127723",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9122"
+      },
+      {
+        "qid": "Q1133546",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q1251247",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9894"
+      },
+      {
+        "qid": "Q1291679",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q1291679",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9324"
+      },
+      {
+        "qid": "Q1291679",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q1341721",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q1347434",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q1347434",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9107"
+      },
+      {
+        "qid": "Q1371063",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9038"
+      },
+      {
+        "qid": "Q1371063",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q1373158",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9038"
+      },
+      {
+        "qid": "Q1373158",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q1373158",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2023",
+        "exhibitionId": "9998"
+      },
+      {
+        "qid": "Q1383354",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9328"
+      },
+      {
+        "qid": "Q1383354",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q1383354",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10311"
+      },
+      {
+        "qid": "Q1395469",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10094"
+      },
+      {
+        "qid": "Q1422150",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9038"
+      },
+      {
+        "qid": "Q1422150",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9780"
+      },
+      {
+        "qid": "Q1422150",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q1485390",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9346"
+      },
+      {
+        "qid": "Q1485390",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q1624295",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9198"
+      },
+      {
+        "qid": "Q1699205",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9167"
+      },
+      {
+        "qid": "Q1699205",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9780"
+      },
+      {
+        "qid": "Q1699205",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q1747401",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q1844647",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9328"
+      },
+      {
+        "qid": "Q1844647",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9780"
+      },
+      {
+        "qid": "Q1844647",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q1871779",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10194"
+      },
+      {
+        "qid": "Q1971889",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "9120"
+      },
+      {
+        "qid": "Q1971889",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q2075836",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2023",
+        "exhibitionId": "9986"
+      },
+      {
+        "qid": "Q2075836",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q2139869",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9328"
+      },
+      {
+        "qid": "Q2139869",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10311"
+      },
+      {
+        "qid": "Q2297965",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q2475981",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9038"
+      },
+      {
+        "qid": "Q2475981",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9780"
+      },
+      {
+        "qid": "Q2475981",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q2564831",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10311"
+      },
+      {
+        "qid": "Q2639334",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10220"
+      },
+      {
+        "qid": "Q2698511",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q2725591",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q2825010",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q3155497",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9894"
+      },
+      {
+        "qid": "Q3161458",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9780"
+      },
+      {
+        "qid": "Q3161458",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q3178808",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9040"
+      },
+      {
+        "qid": "Q3178808",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q3189569",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2023",
+        "exhibitionId": "9713"
+      },
+      {
+        "qid": "Q3189569",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10397"
+      },
+      {
+        "qid": "Q3287022",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9313"
+      },
+      {
+        "qid": "Q3481752",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9198"
+      },
+      {
+        "qid": "Q3481752",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9251"
+      },
+      {
+        "qid": "Q3616999",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "6266"
+      },
+      {
+        "qid": "Q3616999",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9251"
+      },
+      {
+        "qid": "Q3616999",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9328"
+      },
+      {
+        "qid": "Q3773732",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2023",
+        "exhibitionId": "9622"
+      },
+      {
+        "qid": "Q3773732",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q4389743",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10587"
+      },
+      {
+        "qid": "Q4410550",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2021",
+        "exhibitionId": "9499"
+      },
+      {
+        "qid": "Q4410550",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10587"
+      },
+      {
+        "qid": "Q4767293",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9313"
+      },
+      {
+        "qid": "Q4768767",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q4796854",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "2722"
+      },
+      {
+        "qid": "Q4859267",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10097"
+      },
+      {
+        "qid": "Q4886385",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "6266"
+      },
+      {
+        "qid": "Q5054501",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "9006"
+      },
+      {
+        "qid": "Q5083521",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "2663"
+      },
+      {
+        "qid": "Q5125357",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9251"
+      },
+      {
+        "qid": "Q5125357",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9328"
+      },
+      {
+        "qid": "Q5220576",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9038"
+      },
+      {
+        "qid": "Q5220576",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "2749"
+      },
+      {
+        "qid": "Q5242608",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q5242608",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10390"
+      },
+      {
+        "qid": "Q5392913",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q5392913",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2023",
+        "exhibitionId": "9998"
+      },
+      {
+        "qid": "Q5392913",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10390"
+      },
+      {
+        "qid": "Q5431220",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "6266"
+      },
+      {
+        "qid": "Q5431220",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10157"
+      },
+      {
+        "qid": "Q5566442",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "2722"
+      },
+      {
+        "qid": "Q5650350",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "6266"
+      },
+      {
+        "qid": "Q5992845",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q5992845",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q6197218",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "2722"
+      },
+      {
+        "qid": "Q6372377",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "2722"
+      },
+      {
+        "qid": "Q6390284",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9780"
+      },
+      {
+        "qid": "Q6390284",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q6776418",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q6913576",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2021",
+        "exhibitionId": "9325"
+      },
+      {
+        "qid": "Q7086720",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10262"
+      },
+      {
+        "qid": "Q7155412",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q7326615",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9531"
+      },
+      {
+        "qid": "Q7326615",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q7382838",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9038"
+      },
+      {
+        "qid": "Q7382838",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q7382838",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10390"
+      },
+      {
+        "qid": "Q7634378",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "2722"
+      },
+      {
+        "qid": "Q7710062",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9039"
+      },
+      {
+        "qid": "Q7710062",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10157"
+      },
+      {
+        "qid": "Q7920743",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "2722"
+      },
+      {
+        "qid": "Q8055874",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9344"
+      },
+      {
+        "qid": "Q8055874",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9313"
+      },
+      {
+        "qid": "Q12056058",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2021",
+        "exhibitionId": "9325"
+      },
+      {
+        "qid": "Q15499401",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9251"
+      },
+      {
+        "qid": "Q15499401",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q16010518",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9328"
+      },
+      {
+        "qid": "Q16750233",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "9723"
+      },
+      {
+        "qid": "Q16750233",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10097"
+      },
+      {
+        "qid": "Q18152431",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9106"
+      },
+      {
+        "qid": "Q19666172",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q19666172",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q19883021",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10502"
+      },
+      {
+        "qid": "Q19883021",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q21289758",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "6266"
+      },
+      {
+        "qid": "Q21293081",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9251"
+      },
+      {
+        "qid": "Q21663183",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q21795342",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q21809601",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10097"
+      },
+      {
+        "qid": "Q22086786",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10097"
+      },
+      {
+        "qid": "Q23009553",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10262"
+      },
+      {
+        "qid": "Q24809961",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q28815225",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "9120"
+      },
+      {
+        "qid": "Q28815225",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9780"
+      },
+      {
+        "qid": "Q28871533",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "9053"
+      },
+      {
+        "qid": "Q41275187",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2025",
+        "exhibitionId": "10194"
+      },
+      {
+        "qid": "Q41692082",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9038"
+      },
+      {
+        "qid": "Q42157513",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9780"
+      },
+      {
+        "qid": "Q42157513",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "2749"
+      },
+      {
+        "qid": "Q50822198",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2019",
+        "exhibitionId": "9251"
+      },
+      {
+        "qid": "Q50822198",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10262"
+      },
+      {
+        "qid": "Q52157106",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q52157106",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10311"
+      },
+      {
+        "qid": "Q55132590",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2020",
+        "exhibitionId": "9455"
+      },
+      {
+        "qid": "Q55132590",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2023",
+        "exhibitionId": "9998"
+      },
+      {
+        "qid": "Q55217723",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q55219117",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "6266"
+      },
+      {
+        "qid": "Q61911462",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2026",
+        "exhibitionId": "10694"
+      },
+      {
+        "qid": "Q68033418",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10390"
+      },
+      {
+        "qid": "Q68033418",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "2749"
+      },
+      {
+        "qid": "Q105938852",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10262"
+      },
+      {
+        "qid": "Q111731230",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "2722"
+      },
+      {
+        "qid": "Q112736247",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9313"
+      },
+      {
+        "qid": "Q113959084",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9990"
+      },
+      {
+        "qid": "Q113959084",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "2749"
+      },
+      {
+        "qid": "Q115122627",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10390"
+      },
+      {
+        "qid": "Q115122627",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "2749"
+      },
+      {
+        "qid": "Q115122642",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2022",
+        "exhibitionId": "9780"
+      },
+      {
+        "qid": "Q115122642",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2024",
+        "exhibitionId": "10390"
+      },
+      {
+        "qid": "Q115122642",
+        "source": "art-institute-chicago-exhibitions",
+        "year": "2018",
+        "exhibitionId": "2749"
+      }
+    ],
+    "europe": []
+  }
+}

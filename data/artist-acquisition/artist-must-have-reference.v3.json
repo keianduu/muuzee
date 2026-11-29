@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Human-approved quality reference for important Artists. Membership never waives exact-QID or evidence eligibility.",
+  "artists": [
+    { "qid": "Q5586", "name": "葛飾北斎", "nameEn": "Katsushika Hokusai", "group": "japan_classical" },
+    { "qid": "Q200798", "name": "歌川広重", "nameEn": "Utagawa Hiroshige", "group": "japan_classical" },
+    { "qid": "Q1240575", "name": "伊藤若冲", "nameEn": "Itō Jakuchū", "group": "japan_classical" },
+    { "qid": "Q952938", "name": "尾形光琳", "nameEn": "Ogata Kōrin", "group": "japan_classical" },
+    { "qid": "Q2034441", "name": "横山大観", "nameEn": "Yokoyama Taikan", "group": "japan_modern" },
+    { "qid": "Q910913", "name": "黒田清輝", "nameEn": "Kuroda Seiki", "group": "japan_modern" },
+    { "qid": "Q3021493", "name": "岸田劉生", "nameEn": "Kishida Ryūsei", "group": "japan_modern" },
+    { "qid": "Q762", "name": "レオナルド・ダ・ヴィンチ", "nameEn": "Leonardo da Vinci", "group": "overseas_classical" },
+    { "qid": "Q41264", "name": "ヨハネス・フェルメール", "nameEn": "Johannes Vermeer", "group": "overseas_classical" },
+    { "qid": "Q5598", "name": "レンブラント", "nameEn": "Rembrandt", "group": "overseas_classical" },
+    { "qid": "Q5432", "name": "フランシスコ・デ・ゴヤ", "nameEn": "Francisco Goya", "group": "overseas_classical" },
+    { "qid": "Q155407", "name": "ジャン＝ミシェル・バスキア", "nameEn": "Jean-Michel Basquiat", "group": "overseas_contemporary" },
+    { "qid": "Q485635", "name": "キース・ヘリング", "nameEn": "Keith Haring", "group": "overseas_contemporary" },
+    { "qid": "Q133600", "name": "バンクシー", "nameEn": "Banksy", "group": "overseas_contemporary" },
+    { "qid": "Q164351", "name": "ゲルハルト・リヒター", "nameEn": "Gerhard Richter", "group": "overseas_contemporary" },
+    { "qid": "Q297525", "name": "ジェフ・クーンズ", "nameEn": "Jeff Koons", "group": "overseas_contemporary" }
+  ]
+}

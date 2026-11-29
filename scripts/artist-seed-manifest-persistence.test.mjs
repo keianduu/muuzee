@@ -7,10 +7,10 @@ import {
 } from "./lib/artist-seed-manifest-persistence.mjs";
 
 describe("Artist seed manifest persistence", () => {
-  it("verifies the committed v1 history and current v2 manifest checksums", () => {
-    for (const version of ["v1", "v2"]) {
+  it("verifies committed v1/v2 history and the current v3 manifest checksum", () => {
+    for (const version of ["v1", "v2", "v3"]) {
       const manifest = JSON.parse(readFileSync(`data/artist-acquisition/mvp-artist-seed-manifest.${version}.json`, "utf8"));
-      expect(validateArtistManifest(manifest).artists).toHaveLength(1000);
+      expect(validateArtistManifest(manifest).artists.length).toBeGreaterThanOrEqual(1000);
     }
   });
   it("fails closed for an unapproved remote target", () => {

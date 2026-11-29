@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "manifest": {
+    "scope": "mvp-museum-artist-foundation",
+    "version": "2026-11-29.3",
+    "checksum": "8c507031d0dbcf0d7cda9e9aafea8a73c1c4057b8f28434ea17647cc03b3dac3",
+    "selected": 5000
+  },
+  "comparison": [
+    {
+      "requested": 1000,
+      "selected": 1000,
+      "categories": {
+        "exhibition": 600,
+        "discovery": 300,
+        "must_have": 100
+      },
+      "regionalEvidence": {
+        "japan": 452,
+        "europe": 0,
+        "north_america": 290
+      },
+      "regionalOverlap": {
+        "japan+europe": 0,
+        "japan+north_america": 37,
+        "europe+north_america": 0
+      },
+      "sourceCoverage": {
+        "met-open-access": 461,
+        "art-platform-japan": 452,
+        "moma-exhibition-history": 263,
+        "nga-open-data": 184,
+        "tate-collection": 132,
+        "art-institute-chicago-exhibitions": 87,
+        "bristol-museums": 1,
+        "national-museum-of-art-collection-search": 1,
+        "tokyo-national-museum": 1
+      },
+      "genres": {
+        "visual art (official museum evidence)": 561,
+        "Prints": 225,
+        "Books": 156,
+        "Drawings": 122,
+        "Paintings": 108,
+        "Photographs": 90,
+        "Sculpture": 37,
+        "Portfolios": 33,
+        "Furniture": 23,
+        "Books|Periodicals": 16,
+        "Drawings|Ornament & Architecture": 15,
+        "Posters": 14,
+        "Prints|Ephemera|Calling cards": 14,
+        "Prints|Posters": 14,
+        "Ceramics-Pottery": 13,
+        "Ceramics-Porcelain": 12,
+        "Albums": 11,
+        "Books|Ornament & Architecture": 11,
+        "Periodicals": 11,
+        "Ceramics": 10,
+        "Manuscript Materials": 10,
+        "Glass": 9,
+        "Textiles-Printed": 9,
+        "Works on Paper": 9,
+        "Calligraphy": 8,
+        "Illustrated Books": 8,
+        "Metalwork-Silver": 8,
+        "Woodwork-Furniture": 8,
+        "Portfolios|Prints": 7,
+        "Prints|Ornament & Architecture": 7
+      },
+      "exhibitionDecades": {
+        "1980s": 3596,
+        "1990s": 3450,
+        "2000s": 3032,
+        "1970s": 2288,
+        "2010s": 2166,
+        "1960s": 1672,
+        "1940s": 1304,
+        "1950s": 1302,
+        "1930s": 716,
+        "unknown": 9,
+        "1920s": 7
+      },
+      "mustHaveReference": {
+        "total": 16,
+        "covered": 15,
+        "rate": 0.9375
+      },
+      "independentFamous": {
+        "total": 250,
+        "covered": 60,
+        "rate": 0.24
+      },
+      "exhibitionBenchmarks": {
+        "japan": {
+          "exhibitions": 52,
+          "uniqueArtists": 235,
+          "uniqueCovered": 169,
+          "uniqueRate": 0.7191,
+          "occurrences": 594,
+          "occurrenceCovered": 474,
+          "occurrenceRate": 0.798,
+          "unresolvedArtists": "unavailable from committed exact-QID snapshot",
+          "ambiguousArtists": "unavailable from committed exact-QID snapshot"
+        },
+        "north_america": {
+          "exhibitions": 70,
+          "uniqueArtists": 284,
+          "uniqueCovered": 66,
+          "uniqueRate": 0.2324,
+          "occurrences": 429,
+          "occurrenceCovered": 108,
+          "occurrenceRate": 0.2517,
+          "unresolvedArtists": "unavailable from committed exact-QID snapshot",
+          "ambiguousArtists": "unavailable from committed exact-QID snapshot"
+        },
+        "europe": {
+          "exhibitions": 0,
+          "uniqueArtists": 0,
+          "uniqueCovered": 0,
+          "uniqueRate": null,
+          "occurrences": 0,
+          "occurrenceCovered": 0,
+          "occurrenceRate": null,
+          "unresolvedArtists": "unavailable from committed exact-QID snapshot",
+          "ambiguousArtists": "unavailable from committed exact-QID snapshot"
+        }
+      }
+    },
+    {
+      "requested": 3000,
+      "selected": 3000,
+      "categories": {
+        "exhibition": 1685,
+        "discovery": 900,
+        "must_have": 415
+      },
+      "regionalEvidence": {
+        "japan": 693,
+        "europe": 0,
+        "north_america": 1367
+      },
+      "regionalOverlap": {
+        "japan+europe": 0,
+        "japan+north_america": 42,
+        "europe+north_america": 0
+      },
+      "sourceCoverage": {
+        "met-open-access": 1429,
+        "moma-exhibition-history": 1236,
+        "art-platform-japan": 693,
+        "nga-open-data": 610,
+        "tate-collection": 386,
+        "art-institute-chicago-exhibitions": 263,
+        "bristol-museums": 1,
+        "national-museum-of-art-collection-search": 1,
+        "tokyo-national-museum": 1
+      },
+      "genres": {
+        "visual art (official museum evidence)": 1644,
+        "Prints": 698,
+        "Books": 524,
+        "Drawings": 414,
+        "Photographs": 264,
+        "Paintings": 259,
+        "Portfolios": 100,
+        "Sculpture": 85,
+        "Prints|Ornament & Architecture": 62,
+        "Books|Ornament & Architecture": 57,
+        "Drawings|Ornament & Architecture": 55,
+        "Albums": 54,
+        "Books|Periodicals": 48,
+        "Albums|Prints": 47,
+        "Furniture": 45,
+        "Ceramics-Pottery": 43,
+        "Ceramics-Porcelain": 40,
+        "Glass": 34,
+        "Books|Prints": 30,
+        "Manuscript Materials": 27,
+        "Prints|Ephemera|Calling cards": 27,
+        "Prints|Posters": 26,
+        "Portfolios|Prints": 25,
+        "Prints|Ephemera": 25,
+        "Prints|Portfolios": 24,
+        "Textiles-Tapestries": 24,
+        "Medals and Plaquettes": 23,
+        "Metalwork-Silver": 23,
+        "Vases": 23,
+        "Posters": 21
+      },
+      "exhibitionDecades": {
+        "1980s": 5148,
+        "1970s": 3901,
+        "1990s": 3819,
+        "2000s": 3454,
+        "1960s": 3063,
+        "1940s": 2770,
+        "2010s": 2756,
+        "1950s": 2567,
+        "1930s": 1483,
+        "1920s": 19,
+        "unknown": 9
+      },
+      "mustHaveReference": {
+        "total": 16,
+        "covered": 16,
+        "rate": 1
+      },
+      "independentFamous": {
+        "total": 250,
+        "covered": 144,
+        "rate": 0.576
+      },
+      "exhibitionBenchmarks": {
+        "japan": {
+          "exhibitions": 52,
+          "uniqueArtists": 235,
+          "uniqueCovered": 220,
+          "uniqueRate": 0.9362,
+          "occurrences": 594,
+          "occurrenceCovered": 568,
+          "occurrenceRate": 0.9562,
+          "unresolvedArtists": "unavailable from committed exact-QID snapshot",
+          "ambiguousArtists": "unavailable from committed exact-QID snapshot"
+        },
+        "north_america": {
+          "exhibitions": 70,
+          "uniqueArtists": 284,
+          "uniqueCovered": 156,
+          "uniqueRate": 0.5493,
+          "occurrences": 429,
+          "occurrenceCovered": 237,
+          "occurrenceRate": 0.5524,
+          "unresolvedArtists": "unavailable from committed exact-QID snapshot",
+          "ambiguousArtists": "unavailable from committed exact-QID snapshot"
+        },
+        "europe": {
+          "exhibitions": 0,
+          "uniqueArtists": 0,
+          "uniqueCovered": 0,
+          "uniqueRate": null,
+          "occurrences": 0,
+          "occurrenceCovered": 0,
+          "occurrenceRate": null,
+          "unresolvedArtists": "unavailable from committed exact-QID snapshot",
+          "ambiguousArtists": "unavailable from committed exact-QID snapshot"
+        }
+      }
+    },
+    {
+      "requested": 5000,
+      "selected": 5000,
+      "categories": {
+        "must_have": 1815,
+        "exhibition": 1685,
+        "discovery": 1500
+      },
+      "regionalEvidence": {
+        "japan": 699,
+        "europe": 0,
+        "north_america": 2034
+      },
+      "regionalOverlap": {
+        "japan+europe": 0,
+        "japan+north_america": 42,
+        "europe+north_america": 0
+      },
+      "sourceCoverage": {
+        "met-open-access": 3266,
+        "nga-open-data": 1969,
+        "moma-exhibition-history": 1842,
+        "tate-collection": 987,
+        "art-platform-japan": 699,
+        "art-institute-chicago-exhibitions": 377,
+        "bristol-museums": 1,
+        "national-museum-of-art-collection-search": 1,
+        "tokyo-national-museum": 1
+      },
+      "genres": {
+        "visual art (official museum evidence)": 1886,
+        "Prints": 1821,
+        "Books": 1308,
+        "Drawings": 1056,
+        "Paintings": 616,
+        "Photographs": 554,
+        "Portfolios": 195,
+        "Sculpture": 192,
+        "Prints|Ornament & Architecture": 183,
+        "Books|Ornament & Architecture": 162,
+        "Albums|Prints": 153,
+        "Albums": 135,
+        "Drawings|Ornament & Architecture": 131,
+        "Books|Periodicals": 113,
+        "Ceramics-Porcelain": 84,
+        "Books|Prints": 79,
+        "Ceramics-Pottery": 78,
+        "Portfolios|Prints": 65,
+        "Textiles-Tapestries": 59,
+        "Books|Prints|Ornament & Architecture": 54,
+        "Medals and Plaquettes": 54,
+        "Furniture": 53,
+        "Prints|Portfolios": 52,
+        "Prints-Facsimiles": 47,
+        "Glass": 46,
+        "Prints|Albums": 46,
+        "Metalwork-Silver": 44,
+        "Posters": 43,
+        "Prints|Posters": 43,
+        "Prints|Ephemera": 41
+      },
+      "exhibitionDecades": {
+        "1980s": 6161,
+        "1970s": 5008,
+        "1960s": 3973,
+        "1990s": 3855,
+        "2000s": 3533,
+        "1940s": 3455,
+        "1950s": 3294,
+        "2010s": 2923,
+        "1930s": 1855,
+        "1920s": 22,
+        "unknown": 9
+      },
+      "mustHaveReference": {
+        "total": 16,
+        "covered": 16,
+        "rate": 1
+      },
+      "independentFamous": {
+        "total": 250,
+        "covered": 250,
+        "rate": 1
+      },
+      "exhibitionBenchmarks": {
+        "japan": {
+          "exhibitions": 52,
+          "uniqueArtists": 235,
+          "uniqueCovered": 221,
+          "uniqueRate": 0.9404,
+          "occurrences": 594,
+          "occurrenceCovered": 571,
+          "occurrenceRate": 0.9613,
+          "unresolvedArtists": "unavailable from committed exact-QID snapshot",
+          "ambiguousArtists": "unavailable from committed exact-QID snapshot"
+        },
+        "north_america": {
+          "exhibitions": 70,
+          "uniqueArtists": 284,
+          "uniqueCovered": 223,
+          "uniqueRate": 0.7852,
+          "occurrences": 429,
+          "occurrenceCovered": 328,
+          "occurrenceRate": 0.7646,
+          "unresolvedArtists": "unavailable from committed exact-QID snapshot",
+          "ambiguousArtists": "unavailable from committed exact-QID snapshot"
+        },
+        "europe": {
+          "exhibitions": 0,
+          "uniqueArtists": 0,
+          "uniqueCovered": 0,
+          "uniqueRate": null,
+          "occurrences": 0,
+          "occurrenceCovered": 0,
+          "occurrenceRate": null,
+          "unresolvedArtists": "unavailable from committed exact-QID snapshot",
+          "ambiguousArtists": "unavailable from committed exact-QID snapshot"
+        }
+      }
+    }
+  ],
+  "workloadModel": {
+    "assumptions": {
+      "minutesPerMissingHeldOutArtist": [
+        5,
+        10,
+        15
+      ],
+      "initialReviewRate": 0.067,
+      "acquisitionSecondsPerArtist": 0.754,
+      "basis": "6.7% synthetic identity review rate and 50-record Phase B.1 LOCAL batch duration (37.7 seconds). These are estimates, not Phase B.2 remote measurements."
+    },
+    "bySize": [
+      {
+        "requested": 1000,
+        "selected": 1000,
+        "missingHeldOutArtists": 284,
+        "futureManualMinutes": {
+          "5": 1420,
+          "10": 2840,
+          "15": 4260
+        },
+        "estimatedInitialReviewArtists": 67,
+        "estimatedAcquisitionMinutes": 12.6
+      },
+      {
+        "requested": 3000,
+        "selected": 3000,
+        "missingHeldOutArtists": 143,
+        "futureManualMinutes": {
+          "5": 715,
+          "10": 1430,
+          "15": 2145
+        },
+        "estimatedInitialReviewArtists": 201,
+        "estimatedAcquisitionMinutes": 37.7
+      },
+      {
+        "requested": 5000,
+        "selected": 5000,
+        "missingHeldOutArtists": 75,
+        "futureManualMinutes": {
+          "5": 375,
+          "10": 750,
+          "15": 1125
+        },
+        "estimatedInitialReviewArtists": 335,
+        "estimatedAcquisitionMinutes": 62.8
+      }
+    ]
+  },
+  "measurementBoundary": "Coverage is measured from deterministic committed snapshots. Processing time and review workload are explicitly modeled from prior LOCAL observations and must be recalibrated by Phase C STG canary."
+}

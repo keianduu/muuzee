@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Reusable official-museum Artist significance evidence for exact-QID candidates not represented in the adopted CC0 collection snapshots.",
+  "artists": [
+    {
+      "qid": "Q910913",
+      "name": "黒田清輝",
+      "nameEn": "Kuroda Seiki",
+      "evidence": [
+        {
+          "source": "tokyo-national-museum",
+          "type": "dedicated_collection_and_memorial_gallery",
+          "title": "黒田記念館",
+          "url": "https://www.tnm.jp/modules/r_exhibition/index.php?controller=hall&hid=17&lang=ja"
+        }
+      ]
+    },
+    {
+      "qid": "Q3021493",
+      "name": "岸田劉生",
+      "nameEn": "Kishida Ryūsei",
+      "evidence": [
+        {
+          "source": "national-museum-of-art-collection-search",
+          "type": "official_collection_artist_record",
+          "title": "独立行政法人国立美術館・岸田劉生作品一覧",
+          "url": "https://search.artmuseums.go.jp/records.php?sakuhin=199144"
+        }
+      ]
+    },
+    {
+      "qid": "Q133600",
+      "name": "バンクシー",
+      "nameEn": "Banksy",
+      "evidence": [
+        {
+          "source": "bristol-museums",
+          "type": "official_museum_collection_and_exhibition_record",
+          "title": "Banksy and Bristol Museums",
+          "url": "https://www.bristolmuseums.org.uk/tag/banksy/"
+        }
+      ]
+    }
+  ]
+}

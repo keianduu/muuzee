@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 
 export const APPROVED_ARTIST_STG_PROJECT_REF = "steibqgeoqcsfsafaqcv";
 export const ARTIST_MANIFEST_OPERATION = "artist_seed_manifest_generation";
+export const ARTIST_MANIFEST_PERSISTENCE_MAX = 5_000;
 
 export function manifestChecksum(manifest) {
   const payload = { ...manifest };
@@ -10,14 +11,27 @@ export function manifestChecksum(manifest) {
 }
 
 export function validateArtistManifest(manifest) {
-  if (!manifest || !Array.isArray(manifest.artists) || manifest.artists.length < 1 || manifest.artists.length > 1000) {
-    throw new Error("Artist manifest must contain 1 to 1000 artists.");
+  if (!manifest || !Array.isArray(manifest.artists) || manifest.artists.length < 1 || manifest.artists.length > ARTIST_MANIFEST_PERSISTENCE_MAX) {
+    throw new Error(`Artist manifest must contain 1 to ${ARTIST_MANIFEST_PERSISTENCE_MAX} artists.`);
   }
   if (manifestChecksum(manifest) !== manifest.checksum) throw new Error("Artist manifest checksum mismatch.");
   const qids = manifest.artists.map((artist) => artist.qid).filter(Boolean);
   if (new Set(qids).size !== qids.length) throw new Error("Artist manifest contains duplicate QIDs.");
-  if (manifest.artists.some((artist, index) => artist.rank !== index + 1 || artist.verifiedExhibitionCount < 2)) {
-    throw new Error("Artist manifest rank or exhibition eligibility is invalid.");
+  const validEligibility = (artist) => {
+    if ((manifest.schemaVersion || 1) < 3) return artist.verifiedExhibitionCount >= 2;
+    if (artist.primarySelectionCategory === "exhibition") return artist.verifiedExhibitionCount >= 2;
+    if (artist.primarySelectionCategory === "must_have") {
+      return (artist.collectionEvidence?.length || 0) > 0 || (artist.significanceEvidence?.length || 0) > 0;
+    }
+    if (artist.primarySelectionCategory === "discovery") {
+      return artist.verifiedExhibitionCount >= 1
+        || (artist.collectionEvidence?.length || 0) > 0
+        || (artist.significanceEvidence?.length || 0) > 0;
+    }
+    return false;
+  };
+  if (manifest.artists.some((artist, index) => artist.rank !== index + 1 || !/^Q\d+$/.test(artist.qid || "") || !validEligibility(artist))) {
+    throw new Error("Artist manifest rank, identity, or selection eligibility is invalid.");
   }
   return manifest;
 }
