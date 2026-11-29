@@ -1,6 +1,6 @@
 // GENERATED FILE — DO NOT EDIT DIRECTLY
 // Source of Truth: supabase/migrations/*.sql
-// Applied migrations: 202609040001_admin_v0.sql .. 202611290005_artist_acquisition_stale_recovery.sql
+// Applied migrations: 202609040001_admin_v0.sql .. 202611290006_artist_acquisition_recovery_grace.sql
 // Regenerate: npm run db:docs
 
 Table artist_discovery_inventory {

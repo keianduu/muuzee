@@ -14,6 +14,10 @@ const staleRecoveryMigration = readFileSync(
   join(process.cwd(), "supabase/migrations/202611290005_artist_acquisition_stale_recovery.sql"),
   "utf8",
 );
+const recoveryGraceMigration = readFileSync(
+  join(process.cwd(), "supabase/migrations/202611290006_artist_acquisition_recovery_grace.sql"),
+  "utf8",
+);
 
 describe("Artist manifest Inventory isolation schema", () => {
   it("claims through exact manifest membership and identity", () => {
@@ -59,5 +63,8 @@ describe("Artist manifest Inventory isolation schema", () => {
     expect(staleRecoveryMigration).toContain("Artist acquisition run still owns an active lease");
     expect(staleRecoveryMigration).toContain("release_artist_discovery_inventory_claims");
     expect(staleRecoveryMigration).toContain("staleRunRecovered");
+    expect(recoveryGraceMigration).toContain("started_at + interval '5 minutes'");
+    expect(recoveryGraceMigration).toContain("inside the active recovery grace period");
+    expect(recoveryGraceMigration).toContain("lease_expires_at > effective_now");
   });
 });

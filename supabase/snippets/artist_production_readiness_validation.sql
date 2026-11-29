@@ -99,11 +99,11 @@ begin
   );
   begin
     perform public.recover_stale_artist_initial_acquisition_run(v_recovery_run_id, now());
-    raise exception 'Active Artist acquisition recovery did not fail closed';
+    raise exception 'Fresh Artist acquisition recovery did not fail closed';
   exception when others then
-    if sqlerrm not like '%still owns an active lease%' then raise; end if;
+    if sqlerrm not like '%inside the active recovery grace period%' then raise; end if;
   end;
-  result := public.recover_stale_artist_initial_acquisition_run(v_recovery_run_id, now() + interval '2 seconds');
+  result := public.recover_stale_artist_initial_acquisition_run(v_recovery_run_id, now() + interval '6 minutes');
   if (result ->> 'releasedClaims')::integer <> 1
     or (select status from public.import_runs where id = v_recovery_run_id) <> 'failed'
     or (select state from public.artist_discovery_inventory where id = v_first_inventory_id) <> 'pending' then
