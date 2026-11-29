@@ -14,6 +14,8 @@ describe("Artist manifest Inventory isolation schema", () => {
     expect(migration).toContain("candidate.checksum = p_manifest_checksum");
     expect(migration).toContain("join public.artist_seed_manifest_items manifest_item");
     expect(migration).toContain("manifest_item.manifest_id = p_manifest_id");
+    expect(migration).toContain("run.metrics ->> 'manifestRankMax'");
+    expect(migration).toContain("manifest_item.rank <= manifest_max_rank");
     expect(migration).toContain("for update of inventory skip locked");
   });
 
@@ -21,7 +23,7 @@ describe("Artist manifest Inventory isolation schema", () => {
     expect(migration).toContain("run.metrics ->> 'manifestId' = p_manifest_id::text");
     expect(migration).toContain("run.metrics ->> 'manifestVersion' = p_manifest_version");
     expect(migration).toContain("run.metrics ->> 'manifestChecksum' = p_manifest_checksum");
-    expect(migration).toContain("raise exception 'Artist settlement item is outside the exact manifest'");
+    expect(migration).toContain("raise exception 'Artist settlement item is outside the exact manifest run boundary'");
     expect(migration).toContain("return public.settle_wikidata_artist_inventory_batch");
   });
 });

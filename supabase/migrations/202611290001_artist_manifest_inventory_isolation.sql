@@ -23,6 +23,7 @@ as $$
 declare
   effective_now timestamptz := coalesce(p_now, now());
   manifest public.artist_seed_manifests%rowtype;
+  manifest_max_rank integer;
 begin
   select * into manifest
   from public.artist_seed_manifests candidate
@@ -33,18 +34,23 @@ begin
     raise exception 'Artist seed manifest identity mismatch';
   end if;
 
-  if not exists (
-    select 1
-    from public.import_runs run
-    where run.id = p_run_id
+  select nullif(run.metrics ->> 'manifestRankMax', '')::integer
+  into manifest_max_rank
+  from public.import_runs run
+  where run.id = p_run_id
       and run.data_source_id = manifest.data_source_id
       and run.operation_type = 'wikidata_artist_initial_acquisition'
       and run.status = 'running'
       and run.metrics ->> 'manifestId' = p_manifest_id::text
       and run.metrics ->> 'manifestVersion' = p_manifest_version
       and run.metrics ->> 'manifestChecksum' = p_manifest_checksum
-  ) then
+  ;
+  if not found then
     raise exception 'Artist manifest claim run contract mismatch';
+  end if;
+  if manifest_max_rank is not null
+    and (manifest_max_rank < 1 or manifest_max_rank > manifest.item_count) then
+    raise exception 'Artist manifest rank boundary is invalid';
   end if;
 
   return query
@@ -55,6 +61,7 @@ begin
       on inventory.id = manifest_item.inventory_id
     where manifest_item.manifest_id = p_manifest_id
       and manifest_item.identity_status = 'qid_confirmed'
+      and (manifest_max_rank is null or manifest_item.rank <= manifest_max_rank)
       and inventory.data_source_id = manifest.data_source_id
       and inventory.is_active = true
       and (
@@ -111,6 +118,7 @@ as $$
 declare
   item jsonb;
   manifest public.artist_seed_manifests%rowtype;
+  manifest_max_rank integer;
 begin
   select * into manifest
   from public.artist_seed_manifests candidate
@@ -121,8 +129,9 @@ begin
     raise exception 'Artist seed manifest identity mismatch';
   end if;
 
-  if not exists (
-    select 1 from public.import_runs run
+  select nullif(run.metrics ->> 'manifestRankMax', '')::integer
+  into manifest_max_rank
+  from public.import_runs run
     where run.id = p_run_id
       and run.data_source_id = manifest.data_source_id
       and run.operation_type = 'wikidata_artist_initial_acquisition'
@@ -130,8 +139,13 @@ begin
       and run.metrics ->> 'manifestId' = p_manifest_id::text
       and run.metrics ->> 'manifestVersion' = p_manifest_version
       and run.metrics ->> 'manifestChecksum' = p_manifest_checksum
-  ) then
+  ;
+  if not found then
     raise exception 'Artist manifest settlement run contract mismatch';
+  end if;
+  if manifest_max_rank is not null
+    and (manifest_max_rank < 1 or manifest_max_rank > manifest.item_count) then
+    raise exception 'Artist manifest rank boundary is invalid';
   end if;
 
   if jsonb_typeof(coalesce(p_items, '[]'::jsonb)) is distinct from 'array'
@@ -152,8 +166,9 @@ begin
         and manifest_item.inventory_id = (item ->> 'inventoryId')::uuid
         and manifest_item.external_id = item ->> 'externalId'
         and manifest_item.identity_status = 'qid_confirmed'
+        and (manifest_max_rank is null or manifest_item.rank <= manifest_max_rank)
     ) then
-      raise exception 'Artist settlement item is outside the exact manifest';
+      raise exception 'Artist settlement item is outside the exact manifest run boundary';
     end if;
   end loop;
 
@@ -167,6 +182,6 @@ grant execute on function public.claim_artist_seed_manifest_inventory(uuid, text
 grant execute on function public.settle_wikidata_artist_manifest_batch(uuid, text, text, uuid, jsonb, jsonb, timestamptz) to service_role;
 
 comment on function public.claim_artist_seed_manifest_inventory(uuid, text, text, uuid, integer, integer, timestamptz) is
-  'Claims only pending or expired Artist Inventory rows belonging to one exact manifest ID/version/checksum and matching run contract.';
+  'Claims only pending or expired Artist Inventory rows belonging to one exact manifest ID/version/checksum and optional run-bound maximum rank.';
 comment on function public.settle_wikidata_artist_manifest_batch(uuid, text, text, uuid, jsonb, jsonb, timestamptz) is
-  'Settles an Artist batch only when every claimed Inventory row belongs to the exact manifest contract.';
+  'Settles an Artist batch only when every claimed Inventory row belongs to the exact manifest contract and optional run-bound maximum rank.';

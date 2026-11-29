@@ -33,6 +33,7 @@ export type ArtistManifestContract = {
   manifestId: string;
   manifestVersion: string;
   manifestChecksum: string;
+  manifestRankMax?: number;
 };
 
 function sanitizedError(error: unknown, fallback: string) {

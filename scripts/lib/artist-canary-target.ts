@@ -6,6 +6,7 @@ export function validateArtistCanaryTarget(input: {
   supabaseUrl: string;
   count: number;
   batch: number;
+  maxManifestRank?: number;
 }) {
   const api = new URL(input.supabaseUrl);
   if (input.stg) {
@@ -15,7 +16,16 @@ export function validateArtistCanaryTarget(input: {
   } else if (!/^(127\.0\.0\.1|localhost)$/.test(api.hostname)) {
     throw new Error("Artist canary remote execution requires explicit --stg.");
   }
-  const count = Math.max(1, Math.min(input.stg ? 150 : 1000, Math.floor(input.count)));
+  const maxManifestRank = input.maxManifestRank == null
+    ? null
+    : Math.floor(input.maxManifestRank);
+  if (input.stg && (maxManifestRank == null
+    || !Number.isInteger(maxManifestRank)
+    || maxManifestRank < 1
+    || maxManifestRank > 50)) {
+    throw new Error("Approved STG Artist canary requires a manifest rank boundary from 1 to 50.");
+  }
+  const count = Math.max(1, Math.min(input.stg ? 50 : 1000, Math.floor(input.count)));
   const batch = Math.max(1, Math.min(50, Math.floor(input.batch)));
-  return { count, batch };
+  return { count, batch, maxManifestRank };
 }

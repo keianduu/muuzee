@@ -15,8 +15,14 @@ export async function runArtistInitialAcquisition(
   input: ArtistManifestContract & { limit?: number },
 ) {
   const limit = Math.max(1, Math.min(50, Math.floor(input.limit ?? 50)));
+  const manifestRankMax = input.manifestRankMax == null
+    ? null
+    : Math.floor(input.manifestRankMax);
   if (!/^[0-9a-f]{64}$/.test(input.manifestChecksum) || !input.manifestVersion.trim()) {
     throw new Error("Artist manifest contract is invalid");
+  }
+  if (manifestRankMax != null && (!Number.isInteger(manifestRankMax) || manifestRankMax < 1)) {
+    throw new Error("Artist manifest rank boundary is invalid");
   }
   const { data: manifest, error: manifestError } = await db
     .from("artist_seed_manifests")
@@ -39,6 +45,7 @@ export async function runArtistInitialAcquisition(
         manifestId: manifest.id,
         manifestVersion: manifest.version,
         manifestChecksum: manifest.checksum,
+        ...(manifestRankMax == null ? {} : { manifestRankMax }),
         imageDiscoveryExecuted: false,
       },
     })
@@ -52,11 +59,16 @@ export async function runArtistInitialAcquisition(
         manifestId: manifest.id,
         manifestVersion: manifest.version,
         manifestChecksum: manifest.checksum,
+        ...(manifestRankMax == null ? {} : { manifestRankMax }),
       },
       runId: run.id,
       limit,
     });
     const metrics = {
+      manifestId: manifest.id,
+      manifestVersion: manifest.version,
+      manifestChecksum: manifest.checksum,
+      ...(manifestRankMax == null ? {} : { manifestRankMax }),
       claimed: result.claimed,
       created: result.settled?.created ?? 0,
       exactSource: result.settled?.exactSource ?? 0,
