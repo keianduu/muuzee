@@ -42,6 +42,18 @@ export function safeWorkAcquisitionError(error: unknown) {
   return message.replace(/[\r\n\t]+/g, " ").slice(0, 500);
 }
 
+export function workAcquisitionFailureRelease(error: unknown, now = new Date()) {
+  return {
+    state: "pending",
+    claimed_run_id: null,
+    lease_expires_at: null,
+    next_attempt_at: now.toISOString(),
+    last_error: safeWorkAcquisitionError(error),
+    result_status: "worker_failure_released",
+    processed_at: null,
+  };
+}
+
 function assertRpc(error: unknown, fallback: string) {
   if (error) throw new Error(`${fallback}: ${safeWorkAcquisitionError(error)}`);
 }
@@ -265,13 +277,20 @@ export async function runWorkInitialAcquisitionBatch(
     assertRpc(error, "Work acquisition run finalization failed");
     return { runId: run.id, ...result };
   } catch (error) {
+    const { error: releaseError } = await db.from("work_acquisition_inventory")
+      .update(workAcquisitionFailureRelease(error))
+      .eq("claimed_run_id", run.id)
+      .eq("state", "processing");
+    const finalError = releaseError
+      ? new Error(`${safeWorkAcquisitionError(error)}; Work claim cleanup failed: ${safeWorkAcquisitionError(releaseError)}`)
+      : error;
     const { error: finalizationError } = await db.from("import_runs").update({
       status: "failed",
       error_count: 1,
-      errors: [{ message: safeWorkAcquisitionError(error) }],
+      errors: [{ message: safeWorkAcquisitionError(finalError) }],
       finished_at: new Date().toISOString(),
     }).eq("id", run.id);
-    if (finalizationError) throw new Error(`${safeWorkAcquisitionError(error)}; Work run finalization failed`);
-    throw error;
+    if (finalizationError) throw new Error(`${safeWorkAcquisitionError(finalError)}; Work run finalization failed`);
+    throw finalError;
   }
 }
