@@ -19,7 +19,7 @@ create table public.artist_image_discovery_inventory (
   next_attempt_at timestamptz,
   last_attempt_at timestamptz,
   last_error text,
-  candidate_count integer not null default 0 check (candidate_count between 0 and 3),
+  candidate_count integer not null default 0 check (candidate_count between 0 and 1),
   discovery_source text check (discovery_source is null or discovery_source in (
     'wikidata_p18', 'wikipedia_article', 'commons_category'
   )),
@@ -51,6 +51,10 @@ create index artist_image_discovery_inventory_claim_idx
 
 create index artist_image_discovery_inventory_artist_idx
   on public.artist_image_discovery_inventory (artist_id);
+
+create unique index import_runs_single_running_artist_image_discovery_uq
+  on public.import_runs ((operation_type))
+  where operation_type = 'wikidata_artist_image_discovery' and status = 'running';
 
 create trigger artist_image_discovery_inventory_updated_at
 before update on public.artist_image_discovery_inventory
@@ -143,6 +147,31 @@ begin
     raise exception 'Artist image discovery bootstrap count mismatch';
   end if;
 
+  if exists (
+    select 1
+    from public.artist_image_discovery_inventory target
+    left join public.artist_seed_manifest_items item
+      on item.manifest_id = target.manifest_id
+     and item.rank = target.manifest_rank
+     and item.external_id = target.external_id
+    left join public.artist_discovery_inventory inventory
+      on inventory.id = item.inventory_id
+    left join public.source_records source
+      on source.id = target.wikidata_source_record_id
+    where target.manifest_id = v_manifest.id
+      and (
+        item.inventory_id is null
+        or target.artist_inventory_id is distinct from inventory.id
+        or target.artist_id is distinct from inventory.linked_artist_id
+        or source.data_source_id is distinct from v_manifest.data_source_id
+        or source.external_id is distinct from target.external_id
+        or source.artist_id is distinct from target.artist_id
+        or num_nonnulls(source.exhibition_id, source.venue_id, source.work_id) > 0
+      )
+  ) then
+    raise exception 'Artist image discovery existing Inventory ownership mismatch';
+  end if;
+
   return jsonb_build_object(
     'manifestId', v_manifest.id,
     'eligibleCount', v_expected,
@@ -198,6 +227,12 @@ begin
       and run.metrics ->> 'manifestId' = p_manifest_id::text
       and run.metrics ->> 'manifestVersion' = p_manifest_version
       and run.metrics ->> 'manifestChecksum' = p_manifest_checksum
+      and (run.metrics ->> 'manifestRankMin')::integer = p_rank_min
+      and (run.metrics ->> 'manifestRankMax')::integer = p_rank_max
+      and run.metrics ->> 'candidatePersistenceOnly' = 'true'
+      and run.metrics ->> 'primaryMutation' = 'false'
+      and run.metrics ->> 'storageMutation' = 'false'
+      and run.metrics ->> 'rightsApproval' = 'false'
   ) then
     raise exception 'Artist image discovery run contract mismatch';
   end if;
@@ -258,7 +293,7 @@ declare
 begin
   if p_outcome not in ('completed', 'no_candidate')
     or jsonb_typeof(coalesce(p_candidates, '[]'::jsonb)) is distinct from 'array'
-    or jsonb_array_length(coalesce(p_candidates, '[]'::jsonb)) > 3
+    or jsonb_array_length(coalesce(p_candidates, '[]'::jsonb)) > 1
     or jsonb_typeof(coalesce(p_trace, '[]'::jsonb)) is distinct from 'array'
     or coalesce(p_provider_request_count, -1) < 0
     or coalesce(p_provider_response_bytes, -1) < 0 then
@@ -289,6 +324,13 @@ begin
       and run.metrics ->> 'manifestId' = manifest.id::text
       and run.metrics ->> 'manifestVersion' = manifest.version
       and run.metrics ->> 'manifestChecksum' = manifest.checksum
+      and v_inventory.manifest_rank between
+        (run.metrics ->> 'manifestRankMin')::integer and
+        (run.metrics ->> 'manifestRankMax')::integer
+      and run.metrics ->> 'candidatePersistenceOnly' = 'true'
+      and run.metrics ->> 'primaryMutation' = 'false'
+      and run.metrics ->> 'storageMutation' = 'false'
+      and run.metrics ->> 'rightsApproval' = 'false'
   ) then
     raise exception 'Artist image discovery run contract mismatch';
   end if;
@@ -320,6 +362,31 @@ begin
       or v_candidate ->> 'discoverySource' not in ('wikidata_p18', 'wikipedia_article', 'commons_category')
       or v_candidate ->> 'subjectType' not in ('portrait_photo', 'artist_at_work', 'self_portrait', 'portrait_artwork', 'other') then
       raise exception 'Artist image candidate payload is invalid';
+    end if;
+
+    -- Serialize this settlement against another image-discovery settlement for
+    -- the same Artist, then fail closed if a different Candidate already
+    -- exists. The acquisition contract permits at most one Candidate per
+    -- Artist and idempotent refresh of that same Commons file only.
+    perform 1 from public.artists artist
+    where artist.id = v_inventory.artist_id
+    for update;
+
+    if exists (
+      select 1
+      from public.source_image_candidates existing
+      join public.source_records existing_source on existing_source.id = existing.source_record_id
+      where existing_source.artist_id = v_inventory.artist_id
+        and not (
+          existing.provider = 'wikimedia_commons'
+          and existing.stable_identifier = v_candidate ->> 'fileTitle'
+          and existing_source.data_source_id = v_commons_source_id
+          and existing_source.external_id = format(
+            'artist:%s:%s:%s', v_inventory.artist_id, v_inventory.external_id, v_candidate ->> 'fileTitle'
+          )
+        )
+    ) then
+      raise exception 'Artist image discovery one-Candidate contract mismatch';
     end if;
 
     select * into v_source
@@ -452,6 +519,24 @@ begin
   if p_retry_after_seconds not between 1 and 86400 or p_max_attempts not between 1 and 10 then
     raise exception 'Artist image discovery retry boundary is invalid';
   end if;
+  if not exists (
+    select 1
+    from public.artist_image_discovery_inventory inventory
+    join public.import_runs run on run.id = p_run_id
+    join public.artist_seed_manifests manifest on manifest.id = inventory.manifest_id
+    where inventory.id = p_inventory_id
+      and run.status = 'running'
+      and run.operation_type = 'wikidata_artist_image_discovery'
+      and run.metrics ->> 'manifestId' = manifest.id::text
+      and run.metrics ->> 'manifestVersion' = manifest.version
+      and run.metrics ->> 'manifestChecksum' = manifest.checksum
+      and inventory.manifest_rank between
+        (run.metrics ->> 'manifestRankMin')::integer and
+        (run.metrics ->> 'manifestRankMax')::integer
+  ) then
+    raise exception 'Artist image discovery retry run contract mismatch';
+  end if;
+
   update public.artist_image_discovery_inventory target
   set state = case when p_permanent or target.attempt_count >= p_max_attempts then 'permanent_failure' else 'retry' end,
       claimed_run_id = null,
@@ -482,17 +567,123 @@ set search_path = public
 as $$
 declare
   v_count integer;
+  v_run public.import_runs%rowtype;
 begin
+  select * into v_run
+  from public.import_runs run
+  where run.id = p_run_id
+    and run.status = 'running'
+    and run.operation_type = 'wikidata_artist_image_discovery'
+  for update;
+  if v_run.id is null then
+    raise exception 'Artist image discovery release run contract mismatch';
+  end if;
+
+  if nullif(v_run.metrics ->> 'manifestId', '') is null
+    or (v_run.metrics ->> 'manifestRankMin')::integer is null
+    or (v_run.metrics ->> 'manifestRankMax')::integer is null
+    or v_run.metrics ->> 'candidatePersistenceOnly' <> 'true'
+    or v_run.metrics ->> 'primaryMutation' <> 'false'
+    or v_run.metrics ->> 'storageMutation' <> 'false'
+    or v_run.metrics ->> 'rightsApproval' <> 'false' then
+    raise exception 'Artist image discovery release run metrics mismatch';
+  end if;
+
+  if exists (
+    select 1
+    from public.artist_image_discovery_inventory target
+    where target.state = 'processing'
+      and target.claimed_run_id = p_run_id
+      and (
+        target.manifest_id::text is distinct from (v_run.metrics ->> 'manifestId')
+        or target.manifest_rank not between
+          (v_run.metrics ->> 'manifestRankMin')::integer and
+          (v_run.metrics ->> 'manifestRankMax')::integer
+      )
+  ) then
+    raise exception 'Artist image discovery release rank contract mismatch';
+  end if;
+
   update public.artist_image_discovery_inventory target
-  set state = 'retry',
+  set state = case when target.attempt_count >= 3 then 'permanent_failure' else 'retry' end,
       claimed_run_id = null,
       lease_expires_at = null,
-      next_attempt_at = coalesce(p_now, now()) + interval '60 seconds',
-      last_error = left(coalesce(nullif(regexp_replace(p_error, '[\r\n\t]+', ' ', 'g'), ''), 'Artist image discovery run interrupted'), 500)
+      next_attempt_at = case when target.attempt_count >= 3 then null else coalesce(p_now, now()) + interval '60 seconds' end,
+      last_error = left(coalesce(nullif(regexp_replace(p_error, '[\r\n\t]+', ' ', 'g'), ''), 'Artist image discovery run interrupted'), 500),
+      completed_at = case when target.attempt_count >= 3 then coalesce(p_now, now()) else null end
   where target.state = 'processing'
     and target.claimed_run_id = p_run_id;
   get diagnostics v_count = row_count;
   return v_count;
+end;
+$$;
+
+create or replace function public.recover_stale_artist_image_discovery_run(
+  p_run_id uuid,
+  p_now timestamptz default now()
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  effective_now timestamptz := coalesce(p_now, now());
+  target_run public.import_runs%rowtype;
+  released_count integer := 0;
+begin
+  select * into target_run
+  from public.import_runs run
+  where run.id = p_run_id
+  for update;
+
+  if not found
+    or target_run.operation_type <> 'wikidata_artist_image_discovery'
+    or target_run.status <> 'running' then
+    raise exception 'Artist image discovery run is not recoverable';
+  end if;
+
+  if target_run.started_at + interval '5 minutes' > effective_now then
+    raise exception 'Artist image discovery run is inside the active recovery grace period';
+  end if;
+
+  if exists (
+    select 1
+    from public.artist_image_discovery_inventory inventory
+    where inventory.state = 'processing'
+      and inventory.claimed_run_id = p_run_id
+      and inventory.lease_expires_at > effective_now
+  ) then
+    raise exception 'Artist image discovery run still owns an active lease';
+  end if;
+
+  released_count := public.release_artist_image_discovery_claims(
+    p_run_id,
+    'Recovered expired Artist image discovery lease before controlled resume',
+    effective_now
+  );
+
+  update public.import_runs run
+  set status = 'failed',
+      error_count = greatest(coalesce(run.error_count, 0), 1),
+      errors = coalesce(run.errors, '[]'::jsonb) || jsonb_build_array(jsonb_build_object(
+        'message', 'Recovered expired Artist image discovery run before controlled resume',
+        'recoveredAt', effective_now,
+        'releasedClaims', released_count
+      )),
+      metrics = coalesce(run.metrics, '{}'::jsonb) || jsonb_build_object(
+        'staleRunRecovered', true,
+        'staleRunRecoveredAt', effective_now,
+        'releasedClaims', released_count
+      ),
+      finished_at = effective_now
+  where run.id = p_run_id;
+
+  return jsonb_build_object(
+    'runId', p_run_id,
+    'releasedClaims', released_count,
+    'recoveredAt', effective_now
+  );
 end;
 $$;
 
@@ -501,12 +692,14 @@ revoke all on function public.claim_artist_image_discovery_inventory(uuid, text,
 revoke all on function public.settle_artist_image_discovery_inventory(uuid, uuid, text, jsonb, jsonb, integer, bigint, timestamptz) from public, anon, authenticated;
 revoke all on function public.retry_artist_image_discovery_inventory(uuid, uuid, text, integer, integer, boolean, timestamptz) from public, anon, authenticated;
 revoke all on function public.release_artist_image_discovery_claims(uuid, text, timestamptz) from public, anon, authenticated;
+revoke all on function public.recover_stale_artist_image_discovery_run(uuid, timestamptz) from public, anon, authenticated;
 
 grant execute on function public.bootstrap_artist_image_discovery_inventory(uuid, text, text, timestamptz) to service_role;
 grant execute on function public.claim_artist_image_discovery_inventory(uuid, text, text, uuid, integer, integer, integer, integer, timestamptz) to service_role;
 grant execute on function public.settle_artist_image_discovery_inventory(uuid, uuid, text, jsonb, jsonb, integer, bigint, timestamptz) to service_role;
 grant execute on function public.retry_artist_image_discovery_inventory(uuid, uuid, text, integer, integer, boolean, timestamptz) to service_role;
 grant execute on function public.release_artist_image_discovery_claims(uuid, text, timestamptz) to service_role;
+grant execute on function public.recover_stale_artist_image_discovery_run(uuid, timestamptz) to service_role;
 
 comment on table public.artist_image_discovery_inventory is
   'Manifest-bound, resumable Artist image candidate discovery. Candidate metadata only; no Storage, Primary, Rights approval, or publication side effects.';

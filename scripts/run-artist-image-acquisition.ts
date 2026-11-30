@@ -8,6 +8,7 @@ import {
   bootstrapArtistImageDiscoveryInventory,
   consumeArtistImageDiscoveryBatch,
   createArtistImageDiscoveryRun,
+  recoverExpiredArtistImageDiscoveryRun,
   releaseArtistImageDiscoveryClaims,
 } from "../src/lib/wikidata/artist-image-acquisition";
 import {
@@ -127,6 +128,11 @@ const contract = {
   manifestChecksum: manifest.checksum,
 };
 const bootstrap = await bootstrapArtistImageDiscoveryInventory(db, contract);
+const staleRecovery = await recoverExpiredArtistImageDiscoveryRun(db, {
+  ...contract,
+  rankMin,
+  rankMax,
+});
 const runId = await createArtistImageDiscoveryRun(db, {
   ...contract,
   dataSourceId: manifest.data_source_id,
@@ -138,7 +144,8 @@ const deadline = started + maxDurationMinutes * 60_000;
 const totals = {
   batches: 0, claimed: 0, completed: 0, noCandidate: 0, retry: 0,
   permanentFailure: 0, candidatesAdded: 0, providerRequests: 0,
-  providerResponseBytes: 0, primaryChanged: 0, storageObjectsWritten: 0, rightsApproved: 0,
+  providerResponseBytes: 0, providerFailureAttempts: 0,
+  primaryChanged: 0, storageObjectsWritten: 0, rightsApproved: 0,
   dbRequests: 2,
 };
 
@@ -179,28 +186,50 @@ try {
     throw new Error("Artist image acquisition terminal or no-side-effect reconciliation failed.");
   }
   const durationMs = Math.round(performance.now() - started);
-  const metrics = { ...totals, total, terminal, durationMs, rankMin, rankMax };
+  const metrics = {
+    ...totals,
+    providerMetricsComplete: totals.providerFailureAttempts === 0,
+    total,
+    terminal,
+    durationMs,
+    rankMin,
+    rankMax,
+  };
   const { error: completeError } = await db.from("import_runs").update({
     status: permanentFailure ? "partial" : "completed",
-    completed_at: new Date().toISOString(),
+    finished_at: new Date().toISOString(),
     metrics: {
       manifestId: manifest.id, manifestVersion: manifest.version,
       manifestChecksum: manifest.checksum, manifestRankMin: rankMin, manifestRankMax: rankMax,
       candidatePersistenceOnly: true, primaryMutation: false, storageMutation: false,
       rightsApproval: false, ...metrics,
     },
-  }).eq("id", runId).eq("status", "running");
+  }).eq("id", runId).eq("status", "running").select("id").single();
   if (completeError) throw new Error(`Artist image discovery run completion failed: ${completeError.message}`);
   console.log(JSON.stringify({
     target: prod ? "approved-production" : "local", runId,
     manifestVersion: manifest.version, manifestChecksum: manifest.checksum,
-    bootstrap, ...metrics,
+    bootstrap, staleRecovery, ...metrics,
   }));
 } catch (error) {
-  await releaseArtistImageDiscoveryClaims(db, { runId, error });
-  await db.from("import_runs").update({
-    status: "failed", completed_at: new Date().toISOString(),
-    error_message: error instanceof Error ? error.message.slice(0, 500) : "Artist image discovery failed",
-  }).eq("id", runId).eq("status", "running");
+  const message = (error instanceof Error ? error.message : "Artist image discovery failed")
+    .replace(/[\r\n\t]+/g, " ")
+    .slice(0, 500);
+  let cleanupFailure: unknown;
+  try {
+    await releaseArtistImageDiscoveryClaims(db, { runId, error });
+    const { error: failError } = await db.from("import_runs").update({
+      status: "failed",
+      finished_at: new Date().toISOString(),
+      error_count: 1,
+      errors: [{ message }],
+    }).eq("id", runId).eq("status", "running").select("id").single();
+    if (failError) throw new Error(`Artist image discovery run failure closeout failed: ${failError.message}`);
+  } catch (cleanupError) {
+    cleanupFailure = cleanupError;
+  }
+  if (cleanupFailure) {
+    throw new AggregateError([error, cleanupFailure], "Artist image discovery failed and cleanup did not complete");
+  }
   throw error;
 }

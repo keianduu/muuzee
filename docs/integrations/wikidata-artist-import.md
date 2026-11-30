@@ -75,6 +75,12 @@ population strataへ単純外挿すると候補は約3,085 / 4,548（約67.8%）
 
 Rollout案はE.2でexact Production target、Manifest v4 processed集合、rank 1〜50、batch 20、concurrency 3、retry最大3のcandidate-metadata-only runを実施し、Primary / Storage / Rights / Publish 0をreconcileする。PASS後のE.3は同じManifest-bound checkpointで残りrank windowをresumeし、E.4でterminal counts、ownership、Candidate idempotency、no Primary/Storage/Rights side effectをread-only確認する。E.1ではProduction/STG mutationとremote migrationを行っていない。
 
+### Image acquisition pre-integration safety contract (Phase E.2, 2026-11-30)
+
+Remote未適用の`202611300001`は、Production適用前にrun contractを強化した。claim引数はrun metricsのManifest / rank window / candidate-only flagsとDB側で完全一致し、settlement、retry、claim releaseも同じrank window内だけを扱う。bootstrap repeatは件数だけでなくManifest rank / QID / Artist Inventory / Wikidata Source ownershipを再検証する。Candidate payloadとcheckpointは1 Artist最大1件で、異なる既存Candidateがあればfail closedする。
+
+同時running image-discovery runはpartial unique indexで拒否する。中断runは開始5分のgraceと全lease失効の両方が成立する場合だけfailedへ閉じてclaimを有限retryへ戻す。fresh runまたはactive leaseは回収しない。workerは最初のownership / settlement failure後に新しい処理を開始せず、すでにin-flightの処理終了を待ってから残claimをreleaseする。Providerのtimeout、network、429、5xxだけを有限retryし、不明・不正responseは`no_candidate`へ変換せずpermanent failureとして区別する。失敗attempt中のProvider request / bytesは完全計測できないため、run metricsは`providerFailureAttempts`と`providerMetricsComplete`を明示する。
+
 ## Historical contract (Order 343 Phase B.2, superseded by Phase C.0)
 
 Phase B.2は初期Artist Masterを**最大5,000 exact QIDs**へ拡張する。人数は品質条件を緩和するquotaではなく、今後のExhibition / Works関係解決と手動登録を減らす共通基盤の上限である。選定は次の3つのprimary categoryを持ち、複数条件を満たすEvidenceはすべて保持する。Selection categoryは既存の運用品質Tier A / B / Cとは別概念である。

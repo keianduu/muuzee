@@ -40,6 +40,8 @@ ArtistとVenueは同じImage ComponentとPrimary判定を使う。Current runtim
 
 Current Image DiscoveryはWikidata P18 → Wikipedia Lead Image → Wikimedia Commons Categoryの順で、最初に有効なCandidateを最大1件保存する。P18が有効なら後続Providerを呼ばない。QID確定後はManifest-bound checkpointで再開でき、既存Candidateを重複登録せず、既存review / rights状態とPrimaryを上書きしない。作品、Poster、Book cover、Signatureのみ、Logo、Map、DiagramはArtist本人画像候補として除外する。
 
+Production batchはrun metricsのManifest / rank windowをDB claim・settlement・retryまで一貫して照合し、同時runを禁止する。中断runはstartup graceとlease失効を確認してからだけ回収する。1 ArtistへのCandidate保存は最大1件で、既存の異なるCandidateを暗黙追加しない。Providerの一時障害だけを最大3 attemptまでretryし、不正responseを候補なしへ変換しない。
+
 P18はWikidata Entityの`Preferred Representative Image`として扱うが、本人同定、見た目の妥当性、再利用可否を保証するものではない。CandidateはDiscovery Source、QIDを持つSource Record、Commons File Title、Author、Credit、Reported License、License URL、Usage Terms、Source URL、Rights Statusを保持し、Rightsを自動Approvedにしない。Current batch acquisitionはCandidate metadataだけを保存し、Primary / Storage / Media / Publishへ波及しない。
 
 ## LOCAL P18 backfill (2026-09-06)

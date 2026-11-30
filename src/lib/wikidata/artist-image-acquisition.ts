@@ -131,6 +131,51 @@ export async function createArtistImageDiscoveryRun(
   return id;
 }
 
+type RunningArtistImageImport = {
+  id: string;
+  metrics: Record<string, unknown> | null;
+};
+
+export async function recoverExpiredArtistImageDiscoveryRun(
+  db: SupabaseClient,
+  expected: ArtistImageManifestContract & { rankMin: number; rankMax: number },
+) {
+  const { data, error } = await db.from("import_runs")
+    .select("id,metrics")
+    .eq("operation_type", "wikidata_artist_image_discovery")
+    .eq("status", "running")
+    .limit(2);
+  if (error) throw new Error(`Check running Artist image discovery: ${error.message}`);
+  const running = (data || []) as RunningArtistImageImport[];
+  if (running.length > 1) {
+    throw new Error("Multiple running Artist image discoveries violate the execution contract.");
+  }
+  if (!running.length) return { recovered: false, releasedClaims: 0 };
+
+  const metrics = running[0].metrics || {};
+  if (metrics.manifestId !== expected.manifestId
+    || metrics.manifestVersion !== expected.manifestVersion
+    || metrics.manifestChecksum !== expected.manifestChecksum
+    || Number(metrics.manifestRankMin) !== expected.rankMin
+    || Number(metrics.manifestRankMax) !== expected.rankMax
+    || metrics.candidatePersistenceOnly !== true
+    || metrics.primaryMutation !== false
+    || metrics.storageMutation !== false
+    || metrics.rightsApproval !== false) {
+    throw new Error("Running Artist image discovery is outside the approved Manifest rank recovery boundary.");
+  }
+
+  const { data: recovery, error: recoveryError } = await db.rpc(
+    "recover_stale_artist_image_discovery_run",
+    { p_run_id: running[0].id },
+  );
+  if (recoveryError) {
+    throw new Error(`Another Artist image discovery run is active or not safely recoverable: ${recoveryError.message}`);
+  }
+  const result = recovery as { releasedClaims?: number } | null;
+  return { recovered: true, releasedClaims: Number(result?.releasedClaims || 0) };
+}
+
 export async function claimArtistImageDiscoveryInventory(
   db: SupabaseClient,
   input: ArtistImageManifestContract & { runId: string; rankMin?: number; rankMax?: number; limit?: number },
@@ -196,7 +241,7 @@ async function settleArtistImageDiscovery(
 
 async function retryArtistImageDiscovery(
   db: SupabaseClient,
-  input: { runId: string; inventoryId: string; error: unknown },
+  input: { runId: string; inventoryId: string; error: unknown; permanent: boolean },
 ) {
   const { data, error } = await db.rpc("retry_artist_image_discovery_inventory", {
     p_inventory_id: input.inventoryId,
@@ -204,22 +249,44 @@ async function retryArtistImageDiscovery(
     p_error: sanitizedError(input.error, "Transient Artist image provider failure"),
     p_retry_after_seconds: 60,
     p_max_attempts: ARTIST_IMAGE_DISCOVERY_MAX_ATTEMPTS,
-    p_permanent: false,
+    p_permanent: input.permanent,
   });
   assertRpc(error, "Artist image discovery retry settlement failed");
   return data as ArtistImageDiscoveryInventoryRow & { state: "retry" | "permanent_failure" };
 }
 
-async function mapConcurrent<T, R>(items: T[], concurrency: number, work: (item: T) => Promise<R>) {
+export function isTransientArtistImageProviderError(error: unknown) {
+  if (!(error instanceof Error)) return false;
+  if (["AbortError", "TimeoutError"].includes(error.name)) return true;
+  if (error instanceof TypeError) return true;
+  return /(?:HTTP\s+(?:408|425|429|5\d\d)\b|timed?\s*out|timeout|ECONN|ENET|EAI_AGAIN|socket|fetch failed|temporar(?:y|ily)|rate limit)/i.test(error.message);
+}
+
+/**
+ * Stops assigning new work after the first integrity/persistence failure, waits
+ * for already in-flight work to finish, and only then rejects. This guarantees
+ * that the caller releases claims after every worker has stopped settling.
+ */
+export async function mapConcurrentFailClosed<T, R>(
+  items: T[],
+  concurrency: number,
+  work: (item: T) => Promise<R>,
+) {
   const results = new Array<R>(items.length);
   let cursor = 0;
+  let firstError: unknown;
   await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, async () => {
-    while (cursor < items.length) {
+    while (cursor < items.length && firstError === undefined) {
       const index = cursor;
       cursor += 1;
-      results[index] = await work(items[index]);
+      try {
+        results[index] = await work(items[index]);
+      } catch (error) {
+        firstError ??= error;
+      }
     }
   }));
+  if (firstError !== undefined) throw firstError;
   return results;
 }
 
@@ -244,6 +311,7 @@ export async function consumeArtistImageDiscoveryBatch(
     candidatesAdded: 0,
     providerRequests: 0,
     providerResponseBytes: 0,
+    providerFailureAttempts: 0,
     primaryChanged: 0,
     storageObjectsWritten: 0,
     rightsApproved: 0,
@@ -252,7 +320,7 @@ export async function consumeArtistImageDiscoveryBatch(
 
   const sources = await loadClaimedSources(db, claimed);
   const discover = input.discover ?? discoverPriorityArtistImageCandidate;
-  const results = await mapConcurrent(
+  const results = await mapConcurrentFailClosed(
     claimed,
     Math.max(1, Math.min(5, Math.floor(input.concurrency ?? ARTIST_IMAGE_DISCOVERY_CONCURRENCY))),
     async (row) => {
@@ -261,7 +329,12 @@ export async function consumeArtistImageDiscoveryBatch(
       try {
         discovery = await discover(artist);
       } catch (error) {
-        const retried = await retryArtistImageDiscovery(db, { runId: input.runId, inventoryId: row.id, error });
+        const retried = await retryArtistImageDiscovery(db, {
+          runId: input.runId,
+          inventoryId: row.id,
+          error,
+          permanent: !isTransientArtistImageProviderError(error),
+        });
         return { kind: retried.state, error } as const;
       }
       // Persistence/ownership failures are integrity failures, not provider
@@ -288,6 +361,7 @@ export async function consumeArtistImageDiscoveryBatch(
       summary.rightsApproved += result.settled.rightsApproved;
     } else {
       summary[result.kind === "retry" ? "retry" : "permanentFailure"] += 1;
+      summary.providerFailureAttempts += 1;
     }
     return summary;
   }, {
@@ -299,6 +373,7 @@ export async function consumeArtistImageDiscoveryBatch(
     candidatesAdded: 0,
     providerRequests: 0,
     providerResponseBytes: 0,
+    providerFailureAttempts: 0,
     primaryChanged: 0,
     storageObjectsWritten: 0,
     rightsApproved: 0,

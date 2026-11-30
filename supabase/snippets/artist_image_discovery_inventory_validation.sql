@@ -53,6 +53,8 @@ begin
       'manifestId', v_manifest.id,
       'manifestVersion', v_manifest.version,
       'manifestChecksum', v_manifest.checksum,
+      'manifestRankMin', 1,
+      'manifestRankMax', v_manifest.item_count,
       'candidatePersistenceOnly', true,
       'primaryMutation', false,
       'storageMutation', false,
@@ -60,11 +62,42 @@ begin
     )
   );
 
+  begin
+    perform public.recover_stale_artist_image_discovery_run(
+      v_run_id, '2026-11-30T00:01:00Z'
+    );
+    raise exception 'Expected active recovery grace rejection';
+  exception when others then
+    if sqlerrm not like '%active recovery grace period%' then raise; end if;
+  end;
+
+  begin
+    insert into public.import_runs (
+      id, data_source_id, status, operation_type, started_at, metrics
+    ) values (
+      gen_random_uuid(), v_manifest.data_source_id, 'running', 'wikidata_artist_image_discovery',
+      '2026-11-30T00:00:02Z', '{}'::jsonb
+    );
+    raise exception 'Expected single-running-run rejection';
+  exception when unique_violation then null;
+  end;
+
   select * into strict v_first
   from public.claim_artist_image_discovery_inventory(
     v_manifest.id, v_manifest.version, v_manifest.checksum, v_run_id,
     1, v_manifest.item_count, 1, 300, '2026-11-30T00:00:03Z'
   );
+
+  begin
+    perform *
+    from public.claim_artist_image_discovery_inventory(
+      v_manifest.id, v_manifest.version, v_manifest.checksum, v_run_id,
+      2, v_manifest.item_count, 1, 300, '2026-11-30T00:00:03Z'
+    );
+    raise exception 'Expected claim rank/run contract mismatch';
+  exception when others then
+    if sqlerrm not like '%run contract mismatch%' then raise; end if;
+  end;
   v_result := public.settle_artist_image_discovery_inventory(
     v_run_id, v_first.id, 'completed',
     jsonb_build_array(jsonb_build_object(
@@ -116,7 +149,7 @@ begin
   select * into strict v_second
   from public.claim_artist_image_discovery_inventory(
     v_manifest.id, v_manifest.version, v_manifest.checksum, v_run_id,
-    v_second.manifest_rank, v_second.manifest_rank, 1, 300, '2026-11-30T00:01:07Z'
+    1, v_manifest.item_count, 1, 300, '2026-11-30T00:01:07Z'
   );
   v_result := public.settle_artist_image_discovery_inventory(
     v_run_id, v_second.id, 'no_candidate', '[]'::jsonb,
@@ -127,6 +160,23 @@ begin
   if (select count(*) from public.media_assets) <> v_media_before
     or (select count(*) from public.media_assets where is_primary) <> v_primary_before then
     raise exception 'Artist image discovery mutated media_assets or Primary';
+  end if;
+
+  if exists (
+    select 1
+    from public.artist_image_discovery_inventory target
+    where target.manifest_id = v_manifest.id
+      and target.candidate_count > 1
+  ) then
+    raise exception 'Artist image discovery exceeded one Candidate per Artist';
+  end if;
+
+  v_result := public.recover_stale_artist_image_discovery_run(
+    v_run_id, '2026-11-30T00:06:00Z'
+  );
+  if (v_result ->> 'releasedClaims')::integer <> 0
+    or (select status from public.import_runs where id = v_run_id) <> 'failed' then
+    raise exception 'Artist image discovery stale-run recovery mismatch';
   end if;
 end;
 $$;
