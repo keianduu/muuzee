@@ -34,6 +34,8 @@
     "db:canary:artist:stg": "vite-node -c vitest.config.ts scripts/run-artist-initial-acquisition-canary.ts --stg",
     "db:acquire:artist:local": "node --env-file=.env.local node_modules/vite-node/vite-node.mjs -c vitest.config.ts scripts/run-artist-production-acquisition.ts",
     "db:acquire:artist:prod": "vite-node -c vitest.config.ts scripts/run-artist-production-acquisition.ts --prod",
+    "db:images:artist:local": "node --env-file=.env.local node_modules/vite-node/vite-node.mjs -c vitest.config.ts scripts/run-artist-image-acquisition.ts",
+    "db:images:artist:prod": "vite-node -c vitest.config.ts scripts/run-artist-image-acquisition.ts --prod",
     "vercel:env:metadata": "node scripts/safe-vercel-env-metadata.mjs",
     "db:docs": "node scripts/generate-database-docs.mjs",
     "db:docs:check": "node scripts/generate-database-docs.mjs --check"

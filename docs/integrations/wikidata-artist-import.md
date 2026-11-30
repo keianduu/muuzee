@@ -59,6 +59,22 @@ Phase C.2のProduction read-only baselineはArtist / Artist source / Artist prov
 
 次の単一Approval Envelopeは、上記8 migrations、Manifest membership最大4,715、D1〜D3の最大4,715 unique QIDs、D4 read-only reconciliation、exact Production target、batch/settlement上限、retry/resume/cleanupを対象にする。各phaseのintegrity validationがPASSならD4まで連続実行し、target mismatch、unexpected migration、active lease、out-of-bound mutation、ownership mismatch、Security incidentでは停止する。Phase C.2自身はProduction/STG data mutation、remote migration、deploy/promote、画像取得、Rights承認、Publishを行わない。
 
+### Image candidate acquisition readiness (Order 343 Phase E.1, 2026-11-30)
+
+ProductionのManifest v4 processed集合は4,548 Artistで、Wikidata source / QID / linked Artist ownership mismatchは0。保存済み`imageDiscoveryHints`とnormalized payloadは4,548 / 4,548で一致する。P18は2,528（55.6%）、Wikipedia sitelinkは4,007（88.1%）、Commons categoryは3,302（72.6%）、いずれのhintもないArtistは209（4.6%）。既存Artist画像Candidate、Primary、Media、Storage objectはいずれも0である。
+
+Current image discoveryは候補を**最大1件**だけ、P18 → Wikipedia lead → Commons categoryの順で解決する。P18のmetadataとsource pageが有効ならWikipedia / Commonsへ進まない。P18が不成立の場合だけ次へ進み、人物関連性をfilenameで保守的にfilterする。filename classificationは本人同定やRights判定ではない。Candidateは`source_records`と`source_image_candidates`へ`unreviewed / needs_review`として冪等保存し、Author、Credit、reported license、license URL、usage terms、Commons source page、discovery routeを保持する。
+
+`artist_image_discovery_inventory`はexact Manifest ID / version / checksum / processed membership、rank、QID、Artist、Wikidata source ownershipを永続化する。stateは`pending / processing / retry / completed / no_candidate / permanent_failure`を区別し、lease、attempt、finite retry、next attempt、trace、request countを保持する。claimはrank window、batch最大50、lease最大900秒でboundedに行い、completed / no-candidateを再claimしない。Candidate settlementは同一transaction内でsource / candidate / checkpointを更新し、既存review / rights状態を上書きしない。
+
+Candidate persistenceからPrimary評価を切り離す。Phase Eのbatch workerは`media_assets`やStorage binaryへ書き込まず、Primary変更、Rights承認、Publishを行わない。現行のshared Primary登録はRightsが明示的に`approved`の単一usable Candidateだけを対象にし、binary download、Storage upload、`media_assets`作成を伴うため、画像候補取得とは別Approval boundaryである。旧LOCAL検証の`needs_review` CandidateをPrimary化した記述はhistorical evidenceであり、Current runtime contractではない。
+
+Production read-onlyの決定的35件sampleはP18 12、P18なし+Wikipedia 12、Commons-only 6、hintなし5。Candidateは19 / 35（54.3%）、no-candidate 16、transient failure 0。P18は12 / 12、Wikipedia fallbackは3 / 12、Commons-only fallbackは4 / 6で、P18なし集合への追加coverageは7件だった。Provider requestは41（1.17 / sample Artist）、metadata response約105KB、3並列時の個別duration合計24.8秒。Candidate 19件はsource URL / Author / reported license名が19 / 19、license URLは6 / 19であり、外部metadataがあってもRights承認は別途必要である。
+
+population strataへ単純外挿すると候補は約3,085 / 4,548（約67.8%）、Provider requestは約5,416（約1.19 / Artist）。sampleの個別duration合計をconcurrency 3へ単純換算したProvider処理は約18分で、DB settlement、rate limit、retry、reconciliationを含む運用計画値は25〜45分とする。実測と推定は区別し、fallback gainは旧35件sampleの0件から今回7件へ変わったため、P18-firstを維持しつつsingle fallbackを残す。
+
+Rollout案はE.2でexact Production target、Manifest v4 processed集合、rank 1〜50、batch 20、concurrency 3、retry最大3のcandidate-metadata-only runを実施し、Primary / Storage / Rights / Publish 0をreconcileする。PASS後のE.3は同じManifest-bound checkpointで残りrank windowをresumeし、E.4でterminal counts、ownership、Candidate idempotency、no Primary/Storage/Rights side effectをread-only確認する。E.1ではProduction/STG mutationとremote migrationを行っていない。
+
 ## Historical contract (Order 343 Phase B.2, superseded by Phase C.0)
 
 Phase B.2は初期Artist Masterを**最大5,000 exact QIDs**へ拡張する。人数は品質条件を緩和するquotaではなく、今後のExhibition / Works関係解決と手動登録を減らす共通基盤の上限である。選定は次の3つのprimary categoryを持ち、複数条件を満たすEvidenceはすべて保持する。Selection categoryは既存の運用品質Tier A / B / Cとは別概念である。

@@ -15,8 +15,8 @@ export async function searchPriorityArtistImages(options: { limit?: number; arti
     processed += 1;
     try {
       if (options.dryRun) {
-        const { discoverArtistImageFiles } = await import("./artist-image-discovery");
-        const result = await discoverArtistImageFiles(artist); candidateFound += result.files.length ? 1 : 0; noCandidate += result.files.length ? 0 : 1;
+        const { discoverPriorityArtistImageCandidate } = await import("./artist-image-discovery");
+        const result = await discoverPriorityArtistImageCandidate(artist); candidateFound += result.candidates.length ? 1 : 0; noCandidate += result.candidates.length ? 0 : 1;
       } else {
         const result = await saveArtistImageDiscovery(db, row.id, artist); candidateFound += result.saved.length ? 1 : 0; noCandidate += result.saved.length ? 0 : 1; added += result.added;
       }

@@ -28,19 +28,19 @@ Tier再計算は`exhibition_artists.artist_id`を参照し、画面表示時の�
 
 ## Image and rights
 
-ArtistとVenueは同じImage ComponentとPrimary判定を使う。
+ArtistとVenueは同じImage ComponentとPrimary判定を使う。Current runtimeで「usable Candidate」はRightsが明示的に`approved`のActive Candidateを意味する。
 
 - Primaryなし + usable Candidateが1件だけ: Source種別を問わず自動Primary化
 - Primaryなし + usable Candidateが複数: P18を優先せず人が「この画像を設定」で1件を選ぶ
 - 既存Primaryあり: 自動上書きしない
 - inactive、Candidate reviewが`rejected`、またはRightsが`rejected`: Primary設定不可
-- Primary設定とRights Approvedは別状態
+- Candidate取得とRights Approvedは別状態。Primary登録はRights承認後にbinary download / Storage / `media_assets`作成を行う別操作
 
 一覧Statusは`画像なし`、`Primaryあり / Rights未確認`、`Primaryあり / Rights確認済み`、`複数Candidate / 選択必要`でVenueと共通。Candidateには取得経路、Author、Credit、Reported License、License URL、Source URL、Rights Statusと共通の日本語License解釈を表示する。
 
-Image DiscoveryはWikidata P18 → Wikipedia Lead Image → Wikimedia Commons Categoryの順で最大3件。QID確定後は再探索できるが、既存Candidateを重複登録せずPrimaryを上書きしない。作品、Poster、Book cover、Signatureのみ、Logo、Map、DiagramはArtist本人画像候補として除外する。
+Current Image DiscoveryはWikidata P18 → Wikipedia Lead Image → Wikimedia Commons Categoryの順で、最初に有効なCandidateを最大1件保存する。P18が有効なら後続Providerを呼ばない。QID確定後はManifest-bound checkpointで再開でき、既存Candidateを重複登録せず、既存review / rights状態とPrimaryを上書きしない。作品、Poster、Book cover、Signatureのみ、Logo、Map、DiagramはArtist本人画像候補として除外する。
 
-P18はWikidata Entityの`Preferred Representative Image`として扱うが、本人同定、見た目の妥当性、再利用可否を保証するものではない。P18のPrimary化後もDiscovery Source、QIDを持つSource Record、Commons File Title、Author、Credit、Reported License、License URL、Usage Terms、Source URL、Rights Statusを保持し、Rightsを自動Approvedにしない。
+P18はWikidata Entityの`Preferred Representative Image`として扱うが、本人同定、見た目の妥当性、再利用可否を保証するものではない。CandidateはDiscovery Source、QIDを持つSource Record、Commons File Title、Author、Credit、Reported License、License URL、Usage Terms、Source URL、Rights Statusを保持し、Rightsを自動Approvedにしない。Current batch acquisitionはCandidate metadataだけを保存し、Primary / Storage / Media / Publishへ波及しない。
 
 ## LOCAL P18 backfill (2026-09-06)
 

@@ -4,6 +4,25 @@ Date: 2026-09-06
 Status: Draft / LOCAL investigation
 Scope: Exhibition-driven sample only. Global Artist Full Sync was not run.
 
+## Current Production readiness measurement (2026-11-30)
+
+この文書の2026-09-06 Sampleはhistorical LOCAL evidenceである。Current Production image acquisition contractと最新read-only測定は[`../integrations/wikidata-artist-import.md`](../integrations/wikidata-artist-import.md)のPhase E.1 sectionをSource of Truthとする。
+
+- Manifest v4 processed Artist: 4,548
+- P18: 2,528（55.6%）
+- Wikipedia sitelink: 4,007（88.1%）
+- Commons category: 3,302（72.6%）
+- Hintなし: 209（4.6%）
+- Source / QID / Artist ownership mismatch: 0
+- Existing Candidate / Primary / Media / Storage: 0
+- 決定的35件sample: Candidate 19、no-candidate 16、transient failure 0
+- P18 Candidate 12、Wikipedia fallback 3、Commons fallback 4
+- P18なしへのfallback追加coverage: 7 / 23 sample Artist
+- Provider requests: 41、metadata response約105KB
+- Candidate metadata: source URL / Author / reported license名 19 / 19、license URL 6 / 19
+
+旧sampleではfallback追加coverageが0だったが、現在のManifest v4 strata sampleでは7件を救済した。したがってP18-first short-circuitで不要なrequestを避けつつ、Wikipedia / Commonsのsingle fallbackは維持する。Current batchはCandidate metadataだけを`unreviewed / needs_review`で保存し、Primary、Storage、Rights approval、Publishを行わない。
+
 ## Executive summary
 
 This document began as a pre-implementation simulation. The current LOCAL database now calculates Artist tiers from canonical `exhibition_artists` relations. The stored Art Commons sample exposes no dedicated Artist field, so the initial relation population used only existing Artist names explicitly present in current/upcoming exhibition titles. It does not infer artists from generic group-exhibition titles.

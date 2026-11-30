@@ -1,5 +1,25 @@
-import { describe, expect, it } from "vitest";
-import { classifyArtistImageTitle, scoreArtistImageTitle, selectArtistImageFiles } from "./artist-image-discovery";
+import { describe, expect, it, vi } from "vitest";
+import type { WikidataArtist } from "./artist-types";
+import { classifyArtistImageTitle, discoverPriorityArtistImageCandidate, scoreArtistImageTitle, selectArtistImageFiles } from "./artist-image-discovery";
+
+const artist = (overrides: Partial<WikidataArtist> = {}): WikidataArtist => ({
+  qid: "Q296", name: "Claude Monet", nameEn: "Claude Monet", nameNative: null,
+  aliases: [], birthDate: null, birthYear: 1840, deathDate: null, deathYear: 1926,
+  nationalityCountryCode: "FR", nationalityQids: [], birthCountryCode: "FR",
+  birthPlace: null, occupation: [], fieldOfWork: [], movement: [],
+  imageFileTitle: "Claude Monet portrait.jpg", commonsCategory: "Claude Monet",
+  wikipediaArticleTitle: "Claude Monet", wikipediaLanguage: "en", officialUrl: null,
+  raw: {}, ...overrides,
+});
+
+const metadata = (fileTitle: string) => ({
+  fileTitle, imageUrl: `https://upload.wikimedia.org/${fileTitle}`,
+  thumbnailUrl: `https://upload.wikimedia.org/thumb/${fileTitle}`,
+  sourceUrl: `https://commons.wikimedia.org/wiki/File:${fileTitle}`,
+  author: "Photographer", credit: "Archive", licenseShortName: "CC BY-SA 4.0",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", usageTerms: "CC BY-SA 4.0",
+  raw: {},
+});
 
 describe("artist image discovery", () => {
   it("prefers P18 and can fall back to Commons and Wikipedia", () => {
@@ -21,5 +41,51 @@ describe("artist image discovery", () => {
   });
   it("deduplicates the same file across discovery routes", () => {
     expect(selectArtistImageFiles({ p18: "Artist portrait.jpg", commonsFiles: ["File:Artist portrait.jpg"], wikipediaFiles: [], names: ["Artist"] })).toHaveLength(1);
+  });
+
+  it("short-circuits Wikipedia and Commons after a valid P18 candidate", async () => {
+    const getMetadata = vi.fn(async (title: string) => metadata(title));
+    const getWikipediaLead = vi.fn();
+    const listCommonsFiles = vi.fn();
+    const result = await discoverPriorityArtistImageCandidate(artist(), { getMetadata, getWikipediaLead, listCommonsFiles });
+    expect(result.candidates[0].discoverySource).toBe("wikidata_p18");
+    expect(getMetadata).toHaveBeenCalledTimes(1);
+    expect(getWikipediaLead).not.toHaveBeenCalled();
+    expect(listCommonsFiles).not.toHaveBeenCalled();
+  });
+
+  it("falls through P18 metadata miss to the Wikipedia lead", async () => {
+    const getMetadata = vi.fn(async (title: string) => title.includes("Missing") ? null : metadata(title));
+    const getWikipediaLead = vi.fn(async () => "File:Claude Monet photograph.jpg");
+    const listCommonsFiles = vi.fn();
+    const result = await discoverPriorityArtistImageCandidate(artist({ imageFileTitle: "Missing Claude Monet portrait.jpg" }), { getMetadata, getWikipediaLead, listCommonsFiles });
+    expect(result.candidates[0].discoverySource).toBe("wikipedia_article");
+    expect(getWikipediaLead).toHaveBeenCalledTimes(1);
+    expect(listCommonsFiles).not.toHaveBeenCalled();
+  });
+
+  it("uses Commons only after P18 and Wikipedia miss", async () => {
+    const getMetadata = vi.fn(async (title: string) => metadata(title));
+    const getWikipediaLead = vi.fn(async () => null);
+    const listCommonsFiles = vi.fn(async () => ["File:Claude Monet photograph 1899.jpg"]);
+    const result = await discoverPriorityArtistImageCandidate(artist({ imageFileTitle: null }), { getMetadata, getWikipediaLead, listCommonsFiles });
+    expect(result.candidates[0].discoverySource).toBe("commons_category");
+    expect(listCommonsFiles).toHaveBeenCalledTimes(1);
+  });
+
+  it("makes zero provider requests when the source payload has no hints", async () => {
+    const getMetadata = vi.fn();
+    const getWikipediaLead = vi.fn();
+    const listCommonsFiles = vi.fn();
+    const result = await discoverPriorityArtistImageCandidate(artist({ imageFileTitle: null, wikipediaArticleTitle: null, wikipediaLanguage: null, commonsCategory: null }), { getMetadata, getWikipediaLead, listCommonsFiles });
+    expect(result).toMatchObject({ candidates: [], providerRequests: 0, providerResponseBytes: 0 });
+    expect(getMetadata).not.toHaveBeenCalled();
+  });
+
+  it("does not convert a transient provider exception into no-candidate", async () => {
+    await expect(discoverPriorityArtistImageCandidate(artist(), {
+      getMetadata: vi.fn(async () => { throw new Error("429 provider unavailable"); }),
+      getWikipediaLead: vi.fn(), listCommonsFiles: vi.fn(),
+    })).rejects.toThrow("429 provider unavailable");
   });
 });
