@@ -39,19 +39,52 @@ export function parseApjShuzoResults(html: string, artist: ArtistTarget, max = 5
     const venueName = item.find('a[href*="/museums/"]').first().text().trim() || null;
     const year = parseExplicitYear(yearRaw);
     const displayText = item.find(".isDisplay, .display-status").text().trim();
+    const accessionNumber = item.find(".inventory-number, .accession-number, .object-number").first().text().trim() || null;
     const presentation = explicitPresentation(displayText);
     candidates.push({
       externalId, sourceKey: "apj_shuzo", sourceUrl: new URL(href, "https://artplatform.go.jp").toString(), title,
       titleJa, titleEn, titleOriginal, originalLanguage, artistName, venueName, yearText: year.text, createdYearFrom: year.from, createdYearTo: year.to,
       holdingType: venueName ? "collection" : null, presentationType: presentation.type, presentationStatus: presentation.status,
-      representativeScore: Math.max(0, 1 - index * 0.05), representativeReason: "Source result order only; human selection required",
-      raw: { externalId, title, titleJa, titleEn, titleOriginal, originalLanguage, artistName, venueName, year: yearRaw, displayText },
+      representativeScore: null, representativeReason: "unknown", accessionNumber, creatorVerified: true,
+      raw: { externalId, title, titleJa, titleEn, titleOriginal, originalLanguage, artistName, venueName, year: yearRaw, displayText, accessionNumber, resultIndex: index },
     });
   });
   return candidates;
 }
 
+export function parseApjShuzoResponse(html: string, artist: ArtistTarget, max = 5) {
+  const $ = cheerio.load(html);
+  const sourceRows = $(".item").length;
+  const knownEmpty = sourceRows === 0 && (
+    $(".no-result, .no-results, .search-no-result, [data-search-empty]").length > 0
+    || /(?:該当する作品はありません|検索結果はありません|No results)/i.test($.text())
+  );
+  if (sourceRows === 0 && !knownEmpty) {
+    throw new Error("APJ SHUZO response schema is unknown; empty success was not accepted");
+  }
+  return {
+    candidates: parseApjShuzoResults(html, artist, max),
+    sourceRows,
+    truncated: sourceRows > Math.min(5, Math.max(1, max)),
+    page: 1,
+    resultCeiling: Math.min(5, Math.max(1, max)),
+  };
+}
+
 export async function searchApjShuzo(artist: ArtistTarget, max = 5) {
   const url = buildApjShuzoSearchUrl(artist);
-  return parseApjShuzoResults(await fetchText(url, 30_000), artist, Math.min(5, Math.max(1, max)));
+  return parseApjShuzoResponse(await fetchText(url, 30_000), artist, Math.min(5, Math.max(1, max))).candidates;
+}
+
+export async function fetchApjShuzoAcquisitionPage(artist: ArtistTarget, max = 5) {
+  if (!artist.apjArtistId) {
+    throw new Error("APJ Work acquisition requires a reviewed exact APJ Artist ID");
+  }
+  const url = buildApjShuzoSearchUrl(artist);
+  const html = await fetchText(url, 30_000);
+  return {
+    ...parseApjShuzoResponse(html, artist, Math.min(5, Math.max(1, max))),
+    requestUrl: url.toString(),
+    responseBytes: Buffer.byteLength(html),
+  };
 }

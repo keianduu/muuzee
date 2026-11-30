@@ -118,9 +118,20 @@ where id in (
   '344a2000-0000-4000-8000-000000000002'
 );")"
 
-if [ "$result" != "1|2|1" ]; then
+if [ "$result" != "1|1|1" ]; then
   echo "Work identity concurrency fixture failed: $result" >&2
   exit 1
 fi
 
-echo "Order 344 A2 Work identity concurrency fixture PASS (distinct_work=1 imported=2 work_rows=1)"
+ambiguous="$(docker exec "$container" psql -v ON_ERROR_STOP=1 -U postgres -d postgres -Atc "
+select count(*) from public.work_import_candidates
+where id in (
+  '344a2000-0000-4000-8000-000000000001',
+  '344a2000-0000-4000-8000-000000000002'
+) and match_status = 'ambiguous';")"
+if [ "$ambiguous" != "1" ]; then
+  echo "Work cross-source review isolation failed: ambiguous=$ambiguous" >&2
+  exit 1
+fi
+
+echo "Order 344 Work identity concurrency fixture PASS (distinct_work=1 imported=1 ambiguous=1 work_rows=1)"

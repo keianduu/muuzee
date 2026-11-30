@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildApjShuzoSearchUrl, parseApjShuzoResults } from "./apj-shuzo-client";
+import { buildApjShuzoSearchUrl, fetchApjShuzoAcquisitionPage, parseApjShuzoResponse, parseApjShuzoResults } from "./apj-shuzo-client";
 import { parseTomucoWorks } from "./tomuco-client";
 
 describe("work collection source clients", () => {
@@ -13,10 +13,10 @@ describe("work collection source clients", () => {
   });
 
   it("parses only exact-artist SHŪZŌ rows and keeps holding separate from presentation", () => {
-    const html = `<div class="item"><a href="/ja/collections/W1"><span class="work-title-ja">作品一</span></a><span class="work-title-en">Work One</span><div class="artist"><span class="ja">岡本太郎</span></div><span class="isYear">1950</span><a href="/ja/museums/M1">川崎市岡本太郎美術館</a></div><div class="item"><a href="/ja/collections/W2"><span class="work-title-ja">別作品</span></a><div class="artist"><span class="ja">別人</span></div></div>`;
+    const html = `<div class="item"><a href="/ja/collections/W1"><span class="work-title-ja">作品一</span></a><span class="work-title-en">Work One</span><div class="artist"><span class="ja">岡本太郎</span></div><span class="isYear">1950</span><span class="accession-number">A-1950-1</span><a href="/ja/museums/M1">川崎市岡本太郎美術館</a></div><div class="item"><a href="/ja/collections/W2"><span class="work-title-ja">別作品</span></a><div class="artist"><span class="ja">別人</span></div></div>`;
     const rows = parseApjShuzoResults(html, { name: "岡本太郎" });
     expect(rows).toHaveLength(1);
-    expect(rows[0]).toMatchObject({ externalId: "W1", title: "作品一", titleJa: "作品一", titleEn: "Work One", titleOriginal: null, originalLanguage: null, holdingType: "collection", presentationType: null, presentationStatus: null, createdYearFrom: 1950 });
+    expect(rows[0]).toMatchObject({ externalId: "W1", title: "作品一", titleJa: "作品一", titleEn: "Work One", titleOriginal: null, originalLanguage: null, holdingType: "collection", presentationType: null, presentationStatus: null, createdYearFrom: 1950, accessionNumber: "A-1950-1", creatorVerified: true, representativeReason: "unknown" });
   });
 
   it("preserves an explicitly labelled original title", () => {
@@ -28,5 +28,26 @@ describe("work collection source clients", () => {
     const rows = parseTomucoWorks({ itemListElement: [{ item: { "@id": "work:1", name: "Untitled", creator: { name: "Artist" }, contentLocation: { name: "Museum" } } }] }, "Artist");
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({ title: "Untitled", titleJa: null, titleEn: null, titleOriginal: null, originalLanguage: null, artistName: "Artist", venueName: "Museum", yearText: null, holdingType: "collection" });
+  });
+
+  it("distinguishes a known empty result from an unknown provider schema", () => {
+    expect(parseApjShuzoResponse('<p class="no-results">検索結果はありません</p>', { name: "岡本太郎" }))
+      .toMatchObject({ candidates: [], sourceRows: 0, truncated: false, resultCeiling: 5 });
+    expect(() => parseApjShuzoResponse("<main>temporarily unavailable</main>", { name: "岡本太郎" }))
+      .toThrow("schema is unknown");
+  });
+
+  it("reports the fixed candidate ceiling and truncation explicitly", () => {
+    const rows = Array.from({ length: 6 }, (_, index) => `<div class="item"><a href="/ja/collections/W${index}"><span class="work-title-ja">作品${index}</span></a><div class="artist"><span class="ja">岡本太郎</span></div></div>`).join("");
+    expect(parseApjShuzoResponse(rows, { name: "岡本太郎" }, 5)).toMatchObject({
+      sourceRows: 6,
+      truncated: true,
+      resultCeiling: 5,
+    });
+  });
+
+  it("forbids name-only fallback on the acquisition path", async () => {
+    await expect(fetchApjShuzoAcquisitionPage({ name: "岡本太郎" })).rejects
+      .toThrow("reviewed exact APJ Artist ID");
   });
 });

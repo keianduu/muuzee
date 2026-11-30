@@ -96,3 +96,42 @@ Cross-Source adoption must serialize candidates that share normalized explicit t
 New official bulk Sources must use a checksummed snapshot or bounded batch, exact external Work/Artist identity, resumable checkpoint, finite retry/backoff, bounded claim/settlement, and atomic Canonical + Source + relation + provenance settlement. A failed or unknown provider response is not an empty success. Full snapshots are reused for candidate generation; per-object APIs are not used for bulk enumeration when the provider publishes a dataset.
 
 Foreign holding identity remains unresolved. Do not collapse organization, facility, branch, and collection owner into one Venue solely to satisfy Core 3/3. Until a separate organization/facility decision exists, foreign-source Candidates without an explicit approved Venue remain review-only and no foreign Venue is auto-created.
+
+## Phase B.1 acquisition foundation (2026-11-30)
+
+`202611300003_work_acquisition_foundation.sql` implements the Production-readiness contract without executing a remote acquisition. It adds an immutable, checksummed `work_acquisition_scopes` record and a per-Artist `work_acquisition_inventory` checkpoint. The only approved initial contract is:
+
+- exact Production project `lqinmolonctddovltujy`;
+- `production-apj-work-foundation` scope built from the 687 processed Manifest v4 Artists that have a reviewed exact APJ Artist ID;
+- APJ SHŪZŌ only; ToMuCo is excluded from this first execution;
+- at most five Candidate rows per Artist;
+- fixed rank windows and checksum on every claim and settlement.
+
+The CLI worker never uses Artist-name fallback. It queries the exact APJ `artistID`, validates the returned creator against the Canonical Artist name/aliases, records stable Work ID, source URL, title/language fields, year, explicit holding, accession number when available, and raw provenance, and records page-1/cap/truncation metrics. A recognized empty result is stored as `no_candidate`; an unknown response shape or provider failure is not converted into an empty success.
+
+One running Work acquisition is allowed. Claims use `FOR UPDATE SKIP LOCKED`, bounded leases, maximum 50 Artists per claim, maximum three transient attempts with backoff, completed-row skip, and stale-run recovery only after the startup grace and every lease have expired. The executable stops at a finite runtime budget and reports an incomplete rank window as a resumable failure rather than false completion.
+
+Candidate, Source owner, auto-apply result, Work relations/provenance, and Inventory settlement share one DB transaction. Exact `(data_source_id, external_id)` ownership is the sole automatic Work reuse boundary. Supporting title + Artist + Holding + Year identity is diagnostic: a cross-Source or source-less/manual potential match becomes `ambiguous` for review. Two explicit APJ Work IDs remain distinct even when their descriptive fields match. Any Candidate/Source owner conflict fails closed.
+
+Existing Manual relation provenance and sticky Public/Hide overrides are preserved during source refresh. The initial worker creates Draft Works only, does not create `work_presentations`, does not acquire images, does not select representative Works, and never publishes. `representative_score` remains NULL and `representative_reason` remains `unknown`; collection coverage and representative display remain separate states.
+
+LOCAL validation covers immutable scope reuse, exact rank/cap enforcement, single-running, lease claim, successful/no-candidate settlement, provider retry exhaustion, stale recovery, malformed/cap rollback, Source ownership, Manual relation protection, cross-Source concurrent review isolation, and idempotency. Phase B.1 itself applies no STG/Production migration and performs no remote mutation.
+
+### Proposed next Production approval envelope
+
+After this branch is reviewed and integrated, use one bounded approval envelope:
+
+1. Confirm exact Production target, backup/provider health, zero running Work imports, and the baseline below.
+2. Apply only the expected forward migration `202611300003`.
+3. Persist the exact 687-member scope and record its version/checksum; Canonical creation at this step must be zero.
+4. Process rank 1–50 with batch 20, reconcile Source/Candidate/Work/relation/provenance ownership and confirm Publish/Image/Presentation remain zero.
+5. If the gate passes, resume the same immutable scope for ranks 51–250, then 251–687; do not regenerate membership between phases.
+6. Finish with read-only counts, out-of-bound sentinel checks, no running/leased rows, retry/review reasons, idempotency, and storage growth.
+
+Stop on target/migration drift, owner mismatch, unexpected cross-rank mutation, active non-stale run, integrity anomaly, or security incident. Ordinary review isolation and bounded transient retry do not stop unrelated Artists.
+
+### Production capacity baseline
+
+The exact Production read-only check observed database size `528,627,379` bytes, 4,548 Artists, 4,946 Venues, 12,787 Source records, zero Works/Candidates/Work relations, and zero running Work imports. The largest relevant current relation was `source_records` at about 380 MB total; `artists` and `venues` were about 2.3 MB and 4.3 MB. The approved Production baseline is Supabase Pro; current [official Supabase disk documentation](https://supabase.com/docs/guides/platform/manage-your-usage/disk-size) lists an 8 GB included gp3 disk with autoscaling above the included size. Database size therefore uses about 6.2% of the included disk before WAL/system overhead.
+
+The hard upper bound is 3,435 Candidate attempts. The prior bounded live sample supports a planning range of roughly 1,800–3,100 Candidate and 1,700–3,000 Core-eligible Draft Works. Allowing a conservative 250 MB for Candidate/Source/raw payload, Canonical, relation, provenance, Inventory, and indexes would keep the database below about 0.8 GB. This is a planning allowance, not a measured post-run value; the next approval must measure actual growth after the rank 1–50 canary before continuing.

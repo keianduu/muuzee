@@ -24,6 +24,8 @@ Status: Draft for the Master Data Architecture; the existing Admin v0 publicatio
 | `collection_holdings` | Venue × Work holdings and inventory evidence |
 | `work_presentations` | Work × Venueの常設/企画・現在展示状態。明示された場合のみ |
 | `work_import_candidates` | Targeted sourceの代表作品候補、Artist/Venue照合、採用済みWork ID |
+| `work_acquisition_scopes` | immutableなAPJ初回Work取得membership/version/checksum/candidate cap |
+| `work_acquisition_inventory` | scope内Artistごとのrank、lease、retry、terminal state、Candidate/採用/Review件数 |
 | `venue_search_keys` | active canonical Venueのname / name_en / alias / official URLをDB側でexact検索する索引キー |
 
 ## Classification, source, and media tables
@@ -93,7 +95,9 @@ Master Admin v1 does not add derived database columns. Completeness is calculate
 
 Work–Artist and Work–Venue Holding edits write `work_artists` and `collection_holdings`。展示状態は独立した`work_presentations`へ書き、HoldingからDisplayを推測しない。Artist and Venue related-content sections are derived from those relations rather than duplicated onto master rows. See `docs/master-admin-v1.md` for the CRUD, CSV, publication, and delete-safety behavior.
 
-Candidate adoptionは`adopt_work_candidate` DB functionで原子的に実行する。外部IDを優先し、補助的に正規化Title + Artist + Holding Venue + Yearを照合する。Work、relation、provenance、Candidate statusの途中状態を残さず、同一Candidateの再実行は冪等である。
+Candidate adoptionは`adopt_work_candidate` DB functionで原子的に実行する。外部IDを第一の所有境界とし、正規化Title + Artist + Holding Venue + Yearはreview用のsupporting identityとして扱う。異Sourceまたはsource-less/manual Workへのsupporting matchは自動統合せず`ambiguous`へ隔離する。同一Sourceでも異なるexplicit Work IDは別作品を許容する。Work、relation、provenance、Candidate statusの途中状態を残さず、同一Candidateの再実行は冪等である。
+
+初回Production Work acquisitionは`work_acquisition_scopes`と`work_acquisition_inventory`で固定する。scopeはAPJ Source、親Artist Manifest、687件membership、cap 5、version/checksumを保持し、Inventoryはrank、Artist/APJ identity、lease、attempt/backoff、Candidate/adoption/review結果を保持する。claimとsettlementはscope/version/checksum/rank window/run ownershipを毎回検証する。Candidate/Source/adoption/relation/provenance/Inventory settlementは単一transactionであり、provider accessはtransaction外で実行する。
 
 `work_import_candidates.venue_candidate_ids / venue_match_method / venue_match_reason`はShared Venue Resolverの監査結果を保持する。`matched_venue_id`が設定されてもCandidateのWork Master採用状態は変えない。
 

@@ -42,6 +42,12 @@ async function saveCandidate(db: SupabaseClient, artist: Artist, candidate: Work
     venue_match_method: venue.matchMethod, venue_match_reason: venue.reason, holding_type: candidate.holdingType,
     presentation_type: candidate.presentationType, presentation_status: candidate.presentationStatus,
     representative_score: candidate.representativeScore, representative_reason: candidate.representativeReason,
+    accession_number: candidate.accessionNumber,
+    source_identity: {
+      sourceKey: candidate.sourceKey,
+      externalId: candidate.externalId,
+      ...(candidate.accessionNumber ? { accessionNumber: candidate.accessionNumber } : {}),
+    },
     match_status: status, matched_work_id: preserved.matchedWorkId, raw_payload: candidate.raw,
   }, { onConflict: "data_source_id,external_id,artist_id" }).select("id").single();
   if (error) throw error;

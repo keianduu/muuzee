@@ -1,6 +1,6 @@
 // GENERATED FILE — DO NOT EDIT DIRECTLY
 // Source of Truth: supabase/migrations/*.sql
-// Applied migrations: 202609040001_admin_v0.sql .. 202611300002_work_identity_safety.sql
+// Applied migrations: 202609040001_admin_v0.sql .. 202611300003_work_acquisition_foundation.sql
 // Regenerate: npm run db:docs
 
 Table artist_discovery_inventory {
@@ -821,6 +821,56 @@ Table venues {
   effective_priority_tier text
 }
 
+Table work_acquisition_inventory {
+  id uuid [pk, default: `gen_random_uuid()`]
+  scope_id uuid [not null, ref: > work_acquisition_scopes.id]
+  rank integer [not null]
+  parent_manifest_rank integer [not null]
+  artist_id uuid [not null, ref: > artists.id]
+  artist_qid text [not null]
+  apj_artist_id text [not null]
+  state text [not null, default: `'pending'`]
+  claimed_run_id uuid [ref: > import_runs.id]
+  lease_expires_at timestamptz
+  attempt_count integer [not null, default: 0]
+  last_attempt_at timestamptz
+  next_attempt_at timestamptz
+  last_error text
+  candidate_count integer [not null, default: 0]
+  adopted_count integer [not null, default: 0]
+  review_count integer [not null, default: 0]
+  result_status text
+  processed_at timestamptz
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (scope_id, rank) [unique]
+    (scope_id, artist_id) [unique]
+    (scope_id, apj_artist_id) [unique]
+  }
+}
+
+Table work_acquisition_scopes {
+  id uuid [pk, default: `gen_random_uuid()`]
+  data_source_id uuid [not null, ref: > data_sources.id]
+  scope_name text [not null]
+  version text [not null]
+  checksum text [not null]
+  parent_manifest_scope text [not null]
+  parent_manifest_version text [not null]
+  parent_manifest_checksum text [not null]
+  candidate_cap integer [not null]
+  item_count integer [not null]
+  metadata jsonb [not null, default: `'{}'::jsonb`]
+  created_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (scope_name, version) [unique]
+    (data_source_id, checksum) [unique]
+  }
+}
+
 Table work_artists {
   id uuid [pk, default: `gen_random_uuid()`]
   work_id uuid [not null, ref: > works.id]
@@ -887,6 +937,8 @@ Table work_import_candidates {
   venue_candidate_ids uuid[] [not null, default: `'{}'`]
   venue_match_method text
   venue_match_reason text
+  accession_number text
+  source_identity jsonb [not null, default: `'{}'::jsonb`]
 
   indexes {
     (data_source_id, external_id, artist_id) [unique]

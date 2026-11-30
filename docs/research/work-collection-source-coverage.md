@@ -2,6 +2,16 @@
 
 Status: Draft research. Revalidated 2026-11-30 for Order 344 Phase A.2.
 
+## Phase B.1 implementation and capacity update (2026-11-30)
+
+The initial executable contract is now implemented locally as an immutable APJ-only scope: 687 processed Canonical Artists with a reviewed exact APJ Artist ID, cap 5, maximum 3,435 Candidate attempts, and closed rank windows. `work_acquisition_inventory` adds per-Artist lease/retry/resume state; the worker is CLI-authenticated and finite rather than a hosted synchronous full run. APJ exact `artistID` is mandatory on this path. Name fallback and ToMuCo are excluded.
+
+The Source-order result is collection coverage, not representative evidence. Every imported Work remains Draft with representative state unknown. No image discovery, rights decision, Presentation inference, representative selection, or Publish occurs in this path.
+
+The exact Production read-only baseline is 528,627,379 database bytes, including 12,787 Source records, 4,548 Artists, 4,946 Venues, and zero Works/Candidates/Work relations/running Work imports. Relevant current total relation sizes were approximately 380.0 MB for `source_records`, 4.3 MB for `venues`, and 2.3 MB for `artists`; empty Work tables currently occupy only their initial indexes. The approved Production plan is Pro. Supabase's current [official disk documentation](https://supabase.com/docs/guides/platform/manage-your-usage/disk-size) lists 8 GB included gp3 disk and paid-plan autoscaling, so the measured database occupies about 6.2% of included disk before WAL/system overhead.
+
+The earlier APJ sample projects roughly 1,800–3,100 Candidate and 1,700–3,000 Core-eligible Draft Works. A deliberately conservative planning allowance of 250 MB for raw/source payload, Candidate, Canonical, relations, provenance, Inventory, and indexes keeps the expected database under about 0.8 GB. This estimate is not a guarantee; rank 1–50 must measure actual bytes/record and index growth before the remaining scope is approved to continue.
+
 ## Phase A.2 representative-selection review (2026-11-30)
 
 ### Decision boundary

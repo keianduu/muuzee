@@ -61,13 +61,14 @@ begin
      v_venue_a, 'collection', '{}'::jsonb);
 
   v_result := public.adopt_work_candidate(v_candidate_exact);
-  if (v_result->>'workId')::uuid is distinct from v_work_id or (v_result->>'created')::boolean then
-    raise exception 'Localized title / non-first relation match did not reuse the existing Work: %', v_result;
+  if coalesce((v_result->>'blocked')::boolean, false) is not true
+     or v_result->>'reason' <> 'cross_source_identity_requires_review' then
+    raise exception 'Supporting identity was auto-merged without exact Source ownership: %', v_result;
   end if;
 
   v_result := public.adopt_work_candidate(v_candidate_no_year);
   if coalesce((v_result->>'blocked')::boolean, false) is not true
-     or v_result->>'reason' <> 'title_artist_venue_requires_year' then
+     or v_result->>'reason' <> 'cross_source_identity_requires_review' then
     raise exception 'Yearless supporting identity was not isolated: %', v_result;
   end if;
   if (select match_status from public.work_import_candidates where id = v_candidate_no_year) <> 'ambiguous' then

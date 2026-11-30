@@ -8,7 +8,7 @@ const text = (value: unknown) => typeof value === "string" ? value.trim() : "";
 export function parseTomucoWorks(payload: unknown, artistName: string, max = 5): WorkSourceCandidate[] {
   const root = payload as JsonLd;
   const list = (Array.isArray(root?.itemListElement) ? root.itemListElement : Array.isArray(root?.["@graph"]) ? root["@graph"] : Array.isArray(payload) ? payload : []) as JsonLd[];
-  return list.slice(0, max).flatMap((wrapper, index) => {
+  return list.slice(0, max).flatMap((wrapper) => {
     const row = (wrapper.item && typeof wrapper.item === "object" ? wrapper.item : wrapper) as JsonLd;
     const title = text(row.name || row.headline);
     const id = text(row.identifier || row["@id"]);
@@ -20,7 +20,7 @@ export function parseTomucoWorks(payload: unknown, artistName: string, max = 5):
     const yearRaw = text(row.dateCreated || row.temporalCoverage) || null;
     const year = parseExplicitYear(yearRaw);
     const presentation = explicitPresentation(text(row.exhibitionEvent || row.additionalProperty));
-    return [{ externalId: id, sourceKey: "tomuco" as const, sourceUrl: text(row.url || row["@id"]) || "https://museumcollection.tokyo/works/", title, titleJa: null, titleEn: null, titleOriginal: null, originalLanguage: null, artistName: sourceArtist, venueName, yearText: year.text, createdYearFrom: year.from, createdYearTo: year.to, holdingType: venueName ? "collection" as const : null, presentationType: presentation.type, presentationStatus: presentation.status, representativeScore: Math.max(0, 1 - index * 0.05), representativeReason: "Source result order only; human selection required", raw: row }];
+    return [{ externalId: id, sourceKey: "tomuco" as const, sourceUrl: text(row.url || row["@id"]) || "https://museumcollection.tokyo/works/", title, titleJa: null, titleEn: null, titleOriginal: null, originalLanguage: null, artistName: sourceArtist, venueName, yearText: year.text, createdYearFrom: year.from, createdYearTo: year.to, holdingType: venueName ? "collection" as const : null, presentationType: presentation.type, presentationStatus: presentation.status, representativeScore: null, representativeReason: "unknown", accessionNumber: text(row.accession_number || row.inventory_number) || null, creatorVerified: true, raw: row }];
   });
 }
 

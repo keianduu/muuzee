@@ -36,6 +36,10 @@
     "db:acquire:artist:prod": "vite-node -c vitest.config.ts scripts/run-artist-production-acquisition.ts --prod",
     "db:images:artist:local": "node --env-file=.env.local node_modules/vite-node/vite-node.mjs -c vitest.config.ts scripts/run-artist-image-acquisition.ts",
     "db:images:artist:prod": "vite-node -c vitest.config.ts scripts/run-artist-image-acquisition.ts --prod",
+    "db:scope:works:local": "node --env-file=.env.local scripts/build-work-acquisition-scope.mjs",
+    "db:scope:works:prod:dry-run": "node scripts/build-work-acquisition-scope.mjs --prod",
+    "db:acquire:works:local": "node --env-file=.env.local node_modules/vite-node/vite-node.mjs -c vitest.config.ts scripts/run-work-acquisition.ts",
+    "db:acquire:works:prod": "vite-node -c vitest.config.ts scripts/run-work-acquisition.ts --prod",
     "vercel:env:metadata": "node scripts/safe-vercel-env-metadata.mjs",
     "db:docs": "node scripts/generate-database-docs.mjs",
     "db:docs:check": "node scripts/generate-database-docs.mjs --check"

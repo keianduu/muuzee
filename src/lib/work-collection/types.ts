@@ -17,6 +17,8 @@ export type WorkSourceCandidate = {
   presentationStatus: "currently_displayed" | "not_displayed" | "unknown" | null;
   representativeScore: number | null;
   representativeReason: string;
+  accessionNumber: string | null;
+  creatorVerified: boolean;
   raw: Record<string, unknown>;
 };
 
