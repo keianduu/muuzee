@@ -1,4 +1,4 @@
-import { fetchJson } from "@/lib/external/fetch-json";
+import { fetchJson } from "../external/fetch-json";
 import type { WikidataVenueCandidate } from "./types";
 import {
   assertVenueImportRuntimeBudget,

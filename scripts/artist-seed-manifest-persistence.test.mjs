@@ -68,4 +68,58 @@ describe("Artist seed manifest persistence", () => {
     expect(db.rpc.mock.calls[0][1].p_items).toHaveLength(50);
     expect(db.rpc.mock.calls[1][1].p_items).toHaveLength(1);
   });
+
+  it("persists the full v4 membership through the first-new bounded staging path", async () => {
+    const manifest = validateArtistManifest(JSON.parse(readFileSync(
+      "data/artist-acquisition/mvp-artist-seed-manifest.v4.json",
+      "utf8",
+    )));
+    const sourceId = "00000000-0000-4000-8000-000000000020";
+    const runId = "00000000-0000-4000-8000-000000000030";
+    const listQuery = {
+      select: () => listQuery,
+      eq: () => listQuery,
+      contains: () => listQuery,
+      order: () => listQuery,
+      limit: () => Promise.resolve({ data: [], error: null }),
+    };
+    const db = {
+      from(table) {
+        if (table === "data_sources") {
+          const query = { select: () => query, eq: () => query, single: () => Promise.resolve({ data: { id: sourceId }, error: null }) };
+          return query;
+        }
+        if (table === "import_runs") {
+          return {
+            ...listQuery,
+            insert: () => ({
+              select: () => ({
+                single: () => Promise.resolve({
+                  data: {
+                    id: runId,
+                    data_source_id: sourceId,
+                    status: "running",
+                    operation_type: "artist_seed_manifest_generation",
+                    requested_count: manifest.artists.length,
+                    metrics: { scope: manifest.scope, version: manifest.version, checksum: manifest.checksum },
+                  },
+                  error: null,
+                }),
+              }),
+            }),
+          };
+        }
+        throw new Error(`Unexpected table ${table}`);
+      },
+      rpc: vi.fn(async (name) => name === "finalize_artist_seed_manifest"
+        ? { data: { itemCount: manifest.artists.length, reused: false }, error: null }
+        : { data: { stagedCount: manifest.artists.length }, error: null }),
+    };
+
+    const result = await persistArtistManifest(db, manifest);
+
+    expect(result).toMatchObject({ runId, itemCount: 4_715, reused: false, stageBatches: 95 });
+    expect(db.rpc.mock.calls.filter(([name]) => name === "stage_artist_seed_manifest_items")).toHaveLength(95);
+    expect(db.rpc.mock.calls.at(-1)[0]).toBe("finalize_artist_seed_manifest");
+  });
 });

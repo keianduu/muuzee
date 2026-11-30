@@ -24,14 +24,17 @@ describe("artist mapping", () => {
       return result;
     });
     const cache = new Map();
-    await fetchNormalizedArtists([{ qid: "Q1" }], { cache, fetchEntities });
-    await fetchNormalizedArtists([{ qid: "Q2" }], { cache, fetchEntities });
+    const first = await fetchNormalizedArtists([{ qid: "Q1" }], { cache, fetchEntities });
+    const second = await fetchNormalizedArtists([{ qid: "Q2" }], { cache, fetchEntities });
     const loaded = fetchEntities.mock.calls.flatMap(([qids]) => qids);
     expect(loaded.filter((qid) => qid === "Q30")).toHaveLength(1);
     expect(loaded.filter((qid) => qid === "Q1028181")).toHaveLength(1);
     expect(cache.has("Q1")).toBe(false);
     expect(cache.has("Q2")).toBe(false);
     expect(cache.size).toBeLessThanOrEqual(ARTIST_REFERENCE_CACHE_MAX_ENTRIES);
+    expect(first.metrics.requests).toBeGreaterThan(0);
+    expect(first.metrics.responseBytes).toBeGreaterThan(0);
+    expect(second.metrics.requests).toBeGreaterThan(0);
   });
   it("fails closed when the provider omits a requested entity", async () => {
     await expect(fetchNormalizedArtists([{ qid: "Q404" }], {

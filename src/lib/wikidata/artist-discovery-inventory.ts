@@ -176,7 +176,15 @@ export async function consumeArtistDiscoveryInventoryBatch(
     runId: input.runId,
     limit: input.limit ?? RECOMMENDED_ARTIST_INVENTORY_BATCH_SIZE,
   });
-  if (!candidates.length) return { claimed: 0, settled: null, cache: input.cache ?? new Map() };
+  if (!candidates.length) return {
+    claimed: 0,
+    claimedInventory: [],
+    settled: null,
+    cache: input.cache ?? new Map(),
+    providerRequests: 0,
+    providerResponseBytes: 0,
+    dbRequests: 1,
+  };
 
   const fetchArtists = input.fetchArtists ?? fetchNormalizedArtists;
   try {
@@ -208,6 +216,7 @@ export async function consumeArtistDiscoveryInventoryBatch(
       };
     });
     const settled = { created: 0, exactSource: 0, review: 0, invalid: 0, processed: 0, imageDiscoveryExecuted: false as const };
+    let settlementRequests = 0;
     for (let offset = 0; offset < prepared.length; offset += ARTIST_INVENTORY_SETTLEMENT_CHUNK_SIZE) {
       const chunk = prepared.slice(offset, offset + ARTIST_INVENTORY_SETTLEMENT_CHUNK_SIZE);
       const chunkResult = await applyArtistDiscoveryInventoryBatch(db, {
@@ -221,8 +230,17 @@ export async function consumeArtistDiscoveryInventoryBatch(
       settled.review += chunkResult.review ?? 0;
       settled.invalid += chunkResult.invalid ?? 0;
       settled.processed += chunkResult.processed ?? 0;
+      settlementRequests += 1;
     }
-    return { claimed: candidates.length, settled, cache: fetched.cache };
+    return {
+      claimed: candidates.length,
+      claimedInventory: candidates.map((candidate) => ({ id: candidate.id, externalId: candidate.external_id })),
+      settled,
+      cache: fetched.cache,
+      providerRequests: fetched.metrics?.requests ?? 0,
+      providerResponseBytes: fetched.metrics?.responseBytes ?? 0,
+      dbRequests: 1 + settlementRequests,
+    };
   } catch (error) {
     try {
       await releaseArtistDiscoveryInventoryClaims(db, { runId: input.runId, error });

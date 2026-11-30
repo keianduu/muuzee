@@ -83,6 +83,9 @@ export async function runArtistInitialAcquisition(
       exactSource: result.settled?.exactSource ?? 0,
       review: result.settled?.review ?? 0,
       invalid: result.settled?.invalid ?? 0,
+      providerRequests: result.providerRequests,
+      providerResponseBytes: result.providerResponseBytes,
+      dbRequests: result.dbRequests + 3,
       imageDiscoveryExecuted: false,
     };
     const { error } = await db.from("import_runs").update({
@@ -95,7 +98,7 @@ export async function runArtistInitialAcquisition(
       finished_at: new Date().toISOString(),
     }).eq("id", run.id);
     if (error) throw error;
-    return { runId: run.id, ...metrics };
+    return { runId: run.id, claimedInventory: result.claimedInventory, ...metrics };
   } catch (error) {
     const failureMessage = errorMessage(error, "Artist acquisition failed").slice(0, 500);
     const { error: finalizationError } = await db.from("import_runs").update({

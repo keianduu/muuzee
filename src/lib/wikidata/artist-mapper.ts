@@ -64,10 +64,13 @@ async function fetchIntoCache(
   idsToLoad: string[],
   cache: ArtistReferenceEntityCache,
   fetchEntities: typeof getWikidataRawEntities,
+  metrics: { requests: number; responseBytes: number },
 ) {
   const missing = [...new Set(idsToLoad)].filter((qid) => !cache.has(qid));
   for (let start = 0; start < missing.length; start += 50) {
     const entities = await fetchEntities(missing.slice(start, start + 50));
+    metrics.requests += 1;
+    metrics.responseBytes += Buffer.byteLength(JSON.stringify(entities));
     for (const [qid, entity] of Object.entries(entities)) cache.set(qid, entity);
   }
 }
@@ -93,7 +96,8 @@ export async function fetchNormalizedArtists(
 ) {
   const cache = options.cache ?? new Map<string, WikidataRawEntity>();
   const fetchEntities = options.fetchEntities ?? getWikidataRawEntities;
-  await fetchIntoCache(discovered.map((item) => item.qid), cache, fetchEntities);
+  const metrics = { requests: 0, responseBytes: 0 };
+  await fetchIntoCache(discovered.map((item) => item.qid), cache, fetchEntities, metrics);
   const missingRequested = discovered
     .map((item) => item.qid)
     .filter((qid) => !cache.has(qid));
@@ -107,7 +111,7 @@ export async function fetchNormalizedArtists(
   }
   const referenced = new Set<string>();
   for (const entity of Object.values(entities)) for (const property of ["P27", "P19", "P106", "P101", "P135"]) ids(entity, property).forEach((id) => referenced.add(id));
-  await fetchIntoCache([...referenced], cache, fetchEntities);
+  await fetchIntoCache([...referenced], cache, fetchEntities, metrics);
   const lookup: Record<string, WikidataRawEntity> = {};
   const refs = [...referenced];
   for (const qid of refs) {
@@ -116,7 +120,7 @@ export async function fetchNormalizedArtists(
   }
   const birthCountries = new Set<string>();
   for (const qid of refs) ids(lookup[qid] || {}, "P17").forEach((id) => birthCountries.add(id));
-  await fetchIntoCache([...birthCountries], cache, fetchEntities);
+  await fetchIntoCache([...birthCountries], cache, fetchEntities, metrics);
   for (const qid of birthCountries) {
     const entity = cache.get(qid);
     if (entity) lookup[qid] = entity;
@@ -124,5 +128,5 @@ export async function fetchNormalizedArtists(
   const artists: WikidataArtist[] = []; const errors: ArtistProviderRecordError[] = [];
   for (const item of discovered) { const artist = entities[item.qid] && normalizeArtistEntity(item.qid, entities[item.qid], lookup); if (artist) artists.push(artist); else errors.push({ qid: item.qid, message: "Artist has no usable label", terminal: true }); }
   trimReferenceCache(cache, new Set(discovered.map((item) => item.qid)));
-  return { artists, errors, cache };
+  return { artists, errors, cache, metrics };
 }
