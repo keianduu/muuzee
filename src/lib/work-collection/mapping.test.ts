@@ -10,6 +10,11 @@ describe("work collection mapping", () => {
   it("keeps unknown year null and maps explicit ranges", () => {
     expect(parseExplicitYear("制作年不詳")).toEqual({ text: "制作年不詳", from: null, to: null });
     expect(parseExplicitYear("1928–1930")).toEqual({ text: "1928–1930", from: 1928, to: 1930 });
+    expect(parseExplicitYear("制作年: 1974(昭和49)-1975(昭和50)")).toEqual({
+      text: "制作年: 1974(昭和49)-1975(昭和50)", from: 1974, to: 1975,
+    });
+    expect(parseExplicitYear("-500--400")).toEqual({ text: "-500--400", from: -500, to: -400 });
+    expect(parseExplicitYear("1975–1974")).toEqual({ text: "1975–1974", from: 1975, to: null });
   });
 
   it("does not infer display state from holding", () => {
