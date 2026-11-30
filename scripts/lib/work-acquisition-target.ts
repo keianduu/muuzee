@@ -6,8 +6,8 @@ export const WORK_CANDIDATE_CAP = 5;
 
 export const WORK_ACQUISITION_PHASES = {
   canary: { rankMin: 1, rankMax: 50 },
-  remainder: { rankMin: 51, rankMax: WORK_SCOPE_COUNT },
-  full: { rankMin: 1, rankMax: WORK_SCOPE_COUNT },
+  scale: { rankMin: 51, rankMax: 250 },
+  final: { rankMin: 251, rankMax: WORK_SCOPE_COUNT },
 } as const;
 
 export type WorkAcquisitionPhase = keyof typeof WORK_ACQUISITION_PHASES;
@@ -45,7 +45,7 @@ export function validateWorkAcquisitionTarget(input: {
   }
   const phase = input.phase.toLowerCase() as WorkAcquisitionPhase;
   const ranks = WORK_ACQUISITION_PHASES[phase];
-  if (!ranks) throw new Error("Work acquisition phase must be canary, remainder, or full");
+  if (!ranks) throw new Error("Work acquisition phase must be canary, scale, or final");
   const batch = Math.floor(input.batch);
   if (!Number.isInteger(batch) || batch < 1 || batch > 50) {
     throw new Error("Work acquisition batch must contain 1 to 50 Artists");
