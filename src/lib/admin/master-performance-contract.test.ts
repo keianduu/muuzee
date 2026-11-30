@@ -5,6 +5,7 @@ const repository = readFileSync(new URL("./master-repository.ts", import.meta.ur
 const list = repository.slice(repository.indexOf("export const MASTER_LIST_SELECTS"), repository.indexOf("function asRecords"));
 const core = repository.slice(repository.indexOf("export const MASTER_DETAIL_CORE_SELECTS"), repository.indexOf("export const MASTER_DETAIL_DATA_SELECTS"));
 const data = repository.slice(repository.indexOf("export const MASTER_DETAIL_DATA_SELECTS"), repository.indexOf("export const MASTER_LIST_SELECTS"));
+const migration = readFileSync(new URL("../../../supabase/migrations/202612010001_admin_master_list_performance.sql", import.meta.url), "utf8");
 
 describe("Admin master performance boundaries", () => {
   it("keeps heavy diagnostics out of the initial detail contract", () => {
@@ -34,5 +35,26 @@ describe("Admin master performance boundaries", () => {
       expect(component).toContain("dispatchAdminMediaMutation");
       expect(component).toContain("invalidateData: false");
     }
+  });
+
+  it("pages every Master entity in the database without application-wide ID scans", () => {
+    expect(repository).toContain('db.rpc("admin_list_master_ids"');
+    expect(repository).not.toContain("async function findSearchIds");
+    expect(repository).not.toContain("async function filteredIdsByRelation");
+    expect(repository).not.toContain("async function allVenueListOrderRows");
+    expect(repository).not.toContain("async function allArtistListOrderRows");
+    expect(migration).toContain("limit v_page_size offset v_offset");
+    expect(migration.match(/limit v_page_size offset v_offset/g)).toHaveLength(3);
+    expect(migration.match(/select count\(\*\)::integer as filtered_total from filtered/g)).toHaveLength(3);
+    expect(migration.match(/'total', \(select filtered_total from counts\)/g)).toHaveLength(3);
+  });
+
+  it("keeps search and page access service-role only and index-backed", () => {
+    expect(migration).toContain("pg_trgm");
+    expect(migration).toContain("venues_admin_search_trgm_idx");
+    expect(migration).toContain("artists_admin_search_trgm_idx");
+    expect(migration).toContain("works_admin_search_trgm_idx");
+    expect(migration).toContain("revoke all on function public.admin_list_master_ids");
+    expect(migration).toContain("grant execute on function public.admin_list_master_ids");
   });
 });

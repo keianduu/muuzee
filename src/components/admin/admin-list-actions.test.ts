@@ -102,27 +102,25 @@ describe("Admin list action architecture", () => {
     expect(controls).toContain("aria-busy={activePendingStatus === tab.value || undefined}");
   });
 
-  it("keeps canonical Artist priority order without loading Quality Summary-only payload", () => {
+  it("keeps canonical Artist priority order inside the bounded database page contract", () => {
     const repository = read("../../lib/admin/master-repository.ts");
-    const listOrderRows = repository.slice(repository.indexOf("async function allArtistListOrderRows"), repository.indexOf("function average"));
+    const migration = read("../../../supabase/migrations/202612010001_admin_master_list_performance.sql");
 
-    expect(listOrderRows).toContain("media_assets(id,is_primary,rights_status)");
-    expect(listOrderRows).not.toContain("source_records");
-    expect(listOrderRows).not.toContain("source_image_candidates");
-    expect(listOrderRows).not.toContain("artist_external_match_candidates");
-    expect(repository).toContain("const orderRows = await allArtistListOrderRows()");
-    expect(repository).toContain("}).sort(compareArtistQuality)");
+    expect(repository).not.toContain("allArtistListOrderRows");
+    expect(repository).toContain('db.rpc("admin_list_master_ids"');
+    expect(migration).toContain("when 'A' then 0 when 'B' then 1 when 'C' then 2 else 3");
+    expect(migration).toContain('order by tier_rank, completeness_percent, name collate "ja-x-icu", id');
     expect(repository).not.toContain("qualityDashboard: artistDashboardFor(");
   });
 
-  it("keeps Venue list ordering without loading Quality Summary-only payload", () => {
+  it("keeps canonical Venue priority order inside the bounded database page contract", () => {
     const repository = read("../../lib/admin/master-repository.ts");
-    const listOrderRows = repository.slice(repository.indexOf("async function allVenueListOrderRows"), repository.indexOf("async function allArtistQualityRows"));
+    const migration = read("../../../supabase/migrations/202612010001_admin_master_list_performance.sql");
 
-    expect(listOrderRows).toContain("media_assets(id,is_primary,rights_status)");
-    expect(listOrderRows).not.toContain("source_records");
-    expect(listOrderRows).not.toContain("venue_external_match_candidates");
-    expect(repository).toContain("const qualityRows = await allVenueListOrderRows()");
-    expect(repository).not.toContain("qualityDashboard: dashboardFor(qualityRows, options.tier)");
+    expect(repository).not.toContain("allVenueListOrderRows");
+    expect(migration).toContain("(completeness_percent < tier_target) desc");
+    expect(migration).toContain("missing_opening_hours desc");
+    expect(migration).toContain('name collate "ja-x-icu"');
+    expect(repository).not.toContain("qualityDashboard: dashboardFor(");
   });
 });
