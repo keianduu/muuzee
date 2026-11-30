@@ -58,3 +58,32 @@ export function retryableWorkWorkerError(error: unknown) {
   return /\b(?:429|502|503|504)\b|rate.?limit|timed? ?out|timeout|fetch failed|network|ECONN(?:RESET|REFUSED|ABORTED)|EAI_AGAIN|ENET(?:UNREACH|DOWN)|socket hang up/i.test(message)
     && !/identity|owner|contract|scope|rank|boundary|outside|security|permission|forbidden|unauthorized|RLS|row.level|duplicate|publication|provenance|integrity|schema is unknown/i.test(message);
 }
+
+export type WorkAcquisitionIdleDecision =
+  | { action: "complete" }
+  | { action: "wait"; waitMs: number }
+  | { action: "fail"; reason: "active_processing" | "eligible_not_claimed" | "runtime_budget" | "incomplete" };
+
+export function decideWorkAcquisitionIdle(input: {
+  terminal: number;
+  expected: number;
+  pending: number;
+  processing: number;
+  nextAttemptAt: string | null;
+  nowMs: number;
+  deadlineMs: number;
+}): WorkAcquisitionIdleDecision {
+  if (input.terminal === input.expected) return { action: "complete" };
+  if (input.processing > 0) return { action: "fail", reason: "active_processing" };
+  if (input.pending <= 0 || !input.nextAttemptAt) return { action: "fail", reason: "incomplete" };
+
+  const nextAttemptMs = Date.parse(input.nextAttemptAt);
+  if (!Number.isFinite(nextAttemptMs) || nextAttemptMs <= input.nowMs) {
+    return { action: "fail", reason: "eligible_not_claimed" };
+  }
+  const waitMs = nextAttemptMs - input.nowMs + 250;
+  if (input.nowMs + waitMs >= input.deadlineMs) {
+    return { action: "fail", reason: "runtime_budget" };
+  }
+  return { action: "wait", waitMs };
+}
