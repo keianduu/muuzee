@@ -84,3 +84,15 @@ Phase Aで追加したforward migrationはWork identity判定だけを安全化�
 Met / MoMA / NGA / AIC / Tateは新規Work metadata Source候補である。現行Production Venueは日本国内のみなので、海外Holding Venueを持つCandidateはCore 3/3を満たさない。Source採用、field別license、海外Venue scope、Candidate選定根拠をHuman approvalするまではProduction取得へ追加しない。
 
 Sourceの検索順を「代表作」と断定しない。Production全量取得をHosted synchronous requestで実行しない。
+
+## Phase A.2 reviewed direction
+
+Work Master coverage and representative display are separate states. A Work may be a safely identified Draft Master without being a representative Work. Representative display requires one auditable evidence type: official source-curated membership, attributable exhibition/display evidence, or an explicit Human selection. Collection ownership, provider result order, image availability, year completeness, and institution fame are not representative evidence.
+
+The current `max 5 / Artist` acquisition cap remains the executable Phase A boundary, but is not a permanent global product limit. Cap 10 / 20 / 30 / 50 and category-based limits are research comparisons only until separately approved. Source adapters and immutable inventory should therefore carry a versioned scope/checksum and explicit cap policy without embedding `5` as a product truth.
+
+Cross-Source adoption must serialize candidates that share normalized explicit title + Artist UUID + Holding Venue UUID before supporting-identity evaluation. Exact Source identity remains authoritative. The lock excludes year so unknown-year and explicit-year candidates cannot concurrently create separate Works; after serialization the existing year-range ambiguity rules decide reuse, review isolation, or safe creation. LOCAL concurrent-session validation is required for any change to this contract.
+
+New official bulk Sources must use a checksummed snapshot or bounded batch, exact external Work/Artist identity, resumable checkpoint, finite retry/backoff, bounded claim/settlement, and atomic Canonical + Source + relation + provenance settlement. A failed or unknown provider response is not an empty success. Full snapshots are reused for candidate generation; per-object APIs are not used for bulk enumeration when the provider publishes a dataset.
+
+Foreign holding identity remains unresolved. Do not collapse organization, facility, branch, and collection owner into one Venue solely to satisfy Core 3/3. Until a separate organization/facility decision exists, foreign-source Candidates without an explicit approved Venue remain review-only and no foreign Venue is auto-created.

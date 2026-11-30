@@ -1,6 +1,131 @@
 # Work / Collection Source Coverage
 
-Status: Draft research. Revalidated 2026-11-30 for Order 344 Phase A.
+Status: Draft research. Revalidated 2026-11-30 for Order 344 Phase A.2.
+
+## Phase A.2 representative-selection review (2026-11-30)
+
+### Decision boundary
+
+Human direction is to hold comparatively many text-only Works while selecting a useful representative set rather than attempting a worldwide exhaustive catalog. Two concepts must stay separate:
+
+- **Master coverage**: which Work identities Muuzee can safely create with exact Artist and Holding evidence.
+- **Representative display**: which of those Works are intentionally selected for Artist / Venue presentation.
+
+The current cap of 5 remains the executable Production-readiness boundary from Phase A. It is not a permanent global product limit. This review does **not** approve a larger cap, a new Source, a foreign Venue, or a Production run. `50,000` and `100,000` are comparison points only.
+
+Representative evidence is classified as follows:
+
+1. `source_curated`: an official Source explicitly marks or publishes a Work as a highlight / must-see / essential.
+2. `exhibition_evidence`: attributable exhibition or display evidence, distinct from collection ownership.
+3. `human_selected`: a Muuzee operator selects the Work with an auditable reason.
+4. `unknown`: collection evidence exists, but no representative claim is supported.
+
+Result order, image availability, year completeness, a famous holding institution, or collection ownership alone never become representative evidence.
+
+### Quantity comparison
+
+Manifest v4 has 4,715 Artists: `must_have` 1,752, `exhibition` 1,639, and `discovery` 1,324. Uniform caps are theoretical maxima and ignore Source coverage, cross-Source duplication, Core 3/3 failures, and review isolation.
+
+| Cap | Uniform theoretical maximum |
+| ---: | ---: |
+| 5 | 23,575 |
+| 10 | 47,150 |
+| 20 | 94,300 |
+| 30 | 141,450 |
+| 50 | 235,750 |
+
+Existing Manifest collection evidence gives the following gross, non-deduplicated planning values. These are collection-evidence counts, not representative counts.
+
+| Source | Artists | Documented objects | cap 5 | cap 10 | cap 20 | cap 30 | cap 50 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Met Open Access | 3,013 | 145,811 | 13,122 | 23,324 | 35,017 | 42,875 | 55,788 |
+| NGA Open Data | 1,956 | 89,653 | 8,063 | 13,977 | 21,899 | 27,236 | 35,012 |
+| Tate Collection | 983 | 56,599 | 3,496 | 5,627 | 8,084 | 9,636 | 11,685 |
+| Gross total | — | 292,063 | 24,681 | 42,928 | 65,000 | 79,747 | 102,485 |
+
+Category-based comparison is more controllable than one global cap, but is still unapproved:
+
+| Scenario | Must-have | Exhibition | Discovery | Theoretical maximum |
+| --- | ---: | ---: | ---: | ---: |
+| lower expansion reference | 20 | 10 | 5 | 58,050 |
+| upper expansion reference | 30 | 20 | 10 | 98,580 |
+
+The bounded APJ live sample parsed at most 50 candidates from each of 12 exact Artist-ID responses. Ten Artists had results. Counts were cap 5 = 48, cap 10 = 91, cap 20 = 161, cap 30 = 215, cap 50 = 296. Two Artists returned zero. Four responses reached the parser ceiling of 50, so 296 is a bounded lower limit rather than full collection cardinality. All 12 HTTP requests succeeded; response volume was 3,291,051 bytes and latency p50 / p95 was 949 / 2,504 ms. ToMuCo remained HTTP 403 and was not bypassed.
+
+### Source and representative-evidence matrix
+
+| Source | Exact identity / ownership contract | Representative evidence | Terms / bulk / update boundary | Assessment |
+| --- | --- | --- | --- | --- |
+| [APJ SHŪZŌ](https://artplatform.go.jp/about/user-guide) | exact APJ `artistID`; Work detail/source catalog identity; holding institution is explicit | no representative flag in collection search; collection and exhibition-history fields are evidence only | NCAR aggregates museum-provided catalog data and records source/update; current adapter uses bounded HTML requests | approved current source; keep result order non-representative |
+| [ToMuCo API v2](https://museumcollection.tokyo/developer/) | ToMuCo Work ID plus holding collection/organization and source accession number | no representative flag in standard JSON-LD; special content is not an automatic bulk ranking | all metadata is open data; API supports museum filter, limit 0–1,000, offset, JSON-LD and IIIF; current runtime probe is 403 | approved but unavailable from current runtime; do not bypass |
+| [Met Collection API / Open Access](https://metmuseum.github.io/) | `objectID`, constituent identity and repository metadata | `isHighlight=true` is explicit: the Met documents highlights as selected permanent-collection Works | Open Access CSV is preferred for full enumeration; metadata is CC0, images/third-party rights remain separate; v1.1 search is paginated and limited to first 10,000 matches | strongest machine-readable representative evidence; new Source approval and Holding decision required |
+| [MoMA Collection](https://github.com/MuseumofModernArt/collection) | `ObjectID` and `ConstituentID`; collection dataset holds accessioned objects | official [Collection Highlights](https://press.moma.org/exhibition/collection-highlights/) is curated evidence, but the bulk dataset has no equivalent representative flag and includes records not curator-approved | 160,699-record research dataset, CC0, images excluded, regular refresh requested, attribution requested | use bulk snapshot for identity only; a separately checksummed highlight membership would be needed |
+| [NGA Open Data](https://github.com/NationalGalleryOfArt/opendata) | core `objectID` and `constituentID` with relational CSVs | official [Must-Sees](https://www.nga.gov/visit/must-sees) is curated evidence, but the bulk dataset has no highlight field | 130,000+ records, CC0 metadata, usually daily update, images excluded / separately governed | strong bulk identity source; representative membership must be a separate official-page snapshot |
+| [AIC API](https://api.artic.edu/docs/) | numeric artwork ID, artist/creator relations and collection record | `is_boosted` / essentials search boosting is source-curated discovery evidence, but is not automatically equivalent to a permanent Muuzee representative decision | API 60 requests/min anonymously; weekly JSON dumps recommended for >10,000; metadata CC0 except description CC BY 4.0; images separate | promising source-curated signal; field-level terms and exact Artist/Holding mapping required |
+| [Tate Collection](https://github.com/tategallery/collection) | artwork/accession identity and Tate artist ID | no verified representative flag in the open metadata reviewed | metadata CC0, attribution requested, metadata may change daily; snapshot repository available | bulk identity candidate only until an official curated membership is mapped |
+
+No new Source is adopted by this review. Full snapshots should be downloaded once, checksummed, and reused for filtering / candidate generation; per-object APIs are reserved for bounded verification and incremental refresh. This avoids tens of thousands of provider requests and preserves a reproducible input.
+
+### Foreign Holding Venue identity
+
+The current Production Venue Master is Japan-only, so a foreign collection cannot satisfy Core 3/3 until holding identity is approved. Official evidence shows that the providers do not share one simple facility shape:
+
+- The Met operates Fifth Avenue and [The Met Cloisters](https://www.metmuseum.org/plan-your-visit/met-cloisters) as distinct visitor locations.
+- [MoMA operates Midtown and MoMA PS1](https://www.moma.org/visit/?location=ps1); its [mission statement](https://www.moma.org/about/mission-statement) says PS1 retains artistic and corporate independence within the affiliation.
+- [NGA describes one campus](https://www.nga.gov/about-us/our-campus) containing West Building, East Building, and Sculpture Garden.
+- AIC's [official visitor map](https://www.artic.edu/files/7cf5b966-dbf2-4b7c-b444-836806306f64/VisitorGuide_Fall2025_Winter2026.pdf) shows Michigan Avenue and Modern Wing entrances connected within one museum.
+- [Tate describes a family of four galleries](https://privateevents.tate.org.uk/venues/): Tate Britain, Tate Modern, Tate Liverpool, and Tate St Ives.
+
+| Option | Model | Benefit | Risk / conclusion |
+| --- | --- | --- | --- |
+| A | one Canonical Venue per provider organization | simplest import and ownership link | wrongly collapses branch/facility identity for Met/Tate and can misstate where a Work belongs |
+| B | one Canonical Venue per physical gallery/campus | aligns with visitor-facing Venue semantics | many bulk records identify only collection owner, not exact branch; those rows must remain unresolved |
+| C | collection-owner organization plus related physical Venue(s) | preserves ownership and visitor location separately | semantically strongest, but requires a new organization/facility relation decision and schema/product scope |
+
+Recommendation: keep Core 3/3 strict and create no foreign Venue now. A future approval should choose C if organization ownership must be represented; otherwise choose B and auto-apply only records whose Source explicitly identifies the facility. Never infer a branch from provider name.
+
+### Identity-safety review
+
+`202611300002_work_identity_safety.sql` correctly prioritizes exact `(data_source_id, external_id)` and checks every explicit title, Artist relation, Holding relation, and year range. Manual provenance remains untouched and adoption is idempotent. Review found one concurrent edge: two different Sources have independent source-record locks and could simultaneously see no supporting Work, then create duplicates.
+
+The migration now acquires transaction advisory locks for each normalized `Artist UUID + Holding Venue UUID + explicit title` tuple before supporting-identity lookup. Year is intentionally excluded from the lock key so an unknown-year Candidate and an explicit-year Candidate cannot race past the ambiguity guard. A LOCAL two-session fixture proved two different Sources settle to one Work and two imported Candidates (`distinct_work=1`, `work_rows=1`). Existing title/year ambiguity behavior remains unchanged.
+
+A LOCAL indexed query benchmark used 5,000 Artists, 100 Venues and the same normalized-title join shape. Supporting-identity execution was 0.540 ms at 50,000 Works and 0.804 ms at 100,000 Works. This is synthetic evidence, not a Production SLA; per-Artist skew and relation multiplicity must be rechecked in a future canary.
+
+### Text-data storage estimate
+
+A LOCAL temporary-table sample modeled one Work, one Candidate, one Source record with a 512-byte raw payload, one Artist relation, one Holding relation, and four current field-provenance rows. Indexes are included. It measured 45,981,696 bytes for 10,000 Works, or 4,598 bytes / Work. Image binaries and full provider snapshots are excluded.
+
+| Works | Estimated DB text/index footprint |
+| ---: | ---: |
+| 5,000 | 23.0 MB |
+| 10,000 | 46.0 MB |
+| 30,000 | 137.9 MB |
+| 50,000 | 229.9 MB |
+| 100,000 | 459.8 MB |
+
+This linear estimate includes Canonical, Candidate, Source, two relation rows, provenance and indexes. Actual raw payloads, multiple Artists/Holdings, history rows, JSONB compression and index bloat can materially change it. Initial bulk Sources should use one checksummed snapshot per Source rather than 50,000–100,000 object requests. Incremental refresh should use provider update markers or a new snapshot diff. Snapshot artifact size, egress and retention are separate from the database estimate and require measurement before adoption.
+
+### Rollout alternatives
+
+**Option 1 — APJ-only conservative acquisition.** Keep exact 687 APJ Artists, cap 5, immutable scope, 50-Artist canary, then bounded Production resume. Expected scale remains roughly 1,800–3,100 Candidate from Phase A. Lowest identity / Venue / provider risk, but narrow Master coverage and no explicit representative signal.
+
+**Option 2 — source-extensible tiered acquisition.** Add approved official bulk snapshots, keep an immutable Source+snapshot+Artist scope, and compare category limits such as 20/10/5 (58,050 theoretical). Store all safe Master coverage as Draft; derive representative display only from source-curated, exhibition, or human-selected evidence. Better coverage and fewer API calls, but requires Source Policy, foreign Holding identity, license-per-field and cross-Source canary decisions.
+
+**Option 3 — curated-first hybrid.** Import only official highlight / must-see / boosted memberships first, then fill uncovered Artists with the conservative cap-5 collection path. Best alignment with representative display, but official curated membership is uneven across Sources and must not be interpreted as a complete Master scope.
+
+Recommendation for the next approval: retain Option 1 as the first Production-safe acquisition; develop Option 3 as a separate representative-display layer; prepare Option 2 only after Source and foreign Venue decisions. STG should be limited to migration/function verification and a small exact-scope canary, while the real immutable inventory and resumable worker remain Production-first after approval.
+
+### Proposed next approval envelope
+
+1. Approve merging the concurrency guard and apply the same forward migration to STG before any acquisition.
+2. Approve a checksummed APJ-only Work scope for the exact 687 Artist/APJ-ID pairs, cap 5, with 50-Artist STG canary and out-of-scope claim = 0.
+3. Keep Met / MoMA / NGA / AIC / Tate at read-only snapshot design status; do not create foreign Venues.
+4. Create a separate decision for collection-owner organization vs physical Venue identity before any foreign Holding auto-apply.
+5. Define representative membership independently from Work Master coverage and require an explicit evidence type for every representative selection.
+6. Defer cap expansion until APJ Production results provide duplicate/review/storage measurements; compare those results against the 5/10/20/30/50 tables above.
+
+Human decisions still required: initial APJ Production acquisition approval; whether to model foreign collection owners; which new official Sources to adopt; whether source-curated highlights can directly enter representative display or only a review queue; and any cap/category expansion.
 
 ## Phase A conclusion (2026-11-30)
 

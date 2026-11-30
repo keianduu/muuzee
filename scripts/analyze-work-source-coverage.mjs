@@ -3,6 +3,7 @@ import { parseApjShuzoResults } from "../src/lib/work-collection/apj-shuzo-clien
 
 const MANIFEST_PATH = new URL("../data/artist-acquisition/mvp-artist-seed-manifest.v4.json", import.meta.url);
 const SOURCE_KEYS = ["apj", "artic", "metConstituent", "ngaConstituent", "tateArtist"];
+export const CANDIDATE_CAPS = [5, 10, 20, 30, 50];
 
 export function selectApjCoverageSample(artists, size = 12) {
   const eligible = artists
@@ -34,6 +35,52 @@ export function summarizeManifestWorkEvidence(artists) {
   return { sourceIdentifierCoverage, collectionEvidence };
 }
 
+export function summarizeCandidateCaps(artists, caps = CANDIDATE_CAPS) {
+  const categoryCounts = {};
+  const sourceCaps = {};
+  for (const artist of artists) {
+    const category = artist.primarySelectionCategory || "unclassified";
+    categoryCounts[category] = (categoryCounts[category] || 0) + 1;
+    for (const evidence of artist.collectionEvidence || []) {
+      const current = sourceCaps[evidence.source] || {
+        artists: 0,
+        documentedObjects: 0,
+        caps: Object.fromEntries(caps.map((cap) => [cap, 0])),
+      };
+      const count = Math.max(0, Number(evidence.objectCount || 0));
+      current.artists += 1;
+      current.documentedObjects += count;
+      for (const cap of caps) current.caps[cap] += Math.min(cap, count);
+      sourceCaps[evidence.source] = current;
+    }
+  }
+  const uniformTheoreticalCaps = Object.fromEntries(caps.map((cap) => [cap, artists.length * cap]));
+  const tieredScenarios = {
+    approximately_50k: {
+      must_have: 20,
+      exhibition: 10,
+      discovery: 5,
+    },
+    approximately_100k: {
+      must_have: 30,
+      exhibition: 20,
+      discovery: 10,
+    },
+  };
+  return {
+    categoryCounts,
+    uniformTheoreticalCaps,
+    tieredScenarios: Object.fromEntries(Object.entries(tieredScenarios).map(([key, limits]) => [key, {
+      limits,
+      theoreticalMaximum: Object.entries(limits).reduce(
+        (sum, [category, cap]) => sum + (categoryCounts[category] || 0) * cap,
+        0,
+      ),
+    }])),
+    sourceCaps,
+  };
+}
+
 async function fetchPublicText(url, accept) {
   const startedAt = performance.now();
   const response = await fetch(url, {
@@ -60,7 +107,7 @@ export async function runLiveApjSample(sample) {
     try {
       const response = await fetchPublicText(url, "text/html");
       const candidates = response.status >= 200 && response.status < 300
-        ? parseApjShuzoResults(response.body, { name: artist.name, name_en: artist.nameEn }, 5)
+        ? parseApjShuzoResults(response.body, { name: artist.name, name_en: artist.nameEn }, 50)
         : [];
       const venueNameCounts = Object.fromEntries([...candidates.reduce((counts, candidate) => {
         if (candidate.venueName) counts.set(candidate.venueName, (counts.get(candidate.venueName) || 0) + 1);
@@ -76,11 +123,13 @@ export async function runLiveApjSample(sample) {
         status: response.status,
         latencyMs: response.latencyMs,
         responseBytes: response.responseBytes,
-        candidateCount: candidates.length,
-        holdingVenueCount: candidates.filter((candidate) => candidate.venueName).length,
-        titleJaCount: candidates.filter((candidate) => candidate.titleJa).length,
-        titleEnCount: candidates.filter((candidate) => candidate.titleEn).length,
-        yearCount: candidates.filter((candidate) => candidate.yearText).length,
+        candidateCount: Math.min(5, candidates.length),
+        availableCandidateCount: candidates.length,
+        candidateCountsByCap: Object.fromEntries(CANDIDATE_CAPS.map((cap) => [cap, Math.min(cap, candidates.length)])),
+        holdingVenueCount: candidates.slice(0, 5).filter((candidate) => candidate.venueName).length,
+        titleJaCount: candidates.slice(0, 5).filter((candidate) => candidate.titleJa).length,
+        titleEnCount: candidates.slice(0, 5).filter((candidate) => candidate.titleEn).length,
+        yearCount: candidates.slice(0, 5).filter((candidate) => candidate.yearText).length,
         venueNames: Object.keys(venueNameCounts),
         venueNameCounts,
       });
@@ -96,6 +145,8 @@ export async function runLiveApjSample(sample) {
         latencyMs: null,
         responseBytes: 0,
         candidateCount: 0,
+        availableCandidateCount: 0,
+        candidateCountsByCap: Object.fromEntries(CANDIDATE_CAPS.map((cap) => [cap, 0])),
         holdingVenueCount: 0,
         titleJaCount: 0,
         titleEnCount: 0,
@@ -143,6 +194,11 @@ function summarizeLive(rows) {
     successfulRequests: rows.filter((row) => row.status && row.status >= 200 && row.status < 300).length,
     artistFound: rows.filter((row) => row.candidateCount > 0).length,
     candidates,
+    availableCandidates: rows.reduce((sum, row) => sum + row.availableCandidateCount, 0),
+    candidateCountsByCap: Object.fromEntries(CANDIDATE_CAPS.map((cap) => [
+      cap,
+      rows.reduce((sum, row) => sum + Number(row.candidateCountsByCap?.[cap] || 0), 0),
+    ])),
     holdingVenuePresent: rows.reduce((sum, row) => sum + row.holdingVenueCount, 0),
     titleJaPresent: rows.reduce((sum, row) => sum + row.titleJaCount, 0),
     titleEnPresent: rows.reduce((sum, row) => sum + row.titleEnCount, 0),
@@ -167,6 +223,7 @@ export async function main() {
       checksum: manifest.checksum,
       artists: manifest.artists.length,
       ...summarizeManifestWorkEvidence(manifest.artists),
+      quantityReview: summarizeCandidateCaps(manifest.artists),
     },
     sample: sample.map((artist) => ({
       rank: artist.rank,

@@ -68,6 +68,7 @@ declare
   v_holding_created integer := 0;
   v_artist_visibility text := 'hidden';
   v_holding_visibility text := 'hidden';
+  v_identity_lock_key text;
 begin
   select * into c from public.work_import_candidates where id = p_candidate_id for update;
   if not found then raise exception 'Work candidate not found'; end if;
@@ -100,6 +101,25 @@ begin
   v_has_year := c.created_year_from is not null
     or c.created_year_to is not null
     or nullif(trim(c.year_text), '') is not null;
+
+  -- Different Sources can surface the same Work at the same time. Source-row
+  -- locks are independent in that case, so serialize adoption for every
+  -- explicit normalized title + Artist + Holding tuple before inspecting the
+  -- supporting identity set. Year is intentionally excluded: unknown-year and
+  -- explicit-year Candidates must not race past the ambiguity guard.
+  for v_identity_lock_key in
+    select distinct concat_ws(
+      '|',
+      c.artist_id::text,
+      c.matched_venue_id::text,
+      public.normalize_work_identity(candidate_title)
+    )
+    from unnest(array[c.title, c.title_ja, c.title_en, c.title_original]) candidate_title
+    where nullif(public.normalize_work_identity(candidate_title), '') is not null
+    order by 1
+  loop
+    perform pg_advisory_xact_lock(hashtextextended(v_identity_lock_key, 0));
+  end loop;
 
   if v_work_id is null then
     select
