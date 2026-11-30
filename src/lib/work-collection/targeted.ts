@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { workDuplicateKey } from "./mapping";
 import { searchApjShuzo } from "./apj-shuzo-client";
 import { searchTomuco } from "./tomuco-client";
 import type { WorkCoverageRow, WorkSourceCandidate } from "./types";
@@ -21,22 +20,15 @@ async function sourceId(db: SupabaseClient, key: string) {
   return data.id as string;
 }
 
-async function duplicateWork(db: SupabaseClient, candidate: WorkSourceCandidate, artistId: string, venueId: string | null) {
-  const { data, error } = await db.from("works").select("id,title,work_artists(artist_id),collection_holdings(venue_id)").eq("title", candidate.title);
-  if (error) throw error;
-  return (data || []).find((work) => {
-    const key = workDuplicateKey({ title: work.title, artistName: String((work.work_artists || [])[0]?.artist_id || ""), venueName: String((work.collection_holdings || [])[0]?.venue_id || "") });
-    return key === workDuplicateKey({ title: candidate.title, artistName: artistId, venueName: venueId || "" });
-  })?.id as string | undefined;
-}
-
 async function saveCandidate(db: SupabaseClient, artist: Artist, candidate: WorkSourceCandidate, venueResolution?: VenueResolution) {
   const dataSourceId = await sourceId(db, candidate.sourceKey);
   const venue = venueResolution || await resolveVenue(db, { sourceName: candidate.venueName });
-  const duplicateId = await duplicateWork(db, candidate, artist.id, venue.venueId);
-  const computedStatus = duplicateId ? "duplicate" : venue.status === "ambiguous" ? "ambiguous" : "candidate";
+  // Candidate persistence must not guess Work identity from a page-sized Work
+  // query or from the first Artist/Holding relation. Exact source identity and
+  // the atomic adoption RPC own deduplication across every relation.
+  const computedStatus = venue.status === "ambiguous" ? "ambiguous" : "candidate";
   const { data: existing } = await db.from("work_import_candidates").select("match_status,matched_work_id").eq("artist_id", artist.id).eq("data_source_id", dataSourceId).eq("external_id", candidate.externalId).maybeSingle();
-  const preserved = preservedCandidateState(existing, computedStatus, duplicateId);
+  const preserved = preservedCandidateState(existing, computedStatus);
   const status = preserved.matchStatus;
   const checksum = createHash("sha256").update(JSON.stringify(candidate.raw)).digest("hex");
   const { error: sourceError } = await db.from("source_records").upsert({ data_source_id: dataSourceId, external_id: candidate.externalId, source_url: candidate.sourceUrl, raw_payload: candidate.raw, checksum, fetched_at: new Date().toISOString() }, { onConflict: "data_source_id,external_id" });
@@ -53,7 +45,7 @@ async function saveCandidate(db: SupabaseClient, artist: Artist, candidate: Work
     match_status: status, matched_work_id: preserved.matchedWorkId, raw_payload: candidate.raw,
   }, { onConflict: "data_source_id,external_id,artist_id" }).select("id").single();
   if (error) throw error;
-  return { candidateId: saved.id as string, venueMatched: Boolean(venue.venueId), duplicate: Boolean(duplicateId), ambiguous: status === "ambiguous" };
+  return { candidateId: saved.id as string, venueMatched: Boolean(venue.venueId), duplicate: false, ambiguous: status === "ambiguous" };
 }
 
 export async function targetedWorkCoverage(options: { limit?: number; saveCandidates?: boolean; fetchApj?: typeof searchApjShuzo; fetchTomuco?: typeof searchTomuco } = {}, db: SupabaseClient = createSupabaseAdminClient()) {
@@ -74,9 +66,11 @@ export async function targetedWorkCoverage(options: { limit?: number; saveCandid
       saved += 1; venueMatches += Number(result.venueMatched); duplicates += Number(result.duplicate); ambiguous += Number(result.ambiguous);
       const { data: application, error: applicationError } = await db.rpc("auto_apply_work_candidate", { p_candidate_id: result.candidateId });
       if (applicationError) throw applicationError;
-      const state = application as { applied?: boolean; idempotent?: boolean } | null;
+      const state = application as { applied?: boolean; idempotent?: boolean; created?: boolean; blocked?: boolean } | null;
       autoApplied += Number(Boolean(state?.applied && !state.idempotent));
       needsReview += Number(!state?.applied);
+      duplicates += Number(Boolean(state?.applied && state.created === false && !state.idempotent));
+      ambiguous += Number(Boolean(state?.blocked));
     }
     else for (const input of venueInputs) venueMatches += Number(Boolean(venueResults.get(venueResolutionKey(input))?.venueId));
     coverage.push({ artistId: artist.id, artistName: artist.name, artistFound: candidates.length > 0, workFound: candidates.length > 0, candidateCount: candidates.length, holdingVenueCount: candidates.filter((item) => item.holdingType).length, venueMatchCount: venueMatches, yearCount: candidates.filter((item) => item.yearText).length, permanentCount: candidates.filter((item) => item.presentationType === "permanent").length, currentDisplayCount: candidates.filter((item) => item.presentationStatus === "currently_displayed").length, sourceErrors: errors });

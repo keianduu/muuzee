@@ -3,7 +3,19 @@ import { fetchText } from "@/lib/external/fetch-text";
 import { exactNameMatch, explicitPresentation, parseExplicitYear } from "./mapping";
 import type { WorkSourceCandidate } from "./types";
 
-type ArtistTarget = { name: string; name_en?: string | null; aliases?: string[] };
+type ArtistTarget = {
+  name: string;
+  name_en?: string | null;
+  aliases?: string[];
+  apjArtistId?: string | null;
+};
+
+export function buildApjShuzoSearchUrl(artist: ArtistTarget) {
+  const url = new URL("https://artplatform.go.jp/ja/collections");
+  if (artist.apjArtistId) url.searchParams.set("artistID", artist.apjArtistId);
+  else url.searchParams.set("keyword", artist.name);
+  return url;
+}
 
 export function parseApjShuzoResults(html: string, artist: ArtistTarget, max = 5): WorkSourceCandidate[] {
   const $ = cheerio.load(html);
@@ -40,7 +52,6 @@ export function parseApjShuzoResults(html: string, artist: ArtistTarget, max = 5
 }
 
 export async function searchApjShuzo(artist: ArtistTarget, max = 5) {
-  const url = new URL("https://artplatform.go.jp/ja/collections");
-  url.searchParams.set("keyword", artist.name);
+  const url = buildApjShuzoSearchUrl(artist);
   return parseApjShuzoResults(await fetchText(url, 30_000), artist, Math.min(5, Math.max(1, max)));
 }

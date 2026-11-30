@@ -1,6 +1,6 @@
-# Work / Collection Targeted Import v1
+# Work / Collection Acquisition
 
-Status: Draft / LOCAL only.
+Status: Draft. LOCAL safety foundation complete; Production acquisition requires a separate approval envelope.
 
 ## Purpose
 
@@ -28,7 +28,7 @@ Work titleは用途を分けて保存する。
 
 ## Source adapters
 
-- SHŪZŌ: Artist名の完全一致後、検索結果から最大5候補を取得する。
+- SHŪZŌ: reviewed APJ Artist IDがある場合はexact `artistID` queryを優先する。IDがないTargeted LOCAL操作だけArtist名の完全一致へfallbackし、Source横断で最大5候補を取得する。
 - ToMuCo: 公開APIのArtist名検索を使用する。ただしLOCALから403等で利用できない場合は失敗を記録し、SHŪZŌだけで続行する。
 
 結果順だけでは代表作と確定できないため、両Sourceとも`work_import_candidates`へ候補を保存する。Source PolicyがAuto Applyで、Title / canonical Artist / canonical Holding VenueのCore 3/3がdeterministically解決した候補は、Draft Work + Artist relation + Holding relationまで自動反映する。曖昧・未解決・review-requiredな候補はAdminに残し、人の判断なしには反映しない。全件同期やcronは実装しない。
@@ -52,6 +52,9 @@ Tier A Artist
 - 常設・企画・現在展示中等が明記された場合だけ`work_presentations`へ保存する。
 - Year不明はNULLのままにし、推測しない。
 - Source external IDを第一の重複判定とし、補助的に正規化Title + Artist UUID + Venue UUID + Yearを使う。曖昧な複数一致は自動統合しない。
+- Supporting duplicate判定は全Artist relation / 全Holding relationと、`title_ja` / `title_en` / `title_original` / legacy `title`を評価する。先頭relationだけを使わない。
+- Title + Artist + Venueが一致してもCandidateまたは既存WorkのYearが不足する場合は自動作成・自動統合せず`ambiguous`へ隔離する。明示Yearが異なる同名作品は別Workを許容する。
+- 同一Source external IDを複数Artist経由で取得した場合は、Source recordが所有するWorkを再利用する。Sourceが明示したcollaborating Artist relationは追加できるが、別Workへ所有権を付け替えない。
 
 ## Candidate adoption
 
@@ -72,6 +75,12 @@ Tier A Artist
 
 Publishはサーバー側でCore 3/3を再検証する。候補、Year、Display、Imageがなくても、Core 3/3なら公開可能である。
 
-## Safety boundary
+## Production readiness boundary (Order 344 Phase A)
 
-このv1はLOCAL候補探索基盤であり、STG/Production、remote Supabase、scheduler、global crawlには接続しない。Sourceの検索順を「代表作」と断定しない。
+現行Tier A queryはProduction Artist全件でtierがNULLのため対象0件であり、Production scope contractとして使用しない。最初の推奨scopeはManifest v4にexact APJ Artist IDを持つ現行Canonical Artist 687件、cap 5、SHŪZŌのみである。scopeはArtist UUID / APJ Artist ID / rank / checksumを永続化し、50件Canaryから同じscopeをresumeする。
+
+Phase Aで追加したforward migrationはWork identity判定だけを安全化し、Source Policy、Auto Apply条件、Candidate上限、Presentation、Publishを変更しない。LOCAL transactional fixtureはrollbackし、STG / Productionへmigrationやdata mutationを行っていない。
+
+Met / MoMA / NGA / AIC / Tateは新規Work metadata Source候補である。現行Production Venueは日本国内のみなので、海外Holding Venueを持つCandidateはCore 3/3を満たさない。Source採用、field別license、海外Venue scope、Candidate選定根拠をHuman approvalするまではProduction取得へ追加しない。
+
+Sourceの検索順を「代表作」と断定しない。Production全量取得をHosted synchronous requestで実行しない。

@@ -1,8 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { parseApjShuzoResults } from "./apj-shuzo-client";
+import { buildApjShuzoSearchUrl, parseApjShuzoResults } from "./apj-shuzo-client";
 import { parseTomucoWorks } from "./tomuco-client";
 
 describe("work collection source clients", () => {
+  it("uses an exact APJ Artist identifier when the reviewed manifest provides one", () => {
+    const exact = buildApjShuzoSearchUrl({ name: "横尾忠則", apjArtistId: "A2050" });
+    expect(exact.searchParams.get("artistID")).toBe("A2050");
+    expect(exact.searchParams.has("keyword")).toBe(false);
+
+    const fallback = buildApjShuzoSearchUrl({ name: "横尾忠則" });
+    expect(fallback.searchParams.get("keyword")).toBe("横尾忠則");
+  });
+
   it("parses only exact-artist SHŪZŌ rows and keeps holding separate from presentation", () => {
     const html = `<div class="item"><a href="/ja/collections/W1"><span class="work-title-ja">作品一</span></a><span class="work-title-en">Work One</span><div class="artist"><span class="ja">岡本太郎</span></div><span class="isYear">1950</span><a href="/ja/museums/M1">川崎市岡本太郎美術館</a></div><div class="item"><a href="/ja/collections/W2"><span class="work-title-ja">別作品</span></a><div class="artist"><span class="ja">別人</span></div></div>`;
     const rows = parseApjShuzoResults(html, { name: "岡本太郎" });
