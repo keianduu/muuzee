@@ -27,17 +27,27 @@ type ClaimedWorkInventory = {
 
 type Artist = { id: string; name: string; name_en: string | null; aliases: string[] | null };
 
-function safeError(error: unknown) {
-  const message = error instanceof Error ? error.message : String(error);
+export function safeWorkAcquisitionError(error: unknown) {
+  let message: string;
+  if (error instanceof Error) {
+    message = error.message;
+  } else if (error && typeof error === "object") {
+    const value = error as { message?: unknown; code?: unknown; hint?: unknown };
+    message = [value.message, value.code && `code=${value.code}`, value.hint && `hint=${value.hint}`]
+      .filter((part): part is string => typeof part === "string" && part.length > 0)
+      .join(" | ") || "Unknown structured provider or database error";
+  } else {
+    message = String(error);
+  }
   return message.replace(/[\r\n\t]+/g, " ").slice(0, 500);
 }
 
 function assertRpc(error: unknown, fallback: string) {
-  if (error) throw new Error(`${fallback}: ${safeError(error)}`);
+  if (error) throw new Error(`${fallback}: ${safeWorkAcquisitionError(error)}`);
 }
 
 export function isRetryableWorkAcquisitionError(error: unknown) {
-  const message = safeError(error);
+  const message = safeWorkAcquisitionError(error);
   return /\b(?:429|502|503|504)\b|rate.?limit|timed? ?out|timeout|fetch failed|network|ECONN(?:RESET|REFUSED|ABORTED)|EAI_AGAIN|ENET(?:UNREACH|DOWN)|socket hang up/i.test(message)
     && !/identity|owner|contract|scope|rank|boundary|outside|security|permission|forbidden|unauthorized|RLS|row.level|duplicate|publication|provenance|integrity|schema is unknown/i.test(message);
 }
@@ -98,7 +108,7 @@ async function retryInventory(db: SupabaseClient, inventoryId: string, runId: st
   const { data, error: retryError } = await db.rpc("retry_work_acquisition_inventory", {
     p_inventory_id: inventoryId,
     p_run_id: runId,
-    p_error: safeError(error),
+    p_error: safeWorkAcquisitionError(error),
   });
   assertRpc(retryError, "Work acquisition retry settlement failed");
   return data as { retryScheduled?: boolean; terminalReview?: boolean } | null;
@@ -258,10 +268,10 @@ export async function runWorkInitialAcquisitionBatch(
     const { error: finalizationError } = await db.from("import_runs").update({
       status: "failed",
       error_count: 1,
-      errors: [{ message: safeError(error) }],
+      errors: [{ message: safeWorkAcquisitionError(error) }],
       finished_at: new Date().toISOString(),
     }).eq("id", run.id);
-    if (finalizationError) throw new Error(`${safeError(error)}; Work run finalization failed`);
+    if (finalizationError) throw new Error(`${safeWorkAcquisitionError(error)}; Work run finalization failed`);
     throw error;
   }
 }
