@@ -57,4 +57,11 @@ describe("Admin master performance boundaries", () => {
     expect(migration).toContain("revoke all on function public.admin_list_master_ids");
     expect(migration).toContain("grant execute on function public.admin_list_master_ids");
   });
+
+  it("keeps special search characters literal instead of treating them as SQL wildcards", () => {
+    expect(migration).toContain("v_q_pattern text");
+    expect(migration).toContain("replace(replace(replace(lower(v_q)");
+    expect(migration.split("like v_q_pattern escape '\\'")).toHaveLength(5);
+    expect(migration).not.toContain("like '%' || lower(v_q) || '%'");
+  });
 });

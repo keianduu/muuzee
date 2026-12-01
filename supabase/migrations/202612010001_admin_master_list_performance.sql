@@ -81,12 +81,17 @@ declare
   v_offset integer;
   v_status text := case when p_options ->> 'status' in ('published', 'archived') then p_options ->> 'status' else 'unpublished' end;
   v_q text := nullif(btrim(p_options ->> 'q'), '');
+  v_q_pattern text;
   v_result jsonb;
 begin
   if p_entity not in ('venues', 'artists', 'works') then
     raise exception 'Unknown master entity: %', p_entity using errcode = '22023';
   end if;
   v_offset := (v_page - 1) * v_page_size;
+  v_q_pattern := case
+    when v_q is null then null
+    else '%' || replace(replace(replace(lower(v_q), '\', '\\'), '%', '\%'), '_', '\_') || '%'
+  end;
 
   if p_entity = 'venues' then
     with base as (
@@ -121,7 +126,11 @@ begin
           or (v_status = 'archived' and v.publication_status = 'archived')
           or (v_status = 'unpublished' and coalesce(v.publication_status, '') not in ('published', 'archived'))
         )
-        and (v_q is null or public.admin_master_search_text(v.name, v.name_en, v.address, v.city, v.aliases) like '%' || lower(v_q) || '%')
+        and (
+          v_q is null
+          or public.admin_master_search_text(v.name, v.name_en, v.address, v.city, v.aliases)
+            like v_q_pattern escape '\'
+        )
         and (nullif(p_options ->> 'type', '') is null or v.venue_type = any(string_to_array(p_options ->> 'type', ',')))
         and (nullif(p_options ->> 'active', '') is null or v.is_active = ((p_options ->> 'active') = 'true'))
         and (
@@ -234,7 +243,11 @@ begin
           or (v_status = 'archived' and a.publication_status = 'archived')
           or (v_status = 'unpublished' and coalesce(a.publication_status, '') not in ('published', 'archived'))
         )
-        and (v_q is null or public.admin_master_search_text(a.name, a.name_en, a.name_native, a.name_kana, a.aliases) like '%' || lower(v_q) || '%')
+        and (
+          v_q is null
+          or public.admin_master_search_text(a.name, a.name_en, a.name_native, a.name_kana, a.aliases)
+            like v_q_pattern escape '\'
+        )
         and (
           nullif(p_options ->> 'tier', '') is null
           or coalesce(a.manual_priority_tier, a.effective_priority_tier, a.auto_priority_tier) = any(
@@ -297,13 +310,15 @@ begin
         )
         and (
           v_q is null
-          or public.admin_master_search_text(w.title, w.title_ja, w.title_en, w.title_original, '{}'::text[]) like '%' || lower(v_q) || '%'
+          or public.admin_master_search_text(w.title, w.title_ja, w.title_en, w.title_original, '{}'::text[])
+            like v_q_pattern escape '\'
           or exists(
             select 1
             from public.work_artists wa
             join public.artists a on a.id = wa.artist_id
             where wa.work_id = w.id
-              and public.admin_master_search_text(a.name, a.name_en, a.name_native, a.name_kana, a.aliases) like '%' || lower(v_q) || '%'
+              and public.admin_master_search_text(a.name, a.name_en, a.name_native, a.name_kana, a.aliases)
+                like v_q_pattern escape '\'
           )
         )
         and (
