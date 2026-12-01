@@ -1,0 +1,93 @@
+{
+  "policyVersion": "2026-12-01.6-proposal",
+  "generatedAt": "2026-12-01T14:41:05.730Z",
+  "total": 4946,
+  "counts": {
+    "keep": 612,
+    "review": 3735,
+    "exclude": 599
+  },
+  "transitionFromV5": {
+    "keep": {
+      "keep": 612,
+      "review": 1,
+      "exclude": 0
+    },
+    "review": {
+      "keep": 0,
+      "review": 3734,
+      "exclude": 0
+    },
+    "exclude": {
+      "keep": 0,
+      "review": 0,
+      "exclude": 599
+    }
+  },
+  "transitionFromV2": {
+    "keep": {
+      "keep": 603,
+      "review": 858,
+      "exclude": 1
+    },
+    "review": {
+      "keep": 9,
+      "review": 2730,
+      "exclude": 75
+    },
+    "exclude": {
+      "keep": 0,
+      "review": 147,
+      "exclude": 523
+    }
+  },
+  "changedFromV5": 1,
+  "relationImpact": {
+    "keep": 87,
+    "review": 33,
+    "exclude": 0
+  },
+  "foreignKeyCount": 24,
+  "foreignKeys": [
+    "collection_holdings.venue_id",
+    "exhibition_occurrences.venue_id",
+    "exhibition_venue_mentions.matched_venue_id",
+    "media_assets.venue_id",
+    "official_venue_crawl_results.venue_id",
+    "source_records.venue_id",
+    "user_favorite_items.venue_id",
+    "user_saved_items.venue_id",
+    "user_seen_items.venue_id",
+    "venue_canonical_merge_candidates.candidate_venue_id",
+    "venue_canonical_merge_candidates.canonical_venue_id",
+    "venue_canonical_merge_candidates.source_venue_id",
+    "venue_coordinate_candidates.venue_id",
+    "venue_discovery_inventory.linked_venue_id",
+    "venue_eligibility_decisions.venue_id",
+    "venue_external_match_candidates.venue_id",
+    "venue_field_sources.venue_id",
+    "venue_merge_audit.canonical_venue_id",
+    "venue_merge_audit.source_venue_id",
+    "venue_search_keys.venue_id",
+    "venue_tags.venue_id",
+    "venues.merged_into_venue_id",
+    "work_import_candidates.matched_venue_id",
+    "work_presentations.venue_id"
+  ],
+  "integrity": {
+    "duplicateVenueIds": 0,
+    "missingDecisions": 0,
+    "partitionMatchesTotal": true,
+    "excludedWithServiceProtection": 0
+  },
+  "checksum": "2e6f982f19d366f72fa82973f77b39afd3b25151766093e17537bdcead1fe0bf",
+  "target": "Production read-only snapshot inherited from v4 generation",
+  "activeProductionPolicyUnchanged": "2026-12-01.2",
+  "activeProductionChecksumUnchanged": "8703a05c6fe768ff343191fa78bf401f2386838a256b969ec0650414fda64416",
+  "sourceManifestsPreserved": [
+    "2026-12-01.3-proposal",
+    "2026-12-01.4-proposal",
+    "2026-12-01.5-proposal"
+  ],
+  "privateArtifact": "artifacts/order3442/venue-eligibility-manifest.v6.json (Git-ignored)"
+}

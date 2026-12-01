@@ -1,0 +1,16 @@
+{
+  "policyVersion": "2026-12-01.6-proposal",
+  "purpose": "Policy-development evidence discovered by the v5 holdout; excluded from the v6 final independent holdout.",
+  "records": [
+    {
+      "qid": "Q11346041",
+      "outcome": "verified_false",
+      "decision": "review",
+      "category": "historical_closed",
+      "evidenceUrls": [
+        "https://galerieparis.net/yokohama-cat-museum/"
+      ],
+      "rationale": "The operator's own facility page states that the Yokohama Cat Museum closed for seismic reinforcement work; current visitor-facing art activity is not established."
+    }
+  ]
+}

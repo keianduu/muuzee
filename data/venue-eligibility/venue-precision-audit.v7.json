@@ -1,0 +1,2568 @@
+{
+  "methodology": {
+    "policyVersion": "2026-12-01.7-proposal",
+    "manifestChecksum": "553dab70a070a53c28c09a73e564bb8bdfa52bf76e51ad957e7c34dd46e210ab",
+    "randomSeed": "order3442-phase-c2-final-independent-holdout-v7-2026-12-01",
+    "sampleSize": 150,
+    "samplingFrame": "Manifest v7 Keep after policy freeze, excluding all prior adjudication and v4/v5/v6 policy-development samples",
+    "dimensions": [
+      "facility category",
+      "Japanese macro-region",
+      "evidence strength"
+    ],
+    "allocation": "Every non-empty stratum receives at least one record; remaining slots use proportional allocation without replacement.",
+    "selection": "Deterministic SHA-256 seeded ordering within each stratum",
+    "estimator": "Stratum-weighted estimate; Uncertain and identity mismatch are incorrect in the conservative estimate."
+  },
+  "evaluatedAt": "2026-12-01",
+  "counts": {
+    "verified_correct": 146,
+    "verified_false": 2,
+    "identity_mismatch": 0,
+    "uncertain": 2
+  },
+  "weightedOutcomeEstimates": {
+    "verified_correct": 0.9724847721067023,
+    "verified_false": 0.013757613946649863,
+    "identity_mismatch": 0,
+    "uncertain": 0.013757613946649863
+  },
+  "evidenceCoverage": 1,
+  "conclusiveEvidenceCoverage": 0.9862423860533501,
+  "verifiedPrecisionAmongConclusiveCases": 0.9860504738579511,
+  "estimator": "Stratified proportion with finite-population correction; uncertain and identity mismatch count as incorrect.",
+  "conservativeWeightedPrecision": 0.9724847721067003,
+  "standardError": 0.00936042205119141,
+  "confidenceInterval95": {
+    "lower": 0.9541383448863651,
+    "upper": 0.9908311993270355,
+    "method": "Normal design-based interval for stratified simple random sampling with finite-population correction"
+  },
+  "strata": {
+    "art_museum|chubu|official_available": {
+      "population": 3,
+      "sample": 3,
+      "correct": 3,
+      "conservativePrecision": 1,
+      "samplingFraction": 1
+    },
+    "art_museum|chugoku|official_available": {
+      "population": 1,
+      "sample": 1,
+      "correct": 1,
+      "conservativePrecision": 1,
+      "samplingFraction": 1
+    },
+    "art_museum|kyushu_okinawa|official_available": {
+      "population": 3,
+      "sample": 3,
+      "correct": 3,
+      "conservativePrecision": 1,
+      "samplingFraction": 1
+    },
+    "art_museum|unknown|official_available": {
+      "population": 262,
+      "sample": 138,
+      "correct": 134,
+      "conservativePrecision": 0.9710144927536232,
+      "samplingFraction": 0.5267175572519084
+    },
+    "contemporary_art|unknown|official_available": {
+      "population": 6,
+      "sample": 4,
+      "correct": 4,
+      "conservativePrecision": 1,
+      "samplingFraction": 0.6666666666666666
+    },
+    "sculpture|unknown|official_available": {
+      "population": 1,
+      "sample": 1,
+      "correct": 1,
+      "conservativePrecision": 1,
+      "samplingFraction": 1
+    }
+  },
+  "combinedV7Projection": {
+    "previouslyAdjudicatedKeepCount": 334,
+    "residualUnauditedPopulation": 276,
+    "totalKeepPopulation": 610,
+    "conservativeWeightedPrecision": 0.9875504870515561,
+    "confidenceInterval95": {
+      "lower": 0.9792494806371093,
+      "upper": 0.995851493466003,
+      "method": "Previously adjudicated v7 Keep survivors treated as known correct; residual frame uses the stratified design-based interval"
+    }
+  },
+  "targetAssessment": {
+    "target": 0.95,
+    "pointEstimateMeetsTarget": true,
+    "confidenceLowerBoundMeetsTarget": true,
+    "combinedPointEstimateMeetsTarget": true,
+    "combinedConfidenceLowerBoundMeetsTarget": true,
+    "sampleDoesNotGuaranteeEveryRecord": true
+  },
+  "records": [
+    {
+      "sampleId": "012ae32576f6c377",
+      "qid": "Q141430116",
+      "name": "高尾山トリックアート美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_false",
+      "rationale": "The facility's own site announces closure on November 30, 2026; it is not a current operating Venue on the audit date.",
+      "evidenceUrls": [
+        "https://www.trickart.jp/"
+      ]
+    },
+    {
+      "sampleId": "023ae7bb2e5f6781",
+      "qid": "Q123366330",
+      "name": "田中一村記念美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://amamipark.com/isson/"
+      ]
+    },
+    {
+      "sampleId": "036f197ca28d2350",
+      "qid": "Q11391573",
+      "name": "八王子市夢美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.yumebi.com/"
+      ]
+    },
+    {
+      "sampleId": "04518cf669a81295",
+      "qid": "Q11645680",
+      "name": "野村美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://nomura-museum.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "0500e55ddc2e20bf",
+      "qid": "Q11382975",
+      "name": "佐倉市立美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.sakura.lg.jp/section/museum/"
+      ]
+    },
+    {
+      "sampleId": "06a2e906b9a4f543",
+      "qid": "Q123508306",
+      "name": "中之島香雪美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.kosetsu-museum.or.jp/nakanoshima/"
+      ]
+    },
+    {
+      "sampleId": "09e094ec15441a8e",
+      "qid": "Q3073273",
+      "name": "福岡市美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.fukuoka-art-museum.jp/"
+      ]
+    },
+    {
+      "sampleId": "0a229194c9559ea4",
+      "qid": "Q24963709",
+      "name": "岩崎美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "http://ibusuki.iwasakihotels.com/en/guide/in.php#museum"
+      ]
+    },
+    {
+      "sampleId": "0b21cec5ea2eb8de",
+      "qid": "Q11355634",
+      "name": "三木市立堀光美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.miki.lg.jp/site/horimitsubijyutsukan/"
+      ]
+    },
+    {
+      "sampleId": "0c9b3927fa6371e1",
+      "qid": "Q17209769",
+      "name": "新潟市新津美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.niigata.lg.jp/nam/"
+      ]
+    },
+    {
+      "sampleId": "0d5fa9dfc83b96d1",
+      "qid": "Q131329187",
+      "name": "酒井酒造美術館・五橋文庫",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://gokyo-bunko.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "0d6669d012210afe",
+      "qid": "Q24807748",
+      "name": "平塚市美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.hiratsuka.kanagawa.jp/art-muse/"
+      ]
+    },
+    {
+      "sampleId": "0e3cbe3b57192fcb",
+      "qid": "Q11462169",
+      "name": "市立小樽美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.otaru.lg.jp/docs/2020111300095/"
+      ]
+    },
+    {
+      "sampleId": "10720a6d81ee630b",
+      "qid": "Q63828",
+      "name": "ひろしま美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.hiroshima-museum.jp/"
+      ]
+    },
+    {
+      "sampleId": "114ffc2a6570b701",
+      "qid": "Q3330163",
+      "name": "福岡アジア美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://faam.city.fukuoka.lg.jp/"
+      ]
+    },
+    {
+      "sampleId": "1217622a1c14f31c",
+      "qid": "Q137773264",
+      "name": "UESHIMA MUSEUM",
+      "stratum": "contemporary_art|unknown|official_available",
+      "samplingWeight": 1.5,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://ueshima-museum.com/"
+      ]
+    },
+    {
+      "sampleId": "14c5577dd87f616d",
+      "qid": "Q109364231",
+      "name": "蓑虫美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "uncertain",
+      "rationale": "The facility site says it is closed and preparing to relocate/reopen, but provides no current reopening date or operating evidence.",
+      "evidenceUrls": [
+        "https://mnmsm.wordpress.com/"
+      ]
+    },
+    {
+      "sampleId": "150aa212ee625275",
+      "qid": "Q132452201",
+      "name": "日南町美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.town.nichinan.lg.jp/soshikikarasagasu/kyoikuka/bunkashinko/1/"
+      ]
+    },
+    {
+      "sampleId": "151a824bab5d4c71",
+      "qid": "Q18700337",
+      "name": "アーツ前橋",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://artsmaebashi.jp/"
+      ]
+    },
+    {
+      "sampleId": "1595eae38f469457",
+      "qid": "Q11415659",
+      "name": "名都美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "http://www.meito.hayatele.co.jp/"
+      ]
+    },
+    {
+      "sampleId": "181357cee304f78b",
+      "qid": "Q3329598",
+      "name": "大倉集古館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.shukokan.org/"
+      ]
+    },
+    {
+      "sampleId": "18267e12c5d1dc44",
+      "qid": "Q140159189",
+      "name": "御所湖 川村美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "http://www.k-museum.net/"
+      ]
+    },
+    {
+      "sampleId": "18c757b45d74daff",
+      "qid": "Q11561458",
+      "name": "清須市はるひ美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.museum-kiyosu.jp/"
+      ]
+    },
+    {
+      "sampleId": "19525311c3863acf",
+      "qid": "Q11408411",
+      "name": "南蛮文化館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "http://www.namban.jp/namban/"
+      ]
+    },
+    {
+      "sampleId": "19e86737f84f9554",
+      "qid": "Q11644400",
+      "name": "酔鯨館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://suigeikan.hp.peraichi.com/"
+      ]
+    },
+    {
+      "sampleId": "1b5add2ea6bda080",
+      "qid": "Q11532663",
+      "name": "板橋区立美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.itabashi.tokyo.jp/artmuseum/"
+      ]
+    },
+    {
+      "sampleId": "1c23f24f2f3abd0e",
+      "qid": "Q28692054",
+      "name": "にしぴりかの美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://m-kissa.com/museum/"
+      ]
+    },
+    {
+      "sampleId": "1c27e1b37b8a49a9",
+      "qid": "Q11368569",
+      "name": "丹波市立植野記念美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.tamba.lg.jp/site/bijyutukan/"
+      ]
+    },
+    {
+      "sampleId": "1d3204aa0b529e53",
+      "qid": "Q11260168",
+      "name": "いわき市立美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.iwaki.lg.jp/artmuseum.html"
+      ]
+    },
+    {
+      "sampleId": "1dd30e959d55c848",
+      "qid": "Q139899924",
+      "name": "坂出市民美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.sakaide.lg.jp/soshiki/bunkashinkou/shiminbijutukan.html"
+      ]
+    },
+    {
+      "sampleId": "1ffa336b97154691",
+      "qid": "Q11635883",
+      "name": "赤穂市立田淵記念館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "http://www.ako-art.jp/"
+      ]
+    },
+    {
+      "sampleId": "2109868264d065cf",
+      "qid": "Q11337013",
+      "name": "ベネッセハウス",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://benesse-artsite.jp/stay/"
+      ]
+    },
+    {
+      "sampleId": "21a0dbb73dc133cb",
+      "qid": "Q139498029",
+      "name": "しもだて美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.chikusei.lg.jp/museum/"
+      ]
+    },
+    {
+      "sampleId": "22d6f88508f123db",
+      "qid": "Q3077236",
+      "name": "徳川美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.tokugawa-art-museum.jp/"
+      ]
+    },
+    {
+      "sampleId": "2340127f3007da86",
+      "qid": "Q11582282",
+      "name": "相生森林美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.town.tokushima-naka.lg.jp/aioi-art/"
+      ]
+    },
+    {
+      "sampleId": "2467850ceeacfaf3",
+      "qid": "Q11627169",
+      "name": "西予市立美術館「ギャラリーしろかわ」",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.seiyo.ehime.jp/miryoku/galleryshirokawa/"
+      ]
+    },
+    {
+      "sampleId": "249110cfbbdd02a9",
+      "qid": "Q11260799",
+      "name": "うらわ美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.saitama.lg.jp/urawa-art-museum/"
+      ]
+    },
+    {
+      "sampleId": "250fd8c48e6186bd",
+      "qid": "Q109324144",
+      "name": "フジヤマミュージアム",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.fujiyama-museum.com/"
+      ]
+    },
+    {
+      "sampleId": "25433ba32899a878",
+      "qid": "Q11598754",
+      "name": "竹久夢二美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.yayoi-yumeji-museum.jp/yumeji/outline.html"
+      ]
+    },
+    {
+      "sampleId": "278377cef08bd124",
+      "qid": "Q11190936",
+      "name": "BBプラザ美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://bbpmuseum.jp/"
+      ]
+    },
+    {
+      "sampleId": "280738680ba2373c",
+      "qid": "Q121536247",
+      "name": "淡路市立陶芸館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.awajishitougeikan.com/access.html"
+      ]
+    },
+    {
+      "sampleId": "28ea7b0237d11ab8",
+      "qid": "Q11377193",
+      "name": "今治市大三島美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.imabari.ehime.jp/museum/omishima/"
+      ]
+    },
+    {
+      "sampleId": "2a1147e304612ff6",
+      "qid": "Q947907",
+      "name": "三鷹の森ジブリ美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.ghibli-museum.jp/en/"
+      ]
+    },
+    {
+      "sampleId": "2ac2182fecba50e2",
+      "qid": "Q11464085",
+      "name": "小野忠重版画館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "uncertain",
+      "rationale": "The original site is unavailable and an official collection record refers to the museum's closure/suspension; current operation could not be confirmed.",
+      "evidenceUrls": [
+        "https://www.seikatubunka.metro.tokyo.lg.jp/documents/d/seikatubunka/r5_2syusyugijiroku#page=7"
+      ]
+    },
+    {
+      "sampleId": "2b288519ec1763a1",
+      "qid": "Q11578302",
+      "name": "町田市立国際版画美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://hanga-museum.jp/"
+      ]
+    },
+    {
+      "sampleId": "2b854bbd5d2e6131",
+      "qid": "Q11645271",
+      "name": "野坂オートマタ美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.automata.co.jp/"
+      ]
+    },
+    {
+      "sampleId": "2cd573d4a94875e3",
+      "qid": "Q11589817",
+      "name": "神戸北野美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.kitano-museum.com/"
+      ]
+    },
+    {
+      "sampleId": "2d0414e6c5114c77",
+      "qid": "Q28465480",
+      "name": "最上川美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.massimo-k.org/"
+      ]
+    },
+    {
+      "sampleId": "2ef4fd6d479378fe",
+      "qid": "Q1053582",
+      "name": "CCGA現代グラフィックアートセンター",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.dnpfcp.jp/foundation/"
+      ]
+    },
+    {
+      "sampleId": "2f3b1ca591fbeebd",
+      "qid": "Q11411184",
+      "name": "古川美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.furukawa-museum.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "2fb184ced3ee809e",
+      "qid": "Q121367781",
+      "name": "蘭島閣美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://shimokamagari.jp/facility/bijutsukan.html"
+      ]
+    },
+    {
+      "sampleId": "3168e19bfce73da7",
+      "qid": "Q140267992",
+      "name": "京都花鳥館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "http://kachokan.jp/"
+      ]
+    },
+    {
+      "sampleId": "3256a43a1753bb98",
+      "qid": "Q139783736",
+      "name": "川口市立美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://kawaguchi-moa.jp/"
+      ]
+    },
+    {
+      "sampleId": "32731baba8565b71",
+      "qid": "Q123532547",
+      "name": "瓶泥舎びいどろ・ぎやまん・ガラス美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.bindeisha.co.jp/"
+      ]
+    },
+    {
+      "sampleId": "341e323baf66b26d",
+      "qid": "Q137775892",
+      "name": "神宮美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://museum.isejingu.or.jp/artmuseum/index.html"
+      ]
+    },
+    {
+      "sampleId": "36e427f7160733fe",
+      "qid": "Q78314906",
+      "name": "佐久市立近代美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.saku.nagano.jp/museum/"
+      ]
+    },
+    {
+      "sampleId": "387167dbc737e593",
+      "qid": "Q11384443",
+      "name": "佐藤記念美術館",
+      "stratum": "art_museum|chubu|official_available",
+      "samplingWeight": 1,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.toyama.toyama.jp/etc/muse/s-art/"
+      ]
+    },
+    {
+      "sampleId": "38df9c20cd77830c",
+      "qid": "Q11357837",
+      "name": "三重県立美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.bunka.pref.mie.lg.jp/art-museum/"
+      ]
+    },
+    {
+      "sampleId": "3992f21102a8385f",
+      "qid": "Q20043654",
+      "name": "風の沢ミュージアム",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://kazenosawa.site/museum"
+      ]
+    },
+    {
+      "sampleId": "3b06757f890ed6e1",
+      "qid": "Q5421529",
+      "name": "清里フォトアートミュージアム",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.kmopa.com/"
+      ]
+    },
+    {
+      "sampleId": "3c618b5ae60ab26d",
+      "qid": "Q139860760",
+      "name": "ハウステンボス美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.huistenbosch.co.jp/enjoy/162"
+      ]
+    },
+    {
+      "sampleId": "3cc7d8aff4097891",
+      "qid": "Q28683263",
+      "name": "脇田美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.wakita-museum.com/"
+      ]
+    },
+    {
+      "sampleId": "3cf7a0249bb354dc",
+      "qid": "Q11289011",
+      "name": "ウッドワン美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.woodone-museum.jp/"
+      ]
+    },
+    {
+      "sampleId": "3e40a9d75bbfd18c",
+      "qid": "Q17991646",
+      "name": "さいたま市大宮盆栽美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.bonsai-art-museum.jp/"
+      ]
+    },
+    {
+      "sampleId": "3ecbab01c65ee287",
+      "qid": "Q17211689",
+      "name": "四国村ギャラリー",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.shikokumura.or.jp/intro/intro_05.html"
+      ]
+    },
+    {
+      "sampleId": "3faf6f2827a1de70",
+      "qid": "Q653433",
+      "name": "東京国立博物館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.tnm.jp/"
+      ]
+    },
+    {
+      "sampleId": "40249a1c8e3170f3",
+      "qid": "Q132529053",
+      "name": "中信美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.chushin.co.jp/bijyutu/"
+      ]
+    },
+    {
+      "sampleId": "4077617cad16523d",
+      "qid": "Q11566635",
+      "name": "瀬戸市美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.seto-cul.jp/seto-museum/"
+      ]
+    },
+    {
+      "sampleId": "411d030d86624cb1",
+      "qid": "Q11577460",
+      "name": "田部美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.tanabe-museum.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "4214327e3e595622",
+      "qid": "Q135971982",
+      "name": "善通寺市美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.zentsuji.kagawa.jp/soshiki/56/"
+      ]
+    },
+    {
+      "sampleId": "42d50e19cb03d64e",
+      "qid": "Q124099900",
+      "name": "葉祥明阿蘇高原絵本美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.yohshomei.com/shimaikan/index.html"
+      ]
+    },
+    {
+      "sampleId": "441cdaacea0233fa",
+      "qid": "Q113614023",
+      "name": "出光美術館 門司",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "http://s-idemitsu-mm.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "44c1f9dba9dc48c7",
+      "qid": "Q11562497",
+      "name": "渡辺美術館",
+      "stratum": "art_museum|chugoku|official_available",
+      "samplingWeight": 1,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://watart.jp/"
+      ]
+    },
+    {
+      "sampleId": "45f24aa6a3da4619",
+      "qid": "Q3330657",
+      "name": "京都市美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://kyotocity-kyocera.museum/"
+      ]
+    },
+    {
+      "sampleId": "474d446702c28040",
+      "qid": "Q11631824",
+      "name": "SUWAガラスの里の美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.garasunosato.com/museum/"
+      ]
+    },
+    {
+      "sampleId": "47667060ea666c9e",
+      "qid": "Q5359197",
+      "name": "岐阜県美術館",
+      "stratum": "art_museum|chubu|official_available",
+      "samplingWeight": 1,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://kenbi.pref.gifu.lg.jp/"
+      ]
+    },
+    {
+      "sampleId": "478478c907937ae9",
+      "qid": "Q115515100",
+      "name": "三浦勝治美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "http://www.mtec-hp.com/miurakatsuji/"
+      ]
+    },
+    {
+      "sampleId": "48c42882bc87ac6f",
+      "qid": "Q17217541",
+      "name": "豊島横尾館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://benesse-artsite.jp/art/teshima-yokoohouse.html"
+      ]
+    },
+    {
+      "sampleId": "4983f14c3212c897",
+      "qid": "Q61058198",
+      "name": "町立湯河原美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.town.yugawara.kanagawa.jp/kyoiku/museum/"
+      ]
+    },
+    {
+      "sampleId": "4bbec3c315cbd711",
+      "qid": "Q123367650",
+      "name": "須坂版画美術館・平塚運一版画美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "http://www.culture-suzaka.or.jp/hanga/"
+      ]
+    },
+    {
+      "sampleId": "4cd3f3c5ca2f20c9",
+      "qid": "Q11294808",
+      "name": "カメイ美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://kameimuseum.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "4d0e37691fe24b85",
+      "qid": "Q109370453",
+      "name": "上原美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "The official museum site confirms institutional continuity, collections, and a bounded renovation closure with a stated reopening date.",
+      "evidenceUrls": [
+        "https://uehara-museum.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "4d7437fcc6c54949",
+      "qid": "Q28691367",
+      "name": "HOKUBU記念絵画館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.hokubu-kinen.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "4e19e9d1a999ee1c",
+      "qid": "Q21653680",
+      "name": "天一美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "http://tenichi-museum.com/"
+      ]
+    },
+    {
+      "sampleId": "4e22ab58e95c8f77",
+      "qid": "Q11377196",
+      "name": "今治市河野美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.imabari.ehime.jp/museum/kono/"
+      ]
+    },
+    {
+      "sampleId": "4e72a7677b264c2d",
+      "qid": "Q3329572",
+      "name": "山種美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.yamatane-museum.jp/en/?stt_lang=en"
+      ]
+    },
+    {
+      "sampleId": "4e8c85710bd762ce",
+      "qid": "Q30922602",
+      "name": "置戸ぽっぽ絵画館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://oketoart.blog.fc2.com/blog-category-6.html"
+      ]
+    },
+    {
+      "sampleId": "4ec09abe789163a4",
+      "qid": "Q11551651",
+      "name": "池田20世紀美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://ikeda20.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "4fcd0f6669588abc",
+      "qid": "Q861588",
+      "name": "横浜美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://yokohama.art.museum/"
+      ]
+    },
+    {
+      "sampleId": "5221919f0c1f806e",
+      "qid": "Q17219850",
+      "name": "愛媛文華館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://ehimebunkakan.jp/"
+      ]
+    },
+    {
+      "sampleId": "539331dfa8b4abd8",
+      "qid": "Q127603896",
+      "name": "登米市高倉勝子美術館桜小路",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://takakura-art.com/"
+      ]
+    },
+    {
+      "sampleId": "557b103563e5a4ae",
+      "qid": "Q132197302",
+      "name": "めんこい美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://menkoi.jimdofree.com/"
+      ]
+    },
+    {
+      "sampleId": "55b7672e94e211a5",
+      "qid": "Q11228060",
+      "name": "KOBEとんぼ玉ミュージアム",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.lampwork-museum.com/"
+      ]
+    },
+    {
+      "sampleId": "57223ede39011a7d",
+      "qid": "Q11621785",
+      "name": "蓼科テディベア美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://1027.jp/"
+      ]
+    },
+    {
+      "sampleId": "579e74e8973f1a06",
+      "qid": "Q123484301",
+      "name": "高松市塩江美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.takamatsu.kagawa.jp/museum/shionoe/"
+      ]
+    },
+    {
+      "sampleId": "57b01fa85088a3f8",
+      "qid": "Q11553670",
+      "name": "河口湖音楽と森の美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.kawaguchikomusicforest.jp/"
+      ]
+    },
+    {
+      "sampleId": "57ce48ec35fe80bd",
+      "qid": "Q66685041",
+      "name": "河村美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://kawamura.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "58e54d966e7be033",
+      "qid": "Q11678066",
+      "name": "黒壁ガラス館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.kurokabe.co.jp/shopping/glasshouse/"
+      ]
+    },
+    {
+      "sampleId": "5a42c5b71bef8ad1",
+      "qid": "Q11449808",
+      "name": "宇都宮美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://u-moa.jp/"
+      ]
+    },
+    {
+      "sampleId": "5ab27be7028c0c9a",
+      "qid": "Q139885425",
+      "name": "亀田城佐藤八十八美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.yurihonjo.lg.jp/shisetsu/1005609/1005612/1006453.html"
+      ]
+    },
+    {
+      "sampleId": "5bda84bc1b4733d1",
+      "qid": "Q4617100",
+      "name": "沖縄県立博物館・美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://okimu.jp/"
+      ]
+    },
+    {
+      "sampleId": "5cdb5534d41a8bfb",
+      "qid": "Q17216016",
+      "name": "つなぎ美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.tsunagi-art.jp/"
+      ]
+    },
+    {
+      "sampleId": "5d5e60b29dda0a09",
+      "qid": "Q123472463",
+      "name": "石見安達美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "http://www2.crosstalk.or.jp/shinmachi/a8/"
+      ]
+    },
+    {
+      "sampleId": "5ea122ff48968d87",
+      "qid": "Q11597769",
+      "name": "立佞武多の館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.tachineputa.jp/"
+      ]
+    },
+    {
+      "sampleId": "5f8a13cd9b7f7d0a",
+      "qid": "Q140088586",
+      "name": "大崎市民ギャラリー緒絶の館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.osaki.miyagi.jp/shisei/soshikikarasagasu/kyoikuiinkaijimukyoku/shimingalleryozetsunoyakata/index.html"
+      ]
+    },
+    {
+      "sampleId": "622f1bb9d87e8fa9",
+      "qid": "Q11404260",
+      "name": "北野カルチュラルセンター",
+      "stratum": "art_museum|chubu|official_available",
+      "samplingWeight": 1,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://kitano-museum.or.jp/cultural/"
+      ]
+    },
+    {
+      "sampleId": "6430dbe5791c0c2c",
+      "qid": "Q50375431",
+      "name": "大阪中之島美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://nakka-art.jp/"
+      ]
+    },
+    {
+      "sampleId": "65753b8f07dc5d6b",
+      "qid": "Q11608069",
+      "name": "練馬区立美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.neribun.or.jp/museum.html"
+      ]
+    },
+    {
+      "sampleId": "671e83e99e30db8f",
+      "qid": "Q121268815",
+      "name": "北一ヴェネツィア美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://venezia-museum.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "6785e548676edbfb",
+      "qid": "Q139760538",
+      "name": "永守コレクションギャラリー",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://nagamori-gallery.org/"
+      ]
+    },
+    {
+      "sampleId": "67b2dcfc6180e84f",
+      "qid": "Q111836641",
+      "name": "心の森ミュージアム 遊童館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.yudokan.jp/"
+      ]
+    },
+    {
+      "sampleId": "68734a2a4553ba2b",
+      "qid": "Q11652770",
+      "name": "長崎県美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.nagasaki-museum.jp/english"
+      ]
+    },
+    {
+      "sampleId": "688ef0ff35631d38",
+      "qid": "Q28682451",
+      "name": "軽井沢ニューアートミュージアム",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://knam.jp/"
+      ]
+    },
+    {
+      "sampleId": "689614bfc6db5e98",
+      "qid": "Q11377199",
+      "name": "今治市玉川近代美術館",
+      "stratum": "contemporary_art|unknown|official_available",
+      "samplingWeight": 1.5,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.imabari.ehime.jp/museum/tamagawa/"
+      ]
+    },
+    {
+      "sampleId": "698e1ab6d8da6e86",
+      "qid": "Q11342307",
+      "name": "ミティラー美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "http://www.mithila-museum.com/"
+      ]
+    },
+    {
+      "sampleId": "6d437a79ca7247db",
+      "qid": "Q24874639",
+      "name": "別府市美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.beppu.oita.jp/sisetu/kouminkan/museum.html"
+      ]
+    },
+    {
+      "sampleId": "6f320e33ca2562f4",
+      "qid": "Q139498137",
+      "name": "トミオカホワイト美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.6bun.jp/white/"
+      ]
+    },
+    {
+      "sampleId": "7011715f14a993a4",
+      "qid": "Q11403773",
+      "name": "北澤美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://kitazawa-museum.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "708ac4b675cd0500",
+      "qid": "Q120767881",
+      "name": "静嘉堂文庫美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.seikado.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "70c65f948086839b",
+      "qid": "Q17228812",
+      "name": "不知火美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.museum-library-uki.jp/"
+      ]
+    },
+    {
+      "sampleId": "713950a70bb7bc49",
+      "qid": "Q24868410",
+      "name": "熱海トリックアート迷宮館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://atami-trickart.com/"
+      ]
+    },
+    {
+      "sampleId": "73906392be032ee7",
+      "qid": "Q127420126",
+      "name": "山本二三美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.goto-yamamoto-nizo-museum.com/"
+      ]
+    },
+    {
+      "sampleId": "73e689898d7aeaa7",
+      "qid": "Q109362761",
+      "name": "宝塚市立文化芸術センター",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://takarazuka-arts-center.jp/"
+      ]
+    },
+    {
+      "sampleId": "752dd220613176c9",
+      "qid": "Q122285338",
+      "name": "越前和紙の里美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://echizenwashinosato-artmuseum.notion.site/0b8621d7cdec489db32c9ceaba00385e"
+      ]
+    },
+    {
+      "sampleId": "7559f50e8fdffe25",
+      "qid": "Q11531052",
+      "name": "松本市美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://matsumoto-artmuse.jp/"
+      ]
+    },
+    {
+      "sampleId": "75caa5a42a41b084",
+      "qid": "Q11561571",
+      "name": "渋川市美術館・桑原巨守彫刻美術館",
+      "stratum": "sculpture|unknown|official_available",
+      "samplingWeight": 1,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.shibukawa.lg.jp/shisetsu/shougaigakusyuu/p010271.html"
+      ]
+    },
+    {
+      "sampleId": "76e1dd6514da54a6",
+      "qid": "Q11398790",
+      "name": "加納美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.art-kano.jp/"
+      ]
+    },
+    {
+      "sampleId": "79e8de3197a0fc56",
+      "qid": "Q11475619",
+      "name": "岩見沢市絵画ホール・松島正幸記念館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.iwamizawa.hokkaido.jp/kurashi/bunka_sport_shogaigakushu/bunka_geijutsushisetsu/1/"
+      ]
+    },
+    {
+      "sampleId": "7a3abc9130b96f8f",
+      "qid": "Q3329659",
+      "name": "大塚国際美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://o-museum.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "7c25d88534c19948",
+      "qid": "Q17227774",
+      "name": "うつのみや妖精ミュージアム",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "http://www.fairy-link.net/"
+      ]
+    },
+    {
+      "sampleId": "7cf7964e2f1cd5ff",
+      "qid": "Q11497319",
+      "name": "承天閣美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.shokoku-ji.jp/museum/"
+      ]
+    },
+    {
+      "sampleId": "7ea8162e6b4962ef",
+      "qid": "Q11530056",
+      "name": "松岡美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.matsuoka-museum.jp/"
+      ]
+    },
+    {
+      "sampleId": "8045d84f1faef7cf",
+      "qid": "Q127433606",
+      "name": "枕崎市文化資料センター南溟館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.makurazaki.lg.jp/site/history/list9.html"
+      ]
+    },
+    {
+      "sampleId": "805ea4496922d5b4",
+      "qid": "Q55538467",
+      "name": "コヤノ美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "http://koyafron.co.jp/museum/index.html"
+      ]
+    },
+    {
+      "sampleId": "807f669a92b3dade",
+      "qid": "Q22117727",
+      "name": "八千代の丘美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.akitakata.jp/ja/yachiyonooka/"
+      ]
+    },
+    {
+      "sampleId": "80ca7e826cde35ce",
+      "qid": "Q11306065",
+      "name": "サンリツ服部美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://sunritz-hattori-museum.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "80ccf29c6d1a82b6",
+      "qid": "Q11669515",
+      "name": "高岡市美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.e-tam.info/"
+      ]
+    },
+    {
+      "sampleId": "82e5bee1b8d3d143",
+      "qid": "Q123520142",
+      "name": "新居浜市美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.niihama.lg.jp/soshiki/bijutu/"
+      ]
+    },
+    {
+      "sampleId": "83213d1694f5b65e",
+      "qid": "Q28686074",
+      "name": "まつだい「農舞台」",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.echigo-tsumari.jp/travelinformation/nohbutai/"
+      ]
+    },
+    {
+      "sampleId": "84deaeb83de6cdc9",
+      "qid": "Q11406050",
+      "name": "千葉市美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.ccma-net.jp/"
+      ]
+    },
+    {
+      "sampleId": "87410b47c27ce241",
+      "qid": "Q109339483",
+      "name": "刀剣ワールド桑名・多度",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.token.co.jp/maintenance/"
+      ]
+    },
+    {
+      "sampleId": "876430d5379a6ff2",
+      "qid": "Q11356210",
+      "name": "三河工芸ガラス美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://mikawakougei.com/"
+      ]
+    },
+    {
+      "sampleId": "87bb3e36d0531e7f",
+      "qid": "Q17190581",
+      "name": "安曇野アートヒルズミュージアム",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_false",
+      "rationale": "The operator's official notice records permanent closure on December 31, 2020.",
+      "evidenceUrls": [
+        "https://tokyoart.co.jp/company/overview/pdf/information_1001.pdf"
+      ]
+    },
+    {
+      "sampleId": "87e8b6a4cc350f58",
+      "qid": "Q21653719",
+      "name": "遠山記念館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.e-kinenkan.com/"
+      ]
+    },
+    {
+      "sampleId": "887a376e93ab3edc",
+      "qid": "Q127433337",
+      "name": "児玉美術館",
+      "stratum": "art_museum|unknown|official_available",
+      "samplingWeight": 1.8985507246376812,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.kodama-art-museum.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "9bee216981e774fd",
+      "qid": "Q3248015",
+      "name": "諸橋近代美術館",
+      "stratum": "contemporary_art|unknown|official_available",
+      "samplingWeight": 1.5,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://dali.jp/"
+      ]
+    },
+    {
+      "sampleId": "ae67041adc694975",
+      "qid": "Q3329561",
+      "name": "足立美術館",
+      "stratum": "contemporary_art|unknown|official_available",
+      "samplingWeight": 1.5,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.adachi-museum.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "af1288ba7bf4cd2c",
+      "qid": "Q127433142",
+      "name": "陽山美術館",
+      "stratum": "art_museum|kyushu_okinawa|official_available",
+      "samplingWeight": 1,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.musee-yozan.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "efa61586dd31d527",
+      "qid": "Q11285663",
+      "name": "アートプラザ",
+      "stratum": "art_museum|kyushu_okinawa|official_available",
+      "samplingWeight": 1,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "http://www.art-plaza.jp/"
+      ]
+    },
+    {
+      "sampleId": "fd5105c4853c746d",
+      "qid": "Q11432755",
+      "name": "大分市美術館",
+      "stratum": "art_museum|kyushu_okinawa|official_available",
+      "samplingWeight": 1,
+      "outcome": "verified_correct",
+      "rationale": "Facility identity, art relevance, and current institutional activity were confirmed from the official facility or public-authority evidence.",
+      "evidenceUrls": [
+        "https://www.city.oita.oita.jp/bunkasports/bunka/bijutsukan/index.html"
+      ]
+    }
+  ],
+  "coverageBenchmark": {
+    "benchmarkVersion": "2026-12-01.3-proposal",
+    "total": 63,
+    "present": 56,
+    "keep": 51,
+    "review": 5,
+    "exclude": 0,
+    "missingAcquisitionGap": 7,
+    "falseExclusionObserved": 5,
+    "records": [
+      {
+        "qid": "Q653433",
+        "name": "東京国立博物館",
+        "region": "Kanto",
+        "category": "national_collection",
+        "evidenceUrl": "https://www.tnm.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "venueId": "0fbf827a-5e41-400d-b216-e90292de3b26"
+      },
+      {
+        "qid": "Q1359908",
+        "name": "東京国立近代美術館",
+        "region": "Kanto",
+        "category": "national_art",
+        "evidenceUrl": "https://www.momat.go.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "venueId": "d0e6b165-de9c-4e62-8922-b604184e240a"
+      },
+      {
+        "qid": "Q1362638",
+        "name": "国立新美術館",
+        "region": "Kanto",
+        "category": "national_art",
+        "evidenceUrl": "https://www.nact.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "venueId": "154abf6f-a6c7-439f-b184-ea1d490a4460"
+      },
+      {
+        "qid": "Q1362629",
+        "name": "国立西洋美術館",
+        "region": "Kanto",
+        "category": "national_art",
+        "evidenceUrl": "https://www.nmwa.go.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "venueId": "c727faf5-380c-47b0-bf5d-1e6a8c19bf61"
+      },
+      {
+        "qid": "Q101001030",
+        "name": "国立工芸館",
+        "region": "Hokuriku",
+        "category": "craft",
+        "evidenceUrl": "https://www.momat.go.jp/craft/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "review",
+        "venueId": "9007613e-5699-49b4-8d3b-0265c4bfd56f"
+      },
+      {
+        "qid": "Q1649688",
+        "name": "東京都現代美術館",
+        "region": "Kanto",
+        "category": "contemporary",
+        "evidenceUrl": "https://www.mot-art-museum.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "review",
+        "venueId": "e8e1087e-c1cd-4bf8-8c59-33af897e2f82"
+      },
+      {
+        "qid": "Q862884",
+        "name": "東京都写真美術館",
+        "region": "Kanto",
+        "category": "photography",
+        "evidenceUrl": "https://topmuseum.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "venueId": "0805ea40-0aa6-4abb-9a62-65120abda5c7"
+      },
+      {
+        "qid": "Q4410434",
+        "name": "森美術館",
+        "region": "Kanto",
+        "category": "contemporary_private",
+        "evidenceUrl": "https://www.mori.art.museum/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "review",
+        "venueId": "94cf3f25-e878-42f4-8abf-9b0132cdd073"
+      },
+      {
+        "qid": "Q1268542",
+        "name": "MIHO MUSEUM",
+        "region": "Kinki",
+        "category": "private_collection",
+        "evidenceUrl": "https://www.miho.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "venueId": "00f91573-9edd-4c29-8769-f1a0a3b87171"
+      },
+      {
+        "qid": "Q1574475",
+        "name": "ポーラ美術館",
+        "region": "Kanto",
+        "category": "private_collection",
+        "evidenceUrl": "https://www.polamuseum.or.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "venueId": "2e4c47d7-ba5f-4e11-9624-062f7d8bda66"
+      },
+      {
+        "qid": "Q3242206",
+        "name": "金沢21世紀美術館",
+        "region": "Hokuriku",
+        "category": "contemporary",
+        "evidenceUrl": "https://www.kanazawa21.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "review",
+        "venueId": "55f9f760-77c5-44bb-910c-b14b3f51adab"
+      },
+      {
+        "qid": "Q4461630",
+        "name": "豊田市美術館",
+        "region": "Chubu",
+        "category": "municipal_art",
+        "evidenceUrl": "https://www.museum.toyota.aichi.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "venueId": "1552349a-1f2c-4980-be57-8f35e03828e3"
+      },
+      {
+        "qid": "Q11404944",
+        "name": "十和田市現代美術館",
+        "region": "Tohoku",
+        "category": "contemporary",
+        "evidenceUrl": "https://towadaartcenter.com/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "venueId": "6309b5c7-78c7-4274-8001-958c3ceef06d"
+      },
+      {
+        "qid": "Q11662266",
+        "name": "青森県立美術館",
+        "region": "Tohoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.aomori-museum.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "venueId": "cd4d51f3-362b-47e2-b9c3-6a20263c73b6"
+      },
+      {
+        "qid": "Q2977589",
+        "name": "大原美術館",
+        "region": "Chugoku",
+        "category": "private_collection",
+        "evidenceUrl": "https://www.ohara.or.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "venueId": "3b538920-391a-42b4-accc-d8ad27275bae"
+      },
+      {
+        "qid": "Q4556499",
+        "name": "地中美術館",
+        "region": "Shikoku",
+        "category": "contemporary_private",
+        "evidenceUrl": "https://benesse-artsite.jp/art/chichu.html",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "review",
+        "venueId": "33c79535-f563-467b-a425-7f24a9787cbf"
+      },
+      {
+        "qid": "Q863044",
+        "name": "21_21 DESIGN SIGHT",
+        "region": "Kanto",
+        "category": "design",
+        "evidenceUrl": "https://www.2121designsight.jp/designsight/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "venueId": "6681f26c-8746-422c-84a0-b37f746fe778"
+      },
+      {
+        "qid": "Q11525123",
+        "name": "東京藝術大学大学美術館",
+        "region": "Kanto",
+        "category": "university_art",
+        "evidenceUrl": "https://museum.geidai.ac.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "venueId": "f3761148-c3f8-45bc-ad29-cccd822a4213"
+      },
+      {
+        "qid": "Q11564683",
+        "name": "滋賀県立美術館",
+        "region": "Kinki",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.shigamuseum.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "venueId": "e9f0f90a-26eb-4d8f-9f5b-26ab8f3c623b"
+      },
+      {
+        "qid": "Q93425",
+        "name": "広島市現代美術館",
+        "region": "Chugoku",
+        "category": "contemporary",
+        "evidenceUrl": "https://www.hiroshima-moca.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "venueId": "e6f336ac-e191-4e56-a4fc-235fe219209e"
+      },
+      {
+        "name": "北海道立近代美術館",
+        "region": "Hokkaido",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://artmuseum.pref.hokkaido.lg.jp/knb/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "8dcd8318-c37c-4d1d-a49b-b621ba64badf"
+      },
+      {
+        "name": "岩手県立美術館",
+        "region": "Tohoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.ima.or.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "f1ee3f53-7243-404b-8e82-b1833e5f09bf"
+      },
+      {
+        "name": "宮城県美術館",
+        "region": "Tohoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.pref.miyagi.jp/site/mmoa/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "26c63360-4375-4416-82b3-131cc21a8634"
+      },
+      {
+        "name": "福島県立美術館",
+        "region": "Tohoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://art-museum.fcs.ed.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "43f33adb-ba45-43e0-b0c5-baa29f85eb27"
+      },
+      {
+        "name": "茨城県近代美術館",
+        "region": "Kanto",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.modernart.museum.ibk.ed.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "05924ba6-efaf-4d65-b65f-88b515fe77ab"
+      },
+      {
+        "name": "群馬県立近代美術館",
+        "region": "Kanto",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://mmag.pref.gunma.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "d2bd3232-2886-420a-ace9-ebe45c9545a4"
+      },
+      {
+        "name": "埼玉県立近代美術館",
+        "region": "Kanto",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://pref.spec.ed.jp/momas/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "b1edf29b-ea2f-417c-9077-0a4d513813cd"
+      },
+      {
+        "name": "千葉県立美術館",
+        "region": "Kanto",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.chiba-muse.or.jp/ART/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "f4741fcd-60ad-45dc-b65a-de16b1aeba1b"
+      },
+      {
+        "name": "横浜美術館",
+        "region": "Kanto",
+        "category": "municipal_art",
+        "evidenceUrl": "https://yokohama.art.museum/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "bbed13b2-8e30-44de-8bb3-86144af49424"
+      },
+      {
+        "name": "新潟県立近代美術館",
+        "region": "Chubu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://kinbi.pref.niigata.lg.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "b83ec23f-8bbd-4afe-b8d9-c96317b65a04"
+      },
+      {
+        "name": "富山県美術館",
+        "region": "Hokuriku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://tad-toyama.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "75eea487-eab3-4421-862e-bcae6f30374d"
+      },
+      {
+        "name": "石川県立美術館",
+        "region": "Hokuriku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.ishibi.pref.ishikawa.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "efe51df6-9e3e-4853-9423-78ba2b1d33b9"
+      },
+      {
+        "name": "福井県立美術館",
+        "region": "Hokuriku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://info.pref.fukui.lg.jp/bunka/bijutukan/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "feeb9eab-56d9-4437-ab6e-565c3de84c4a"
+      },
+      {
+        "name": "山梨県立美術館",
+        "region": "Chubu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.art-museum.pref.yamanashi.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "676e16f7-2aee-42e3-a9c5-a91653982e7b"
+      },
+      {
+        "name": "長野県立美術館",
+        "region": "Chubu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://nagano.art.museum/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "26cdf435-d26d-4f82-be34-7fbbcd046bd6"
+      },
+      {
+        "name": "岐阜県美術館",
+        "region": "Chubu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://kenbi.pref.gifu.lg.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "ff4076a4-cfa5-435f-8a84-58866578cbde"
+      },
+      {
+        "name": "静岡県立美術館",
+        "region": "Chubu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://spmoa.shizuoka.shizuoka.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "f9de9a60-ce3a-4fa0-a3bf-eccc8732410c"
+      },
+      {
+        "name": "愛知県美術館",
+        "region": "Chubu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www-art.aac.pref.aichi.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "2ecc7dc9-f767-4050-bfb4-9551926481a2"
+      },
+      {
+        "name": "三重県立美術館",
+        "region": "Kinki",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.bunka.pref.mie.lg.jp/art-museum/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "12e7acfb-d272-479f-bbf3-75e818390edc"
+      },
+      {
+        "name": "京都国立近代美術館",
+        "region": "Kinki",
+        "category": "national_art",
+        "evidenceUrl": "https://www.momak.go.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "80b3bde0-4271-48da-8456-341f93b49e9c"
+      },
+      {
+        "name": "大阪中之島美術館",
+        "region": "Kinki",
+        "category": "municipal_art",
+        "evidenceUrl": "https://nakka-art.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "13715977-3091-4622-bc36-8d706d8dc60c"
+      },
+      {
+        "name": "国立国際美術館",
+        "region": "Kinki",
+        "category": "national_art",
+        "evidenceUrl": "https://www.nmao.go.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "a700bd63-b77f-4785-b142-1097a3dbbd8c"
+      },
+      {
+        "name": "兵庫県立美術館",
+        "region": "Kinki",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.artm.pref.hyogo.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "5e6b3b4d-e3ee-47e4-8958-1a5d8c0e5ab7"
+      },
+      {
+        "name": "奈良県立美術館",
+        "region": "Kinki",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.pref.nara.jp/11842.htm",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "c811cb95-d372-4271-87b3-abe767444583"
+      },
+      {
+        "name": "和歌山県立近代美術館",
+        "region": "Kinki",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.momaw.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "83e86835-1feb-4894-8756-34b31ef4f83f"
+      },
+      {
+        "name": "島根県立美術館",
+        "region": "Chugoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.shimane-art-museum.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "69fb682c-b17d-4884-9a13-d671b96b8a29"
+      },
+      {
+        "name": "山口県立美術館",
+        "region": "Chugoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.yma-web.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "271a07cd-30ab-42b0-9b7e-4944b463cfdd"
+      },
+      {
+        "name": "徳島県立近代美術館",
+        "region": "Shikoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://art.bunmori.tokushima.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "e43d3dcc-f590-4f45-8eca-93e5fe4fc260"
+      },
+      {
+        "name": "愛媛県美術館",
+        "region": "Shikoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.ehime-art.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "64e4e097-6bbb-4b9b-8cb5-bfe68649447c"
+      },
+      {
+        "name": "高知県立美術館",
+        "region": "Shikoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://moak.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "234887a6-118a-45f5-826e-d3090271fc9e"
+      },
+      {
+        "name": "福岡県立美術館",
+        "region": "Kyushu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://fukuoka-kenbi.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "e724091b-f4af-4cc7-91cb-890e8d11d7dd"
+      },
+      {
+        "name": "北九州市立美術館",
+        "region": "Kyushu",
+        "category": "municipal_art",
+        "evidenceUrl": "https://kmma.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "5c64d4f2-3740-4df8-99f2-d4a24d8357b9"
+      },
+      {
+        "name": "長崎県美術館",
+        "region": "Kyushu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.nagasaki-museum.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "b7a615cd-21a5-4b17-baca-78decb9d80ca"
+      },
+      {
+        "name": "大分県立美術館",
+        "region": "Kyushu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.opam.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "1f89864c-8e6d-469d-9814-239b2041e911"
+      },
+      {
+        "name": "鹿児島市立美術館",
+        "region": "Kyushu",
+        "category": "municipal_art",
+        "evidenceUrl": "https://www.city.kagoshima.lg.jp/artmuseum/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "762bd1e0-a3ee-4d81-a941-b6a53466b55e"
+      },
+      {
+        "name": "沖縄県立博物館・美術館",
+        "region": "Okinawa",
+        "category": "mixed_art_museum",
+        "evidenceUrl": "https://okimu.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep",
+        "venueId": "0d200991-cf21-47ca-927f-467d65b2b2db"
+      },
+      {
+        "name": "SCAI THE BATHHOUSE",
+        "region": "Kanto",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://www.scaithebathhouse.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "venueId": null
+      },
+      {
+        "name": "Taka Ishii Gallery",
+        "region": "Kanto",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://www.takaishiigallery.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "venueId": null
+      },
+      {
+        "name": "Ota Fine Arts",
+        "region": "Kanto",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://www.otafinearts.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "venueId": null
+      },
+      {
+        "name": "Gallery Koyanagi",
+        "region": "Kanto",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://www.gallerykoyanagi.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "venueId": null
+      },
+      {
+        "name": "ShugoArts",
+        "region": "Kanto",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://shugoarts.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "venueId": null
+      },
+      {
+        "name": "BankART KAIKO",
+        "region": "Kanto",
+        "category": "nonprofit_art_space",
+        "evidenceUrl": "https://bankart1929.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "venueId": null
+      },
+      {
+        "name": "Art Center Ongoing",
+        "region": "Kanto",
+        "category": "independent_art_space",
+        "evidenceUrl": "https://www.ongoing.jp/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "venueId": null
+      }
+    ]
+  }
+}

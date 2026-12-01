@@ -1,0 +1,22 @@
+{
+  "policyVersion": "2026-12-01.7-proposal",
+  "purpose": "Policy-development evidence discovered by the v6 holdout; excluded from the v7 final independent holdout.",
+  "records": [
+    {
+      "qid": "Q6379617",
+      "outcome": "verified_false",
+      "decision": "review",
+      "category": "historical_closed",
+      "evidenceUrls": ["https://www.dic-global.com/ja/csr/society/kawamura_museum_home.html"],
+      "rationale": "DIC states that the Sakura museum ended operations and closed at the end of March 2025; a future Tokyo facility is not the same current venue."
+    },
+    {
+      "qid": "Q17230481",
+      "outcome": "verified_false",
+      "decision": "review",
+      "category": "historical_closed",
+      "evidenceUrls": ["https://www.amuse.co.jp/en/corporate/history/", "https://production-mkdd-news.s3-ap-northeast-1.amazonaws.com/urn%3Anewsml%3Atdnet.info%3A20181217450382/140120181217450382.pdf"],
+      "rationale": "The operator's corporate record states that the Asakusa facility continued only through 31 March 2019; its former domain is no longer facility evidence."
+    }
+  ]
+}

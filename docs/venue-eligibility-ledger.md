@@ -10,7 +10,7 @@ Venue Eligibility is an independent, reversible operating decision. It does not 
 
 The approved manifest is policy `2026-12-01.2`, checksum `8703a05c6fe768ff343191fa78bf401f2386838a256b969ec0650414fda64416`, with `4,946 = 1,462 Keep + 2,814 Review + 670 Exclude`.
 
-Order 344.2 Phase C.1 produced a non-active v3 proposal (`2026-12-01.3-proposal`, checksum `3768b57162574d9e8fd960dcf726b610e3427f7b6a7ea6dd86dd5d47bb441f5d`, `866 Keep + 3,481 Review + 599 Exclude`). It is audit evidence only. No v3 ledger backfill or activation is authorized, and the runtime v2 gate/checksum remains unchanged until a later guarded rollout approval.
+Order 344.2 Phase C.2 produced a final evaluated, non-active v7 proposal (`2026-12-01.7-proposal`, checksum `553dab70a070a53c28c09a73e564bb8bdfa52bf76e51ad957e7c34dd46e210ab`, `610 Keep + 3,737 Review + 599 Exclude`). The residual unaudited Keep frame has conservative weighted precision 97.25% with a design-based 95% interval of 95.41%–99.08%; combined with 334 previously adjudicated v7 Keep survivors, the v7 projection is 98.76% (97.92%–99.59%). The independent coverage benchmark nevertheless found five known eligible facilities in Review. Rollout is therefore on HOLD. v3–v6 remain immutable development history. No proposal ledger backfill or activation is authorized, and the runtime v2 gate/checksum remains unchanged until a later guarded rollout approval.
 
 ## Activation and rollback
 
@@ -25,6 +25,8 @@ npm run db:apply:venue-eligibility:prod -- --deactivate --apply
 ```
 
 This command is a rollout artifact only. Production execution requires a separate Human approval.
+
+For a future policy transition, rollback should normally reactivate the immediately previous approved v2 activation rather than globally disabling eligibility isolation. Global deactivation remains an emergency artifact, not the default rollback for a version upgrade.
 
 ## Rollout sequence
 

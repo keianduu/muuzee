@@ -30,7 +30,7 @@ const SERVICE_RELATION_TABLES = new Set([
   "work_presentations",
 ]);
 
-const VENUE_QUERY = `with wikidata as (
+export const VENUE_QUERY = `with wikidata as (
   select
     sr.venue_id,
     array_agg(distinct sr.external_id order by sr.external_id)
@@ -68,7 +68,7 @@ from public.venues v
 left join wikidata w on w.venue_id = v.id
 order by v.id;`;
 
-const FOREIGN_KEY_QUERY = `select
+export const FOREIGN_KEY_QUERY = `select
   ns.nspname as schema_name,
   child.relname as table_name,
   child_col.attname as column_name,
@@ -328,7 +328,7 @@ async function run() {
   }, null, 2)}\n`);
 }
 
-if (process.env.VITEST !== "true") {
+if (process.env.VITEST !== "true" && fileURLToPath(import.meta.url) === process.argv[1]) {
   run().catch((error) => {
     console.error(error instanceof Error ? error.message : "Venue precision v3 audit failed.");
     process.exitCode = 1;

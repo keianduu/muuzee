@@ -2,7 +2,7 @@
 
 Status: Order 344.2 Phase B.2 approved reversible-isolation contract. Physical cleanup is not authorized by this document.
 
-> Phase C.1 note: Production still runs Manifest v2. The independent precision review and non-active Manifest v3 proposal are documented in [Venue Precision Audit — Manifest v3 Proposal](./venue-precision-audit.md). Nothing in that proposal changes the active ledger without a later approval.
+> Phase C.2 note: Production still runs Manifest v2. Semantic review and the final independent holdout produced non-active Manifest v7 (`2026-12-01.7-proposal`). Precision met the target, but the independent coverage benchmark found five known eligible facilities in Review, so rollout remains on HOLD. See [Venue Precision Audit — Phase C.2 Semantic Validation](./venue-precision-audit.md). Nothing in v3–v7 changes the active ledger without a later approval.
 
 ## Purpose
 
@@ -85,6 +85,7 @@ Phase AのManifestはcleanup proposalであり、Productionからの削除・Arc
 
 - broad `museum`だけでart eligibilityを証明できない。
 - defunct / historical / closed scopeをOrder 344.7のHuman policyで判断する必要がある。
+- permanent closureと、公式な再開予定を伴う改修休館を区別する。再開日・institutional continuity・collection/operationの継続が公式に確認できる一時休館は、それだけでclosed扱いにしない。
 - 保存済みQID/class evidenceがない。
 - 非美術classでもdependent relationを持つ。
 - official sourceとWikidata classificationが衝突する。
@@ -152,6 +153,6 @@ Physical delete、Archive、source unlink、Works rematch、画像取得、Right
 
 ## Image acquisition handoff
 
-監査時点のVenue image candidate / media assetは0。Phase C.1のHuman feedbackにより、Manifest v2 Keep 1,462件を画像取得集合として使う判断は保留する。Order 344.3へは、承認済みのeligibility manifestだけを引き渡し、v3 proposalまたはCoverage gapを先行して画像対象にしない。
+監査時点のVenue image candidate / media assetは0。Phase C.1のHuman feedbackにより、Manifest v2 Keep 1,462件を画像取得集合として使う判断は保留する。Order 344.3へは、承認済みのeligibility manifestだけを引き渡し、非Activeのv3–v7 proposalまたはCoverage gapを先行して画像対象にしない。
 
 画像探索は既存Primary保護、Rights `needs_review`、自動Publish禁止を維持する。本PolicyはRights判断を変更しない。

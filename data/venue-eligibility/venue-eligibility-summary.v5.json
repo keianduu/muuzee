@@ -1,0 +1,107 @@
+{
+  "policyVersion": "2026-12-01.5-proposal",
+  "generatedAt": "2026-12-01T14:35:18.490Z",
+  "total": 4946,
+  "counts": {
+    "keep": 613,
+    "review": 3734,
+    "exclude": 599
+  },
+  "reasonCounts": {
+    "boundary_category_requires_evidence": 2551,
+    "core_art_class": 525,
+    "non_art_class": 597,
+    "mixed_class_conflict": 347,
+    "broad_discovery_only": 522,
+    "semantic_evidence_required": 156,
+    "official_art_evidence": 48,
+    "semantic_official_keep": 40,
+    "semantic_false_keep": 6,
+    "historical_policy": 61,
+    "official_activity_evidence_required": 81,
+    "semantic_historical_signal": 7,
+    "semantic_scope_uncertain": 1,
+    "semantic_identity_mismatch": 2,
+    "official_non_art_evidence": 2
+  },
+  "categories": {
+    "mixed_cultural": 2068,
+    "art_museum": 654,
+    "archaeology_history": 607,
+    "historical_closed": 167,
+    "restaurant_commercial": 599,
+    "other": 525,
+    "craft_design": 120,
+    "gallery": 89,
+    "sculpture": 11,
+    "contemporary_art": 19,
+    "treasure_hall": 79,
+    "photography": 6,
+    "religious": 2
+  },
+  "transitionFromV4": {
+    "keep": {
+      "keep": 613,
+      "review": 89,
+      "exclude": 0
+    },
+    "review": {
+      "keep": 0,
+      "review": 3645,
+      "exclude": 0
+    },
+    "exclude": {
+      "keep": 0,
+      "review": 0,
+      "exclude": 599
+    }
+  },
+  "changedFromV4": 89,
+  "relationImpact": {
+    "keep": 87,
+    "review": 33,
+    "exclude": 0
+  },
+  "foreignKeyCount": 24,
+  "foreignKeys": [
+    "collection_holdings.venue_id",
+    "exhibition_occurrences.venue_id",
+    "exhibition_venue_mentions.matched_venue_id",
+    "media_assets.venue_id",
+    "official_venue_crawl_results.venue_id",
+    "source_records.venue_id",
+    "user_favorite_items.venue_id",
+    "user_saved_items.venue_id",
+    "user_seen_items.venue_id",
+    "venue_canonical_merge_candidates.candidate_venue_id",
+    "venue_canonical_merge_candidates.canonical_venue_id",
+    "venue_canonical_merge_candidates.source_venue_id",
+    "venue_coordinate_candidates.venue_id",
+    "venue_discovery_inventory.linked_venue_id",
+    "venue_eligibility_decisions.venue_id",
+    "venue_external_match_candidates.venue_id",
+    "venue_field_sources.venue_id",
+    "venue_merge_audit.canonical_venue_id",
+    "venue_merge_audit.source_venue_id",
+    "venue_search_keys.venue_id",
+    "venue_tags.venue_id",
+    "venues.merged_into_venue_id",
+    "work_import_candidates.matched_venue_id",
+    "work_presentations.venue_id"
+  ],
+  "integrity": {
+    "duplicateVenueIds": 0,
+    "missingDecisions": 0,
+    "partitionMatchesTotal": true,
+    "excludedWithServiceProtection": 0
+  },
+  "checksum": "3acac35d6f2d6f028243a1c29b34ad692e0ea23b127d15ca94d13103ba10c1fd",
+  "target": "Production read-only snapshot inherited from v4 generation",
+  "activeProductionPolicyUnchanged": "2026-12-01.2",
+  "activeProductionChecksumUnchanged": "8703a05c6fe768ff343191fa78bf401f2386838a256b969ec0650414fda64416",
+  "sourceManifestsPreserved": [
+    "2026-12-01.3-proposal",
+    "2026-12-01.4-proposal"
+  ],
+  "privateArtifact": "artifacts/order3442/venue-eligibility-manifest.v5.json (Git-ignored)"
+}

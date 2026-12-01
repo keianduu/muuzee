@@ -1,0 +1,14 @@
+{
+  "policyVersion": "2026-12-01.5-proposal",
+  "source": "Phase C.2 v4 policy-development pilot; these records are excluded from the v5 final holdout",
+  "records": [
+    { "qid": "Q11467765", "name": "山寺 後藤美術館", "outcome": "verified_false", "decision": "review", "category": "historical_closed", "evidenceUrls": ["https://www.yamagata-art-museum.or.jp/news/topics/5987.html"], "rationale": "The museum closed in October 2021." },
+    { "qid": "Q11447481", "name": "姫路市書写の里・美術工芸館", "outcome": "verified_false", "decision": "review", "category": "historical_closed", "evidenceUrls": ["https://www.city.himeji.lg.jp/kougei/"], "rationale": "The municipal official page records closure on 2026-03-31." },
+    { "qid": "Q123516739", "name": "ほくさい美術館", "outcome": "verified_false", "decision": "review", "category": "historical_closed", "evidenceUrls": ["https://hokusaimuseum.blog.shinobi.jp/"], "rationale": "The facility's own site records closure." },
+    { "qid": "Q3788661", "name": "礫川浮世絵美術館", "outcome": "verified_false", "decision": "review", "category": "historical_closed", "evidenceUrls": ["https://iko-yo.net/facilities/44958"], "rationale": "The museum closed in March 2014." },
+    { "qid": "Q11432896", "name": "大分県立芸術会館", "outcome": "verified_false", "decision": "review", "category": "historical_closed", "evidenceUrls": ["https://www.opam.jp/page/geikan/ayumi.html"], "rationale": "The official page is institutional history; the former facility was replaced by the current prefectural museum." },
+    { "qid": "Q93490", "name": "平和公園", "outcome": "identity_mismatch", "decision": "review", "category": "other", "evidenceUrls": ["https://www.city.nagasaki.lg.jp/sumai/630000/632000/p005153.html"], "rationale": "The Canonical identity is a municipal peace park, not an operating art venue." },
+    { "qid": "Q11233557", "name": "Mole", "outcome": "verified_false", "decision": "review", "category": "historical_closed", "evidenceUrls": ["https://artplatform.go.jp/galleries/G103717"], "rationale": "Art Platform records a historical gallery active in the 2000s, not a current venue." },
+    { "qid": "Q11364150", "name": "中山峠写真の森美術館", "outcome": "verified_false", "decision": "review", "category": "historical_closed", "evidenceUrls": ["https://www.town.kimobetsu.hokkaido.jp/common/img/content/content_20220314_092134.pdf"], "rationale": "The municipality records closure in November 2017." }
+  ]
+}
