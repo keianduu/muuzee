@@ -39,7 +39,7 @@ export function VenueRelations({ venue }: { venue: VenueRow }) {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Relation operation failed");
       setMessage(result.message || "関連情報を更新しました。");
-      window.dispatchEvent(new CustomEvent("muuzee:master-updated", { detail: { entity: "venues", id: venue.id } }));
+      window.dispatchEvent(new CustomEvent("muuzee:master-updated", { detail: { entity: "venues", id: venue.id, preserveListOrder: true } }));
     } catch (error) { setMessage(error instanceof Error ? error.message : "Relation operation failed"); }
     finally { setBusy(false); }
   }

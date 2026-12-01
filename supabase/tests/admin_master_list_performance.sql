@@ -16,21 +16,21 @@ declare
 begin
   insert into public.venues (
     id, slug, name, normalized_name, aliases, publication_status,
-    manual_priority_tier, address, latitude, longitude, description, opening_hours_text
+    manual_priority_tier, address, latitude, longitude, description, opening_hours_text, created_at
   ) values
-    (venue_literal, 'order-3441-literal', '100%_Museum', '100%_museum', array['百%_館'], 'draft', 'A', 'Tokyo', 35, 139, 'complete', '10-18'),
-    (venue_wildcard, 'order-3441-wildcard', '100xxMuseum', '100xxmuseum', '{}'::text[], 'draft', 'A', null, null, null, null, null),
-    (venue_sort_empty, 'order-3441-sort-empty', 'Order3441Sort Empty', 'order3441sort empty', '{}'::text[], 'draft', 'A', '', null, null, '', ''),
-    (venue_sort_complete, 'order-3441-sort-complete', 'Order3441Sort Complete', 'order3441sort complete', '{}'::text[], 'draft', 'A', 'Tokyo', 35, 139, 'complete', '10-18');
+    (venue_literal, 'order-3441-literal', '100%_Museum', '100%_museum', array['百%_館'], 'draft', 'A', 'Tokyo', 35, 139, 'complete', '10-18', '2026-01-01 00:00:00+00'),
+    (venue_wildcard, 'order-3441-wildcard', '100xxMuseum', '100xxmuseum', '{}'::text[], 'draft', 'A', null, null, null, null, null, '2026-01-01 00:00:00+00'),
+    (venue_sort_empty, 'order-3441-sort-empty', 'Order3441Sort Empty', 'order3441sort empty', '{}'::text[], 'draft', 'A', '', null, null, '', '', '2026-01-02 00:00:00+00'),
+    (venue_sort_complete, 'order-3441-sort-complete', 'Order3441Sort Complete', 'order3441sort complete', '{}'::text[], 'draft', 'C', 'Tokyo', 35, 139, 'complete', '10-18', '2026-01-02 00:00:00+00');
 
   insert into public.artists (
     id, slug, name, name_en, aliases, nationality_country_code, publication_status,
-    manual_priority_tier
+    manual_priority_tier, created_at
   ) values
-    (artist_alias, 'order-3441-artist-alias', '山田テスト', 'Alias Test', array['Alias%_Literal'], 'JP', 'draft', 'A'),
-    (artist_plain, 'order-3441-artist-plain', 'AliasXXLiteral', 'Plain Test', '{}'::text[], null, 'draft', 'A'),
-    (artist_sort_empty, 'order-3441-artist-sort-empty', 'Order3441ArtistSort Empty', '', '{}'::text[], null, 'draft', 'A'),
-    (artist_sort_complete, 'order-3441-artist-sort-complete', 'Order3441ArtistSort Complete', 'Complete', '{}'::text[], 'JP', 'draft', 'A');
+    (artist_alias, 'order-3441-artist-alias', '山田テスト', 'Alias Test', array['Alias%_Literal'], 'JP', 'draft', 'A', '2026-01-01 00:00:00+00'),
+    (artist_plain, 'order-3441-artist-plain', 'AliasXXLiteral', 'Plain Test', '{}'::text[], null, 'draft', 'A', '2026-01-01 00:00:00+00'),
+    (artist_sort_empty, 'order-3441-artist-sort-empty', 'Order3441ArtistSort Empty', '', '{}'::text[], null, 'draft', 'A', '2026-01-02 00:00:00+00'),
+    (artist_sort_complete, 'order-3441-artist-sort-complete', 'Order3441ArtistSort Complete', 'Complete', '{}'::text[], 'JP', 'draft', 'C', '2026-01-02 00:00:00+00');
 
   insert into public.works (id, slug, title, title_ja, publication_status)
   values
@@ -66,13 +66,25 @@ begin
   end if;
 
   page := public.admin_list_master_ids('venues', '{"q":"Order3441Sort"}'::jsonb, 1, 20);
-  if page -> 'ids' <> jsonb_build_array(venue_sort_empty, venue_sort_complete) then
-    raise exception 'Venue NULL/empty completeness ordering differs from the canonical comparator: %', page;
+  if page -> 'ids' <> jsonb_build_array(venue_sort_complete, venue_sort_empty) then
+    raise exception 'Venue created_at/id ordering is not deterministic: %', page;
+  end if;
+
+  update public.venues set updated_at = clock_timestamp(), manual_priority_tier = 'A', address = null, description = null where id = venue_sort_complete;
+  page := public.admin_list_master_ids('venues', '{"q":"Order3441Sort"}'::jsonb, 1, 20);
+  if page -> 'ids' <> jsonb_build_array(venue_sort_complete, venue_sort_empty) then
+    raise exception 'Venue mutable fields changed stable ordering: %', page;
   end if;
 
   page := public.admin_list_master_ids('artists', '{"q":"Order3441ArtistSort"}'::jsonb, 1, 20);
-  if page -> 'ids' <> jsonb_build_array(artist_sort_empty, artist_sort_complete) then
-    raise exception 'Artist NULL/empty completeness ordering differs from the canonical comparator: %', page;
+  if page -> 'ids' <> jsonb_build_array(artist_sort_complete, artist_sort_empty) then
+    raise exception 'Artist created_at/id ordering is not deterministic: %', page;
+  end if;
+
+  update public.artists set updated_at = clock_timestamp(), manual_priority_tier = 'A', name_en = '', nationality_country_code = null where id = artist_sort_complete;
+  page := public.admin_list_master_ids('artists', '{"q":"Order3441ArtistSort"}'::jsonb, 1, 20);
+  if page -> 'ids' <> jsonb_build_array(artist_sort_complete, artist_sort_empty) then
+    raise exception 'Artist mutable fields changed stable ordering: %', page;
   end if;
 
   page := public.admin_list_master_ids(
@@ -90,6 +102,13 @@ begin
     raise exception 'Out-of-range page did not preserve the exact count: %', page;
   end if;
 
+  page := public.admin_list_master_ids('works', '{"q":"関連作品"}'::jsonb, 1, 20);
+  if jsonb_array_length(page -> 'rows') <> 1
+    or jsonb_array_length(page -> 'rows' -> 0 -> 'work_artists') <> 2
+    or jsonb_array_length(page -> 'rows' -> 0 -> 'collection_holdings') <> 1 then
+    raise exception 'Minimal Work row counts are inaccurate: %', page;
+  end if;
+
   if has_function_privilege('anon', 'public.admin_list_master_ids(text,jsonb,integer,integer)', 'execute')
     or has_function_privilege('authenticated', 'public.admin_list_master_ids(text,jsonb,integer,integer)', 'execute') then
     raise exception 'Admin list RPC execute permission escaped the service-role boundary';
@@ -97,6 +116,11 @@ begin
 
   if not has_function_privilege('service_role', 'public.admin_list_master_ids(text,jsonb,integer,integer)', 'execute') then
     raise exception 'Service role cannot execute the Admin list RPC';
+  end if;
+
+  if has_function_privilege('anon', 'public.admin_master_list_rows(text,uuid[])', 'execute')
+    or has_function_privilege('authenticated', 'public.admin_master_list_rows(text,uuid[])', 'execute') then
+    raise exception 'Admin row helper execute permission escaped the service-role boundary';
   end if;
 
   if to_regcollation('pg_catalog."ja-x-icu"') is null then

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyBulkPublicationState, binaryListValue, canonicalizeExhibitionScheduleQuery, detailPanelQuery, EXHIBITION_SCHEDULE_VALUES, legacyDetailDestination, listFilterQuery, mergeUniqueRows, normalizeExhibitionSchedule, normalizePublicationStatus, pageQuery, publicationMatches, publicationTabQuery, rebuildLoadedRows, replaceRowInPlace, selectedQuery, shouldActivateListRowFromKeyboard, splitListValue, workListViewQuery } from "./master-list-state";
+import { applyBulkPublicationState, binaryListValue, canonicalizeExhibitionScheduleQuery, detailPanelQuery, EXHIBITION_SCHEDULE_VALUES, hasCompatibilityListFilter, legacyDetailDestination, listFilterQuery, masterRowMatchesQuery, mergeUniqueRows, normalizeExhibitionSchedule, normalizePublicationStatus, pageQuery, publicationMatches, publicationTabQuery, rebuildLoadedRows, replaceRowInPlace, selectedQuery, shouldActivateListRowFromKeyboard, splitListValue, workListViewQuery } from "./master-list-state";
 
 describe("master list URL and append state", () => {
   it("appends pages without duplicate records", () => {
@@ -16,6 +16,38 @@ describe("master list URL and append state", () => {
   it.each(["manual upload", "manual delete", "candidate selection"])("preserves A/B/C order after %s updates B", () => {
     const current = [{ id: "a", revision: 0 }, { id: "b", revision: 0 }, { id: "c", revision: 0 }];
     expect(replaceRowInPlace(current, { id: "b", revision: 1 }).map((row) => row.id)).toEqual(["a", "b", "c"]);
+  });
+
+  it("keeps a normal edited row in its stable position while evaluating current membership", () => {
+    const row = { id: "b", name: "Tokyo Museum", publication_status: "draft", media_assets: [] };
+    expect(masterRowMatchesQuery("venues", row, "status=unpublished&q=tokyo&image=missing")).toBe(true);
+    const current: Array<Record<string, unknown> & { id: string }> = [{ id: "a" }, row, { id: "c" }];
+    expect(replaceRowInPlace(current, { ...row, updated_at: "later" }).map((item) => item.id)).toEqual(["a", "b", "c"]);
+  });
+
+  it("identifies an image-filter membership change without treating it as an ordering change", () => {
+    const before = { id: "artist-b", name: "Artist B", publication_status: "draft", media_assets: [] };
+    const after = { ...before, media_assets: [{ id: "media-1", is_primary: true }] };
+    expect(masterRowMatchesQuery("artists", before, "status=unpublished&image=missing")).toBe(true);
+    expect(masterRowMatchesQuery("artists", after, "status=unpublished&image=missing")).toBe(false);
+    expect(masterRowMatchesQuery("artists", after, "status=unpublished")).toBe(true);
+  });
+
+  it("evaluates Work relation filters from the lightweight row contract", () => {
+    const row = {
+      id: "work-b", publication_status: "draft", media_assets: [],
+      work_artists: [{ artists: { name: "Artist B" } }],
+      collection_holdings: [{ venues: { name: "Venue B" } }],
+      work_presentations: [{ presentation_type: "permanent", status: "currently_displayed" }],
+    };
+    expect(masterRowMatchesQuery("works", row, "status=unpublished&artistRelation=present&holdingRelation=present&presentation=permanent")).toBe(true);
+    expect(masterRowMatchesQuery("works", row, "status=unpublished&artistRelation=missing")).toBe(false);
+  });
+
+  it("routes hidden compatibility filters through loaded-page reconciliation", () => {
+    expect(hasCompatibilityListFilter("status=unpublished&tier=A-C")).toBe(true);
+    expect(hasCompatibilityListFilter("status=unpublished&completeness=80")).toBe(true);
+    expect(hasCompatibilityListFilter("status=unpublished&image=missing")).toBe(false);
   });
 
   it("removes published selections from the unpublished tab without reordering unaffected rows", () => {

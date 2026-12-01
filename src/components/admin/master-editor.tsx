@@ -91,14 +91,14 @@ export type MasterEditSection = "all" | "basic" | "image" | "relations";
 export function MasterEditor({ entity, record, mode = "edit", view = "all", editSection = "all", embeddedInList = false, onOpenImageCandidate, onCreated }: { entity: MasterEntity; record?: DetailRecord; mode?: "new" | "edit"; view?: "all" | "status" | "edit" | "data"; editSection?: MasterEditSection; embeddedInList?: boolean; onOpenImageCandidate?: (candidateId: string | null) => void; onCreated?: (id: string) => void }) {
   const router = useRouter(); const config = MASTER_CONFIGS[entity];
   const [busy, setBusy] = useState(false); const [message, setMessage] = useState("");
-  async function request(url: string, init: RequestInit, options: { preserveListOrder?: boolean; invalidateData?: boolean } = {}) {
+  async function request(url: string, init: RequestInit, options: { preserveListOrder?: boolean; invalidateData?: boolean; invalidateCore?: boolean } = {}) {
     setBusy(true); setMessage("");
     try {
       const response = await fetch(url, init); const body = await response.json();
       if (!response.ok) throw new Error(body.error || "Request failed");
       setMessage(body.message || "完了しました。");
       window.dispatchEvent(new CustomEvent("muuzee:master-updated", {
-        detail: { entity, id: record?.id, preserveListOrder: Boolean(options.preserveListOrder), invalidateData: options.invalidateData !== false },
+        detail: { entity, id: record?.id, preserveListOrder: Boolean(options.preserveListOrder), invalidateData: options.invalidateData !== false, invalidateCore: options.invalidateCore !== false },
       }));
       return body;
     }
@@ -108,7 +108,7 @@ export function MasterEditor({ entity, record, mode = "edit", view = "all", edit
   async function save(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); const values = Object.fromEntries(new FormData(event.currentTarget));
     const url = mode === "new" ? `/api/admin/masters/${entity}` : `/api/admin/masters/${entity}/${record!.id}`;
-    const body = await request(url, { method: mode === "new" ? "POST" : "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
+    const body = await request(url, { method: mode === "new" ? "POST" : "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) }, { preserveListOrder: mode === "edit" });
     if (!body) return;
     if (mode === "new") {
       if (onCreated) onCreated(String(body.id));
@@ -116,30 +116,30 @@ export function MasterEditor({ entity, record, mode = "edit", view = "all", edit
     } else if (!embeddedInList) router.refresh();
   }
   async function publication(action: "publish" | "unpublish") {
-    if (!record) return; const body = await request(`/api/admin/masters/${entity}/${record.id}/publication`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action }) }); if (body && !embeddedInList) router.refresh();
+    if (!record) return; const body = await request(`/api/admin/masters/${entity}/${record.id}/publication`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action }) }, { preserveListOrder: true }); if (body && !embeddedInList) router.refresh();
   }
   async function remove() {
     if (!record || !window.confirm(`${String(record[config.titleKey])}を削除しますか？ 関連データがある場合は削除されません。`)) return;
     const body = await request(`/api/admin/masters/${entity}/${record.id}`, { method: "DELETE" }); if (body) router.push(`/admin/${entity}`);
   }
   async function upload(form: FormData) {
-    if (!record) return; const body = await request(`/api/admin/masters/${entity}/${record.id}/media`, { method: "POST", body: form }, { preserveListOrder: true, invalidateData: false });
+    if (!record) return; const body = await request(`/api/admin/masters/${entity}/${record.id}/media`, { method: "POST", body: form }, { preserveListOrder: true, invalidateData: false, invalidateCore: false });
     if (body?.asset) dispatchAdminMediaMutation({ entity, ownerId: record.id, asset: body.asset as MediaAssetRow });
     if (body && !embeddedInList) router.refresh();
   }
   async function removeMedia(id: string) {
-    if (!record || !window.confirm("画像を削除しますか？")) return; const body = await request(`/api/admin/masters/${entity}/${record.id}/media/${id}`, { method: "DELETE" }, { preserveListOrder: true, invalidateData: false });
+    if (!record || !window.confirm("画像を削除しますか？")) return; const body = await request(`/api/admin/masters/${entity}/${record.id}/media/${id}`, { method: "DELETE" }, { preserveListOrder: true, invalidateData: false, invalidateCore: false });
     if (body?.removedAssetId) dispatchAdminMediaMutation({ entity, ownerId: record.id, removedAssetId: String(body.removedAssetId) });
     if (body && !embeddedInList) router.refresh();
   }
   async function approveMediaRights(asset: MediaAssetRow) {
     if (!record) return;
-    const body = await request(`/api/admin/masters/${entity}/${record.id}/media/${asset.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "approve_rights" }) }, { preserveListOrder: true, invalidateData: false });
+    const body = await request(`/api/admin/masters/${entity}/${record.id}/media/${asset.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "approve_rights" }) }, { preserveListOrder: true, invalidateData: false, invalidateCore: false });
     if (body?.asset) dispatchAdminMediaMutation({ entity, ownerId: record.id, asset: body.asset as MediaAssetRow });
   }
   async function setCandidatePrimary(id: string, approveRights: boolean) {
     if (!record) return;
-    const body = await request(`/api/admin/masters/${entity}/${record.id}/image-candidates/${id}/set-primary`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ approveRights }) }, { preserveListOrder: true });
+    const body = await request(`/api/admin/masters/${entity}/${record.id}/image-candidates/${id}/set-primary`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ approveRights }) }, { preserveListOrder: true, invalidateCore: false });
     if (body?.asset) dispatchAdminMediaMutation({ entity, ownerId: record.id, asset: body.asset as MediaAssetRow });
     if (body && !embeddedInList) router.refresh();
   }

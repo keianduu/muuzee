@@ -9,7 +9,7 @@ import { AdminRelationCount } from "./admin-relation-count";
 import { MasterDetailDrawer } from "./master-detail-drawer";
 import { MASTER_CONFIGS, type MasterEntity } from "@/lib/admin/master-config";
 import type { MasterListResult } from "@/lib/admin/master-repository";
-import { ADMIN_MASTER_DETAIL_OPEN_EVENT, applyBulkPublicationState, mergeUniqueRows, normalizePublicationStatus, pageQuery, rebuildLoadedRows, replaceRowInPlace, selectedQuery, shouldActivateListRowFromKeyboard, type AdminMasterDetailOpenRequest, type WorkListView } from "@/lib/admin/master-list-state";
+import { ADMIN_MASTER_DETAIL_OPEN_EVENT, applyBulkPublicationState, hasCompatibilityListFilter, masterRowMatchesQuery, mergeUniqueRows, normalizePublicationStatus, pageQuery, rebuildLoadedRows, replaceRowInPlace, selectedQuery, shouldActivateListRowFromKeyboard, type AdminMasterDetailOpenRequest, type WorkListView } from "@/lib/admin/master-list-state";
 import { MASTER_LIST_COLUMNS, venueCoordinatePresentation } from "@/lib/admin/admin-list-presentation";
 import { formatAdminDateTime } from "@/lib/admin/admin-date-time";
 import { hasWorkTitle, workDisplayTitleJa } from "@/lib/work-title";
@@ -38,8 +38,8 @@ function rowsFor(entity: MasterEntity, rows: ListRow[]) {
           ? <a key="coordinates" className="admin-coordinate-link" href={coordinates.href} target="_blank" rel="noreferrer" aria-label={`${String(row.name || "会場")}をGoogle Mapsで開く`} onClick={(event) => event.stopPropagation()}>{coordinates.label} <span aria-hidden="true">↗</span></a>
           : "—",
         <AdminRelationCount key="relations" items={[
-          { kind: "exhibitions", count: ((row.exhibition_occurrences || []) as unknown[]).length },
-          { kind: "works", count: ((row.collection_holdings || []) as unknown[]).length },
+          { kind: "exhibitions", count: Number(row.exhibition_count) || 0 },
+          { kind: "works", count: Number(row.work_count) || 0 },
         ]}/>],
     };
   });
@@ -47,8 +47,8 @@ function rowsFor(entity: MasterEntity, rows: ListRow[]) {
     row,
     cells: [String(row.name || "未設定"), String(row.name_en || "未設定"), String(row.nationality_country_code || "未設定"), [row.birth_year || row.birth_date || "?", row.death_year || row.death_date || "?"].join(" – "),
       <AdminRelationCount key="relations" items={[
-        { kind: "exhibitions", count: ((row.exhibition_artists || []) as unknown[]).length },
-        { kind: "works", count: ((row.work_artists || []) as unknown[]).length },
+        { kind: "exhibitions", count: Number(row.exhibition_count) || 0 },
+        { kind: "works", count: Number(row.work_count) || 0 },
       ]}/>],
   }));
   return rows.map((row) => ({
@@ -70,6 +70,7 @@ export function MasterList({ entity, result, queryString, workView = "adopted" }
   const routeSelectedId = searchParams.get("selected") || undefined;
   const config = MASTER_CONFIGS[entity];
   const [rows, setRows] = useState(result.rows);
+  const [total, setTotal] = useState(result.total);
   const [page, setPage] = useState(1);
   const [loadingMore, setLoadingMore] = useState(false);
   const [loadError, setLoadError] = useState("");
@@ -77,6 +78,8 @@ export function MasterList({ entity, result, queryString, workView = "adopted" }
   const sentinel = useRef<HTMLDivElement>(null);
   const latestInitialRows = useRef(result.rows);
   latestInitialRows.current = result.rows;
+  const latestInitialTotal = useRef(result.total);
+  latestInitialTotal.current = result.total;
   const [selected, setSelected] = useState<string[]>([]);
   const [activeSelectedId, setActiveSelectedId] = useState<string | undefined>(routeSelectedId);
   const [busy, setBusy] = useState(false);
@@ -86,10 +89,10 @@ export function MasterList({ entity, result, queryString, workView = "adopted" }
   const [workCandidatesLoading, setWorkCandidatesLoading] = useState(entity === "works");
   const [workCandidatesError, setWorkCandidatesError] = useState("");
   const displayRows = useMemo(() => rowsFor(entity, rows), [entity, rows]);
-  const hasMore = rows.length < result.total;
+  const hasMore = rows.length < total;
   const bulkAvailable = entity !== "works" || workView === "adopted";
 
-  useEffect(() => { setRows(latestInitialRows.current); setPage(1); setLoadError(""); setSelected([]); }, [queryString]);
+  useEffect(() => { setRows(latestInitialRows.current); setTotal(latestInitialTotal.current); setPage(1); setLoadError(""); setSelected([]); }, [queryString]);
 
   useEffect(() => { setActiveSelectedId(routeSelectedId); }, [routeSelectedId]);
 
@@ -129,25 +132,49 @@ export function MasterList({ entity, result, queryString, workView = "adopted" }
   }, [entity]);
 
   useEffect(() => {
+    const reconcileLoadedPages = async (pageDepth: number) => {
+      const loaded = await Promise.all(Array.from({ length: pageDepth }, async (_, index) => {
+        const response = await fetch(`/api/admin/masters/${entity}?${pageQuery(queryString, index + 1)}`, { cache: "no-store" });
+        const body = await response.json() as MasterListResult;
+        if (!response.ok || body.error) throw new Error(body.error || "一覧の再取得に失敗しました。");
+        return body;
+      }));
+      setRows(rebuildLoadedRows(loaded.map((item) => item.rows)));
+      setTotal(loaded[0]?.total || 0);
+      setPage(pageDepth);
+      setLoadError("");
+    };
     const reloadList = async (event: Event) => {
       try {
         const detail = event instanceof CustomEvent ? event.detail as { entity?: MasterEntity; id?: string; preserveListOrder?: boolean } : null;
         if (detail?.preserveListOrder && detail.entity === entity && detail.id) {
+          if (hasCompatibilityListFilter(queryString)) {
+            const scrollTop = window.scrollY;
+            await reconcileLoadedPages(page);
+            requestAnimationFrame(() => window.scrollTo({ top: scrollTop, behavior: "auto" }));
+            return;
+          }
           const response = await fetch(`/api/admin/masters/${entity}/${detail.id}/list-row`, { cache: "no-store" });
           const body = await response.json() as ListRow & { error?: string };
           if (!response.ok || body.error) throw new Error(body.error || "一覧の更新に失敗しました。");
-          setRows((current) => replaceRowInPlace(current, body));
+          if (masterRowMatchesQuery(entity, body, queryString)) {
+            setRows((current) => replaceRowInPlace(current, body));
+          } else {
+            setRows((current) => current.filter((row) => row.id !== body.id));
+            setTotal((current) => Math.max(0, current - 1));
+            setMessage("更新した項目は現在の絞り込み条件から外れました。絞り込みを変更すると再表示できます。");
+          }
           return;
         }
         const response = await fetch(`/api/admin/masters/${entity}?${pageQuery(queryString, 1)}`, { cache: "no-store" });
         const body = await response.json() as MasterListResult;
         if (!response.ok || body.error) throw new Error(body.error || "一覧の更新に失敗しました。");
-        setRows(body.rows); setPage(1); setLoadError("");
+        setRows(body.rows); setTotal(body.total); setPage(1); setLoadError("");
       } catch (error) { setLoadError(error instanceof Error ? error.message : "一覧の更新に失敗しました。"); }
     };
     window.addEventListener("muuzee:master-updated", reloadList);
     return () => window.removeEventListener("muuzee:master-updated", reloadList);
-  }, [entity, queryString]);
+  }, [entity, page, queryString]);
 
   useEffect(() => {
     if (entity === "works" && workView !== "adopted") return;
@@ -162,6 +189,7 @@ export function MasterList({ entity, result, queryString, workView = "adopted" }
         const body = await response.json() as MasterListResult;
         if (!response.ok || body.error) throw new Error(body.error || "追加読み込みに失敗しました。");
         setRows((current) => mergeUniqueRows(current, body.rows));
+        setTotal(body.total);
         setPage(nextPage);
       } catch (error) { setLoadError(error instanceof Error ? error.message : "追加読み込みに失敗しました。"); }
       finally { setLoadingMore(false); }
@@ -201,9 +229,10 @@ export function MasterList({ entity, result, queryString, workView = "adopted" }
           const listResponse = await fetch(`/api/admin/masters/${entity}?${pageQuery(queryString, index + 1)}`, { cache: "no-store" });
           const listBody = await listResponse.json() as MasterListResult;
           if (!listResponse.ok || listBody.error) throw new Error(listBody.error || "一覧の再取得に失敗しました。");
-          return listBody.rows;
+          return listBody;
         }));
-        setRows(rebuildLoadedRows(loadedPages));
+        setRows(rebuildLoadedRows(loadedPages.map((loaded) => loaded.rows)));
+        setTotal(loadedPages[0]?.total || 0);
         setPage(pageDepth);
         setLoadError("");
         restoreScroll();
@@ -227,12 +256,12 @@ export function MasterList({ entity, result, queryString, workView = "adopted" }
   }
 
   const masterTable = <>
-    <div className="list-summary"><strong>{result.total}</strong>件{result.allTotal !== result.total ? `（全${result.allTotal}件中）` : ""} · 表示中 {rows.length}件</div>
+    <div className="list-summary"><strong>{total}</strong>件{result.allTotal !== total ? `（全${result.allTotal}件中）` : ""} · 表示中 {rows.length}件</div>
     <div className="table-wrap"><table className={`admin-master-table admin-master-table--${entity}`}><thead><tr><th><input aria-label="表示中の項目をすべて選択" type="checkbox" checked={Boolean(displayRows.length) && displayRows.every(({ row }) => selected.includes(row.id))} onChange={(event) => setSelected(event.target.checked ? displayRows.map(({ row }) => row.id) : [])}/></th><th>画像</th>{headings[entity].map((heading) => <th key={heading}>{heading}</th>)}<th>更新</th></tr></thead><tbody>
       {displayRows.map(({ row, cells }) => <tr className="master-row" tabIndex={0} role="button" aria-label={`${String(row[config.titleKey] || row.id)}の詳細を開く`} key={row.id} onClick={() => openDrawer(row.id)} onKeyDown={(event) => { if (shouldActivateListRowFromKeyboard(event.key, event.target === event.currentTarget)) { event.preventDefault(); openDrawer(row.id); } }}><td><input aria-label={`Select ${String(row[config.titleKey] || row.id)}`} type="checkbox" checked={selected.includes(row.id)} onClick={(event) => event.stopPropagation()} onChange={(event) => setSelected(event.target.checked ? [...selected, row.id] : selected.filter((id) => id !== row.id))}/></td><td>{row.signedImageUrl ? <img className="thumb" src={row.signedImageUrl} alt=""/> : <span className="thumb"/>}</td>{(cells as ReactNode[]).map((cell, index) => <td key={`${row.id}-${headings[entity][index]}`}>{index === 0 ? <strong>{cell}</strong> : cell}</td>)}<td>{formatAdminDateTime(row.updated_at)}</td></tr>)}
       {!displayRows.length && <tr><td colSpan={headings[entity].length + 3} className="empty-state">条件に合う{config.label}はありません。絞り込みを変更するか、新規追加 / CSVから追加できます。</td></tr>}
     </tbody></table></div>
-    <div ref={sentinel} className="infinite-scroll-status" aria-live="polite">{loadingMore ? "追加読み込み中..." : loadError ? <><span>{loadError}</span><button className="button secondary" onClick={() => { setLoadError(""); setRetryKey((value) => value + 1); }}>再試行</button></> : hasMore ? "下へスクロールすると次の50件を読み込みます" : `全${result.total}件を表示しました`}</div>
+    <div ref={sentinel} className="infinite-scroll-status" aria-live="polite">{loadingMore ? "追加読み込み中..." : loadError ? <><span>{loadError}</span><button className="button secondary" onClick={() => { setLoadError(""); setRetryKey((value) => value + 1); }}>再試行</button></> : hasMore ? "下へスクロールすると次の50件を読み込みます" : `全${total}件を表示しました`}</div>
   </>;
 
   return <>

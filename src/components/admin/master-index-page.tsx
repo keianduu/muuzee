@@ -16,11 +16,13 @@ export async function MasterIndexPage({ entity, searchParams }: { entity: Master
   const result = await listMasters(entity, {
     q: params.q, status: params.status, type: entity === "venues" ? params.type : undefined, image: params.image,
     coordinates: entity === "venues" ? params.coordinates : undefined,
+    active: params.active, source: params.source, match: params.match, completeness: params.completeness,
+    tier: params.tier, nationality: params.nationality,
     artistRelation: params.artistRelation, holdingRelation: params.holdingRelation, presentation: params.presentation,
     page: 1, pageSize: 50,
   });
   const query = new URLSearchParams(params);
-  for (const key of ["page", "pageSize", "selected", "active", "source", "match", "completeness", "tier", "nationality"]) query.delete(key);
+  for (const key of ["page", "pageSize", "selected", "panel", "candidate", "run", "targetUrl", "venueEdit"]) query.delete(key);
   if (entity !== "venues") for (const key of ["type", "coordinates"]) query.delete(key);
   if (entity !== "works") for (const key of ["artistRelation", "holdingRelation", "presentation", "view"]) query.delete(key);
   const config = MASTER_CONFIGS[entity];

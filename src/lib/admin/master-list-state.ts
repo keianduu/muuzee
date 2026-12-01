@@ -7,6 +7,71 @@ export function replaceRowInPlace<T extends { id: string }>(current: T[], incomi
   return current.map((row) => row.id === incoming.id ? incoming : row);
 }
 
+function textIncludes(value: unknown, query: string): boolean {
+  if (Array.isArray(value)) return value.some((entry) => textIncludes(entry, query));
+  return typeof value === "string" && value.toLocaleLowerCase().includes(query);
+}
+
+function relationNames(value: unknown, relation: "artists" | "venues") {
+  return ((value || []) as Array<Record<string, unknown>>).flatMap((item) => {
+    const linked = item[relation];
+    const record = Array.isArray(linked) ? linked[0] : linked;
+    return record && typeof record === "object" ? [String((record as Record<string, unknown>).name || "")] : [];
+  });
+}
+
+export function masterRowMatchesQuery(entity: "venues" | "artists" | "works", row: Record<string, unknown>, queryString: string) {
+  const params = new URLSearchParams(queryString);
+  if (!publicationMatches(String(row.publication_status || "draft"), normalizePublicationStatus(params.get("status")))) return false;
+
+  const query = params.get("q")?.trim().toLocaleLowerCase();
+  if (query) {
+    const values = entity === "venues"
+      ? [row.name, row.name_en, row.address, row.city, row.aliases]
+      : entity === "artists"
+        ? [row.name, row.name_en, row.name_native, row.name_kana, row.aliases]
+        : [row.title, row.title_ja, row.title_en, row.title_original, ...relationNames(row.work_artists, "artists")];
+    if (!values.some((value) => textIncludes(value, query))) return false;
+  }
+
+  const assets = (row.media_assets || []) as Array<Record<string, unknown>>;
+  const hasPrimary = assets.some((asset) => asset.is_primary === true);
+  if (params.get("image") === "present" && !hasPrimary) return false;
+  if (params.get("image") === "missing" && hasPrimary) return false;
+
+  if (entity === "venues") {
+    const types = splitListValue(params.get("type"));
+    if (types.length && !types.includes(String(row.venue_type || ""))) return false;
+    const hasCoordinates = row.latitude != null && row.longitude != null;
+    if (params.get("coordinates") === "present" && !hasCoordinates) return false;
+    if (params.get("coordinates") === "missing" && hasCoordinates) return false;
+  }
+
+  if (entity === "works") {
+    const hasArtist = Array.isArray(row.work_artists) && row.work_artists.length > 0;
+    const hasHolding = Array.isArray(row.collection_holdings) && row.collection_holdings.length > 0;
+    if (params.get("artistRelation") === "present" && !hasArtist) return false;
+    if (params.get("artistRelation") === "missing" && hasArtist) return false;
+    if (params.get("holdingRelation") === "present" && !hasHolding) return false;
+    if (params.get("holdingRelation") === "missing" && hasHolding) return false;
+    const presentation = params.get("presentation");
+    if (presentation) {
+      const rows = (row.work_presentations || []) as Array<Record<string, unknown>>;
+      const matches = rows.some((item) => presentation === "permanent"
+        ? item.presentation_type === "permanent"
+        : item.status === "currently_displayed");
+      if (!matches) return false;
+    }
+  }
+
+  return true;
+}
+
+export function hasCompatibilityListFilter(queryString: string) {
+  const params = new URLSearchParams(queryString);
+  return ["active", "source", "match", "completeness", "tier", "nationality"].some((key) => params.has(key));
+}
+
 export function selectedQuery(current: string, selectedId: string | null) {
   const params = new URLSearchParams(current);
   if (selectedId) params.set("selected", selectedId);

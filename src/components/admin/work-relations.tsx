@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { AdminFieldLabel } from "./admin-field-label";
 
@@ -13,7 +12,7 @@ function relationName(row: Relation, key: "artists" | "venues") {
 }
 
 export function WorkRelations({ workId, artists, holdings, presentations }: { workId: string; artists: Relation[]; holdings: Relation[]; presentations: Relation[] }) {
-  const router = useRouter(); const [busy, setBusy] = useState(false); const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false); const [message, setMessage] = useState("");
   const [artistOptions, setArtistOptions] = useState<Option[]>([]); const [venueOptions, setVenueOptions] = useState<Option[]>([]);
   const [presentationType, setPresentationType] = useState("permanent");
   const [presentationStatus, setPresentationStatus] = useState("unknown");
@@ -24,7 +23,7 @@ export function WorkRelations({ workId, artists, holdings, presentations }: { wo
   }
   async function mutate(method: "POST" | "DELETE", body: Record<string, unknown>) {
     setBusy(true); setMessage("");
-    try { const response = await fetch(`/api/admin/masters/works/${workId}/relations`, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); const result = await response.json(); if (!response.ok) throw new Error(result.error || "Request failed"); setMessage(result.message); router.refresh(); window.dispatchEvent(new CustomEvent("muuzee:master-updated")); }
+    try { const response = await fetch(`/api/admin/masters/works/${workId}/relations`, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); const result = await response.json(); if (!response.ok) throw new Error(result.error || "Request failed"); setMessage(result.message); window.dispatchEvent(new CustomEvent("muuzee:master-updated", { detail: { entity: "works", id: workId, preserveListOrder: true } })); }
     catch (error) { setMessage(error instanceof Error ? error.message : "Request failed"); } finally { setBusy(false); }
   }
   async function setVisibility(kind: "artist" | "holding", row: Relation, visibility: "public" | "hidden") {
@@ -32,7 +31,7 @@ export function WorkRelations({ workId, artists, holdings, presentations }: { wo
     try {
       const response = await fetch(`/api/admin/masters/works/${workId}/relations`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind, relationId: row.id, visibility }) });
       const result = await response.json(); if (!response.ok) throw new Error(result.error || "Request failed");
-      setMessage(result.message); router.refresh(); window.dispatchEvent(new CustomEvent("muuzee:master-updated"));
+      setMessage(result.message); window.dispatchEvent(new CustomEvent("muuzee:master-updated", { detail: { entity: "works", id: workId, preserveListOrder: true } }));
     } catch (error) { setMessage(error instanceof Error ? error.message : "Request failed"); } finally { setBusy(false); }
   }
   function relationMeta(row: Relation) {

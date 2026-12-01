@@ -42,11 +42,11 @@ Utility DrawerはEntity Detail Drawerと別責務だが同時にstackしない�
 
 ## Priority Tier and Data Quality
 
-Venue一覧は実効Tier Badgeを表示し、A→B→C→D→E→未分類で並ぶ。Tier Filterは`?tier=A` / `?tier=A-C`として保存し、Drawer開閉後も維持する。上部Dashboardで各Tierの件数・平均Completeness・Draft Target達成/未達、A〜Cの不足FieldとImage状態を表示する。Data Quality QueueはA→B→C、Completeness低い順。
+Venue一覧は実効Tier Badgeを表示し、Tier Filterを`?tier=A` / `?tier=A-C`として保存し、Drawer開閉後も維持する。上部Dashboardで各Tierの件数・平均Completeness・Draft Target達成/未達、A〜Cの不足FieldとImage状態を表示する。Data Quality QueueはA→B→C、Completeness低い順。通常のMaster一覧順序はTier / Priority / Completenessとは分離し、Human Decisionにより新着順をCanonicalとする。
 
 ## Infinite Scroll
 
-初回50件、以後50件ずつAPIから追加取得する。VenueのServer側順序は`Tier rank, Completeness ASC, name ASC, id ASC`、Artist / Workは`title/name ASC, id ASC`。Client側でもID重複を除外する。上部にFilter後のTotalと全件数、現在の表示数を示し、下端にLoading / 完了 / Error + Retryを表示する。Filter変更時は一覧とpageをresetする。
+初回50件、以後50件ずつAPIから追加取得する。Venue / Artist / Worksの通常一覧は`created_at DESC, id DESC`を共通の安定順序とし、`updated_at`、Priority、CompletenessをデフォルトSort Keyにしない。Client側でもID重複を除外する。上部にFilter後のTotalと全件数、現在の表示数を示し、下端にLoading / 完了 / Error + Retryを表示する。Filter変更時は一覧とpageをresetする。基本情報、Priority、Source / Relation、画像等の通常Mutationでは、取得済み行・順序・Scroll・Pagination・Selection・Drawerを維持し、対象rowだけを同じ位置で置換する。Mutationによって現在のFilter条件から外れる場合に限り、対象rowを除外して件数を更新し、その理由を画面上で明示する。
 
 ## Status / Edit / Data IA
 

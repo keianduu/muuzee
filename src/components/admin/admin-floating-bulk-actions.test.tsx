@@ -37,7 +37,8 @@ describe("Admin floating bulk actions", () => {
   it("reconciles every loaded page after bulk publication without collapsing page depth", () => {
     const list = read("./master-list.tsx");
     expect(list).toContain("Array.from({ length: pageDepth }");
-    expect(list).toContain("setRows(rebuildLoadedRows(loadedPages))");
+    expect(list).toContain("setRows(rebuildLoadedRows(loadedPages.map((loaded) => loaded.rows)))");
+    expect(list).toContain("setTotal(loadedPages[0]?.total || 0)");
     expect(list).toContain("setPage(pageDepth)");
     expect(list).toContain("restoreScroll()");
   });

@@ -126,7 +126,9 @@ export function MasterDetailDrawer({ entity, selectedId, onRequestClose }: { ent
     };
     load();
     const reload = (event: Event) => {
-      const detail = event instanceof CustomEvent ? event.detail as { invalidateData?: boolean } : null;
+      const detail = event instanceof CustomEvent ? event.detail as { entity?: MasterEntity; id?: string; invalidateData?: boolean; invalidateCore?: boolean } : null;
+      if (detail?.entity && detail.entity !== entity) return;
+      if (detail?.id && detail.id !== selectedId) return;
       const hadData = detail?.invalidateData !== false && Boolean(deferredRef.current.data);
       if (hadData) {
         const rest = { ...deferredRef.current };
@@ -135,7 +137,7 @@ export function MasterDetailDrawer({ entity, selectedId, onRequestClose }: { ent
         setDeferred(rest);
         setDeferredStatus((current) => ({ ...current, data: "idle" }));
       }
-      load();
+      if (detail?.invalidateCore !== false) load();
       if (hadData) requestDeferred(["data"]);
     };
     window.addEventListener("muuzee:master-updated", reload);
@@ -157,6 +159,7 @@ export function MasterDetailDrawer({ entity, selectedId, onRequestClose }: { ent
     const syncLoadedMedia = (event: Event) => {
       const mutation = (event as CustomEvent<AdminMediaMutation>).detail;
       if (!mutation) return;
+      setRecord((current) => applyMediaMutationToLoadedCache(current || undefined, entity, selectedId, mutation) || null);
       const currentMedia = deferredRef.current.media;
       const updatedMedia = applyMediaMutationToLoadedCache(currentMedia, entity, selectedId, mutation);
       if (updatedMedia === currentMedia) return;

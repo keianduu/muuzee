@@ -37,14 +37,14 @@ export function VenueEditor({ venue, showBasicForm = true, view = "all", tagRows
     const query = venueEditTabQuery(searchParams.toString(), tab);
     router.replace(`${pathname}?${query}`, { scroll: false });
   }
-  async function request(url: string, init: RequestInit, options: { preserveListOrder?: boolean; invalidateData?: boolean } = {}) {
+  async function request(url: string, init: RequestInit, options: { preserveListOrder?: boolean; invalidateData?: boolean; invalidateCore?: boolean } = { preserveListOrder: true }) {
     setBusy(true); setMessage("");
     try {
       const response = await fetch(url, init); const body = await response.json();
       if (!response.ok) throw new Error(body.error || "Request failed");
       setMessage(body.message || "完了しました。");
       if (showBasicForm) router.refresh();
-      window.dispatchEvent(new CustomEvent("muuzee:master-updated", { detail: { entity: "venues", id: venue.id, preserveListOrder: Boolean(options.preserveListOrder), invalidateData: options.invalidateData !== false } }));
+      window.dispatchEvent(new CustomEvent("muuzee:master-updated", { detail: { entity: "venues", id: venue.id, preserveListOrder: options.preserveListOrder !== false, invalidateData: options.invalidateData !== false, invalidateCore: options.invalidateCore !== false } }));
       return body as Record<string, unknown>;
     } catch (error) { setMessage(error instanceof Error ? error.message : "Request failed"); return null; }
     finally { setBusy(false); }
@@ -56,20 +56,20 @@ export function VenueEditor({ venue, showBasicForm = true, view = "all", tagRows
     await request(`/api/admin/venues/${venue.id}/coordinate-candidates/${candidate.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action }) }, { preserveListOrder: true });
   }
   async function setPrimaryImage(candidate: SourceImageCandidateRow, approveRights: boolean) {
-    const body = await request(`/api/admin/venues/${venue.id}/image-candidates/${candidate.id}/set-primary`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ approveRights }) }, { preserveListOrder: true });
+    const body = await request(`/api/admin/venues/${venue.id}/image-candidates/${candidate.id}/set-primary`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ approveRights }) }, { preserveListOrder: true, invalidateCore: false });
     if (body?.asset) dispatchAdminMediaMutation({ entity: "venues", ownerId: venue.id, asset: body.asset as MediaAssetRow });
   }
   async function upload(form: FormData) {
-    const body = await request(`/api/admin/venues/${venue.id}/media`, { method: "POST", body: form }, { preserveListOrder: true, invalidateData: false });
+    const body = await request(`/api/admin/venues/${venue.id}/media`, { method: "POST", body: form }, { preserveListOrder: true, invalidateData: false, invalidateCore: false });
     if (body?.asset) dispatchAdminMediaMutation({ entity: "venues", ownerId: venue.id, asset: body.asset as MediaAssetRow });
   }
   async function remove(asset: MediaAssetRow) {
     if (!window.confirm(`${asset.original_filename || "画像"}を削除しますか？`)) return;
-    const body = await request(`/api/admin/venues/${venue.id}/media/${asset.id}`, { method: "DELETE" }, { preserveListOrder: true, invalidateData: false });
+    const body = await request(`/api/admin/venues/${venue.id}/media/${asset.id}`, { method: "DELETE" }, { preserveListOrder: true, invalidateData: false, invalidateCore: false });
     if (body?.removedAssetId) dispatchAdminMediaMutation({ entity: "venues", ownerId: venue.id, removedAssetId: String(body.removedAssetId) });
   }
   async function approveRights(asset: MediaAssetRow) {
-    const body = await request(`/api/admin/masters/venues/${venue.id}/media/${asset.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "approve_rights" }) }, { preserveListOrder: true, invalidateData: false });
+    const body = await request(`/api/admin/masters/venues/${venue.id}/media/${asset.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "approve_rights" }) }, { preserveListOrder: true, invalidateData: false, invalidateCore: false });
     if (body?.asset) dispatchAdminMediaMutation({ entity: "venues", ownerId: venue.id, asset: body.asset as MediaAssetRow });
   }
 

@@ -52,7 +52,7 @@ async function before() {
   return { durationMs: performance.now() - started, rows, bytes, requests };
 }
 
-async function after() {
+async function phaseB() {
   const started = performance.now();
   const page = await request(`${baseUrl}/rest/v1/rpc/admin_list_master_ids`, {
     method: "POST",
@@ -79,6 +79,25 @@ async function after() {
   };
 }
 
+async function phaseC() {
+  const started = performance.now();
+  const page = await request(`${baseUrl}/rest/v1/rpc/admin_list_master_ids`, {
+    method: "POST",
+    headers: { ...headers, "content-type": "application/json" },
+    body: JSON.stringify({ p_entity: entity, p_options: { status: "unpublished" }, p_page: 1, p_page_size: 50 }),
+  });
+  const pageData = JSON.parse(page.body);
+  return {
+    durationMs: performance.now() - started,
+    rows: Number(pageData.total) || 0,
+    pageRows: Array.isArray(pageData.rows) ? pageData.rows.length : 0,
+    bytes: page.bytes,
+    requests: 1,
+    rpcMs: page.durationMs,
+    pageRowsMs: 0,
+  };
+}
+
 function percentile(values, p) {
   const sorted = [...values].sort((a, b) => a - b);
   return sorted[Math.min(sorted.length - 1, Math.ceil(sorted.length * p) - 1)];
@@ -89,6 +108,8 @@ async function run(label, operation) {
   const warm = [];
   for (let index = 0; index < samples; index += 1) warm.push(await operation());
   const durations = warm.map((sample) => sample.durationMs);
+  const rpcDurations = warm.map((sample) => sample.rpcMs).filter((value) => Number.isFinite(value));
+  const pageDurations = warm.map((sample) => sample.pageRowsMs).filter((value) => Number.isFinite(value) && value > 0);
   return {
     label,
     coldMs: Math.round(cold.durationMs),
@@ -99,7 +120,14 @@ async function run(label, operation) {
     rows: warm[0].rows,
     requests: warm[0].requests,
     bytes: warm[0].bytes,
+    rpcP95Ms: rpcDurations.length ? Math.round(percentile(rpcDurations, 0.95)) : null,
+    pageFetchP95Ms: pageDurations.length ? Math.round(percentile(pageDurations, 0.95)) : null,
   };
 }
 
-console.log(JSON.stringify({ entity, before: await run("application-wide scan", before), after: await run("database page", after) }));
+console.log(JSON.stringify({
+  entity,
+  applicationScan: await run("application-wide scan", before),
+  phaseB: await run("two-request database page", phaseB),
+  phaseC: await run("one-request minimal database page", phaseC),
+}));

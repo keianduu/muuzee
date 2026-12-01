@@ -102,25 +102,26 @@ describe("Admin list action architecture", () => {
     expect(controls).toContain("aria-busy={activePendingStatus === tab.value || undefined}");
   });
 
-  it("keeps canonical Artist priority order inside the bounded database page contract", () => {
+  it("keeps Artist default order stable instead of using mutable priority or completeness", () => {
     const repository = read("../../lib/admin/master-repository.ts");
-    const migration = read("../../../supabase/migrations/202612010001_admin_master_list_performance.sql");
+    const migration = read("../../../supabase/migrations/202612010002_admin_master_stable_list_order.sql");
 
     expect(repository).not.toContain("allArtistListOrderRows");
     expect(repository).toContain('db.rpc("admin_list_master_ids"');
-    expect(migration).toContain("when 'A' then 0 when 'B' then 1 when 'C' then 2 else 3");
-    expect(migration).toContain('order by tier_rank, completeness_percent, name collate "ja-x-icu", id');
+    expect(migration).toContain("select a.id, a.created_at");
+    expect(migration).toContain("select id from filtered order by created_at desc, id desc");
+    expect(migration).not.toContain("order by tier_rank");
     expect(repository).not.toContain("qualityDashboard: artistDashboardFor(");
   });
 
-  it("keeps canonical Venue priority order inside the bounded database page contract", () => {
+  it("keeps Venue default order stable instead of using mutable quality fields", () => {
     const repository = read("../../lib/admin/master-repository.ts");
-    const migration = read("../../../supabase/migrations/202612010001_admin_master_list_performance.sql");
+    const migration = read("../../../supabase/migrations/202612010002_admin_master_stable_list_order.sql");
 
     expect(repository).not.toContain("allVenueListOrderRows");
-    expect(migration).toContain("(completeness_percent < tier_target) desc");
-    expect(migration).toContain("missing_opening_hours desc");
-    expect(migration).toContain('name collate "ja-x-icu"');
+    expect(migration).toContain("select v.id, v.created_at");
+    expect(migration).toContain("select id from filtered order by created_at desc, id desc");
+    expect(migration).not.toContain("missing_opening_hours desc");
     expect(repository).not.toContain("qualityDashboard: dashboardFor(");
   });
 });

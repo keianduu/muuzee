@@ -16,6 +16,7 @@ export type MasterRecord = Record<string, unknown> & {
   id: string;
   slug: string;
   publication_status: MasterStatus;
+  created_at: string;
   updated_at: string;
 };
 
@@ -39,7 +40,7 @@ export type MasterListOptions = {
 };
 
 export type MasterListResult = {
-  rows: Array<MasterRecord & { completeness: ReturnType<typeof calculateCompleteness>; signedImageUrl?: string | null }>;
+  rows: Array<MasterRecord & { completeness?: ReturnType<typeof calculateCompleteness>; signedImageUrl?: string | null }>;
   total: number;
   allTotal: number;
   page: number;
@@ -81,12 +82,6 @@ export const MASTER_DETAIL_DATA_SELECTS: Record<MasterEntity, string> = {
   works: "id, work_field_sources(*), source_records!source_records_work_id_fkey(*, data_sources(name,key), source_image_candidates(*))",
 };
 
-export const MASTER_LIST_SELECTS: Record<MasterEntity, string> = {
-  venues: "*, media_assets(id,is_primary,rights_status,storage_path), source_records!source_records_venue_id_fkey(id,data_sources(key),source_image_candidates(id,is_active,review_status,rights_status)), venue_external_match_candidates(id,status), exhibition_occurrences(id), collection_holdings(id)",
-  artists: "*, media_assets(id,is_primary,rights_status,storage_path), source_records!source_records_artist_id_fkey(id,source_image_candidates(id,is_active,review_status,rights_status)), artist_external_match_candidates(id,status), exhibition_artists(id), work_artists(id)",
-  works: "*, media_assets(id,is_primary,rights_status,storage_path), work_artists(id,artist_id,artists(id,name)), collection_holdings(id,venue_id,venues(id,name)), work_presentations(id,venue_id,presentation_type,status,venues(id,name))",
-};
-
 function asRecords(value: unknown) { return (value || []) as MasterRecord[]; }
 function asRecord(value: unknown) { return value as MasterRecord; }
 
@@ -103,12 +98,25 @@ async function signMediaAssets(assets: Array<Record<string, unknown>>, primaryOn
 }
 
 async function signPrimaryImages(rows: MasterRecord[]): Promise<SignedMasterRecord[]> {
-  return Promise.all(rows.map(async (row) => {
-    const assets = (row.media_assets || []) as Array<Record<string, unknown>>;
-    const signedAssets = await signMediaAssets(assets, true);
-    const primary = signedAssets.find((asset) => asset.is_primary);
-    return { ...row, media_assets: signedAssets, signedImageUrl: typeof primary?.signedUrl === "string" ? primary.signedUrl : null };
-  }));
+  const paths = [...new Set(rows.flatMap((row) => ((row.media_assets || []) as Array<Record<string, unknown>>)
+    .filter((asset) => asset.is_primary && typeof asset.storage_path === "string")
+    .map((asset) => String(asset.storage_path))))];
+  const signedByPath = new Map<string, string>();
+  if (paths.length) {
+    const db = createSupabaseAdminClient();
+    const { data } = await db.storage.from("exhibition-images").createSignedUrls(paths, 3600);
+    for (const item of data || []) {
+      if (typeof item.path === "string" && typeof item.signedUrl === "string") signedByPath.set(item.path, item.signedUrl);
+    }
+  }
+  return rows.map((row) => {
+    const assets: Array<Record<string, unknown> & { signedUrl: string | null }> = ((row.media_assets || []) as Array<Record<string, unknown>>).map((asset) => {
+      const path = typeof asset.storage_path === "string" ? asset.storage_path : null;
+      return { ...asset, signedUrl: path ? signedByPath.get(path) || null : null };
+    });
+    const primary = assets.find((asset) => asset.is_primary === true);
+    return { ...row, media_assets: assets, signedImageUrl: typeof primary?.signedUrl === "string" ? primary.signedUrl : null };
+  });
 }
 
 async function allVenueQualityRows() {
@@ -228,18 +236,10 @@ export async function listMasters(entity: MasterEntity, options: MasterListOptio
       p_page_size: pageSize,
     });
     if (pageError) throw pageError;
-    const pageResult = (pageData || {}) as { ids?: unknown; total?: unknown; allTotal?: unknown };
-    const pageIds = Array.isArray(pageResult.ids) ? pageResult.ids.filter((id): id is string => typeof id === "string") : [];
+    const pageResult = (pageData || {}) as { ids?: unknown; rows?: unknown; total?: unknown; allTotal?: unknown };
     const total = Number(pageResult.total) || 0;
     const allTotal = Number(pageResult.allTotal) || 0;
-    let rows: MasterListResult["rows"] = [];
-    if (pageIds.length) {
-      const { data, error } = await db.from(entity).select(MASTER_LIST_SELECTS[entity]).in("id", pageIds);
-      if (error) throw error;
-      const order = new Map(pageIds.map((id, index) => [id, index]));
-      const signedRows = await signPrimaryImages(asRecords(data).sort((a, b) => order.get(a.id)! - order.get(b.id)!));
-      rows = signedRows.map((row) => ({ ...row, completeness: calculateCompleteness(entity, row) }));
-    }
+    const rows = await signPrimaryImages(asRecords(pageResult.rows));
     return { rows, total, allTotal, page, pageSize, totalPages: Math.max(1, Math.ceil(total / pageSize)), configured: true, error: null };
   } catch (error) {
     return { ...fallback, configured: true, error: error instanceof Error ? error.message : "Master listの取得に失敗しました。" };
@@ -281,10 +281,11 @@ export async function getMasterListRow(entity: MasterEntity, id: string) {
   if (!hasSupabaseAdminEnvironment()) return { data: null, error: "Supabase環境変数が未設定です。", configured: false };
   try {
     const db = createSupabaseAdminClient();
-    const { data, error } = await db.from(entity).select(MASTER_LIST_SELECTS[entity]).eq("id", id).single();
+    const { data, error } = await db.rpc("admin_master_list_rows", { p_entity: entity, p_ids: [id] });
     if (error) throw error;
-    const [row] = await signPrimaryImages([asRecord(data)]);
-    return { data: { ...row, completeness: calculateCompleteness(entity, row) }, error: null, configured: true };
+    const [row] = await signPrimaryImages(asRecords(data));
+    if (!row) return { data: null, error: "一覧行が見つかりません。", configured: true };
+    return { data: row, error: null, configured: true };
   } catch (error) { return { data: null, error: error instanceof Error ? error.message : "一覧行の取得に失敗しました。", configured: true }; }
 }
 
