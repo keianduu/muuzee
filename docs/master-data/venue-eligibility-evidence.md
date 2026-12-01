@@ -2,6 +2,8 @@
 
 Status: Order 344.2 Phase A.2 bounded research. This document does not approve a new Production data source or bulk acquisition.
 
+Phase C.1の施設単位precision / coverage evidence、公式URL bounded check、竹葉亭調査、海外curated seed proposalは[Venue Precision Audit — Manifest v3 Proposal](./venue-precision-audit.md)を参照する。Production active v2は変更していない。
+
 ## Purpose
 
 Venue eligibility evidence supplements the saved Wikidata payload when a broad class cannot establish whether a facility belongs in Muuzee. Evidence may support Keep, Exclude, or Review; it never authorizes identity linking from a name alone.
@@ -33,3 +35,9 @@ Identity matching order is exact QID, official external ID, official domain, off
 The expanded benchmark passes 20/20 expected Keep and 5/5 clear Exclude cases. Seven independent coverage targets remain absent: five major commercial galleries, BankART KAIKO, and Art Center Ongoing. These are acquisition gaps, not eligibility failures. Their addition requires a separate approval envelope with source, identity, and persistence rules.
 
 The public gap list is [venue-coverage-gaps.v2.json](../../data/venue-eligibility/venue-coverage-gaps.v2.json). It contains no Production UUID and must not be interpreted as an auto-import manifest.
+
+## Phase C.1 evidence boundary
+
+v3 benchmarkは日本63施設へ拡張し、地域、主要公立/私立美術館、現代美術、工芸、写真、デザイン、Commercial Gallery、Nonprofit / independent Art Spaceを含む。現存CanonicalとのEvidence照合はexact QIDまたは一意のnormalized institutional nameだけを使う。domain-only matchは、自治体・グループdomain内の別施設を誤認するため禁止する。
+
+独立holdoutの公式ページ本文は保存・転載しない。HTTP状態と限定された判定signalだけを公開artifactへ保存する。到達不能や曖昧なEvidenceはUncertainとし、precision計算から除外しない。

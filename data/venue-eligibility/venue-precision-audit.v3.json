@@ -1,0 +1,2846 @@
+{
+  "policyVersion": "2026-12-01.3-proposal",
+  "generatedAt": "2026-12-01T13:46:58.972Z",
+  "methodology": {
+    "randomSeed": "order3442-phase-c1-independent-holdout-2026-12-01",
+    "population": "Active v2 Keep records, excluding policy-development examples used to author v3",
+    "sampleSize": 120,
+    "samplePlan": {
+      "art_museum": 25,
+      "mixed_cultural": 20,
+      "archaeology_history": 20,
+      "craft_design": 12,
+      "gallery": 10,
+      "historical_closed": 10,
+      "treasure_hall": 15,
+      "other": 8
+    },
+    "populationByStratum": {
+      "art_museum": 659,
+      "mixed_cultural": 248,
+      "archaeology_history": 156,
+      "craft_design": 121,
+      "gallery": 92,
+      "historical_closed": 72,
+      "treasure_hall": 79,
+      "other": 33
+    },
+    "selection": "SHA-256 seeded deterministic ordering within each stratum",
+    "officialEvidenceCheck": "One bounded GET to the stored official URL; title, metadata, and page text are reduced to allowlisted art/non-art signals. Page bodies are not persisted.",
+    "uncertaintyRule": "Missing, unavailable, ambiguous, or conflicting official-page evidence is Uncertain and is counted as incorrect in conservative precision.",
+    "limitations": [
+      "Automated official-page signal review is independent of Wikidata classes but is not a substitute for Human facility-level adjudication.",
+      "The confidence interval is an approximate stratified interval, not a guarantee for every Canonical.",
+      "False Exclusion cannot be estimated from a Keep-only sample; Coverage Benchmark is evaluated separately."
+    ]
+  },
+  "population": {
+    "currentKeep": 1460,
+    "currentKeepByStratum": {
+      "art_museum": 659,
+      "mixed_cultural": 248,
+      "archaeology_history": 156,
+      "craft_design": 121,
+      "gallery": 92,
+      "historical_closed": 72,
+      "treasure_hall": 79,
+      "other": 33
+    },
+    "v3KeepWithinCurrentKeepByStratum": {
+      "art_museum": 645,
+      "mixed_cultural": 5,
+      "archaeology_history": 0,
+      "craft_design": 113,
+      "gallery": 61,
+      "historical_closed": 0,
+      "treasure_hall": 0,
+      "other": 30
+    },
+    "sampledPolicyDevelopmentExamplesExcluded": 2
+  },
+  "counts": {
+    "eligible": 39,
+    "ineligible": 8,
+    "uncertain": 73,
+    "identityMismatch": 0,
+    "v3FalseExclusionObserved": 0
+  },
+  "currentKeepPrecision": {
+    "method": "stratified weighted estimate; Uncertain counted as incorrect (conservative)",
+    "evaluated": 120,
+    "uncertain": 73,
+    "estimate": 0.3965,
+    "confidenceInterval95Approx": [
+      0.2928,
+      0.5002
+    ]
+  },
+  "v3KeepPrecision": {
+    "method": "stratified weighted estimate; Uncertain counted as incorrect (conservative)",
+    "evaluated": 48,
+    "uncertain": 27,
+    "estimate": 0.482,
+    "confidenceInterval95Approx": [
+      0.3204,
+      0.6435
+    ]
+  },
+  "mvpPrecisionTarget": 0.95,
+  "records": [
+    {
+      "sampleId": "003b83d8c51c20e2",
+      "stratum": "art_museum",
+      "qids": [
+        "Q11495725"
+      ],
+      "name": "成田美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "00605bf2245cfee7",
+      "stratum": "art_museum",
+      "qids": [
+        "Q22120437"
+      ],
+      "name": "三木美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.miki-m.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "006865c1804353fe",
+      "stratum": "art_museum",
+      "qids": [
+        "Q6958940"
+      ],
+      "name": "名古屋ボストン美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://warp.ndl.go.jp/web/20190123000000/www.nagoya-boston.or.jp/index.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "006e87e8f3cec5c5",
+      "stratum": "art_museum",
+      "qids": [
+        "Q86743755"
+      ],
+      "name": "信州新町美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "http://www.ngn.janis.or.jp/~shinmachi-museum/art_museum/art-mus.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "00ba345fccdf5856",
+      "stratum": "art_museum",
+      "qids": [
+        "Q11391188"
+      ],
+      "name": "八戸市美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://hachinohe-art-museum.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "作品展",
+          "展覧会",
+          "art museum"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "01422008fd35f906",
+      "stratum": "art_museum",
+      "qids": [
+        "Q139973836"
+      ],
+      "name": "きび美ミュージアム",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://kibibi.or.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "0179423ed01cf617",
+      "stratum": "art_museum",
+      "qids": [
+        "Q111803091"
+      ],
+      "name": "日本国際ポスター美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.ogaki-postermuseum-japan.com/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "アートギャラリー",
+          "作品展",
+          "展覧会"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "02c005ee2f8afc00",
+      "stratum": "art_museum",
+      "qids": [
+        "Q11599987"
+      ],
+      "name": "笠間日動美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.nichido-museum.or.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "展覧会",
+          "exhibition",
+          "彫刻"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "03488d6049435819",
+      "stratum": "art_museum",
+      "qids": [
+        "Q11678218"
+      ],
+      "name": "黒川古文化研究所",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.kurokawa-institute.or.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "展覧会",
+          "exhibition",
+          "工芸"
+        ],
+        "nonArt": [
+          "考古"
+        ]
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "044e65f724854d5c",
+      "stratum": "art_museum",
+      "qids": [
+        "Q11278841"
+      ],
+      "name": "三朝バイオリン美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "http://misasavm.com/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "exhibition"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "04a9b22b5b3146cd",
+      "stratum": "art_museum",
+      "qids": [
+        "Q131910775"
+      ],
+      "name": "青森市民美術展示館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "04f6b30e11c72094",
+      "stratum": "art_museum",
+      "qids": [
+        "Q17226489"
+      ],
+      "name": "かみや美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "http://www.kamiya-muse.or.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "051a9448f30c7d30",
+      "stratum": "art_museum",
+      "qids": [
+        "Q3329563"
+      ],
+      "name": "藤田美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://fujita-museum.or.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "exhibition",
+          "collection"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "054981c7af7a7b6c",
+      "stratum": "art_museum",
+      "qids": [
+        "Q132529516"
+      ],
+      "name": "遠藤剛熈美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.gohki.com/about/%e7%be%8e%e8%a1%93%e9%a4%a8-2/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館"
+        ],
+        "nonArt": [
+          "寺院"
+        ]
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "055d2ee1a7df9250",
+      "stratum": "art_museum",
+      "qids": [
+        "Q4707582"
+      ],
+      "name": "岡山市立オリエント美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_http_error",
+      "evidenceUrl": "http://www.city.okayama.jp/orientmuseum/orient-En/index.htm",
+      "httpStatus": 404,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "0562445e5180aa91",
+      "stratum": "art_museum",
+      "qids": [
+        "Q11462647"
+      ],
+      "name": "小海町高原美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.koumi-museum.com/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "現代美術",
+          "展覧会",
+          "museum of art"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "05a4b16709876028",
+      "stratum": "art_museum",
+      "qids": [
+        "Q139969746"
+      ],
+      "name": "狸庵文庫美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "05e9d0bf1a49f7ec",
+      "stratum": "art_museum",
+      "qids": [
+        "Q11584665"
+      ],
+      "name": "知足美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://chisoku.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "art museum",
+          "工芸"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "06992e11f23081ca",
+      "stratum": "art_museum",
+      "qids": [
+        "Q3815479"
+      ],
+      "name": "ニューオータニ美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_http_error",
+      "evidenceUrl": "http://www.newotani.co.jp/group/museum/",
+      "httpStatus": 404,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "06b92c2ef370ad6a",
+      "stratum": "art_museum",
+      "qids": [
+        "Q48755105"
+      ],
+      "name": "相馬樓",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.somaro.net/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館"
+        ],
+        "nonArt": [
+          "料亭"
+        ]
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "072769d44a0ec93c",
+      "stratum": "art_museum",
+      "qids": [
+        "Q3329639"
+      ],
+      "name": "大和文華館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_http_error",
+      "evidenceUrl": "http://www.kintetsu-g-hd.co.jp/culture/yamato/foreign/english.html",
+      "httpStatus": 404,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "075875c48b9b0608",
+      "stratum": "art_museum",
+      "qids": [
+        "Q123190139"
+      ],
+      "name": "白馬三枝美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "08dc76561d809412",
+      "stratum": "art_museum",
+      "qids": [
+        "Q11592587"
+      ],
+      "name": "福岡県立美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://fukuoka-kenbi.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "美術展",
+          "展覧会",
+          "museum of art"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "0920891035b72102",
+      "stratum": "art_museum",
+      "qids": [
+        "Q124943865"
+      ],
+      "name": "武蔵野市立吉祥寺美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.musashino.or.jp/museum/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "作品展",
+          "展覧会",
+          "exhibition"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "0957f916ca682475",
+      "stratum": "art_museum",
+      "qids": [
+        "Q59536065"
+      ],
+      "name": "あべのハルカス美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "art_museum",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.aham.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "展覧会",
+          "exhibition"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "00f95bdc377517e6",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q127597163"
+      ],
+      "name": "京都芸術大学芸術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://kyoto-geijutsu-kan.com/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "展覧会",
+          "art museum",
+          "工芸"
+        ],
+        "nonArt": [
+          "考古"
+        ]
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "02d43f1fb6711c5b",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q123496710"
+      ],
+      "name": "圓鍔勝三彫刻美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.city.onomichi.hiroshima.jp/site/entsuba-museum/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "展覧会",
+          "彫刻"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "06ec23cc80eb36f8",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q59960711"
+      ],
+      "name": "玉堂美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "http://www.gyokudo.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "076d8913cedc0099",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q11542451"
+      ],
+      "name": "横尾忠則現代美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://ytmoca.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "現代美術",
+          "近代美術",
+          "展覧会"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "0778a4c5dd0cb8ad",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q11473108"
+      ],
+      "name": "岡本太郎記念館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://taro-okamoto.or.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "exhibition",
+          "collection"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "092fe2743efce58a",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q11522682"
+      ],
+      "name": "村上三島記念館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.city.imabari.ehime.jp/museum/santou/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "近代美術",
+          "展覧会",
+          "collection"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "093bf0ed386e4bcb",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q11472922"
+      ],
+      "name": "岡崎市美術博物館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.city.okazaki.lg.jp/museum/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "展覧会"
+        ],
+        "nonArt": [
+          "動物園"
+        ]
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "0c4f24d9288cad1a",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q48744156"
+      ],
+      "name": "石ノ森章太郎ふるさと記念館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.city.tome.miyagi.jp/kinenkan/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "0c85134326d595c3",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q11670668"
+      ],
+      "name": "高梁市成羽美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_unavailable",
+      "evidenceUrl": "https://nariwa-museum.or.jp/",
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "0e786fcb9c649ada",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q17209883"
+      ],
+      "name": "横山隆一記念まんが館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.kfca.jp/mangakan/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "作品展"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "0ee952fdea428637",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q1362629"
+      ],
+      "name": "国立西洋美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.nmwa.go.jp/jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "現代美術",
+          "展覧会",
+          "collection",
+          "彫刻"
+        ],
+        "nonArt": [
+          "レストラン"
+        ]
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "0f1fbcf56ec93895",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q11532715"
+      ],
+      "name": "板谷波山記念館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.itayahazan.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "展覧会"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "0fad652a210cce8c",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q11271822"
+      ],
+      "name": "ちひろ美術館・東京",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://chihiro.jp/tokyo/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "展覧会",
+          "art museum",
+          "exhibition"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "0fd2b299d48bcce3",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q11529256"
+      ],
+      "name": "松伯美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.kintetsu-g-hd.co.jp/culture/shohaku/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "展覧会",
+          "museum of art"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "10de19601ae51b28",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q11439926"
+      ],
+      "name": "大阪くらしの今昔館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "http://konjyakukan.com/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "118c29272c820fdb",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q10974975"
+      ],
+      "name": "円空美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "13ac093205427acd",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q11377188"
+      ],
+      "name": "今治市伊東豊雄建築ミュージアム",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.tima-imabari.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "展覧会",
+          "exhibition"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "13c10ce1900ac332",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q140133998"
+      ],
+      "name": "石神の丘美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://ishigami-iwate.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "museum of art"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "14fe4c148d0bc5d4",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q4696582"
+      ],
+      "name": "愛知県陶磁美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://aitou.museum/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "展覧会",
+          "工芸"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "1580d4dc4a230ec0",
+      "stratum": "mixed_cultural",
+      "qids": [
+        "Q77806922"
+      ],
+      "name": "浜松市秋野不矩美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "evidenceStatus": "official_url_unavailable",
+      "evidenceUrl": "https://www.city.hamamatsu.shizuoka.jp/akinofuku/index.html",
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "0024331a287cc7ed",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q11409338"
+      ],
+      "name": "原の辻ガイダンス",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "01723a2aa6df1ace",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q11380926"
+      ],
+      "name": "伊都国歴史博物館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.city.itoshima.lg.jp/map/020/05/s05.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": [
+          "歴史博物館"
+        ]
+      },
+      "outcome": "ineligible",
+      "currentKeepEvaluation": "false_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "034b8101857bf23c",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q11441080"
+      ],
+      "name": "大阪府立弥生文化博物館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_unavailable",
+      "evidenceUrl": "http://www.kanku-city.or.jp/yayoi/",
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "0420b5294a327578",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q11403934"
+      ],
+      "name": "北網圏北見文化センター",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_timeout",
+      "evidenceUrl": "http://business4.plala.or.jp/bunsen21/index.html",
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "05dbff435b6a782a",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q132223826"
+      ],
+      "name": "ピリカ旧石器文化館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.town.imakane.lg.jp/pirika/cat629/post.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "071e6199722ea4c5",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q104783885"
+      ],
+      "name": "高松市讃岐国分寺跡資料館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.city.takamatsu.kagawa.jp/kurashi/kosodate/bunka/sanuki.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館"
+        ],
+        "nonArt": [
+          "埋蔵文化財",
+          "寺院"
+        ]
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "0cb48bf04ae71d4a",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q123177858"
+      ],
+      "name": "伊勢堂岱縄文館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.city.kitaakita.akita.jp/isedotai/museum",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "0eac88bf1da54b34",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q17229785"
+      ],
+      "name": "八戸市縄文学習館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "1028b863ee3a1b31",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q132199866"
+      ],
+      "name": "モヨロ貝塚館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "http://moyoro.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "1107c5ffbabaf95c",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q123505693"
+      ],
+      "name": "上黒岩遺跡考古館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.kumakogen.jp/site/education/1666.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": [
+          "考古"
+        ]
+      },
+      "outcome": "ineligible",
+      "currentKeepEvaluation": "false_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "128beb669e9ed465",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q7743932"
+      ],
+      "name": "香川県立ミュージアム",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_unavailable",
+      "evidenceUrl": "http://www.pref.kagawa.jp/kmuseum/foreign/index.html",
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "13bdc7c4d388482e",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q133273176"
+      ],
+      "name": "加賀国府ものがたり館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.city.komatsu.lg.jp/soshiki/1052/2300.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": [
+          "考古",
+          "埋蔵文化財"
+        ]
+      },
+      "outcome": "ineligible",
+      "currentKeepEvaluation": "false_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "148ad5714e97e3f6",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q123511369"
+      ],
+      "name": "尼崎市立田能資料館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.city.amagasaki.hyogo.jp/manabu/104ama_tano/index.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": [
+          "歴史博物館"
+        ]
+      },
+      "outcome": "ineligible",
+      "currentKeepEvaluation": "false_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "15da6e01ebe3151b",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q133272975"
+      ],
+      "name": "大田区多摩川台公園古墳展示室",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.city.ota.tokyo.jp/shisetsu/hakubutsukan/kofuntejishitsu.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "アートギャラリー"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "16497b2b1bdcdda8",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q140159860"
+      ],
+      "name": "御所野縄文博物館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://goshono-iseki.com/shisetsuannai/2446.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "工芸"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "18838effc3f6761a",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q49958566"
+      ],
+      "name": "BIZEN中南米美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.latinamerica.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "1a38d0f6362ea3d1",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q62104096"
+      ],
+      "name": "名古屋市見晴台考古資料館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.city.nagoya.jp/kankou/bunka/1034457/1016040/1016042/1016055/1033900.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館"
+        ],
+        "nonArt": [
+          "考古",
+          "埋蔵文化財",
+          "寺院"
+        ]
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "1be1ffcac8e92fa6",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q132946169"
+      ],
+      "name": "広川町古墳公園資料館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_http_error",
+      "evidenceUrl": "https://www.town.hirokawa.fukuoka.jp/soshiki/kyoikuiinkai_jimukyoku/5/3/8/1/1189.html",
+      "httpStatus": 404,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "20903563bc9e814b",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q132664704"
+      ],
+      "name": "船橋市飛ノ台史跡公園博物館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.city.funabashi.lg.jp/shisetsu/bunka/0001/0006/0001/p036786.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": [
+          "郷土資料館"
+        ]
+      },
+      "outcome": "ineligible",
+      "currentKeepEvaluation": "false_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "213fd91cdab1640e",
+      "stratum": "archaeology_history",
+      "qids": [
+        "Q17228378"
+      ],
+      "name": "天理市立黒塚古墳展示館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "archaeology_history",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.city.tenri.nara.jp/kakuka/kyouikuiinkai/bunkazaika/1391486590155.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "02ddb523448a7423",
+      "stratum": "craft_design",
+      "qids": [
+        "Q140070678"
+      ],
+      "name": "西陣織会館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "craft_design",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://nishijin.or.jp/nishijin_textile_center/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "02f89eba81d67747",
+      "stratum": "craft_design",
+      "qids": [
+        "Q123124756"
+      ],
+      "name": "小原道城書道美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "craft_design",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "0459cd2daa0642f3",
+      "stratum": "craft_design",
+      "qids": [
+        "Q138834269"
+      ],
+      "name": "八女伝統工芸館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "craft_design",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://yamedentoukougeikan.jimdoweb.com/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術展",
+          "作品展",
+          "exhibition",
+          "工芸"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "04d859249debbdb3",
+      "stratum": "craft_design",
+      "qids": [
+        "Q120735757"
+      ],
+      "name": "とうしん美濃陶芸美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "craft_design",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.shinkin.co.jp/tono/toshin/manabi/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "05c790686b3d1380",
+      "stratum": "craft_design",
+      "qids": [
+        "Q11284659"
+      ],
+      "name": "箱根美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "craft_design",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://moaart.or.jp/hakone/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "museum of art"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "0b73eb039993de57",
+      "stratum": "craft_design",
+      "qids": [
+        "Q11266599"
+      ],
+      "name": "こども陶器博物館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "craft_design",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://museum.kanesho.co.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "展覧会"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "108acb133655107a",
+      "stratum": "craft_design",
+      "qids": [
+        "Q11471469"
+      ],
+      "name": "岐阜県現代陶芸美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "craft_design",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.cpm-gifu.jp/museum/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "展覧会"
+        ],
+        "nonArt": [
+          "レストラン"
+        ]
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "12a68d6e72d7135e",
+      "stratum": "craft_design",
+      "qids": [
+        "Q107430136"
+      ],
+      "name": "はたや記念館 ゆめおーれ勝山",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "craft_design",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.city.katsuyama.fukui.jp/hataya/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "12c40daad74ff54d",
+      "stratum": "craft_design",
+      "qids": [
+        "Q863044"
+      ],
+      "name": "21_21 DESIGN SIGHT",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "craft_design",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.2121designsight.jp/en/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "exhibition"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "13776f5e62b952f0",
+      "stratum": "craft_design",
+      "qids": [
+        "Q11498377"
+      ],
+      "name": "掬粋巧芸館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "craft_design",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "http://www.taruhei.co.jp/MuseumFolder/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "140040b4e9046602",
+      "stratum": "craft_design",
+      "qids": [
+        "Q104710298"
+      ],
+      "name": "飛騨の匠文化館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "craft_design",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "http://www.national-trust.or.jp/rhlist/rhwest/41.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "143d37bfd2782bd6",
+      "stratum": "craft_design",
+      "qids": [
+        "Q85876422"
+      ],
+      "name": "佐久市立天来記念館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "craft_design",
+      "evidenceStatus": "official_url_http_error",
+      "evidenceUrl": "http://www.city.saku.nagano.jp/shisetsu/sakubun/tenraikinenkan/",
+      "httpStatus": 404,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "0062c947e8d56f1d",
+      "stratum": "gallery",
+      "qids": [
+        "Q11285654"
+      ],
+      "name": "アートスペースエリコーナ",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "gallery",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://elicona.com/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "作品展",
+          "展覧会",
+          "工芸",
+          "彫刻"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "00b9788fafab4403",
+      "stratum": "gallery",
+      "qids": [
+        "Q137392673"
+      ],
+      "name": "一哉堂",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "gallery",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "0154505ca4938421",
+      "stratum": "gallery",
+      "qids": [
+        "Q142066110"
+      ],
+      "name": "Noda gallery",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "gallery",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "0593a339336c3221",
+      "stratum": "gallery",
+      "qids": [
+        "Q85877963"
+      ],
+      "name": "和布の華",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "gallery",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "0b0e654b20eb5d88",
+      "stratum": "gallery",
+      "qids": [
+        "Q11459958"
+      ],
+      "name": "小山登美夫ギャラリー",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "gallery",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "0cfabff735473402",
+      "stratum": "gallery",
+      "qids": [
+        "Q116971619"
+      ],
+      "name": "歌舞伎座ギャラリー",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "gallery",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.shochiku.co.jp/play/theater/kabukiza/ginza-kabukiza/gallery/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "1289d07d33dfd4a1",
+      "stratum": "gallery",
+      "qids": [
+        "Q98518686"
+      ],
+      "name": "ギャラリードゥポワソン",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "gallery",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://deuxpoissons.com/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "exhibition",
+          "collection"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "13e01a2e307ea685",
+      "stratum": "gallery",
+      "qids": [
+        "Q136734775"
+      ],
+      "name": "田舎家 (日本料理店)",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "gallery",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://inakayaniigata.owst.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "15aa52361dad9814",
+      "stratum": "gallery",
+      "qids": [
+        "Q136892545"
+      ],
+      "name": "銀座 世きね",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "gallery",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "19f3bb46a7f6212d",
+      "stratum": "gallery",
+      "qids": [
+        "Q105988555"
+      ],
+      "name": "ARTS ISOZAKI",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "gallery",
+      "evidenceStatus": "official_url_unavailable",
+      "evidenceUrl": "http://artsisozaki.main.jp/",
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "000dfdb86d698a09",
+      "stratum": "historical_closed",
+      "qids": [
+        "Q140211167"
+      ],
+      "name": "富岡美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "historical_closed",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "0e085d49ac39e7be",
+      "stratum": "historical_closed",
+      "qids": [
+        "Q55526676"
+      ],
+      "name": "樂翠亭美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "historical_closed",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "http://www.rakusuitei.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "工芸"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "11661ec2edb162fd",
+      "stratum": "historical_closed",
+      "qids": [
+        "Q140078894"
+      ],
+      "name": "富士見市立考古館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "historical_closed",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "12866f380542ef37",
+      "stratum": "historical_closed",
+      "qids": [
+        "Q11344069"
+      ],
+      "name": "メルシャン軽井沢美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "historical_closed",
+      "evidenceStatus": "official_url_http_error",
+      "evidenceUrl": "http://www.mercian.co.jp/musee/",
+      "httpStatus": 404,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "1b5c2f6f6cd342de",
+      "stratum": "historical_closed",
+      "qids": [
+        "Q140288358"
+      ],
+      "name": "ちいさな藍美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "historical_closed",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "http://shindo-shindigo.com/museum/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "collection"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "1eeba9e42acb54e2",
+      "stratum": "historical_closed",
+      "qids": [
+        "Q140197652"
+      ],
+      "name": "清里現代美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "historical_closed",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "1f2034223fc65cd5",
+      "stratum": "historical_closed",
+      "qids": [
+        "Q140227368"
+      ],
+      "name": "ペテルブルグ美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "historical_closed",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "231f7351b641cb60",
+      "stratum": "historical_closed",
+      "qids": [
+        "Q11459856"
+      ],
+      "name": "小山市立車屋美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "historical_closed",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.city.oyama.tochigi.jp/kurumayamuseum/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "作品展",
+          "展覧会",
+          "exhibition",
+          "彫刻"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "23364e00318cce02",
+      "stratum": "historical_closed",
+      "qids": [
+        "Q48748643"
+      ],
+      "name": "江別市ガラス工芸館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "historical_closed",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.city.ebetsu.hokkaido.jp/site/kyouiku/3020.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "作品展",
+          "展覧会",
+          "工芸",
+          "彫刻"
+        ],
+        "nonArt": [
+          "埋蔵文化財",
+          "レストラン"
+        ]
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "28fc4f3a363dde44",
+      "stratum": "historical_closed",
+      "qids": [
+        "Q140193868"
+      ],
+      "name": "盛岡橋本美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "historical_closed",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "00201c564bb9b26c",
+      "stratum": "treasure_hall",
+      "qids": [
+        "Q133268573"
+      ],
+      "name": "當麻寺奥院宝物館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "treasure_hall",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "http://www.taimadera.or.jp/about/facilities/houmotsukan.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": [
+          "宝物館"
+        ]
+      },
+      "outcome": "ineligible",
+      "currentKeepEvaluation": "false_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "00fe8605ca6ab047",
+      "stratum": "treasure_hall",
+      "qids": [
+        "Q123148254"
+      ],
+      "name": "法隆寺大宝蔵院",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "treasure_hall",
+      "evidenceStatus": "official_url_unavailable",
+      "evidenceUrl": "http://www.horyuji.or.jp/",
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "02763d2a4684d78a",
+      "stratum": "treasure_hall",
+      "qids": [
+        "Q140043910"
+      ],
+      "name": "大安寺讃仰殿",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "treasure_hall",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "0299e98365dc81ba",
+      "stratum": "treasure_hall",
+      "qids": [
+        "Q132479539"
+      ],
+      "name": "阿弥陀寺宝物館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "treasure_hall",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "0515cabe192b8630",
+      "stratum": "treasure_hall",
+      "qids": [
+        "Q132496714"
+      ],
+      "name": "住吉神社宝物館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "treasure_hall",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "06f982fcf5cd36cd",
+      "stratum": "treasure_hall",
+      "qids": [
+        "Q104721537"
+      ],
+      "name": "湊川神社宝物殿",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "treasure_hall",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.minatogawajinja.or.jp/homotsuden/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "展覧会",
+          "工芸"
+        ],
+        "nonArt": [
+          "宝物殿",
+          "神社"
+        ]
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "089b7d5f0f53dd8c",
+      "stratum": "treasure_hall",
+      "qids": [
+        "Q132496806"
+      ],
+      "name": "中山神社宝物殿",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "treasure_hall",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "096b071e83b24907",
+      "stratum": "treasure_hall",
+      "qids": [
+        "Q123145594"
+      ],
+      "name": "元興寺法輪館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "treasure_hall",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "0cde994ec852de3d",
+      "stratum": "treasure_hall",
+      "qids": [
+        "Q104721589"
+      ],
+      "name": "鶴林寺宝物館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "treasure_hall",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.kakurinji.or.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "工芸"
+        ],
+        "nonArt": [
+          "宝物館",
+          "旅館"
+        ]
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "10d70a241a3ad516",
+      "stratum": "treasure_hall",
+      "qids": [
+        "Q133288892"
+      ],
+      "name": "武蔵御嶽神社宝物殿",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "treasure_hall",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://musashimitakejinja.jp/homotsu_multilingual/ja/about_ja.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": [
+          "宝物殿",
+          "神社"
+        ]
+      },
+      "outcome": "ineligible",
+      "currentKeepEvaluation": "false_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "124c17f605422268",
+      "stratum": "treasure_hall",
+      "qids": [
+        "Q104696769"
+      ],
+      "name": "日光山輪王寺宝物殿",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "treasure_hall",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.rinnoji.or.jp/history/temple/houmotsuden.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": [
+          "宝物殿",
+          "寺院"
+        ]
+      },
+      "outcome": "ineligible",
+      "currentKeepEvaluation": "false_keep",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "142d8f710d01d9db",
+      "stratum": "treasure_hall",
+      "qids": [
+        "Q140524221"
+      ],
+      "name": "松尾寺宝物殿",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "treasure_hall",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "http://www.matsunoodera.com/bunkazai.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "194e2947eecf7102",
+      "stratum": "treasure_hall",
+      "qids": [
+        "Q133269160"
+      ],
+      "name": "広隆寺霊宝殿",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "treasure_hall",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "1caf9a6afbf438e8",
+      "stratum": "treasure_hall",
+      "qids": [
+        "Q140197740"
+      ],
+      "name": "遊行寺宝物館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "treasure_hall",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://yugyoji-museum.world.coocan.jp/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "1d84ae43dcf71ede",
+      "stratum": "treasure_hall",
+      "qids": [
+        "Q123246926"
+      ],
+      "name": "唐招提寺新宝蔵",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "treasure_hall",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://toshodaiji.jp/about_shinhouzoh.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "03ef8be85302068e",
+      "stratum": "other",
+      "qids": [
+        "Q21655274"
+      ],
+      "name": "長岡現代美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "contemporary_art",
+      "evidenceStatus": "official_url_missing",
+      "evidenceUrl": null,
+      "httpStatus": null,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "1511e9dc80a5014f",
+      "stratum": "other",
+      "qids": [
+        "Q127601370"
+      ],
+      "name": "松本明慶佛像彫刻美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "sculpture",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://m-myoukei.com/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "展覧会",
+          "museum of art",
+          "工芸",
+          "彫刻"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "157940cd21df5ca0",
+      "stratum": "other",
+      "qids": [
+        "Q116972269"
+      ],
+      "name": "ミュゼふくおかカメラ館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "photography",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://www.camerakan.com/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "展覧会"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "1841b74a7db952f0",
+      "stratum": "other",
+      "qids": [
+        "Q22118562"
+      ],
+      "name": "京都佛立ミュージアム",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "religious",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "http://www.hbsmuseum.jp/index.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    },
+    {
+      "sampleId": "214174020f2d97c5",
+      "stratum": "other",
+      "qids": [
+        "Q111015098"
+      ],
+      "name": "S-HOUSEミュージアム",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "contemporary_art",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://s-house-museum.com/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "249987c371ba248a",
+      "stratum": "other",
+      "qids": [
+        "Q131630258"
+      ],
+      "name": "ベネッセハウス ミュージアム",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "contemporary_art",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://benesse-artsite.jp/art/benessehouse-museum.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "現代美術",
+          "彫刻"
+        ],
+        "nonArt": [
+          "レストラン"
+        ]
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "uncertain"
+    },
+    {
+      "sampleId": "3dc02de2e6a7168d",
+      "stratum": "other",
+      "qids": [
+        "Q138261683"
+      ],
+      "name": "池本喜巳小さな写真美術館",
+      "previousDecision": "keep",
+      "v3Decision": "keep",
+      "facilityCategory": "photography",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "https://ikephoto.co.jp/museum/",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [
+          "美術館",
+          "写真美術"
+        ],
+        "nonArt": []
+      },
+      "outcome": "eligible",
+      "currentKeepEvaluation": "correct_keep",
+      "v3Evaluation": "correct_keep"
+    },
+    {
+      "sampleId": "42f3bd1d877dff71",
+      "stratum": "other",
+      "qids": [
+        "Q11426144"
+      ],
+      "name": "城崎美術館",
+      "previousDecision": "keep",
+      "v3Decision": "review",
+      "facilityCategory": "religious",
+      "evidenceStatus": "official_url_checked",
+      "evidenceUrl": "http://www.kinosaki-onsenji.jp/guide/museum.html",
+      "httpStatus": 200,
+      "evidenceSignals": {
+        "art": [],
+        "nonArt": []
+      },
+      "outcome": "uncertain",
+      "currentKeepEvaluation": "uncertain",
+      "v3Evaluation": "not_kept"
+    }
+  ]
+}

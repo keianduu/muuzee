@@ -4,13 +4,15 @@ Status: Draft. 初期MVPのVenue Master整備を、全4,980件ではなくPriori
 
 ## Eligibility before quality enrichment
 
+Phase C.1でManifest v3 proposal（Keep 866 / Review 3,481 / Exclude 599）を作成したが、Production active policyはv2のままである。v3の独立holdoutはUncertainが多く95%精度目標をまだ証明していないため、Human adjudicationと別rollout approvalまでQuality Enrichment / Image Acquisitionの対象集合をv3へ切り替えない。詳細は[Venue Precision Audit](./venue-precision-audit.md)を参照する。
+
 Priority Tier、Source B、画像探索より先に、[Venue Master Eligibility Policy](./venue-eligibility-policy.md)のKeep判定を適用する。Order 344.2 Phase A.2のProduction read-only監査では4,946件をKeep 1,462 / Exclude 670 / Review 2,814へpartitionした。v1は履歴として保持する。
 
 - Keepだけが通常のquality enrichment / image acquisition対象。
 - ExcludeはHuman承認済みcleanupまで変更しない。
 - Reviewはofficial evidenceまたは歴史・閉館Policy判断まで保留する。
 - dependent relationを持つVenueを自動Excludeしない。
-- 全23 Venue FKの取得に失敗・欠損・不正値がある場合は0件とみなさず、Excludeをfail closedにする。
+- 全current Venue FK（Phase C.1時点24本）の取得に失敗・欠損・不正値がある場合は0件とみなさず、Excludeをfail closedにする。
 - EligibilityはPublication、Priority Tier、Completenessと独立したstateである。
 - Eligibility evidence sourceの利用境界は[Venue Eligibility Evidence Sources](./venue-eligibility-evidence.md)に従う。
 

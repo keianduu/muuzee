@@ -1,0 +1,883 @@
+{
+  "policyVersion": "2026-12-01.3-proposal",
+  "generatedAt": "2026-12-01T13:46:31.957Z",
+  "total": 4946,
+  "counts": {
+    "keep": 866,
+    "exclude": 599,
+    "review": 3481
+  },
+  "reasonCounts": {
+    "boundary_category_requires_evidence": 2551,
+    "core_art_class": 810,
+    "non_art_class": 597,
+    "mixed_class_conflict": 347,
+    "broad_discovery_only": 522,
+    "official_art_evidence": 56,
+    "historical_policy": 61,
+    "official_non_art_evidence": 2
+  },
+  "transitionMatrix": {
+    "keep": {
+      "keep": 855,
+      "exclude": 1,
+      "review": 606
+    },
+    "exclude": {
+      "keep": 0,
+      "exclude": 523,
+      "review": 147
+    },
+    "review": {
+      "keep": 11,
+      "exclude": 75,
+      "review": 2728
+    }
+  },
+  "currentKeepCategories": {
+    "art_museum": 660,
+    "archaeology_history": 156,
+    "mixed_cultural": 248,
+    "craft_design": 121,
+    "gallery": 92,
+    "historical_closed": 72,
+    "sculpture": 9,
+    "contemporary_art": 15,
+    "treasure_hall": 79,
+    "photography": 7,
+    "religious": 2,
+    "restaurant_commercial": 1
+  },
+  "v3Categories": {
+    "mixed_cultural": 2067,
+    "art_museum": 662,
+    "archaeology_history": 607,
+    "historical_closed": 156,
+    "restaurant_commercial": 598,
+    "other": 523,
+    "craft_design": 121,
+    "gallery": 92,
+    "sculpture": 12,
+    "contemporary_art": 20,
+    "treasure_hall": 79,
+    "photography": 7,
+    "religious": 2
+  },
+  "changedFromV2": 840,
+  "relationImpact": {
+    "keep": 92,
+    "exclude": 0,
+    "review": 28
+  },
+  "foreignKeyCount": 24,
+  "integrity": {
+    "duplicateVenueIds": 0,
+    "missingDecisions": 0,
+    "incompleteRelationStates": 0,
+    "partitionMatchesTotal": true,
+    "excludedWithServiceProtection": 0
+  },
+  "checksum": "3768b57162574d9e8fd960dcf726b610e3427f7b6a7ea6dd86dd5d47bb441f5d",
+  "representativeChanges": [
+    {
+      "qids": [
+        "Q132161327"
+      ],
+      "name": "キトラ古墳壁画体験館 四神の館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "archaeology_history",
+      "reasonCode": "boundary_category_requires_evidence",
+      "directTypeIds": [
+        "Q3329412"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 16
+      }
+    },
+    {
+      "qids": [
+        "Q116767986"
+      ],
+      "name": "織田廣喜美術館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q10624527",
+        "Q207694"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 21
+      }
+    },
+    {
+      "qids": [
+        "Q104721114"
+      ],
+      "name": "京菓子資料館",
+      "previousDecision": "review",
+      "decision": "exclude",
+      "facilityCategory": "restaurant_commercial",
+      "reasonCode": "non_art_class",
+      "directTypeIds": [
+        "Q5465500"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 17
+      }
+    },
+    {
+      "qids": [
+        "Q65278468"
+      ],
+      "name": "絵本の家ゆきぼうし",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "reasonCode": "boundary_category_requires_evidence",
+      "directTypeIds": [
+        "Q11606865",
+        "Q7075"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 12
+      }
+    },
+    {
+      "qids": [
+        "Q28682522"
+      ],
+      "name": "山形県立うきたむ風土記の丘考古資料館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "archaeology_history",
+      "reasonCode": "boundary_category_requires_evidence",
+      "directTypeIds": [
+        "Q3329412"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 19
+      }
+    },
+    {
+      "qids": [
+        "Q139792782"
+      ],
+      "name": "上林暁文学館",
+      "previousDecision": "review",
+      "decision": "exclude",
+      "facilityCategory": "restaurant_commercial",
+      "reasonCode": "non_art_class",
+      "directTypeIds": [
+        "Q1865249"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 15
+      }
+    },
+    {
+      "qids": [
+        "Q7686506"
+      ],
+      "name": "川崎市岡本太郎美術館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q10624527",
+        "Q207694"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 19
+      }
+    },
+    {
+      "qids": [
+        "Q3094806"
+      ],
+      "name": "ギャラリー五辻",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "gallery",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q1007870",
+        "Q4830453"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 13
+      }
+    },
+    {
+      "qids": [
+        "Q127872233"
+      ],
+      "name": "相倉伝統産業館",
+      "previousDecision": "review",
+      "decision": "exclude",
+      "facilityCategory": "restaurant_commercial",
+      "reasonCode": "non_art_class",
+      "directTypeIds": [
+        "Q1662089"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 13
+      }
+    },
+    {
+      "qids": [
+        "Q140193868"
+      ],
+      "name": "盛岡橋本美術館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "historical_closed",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q123124127",
+        "Q207694"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 12
+      }
+    },
+    {
+      "qids": [
+        "Q11478114"
+      ],
+      "name": "川合考古資料館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "archaeology_history",
+      "reasonCode": "boundary_category_requires_evidence",
+      "directTypeIds": [
+        "Q3329412"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 17
+      }
+    },
+    {
+      "qids": [
+        "Q132544758"
+      ],
+      "name": "荒井記念美術館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q105725005",
+        "Q207694"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 16
+      }
+    },
+    {
+      "qids": [
+        "Q11670668"
+      ],
+      "name": "高梁市成羽美術館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q10624527",
+        "Q207694",
+        "Q3329412"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 23
+      }
+    },
+    {
+      "qids": [
+        "Q11573398"
+      ],
+      "name": "現代医学教育博物館",
+      "previousDecision": "exclude",
+      "decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "reasonCode": "boundary_category_requires_evidence",
+      "directTypeIds": [
+        "Q3329663",
+        "Q866133"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 23
+      }
+    },
+    {
+      "qids": [
+        "Q140085947"
+      ],
+      "name": "長井勝一漫画美術館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "reasonCode": "boundary_category_requires_evidence",
+      "directTypeIds": [
+        "Q11341528"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 16
+      }
+    },
+    {
+      "qids": [
+        "Q11603687"
+      ],
+      "name": "丹波篠山市立歴史美術館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "archaeology_history",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q16735822",
+        "Q207694",
+        "Q87760979"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 21
+      }
+    },
+    {
+      "qids": [
+        "Q11381627"
+      ],
+      "name": "但馬国府・国分寺館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "archaeology_history",
+      "reasonCode": "boundary_category_requires_evidence",
+      "directTypeIds": [
+        "Q3329412"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 24
+      }
+    },
+    {
+      "qids": [
+        "Q129738792"
+      ],
+      "name": "陶庫",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "gallery",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q1007870",
+        "Q213441"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 17
+      }
+    },
+    {
+      "qids": [
+        "Q11450770"
+      ],
+      "name": "安曇野ちひろ美術館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "reasonCode": "boundary_category_requires_evidence",
+      "directTypeIds": [
+        "Q10624527",
+        "Q11606865"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 16
+      }
+    },
+    {
+      "qids": [
+        "Q11461452"
+      ],
+      "name": "小林古径記念美術館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q10624527",
+        "Q207694"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 19
+      }
+    },
+    {
+      "qids": [
+        "Q60990220"
+      ],
+      "name": "大野宿鳳来館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "gallery",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q1007870",
+        "Q1045860"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 11
+      }
+    },
+    {
+      "qids": [
+        "Q135957700"
+      ],
+      "name": "石橋美術館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "historical_closed",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q123124127",
+        "Q207694"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 14
+      }
+    },
+    {
+      "qids": [
+        "Q22119820"
+      ],
+      "name": "南砺市立福光美術館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q10624527",
+        "Q207694"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 21
+      }
+    },
+    {
+      "qids": [
+        "Q132659145"
+      ],
+      "name": "つがる市縄文住居展示資料館 カルコ",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "archaeology_history",
+      "reasonCode": "boundary_category_requires_evidence",
+      "directTypeIds": [
+        "Q3329412"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 21
+      }
+    },
+    {
+      "qids": [
+        "Q137770286"
+      ],
+      "name": "スターバックスカフェ&アートギャラリー谷中御殿坂",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "gallery",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q1007870",
+        "Q30022"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 15
+      }
+    },
+    {
+      "qids": [
+        "Q11462489"
+      ],
+      "name": "小泉八雲旧居",
+      "previousDecision": "review",
+      "decision": "exclude",
+      "facilityCategory": "restaurant_commercial",
+      "reasonCode": "non_art_class",
+      "directTypeIds": [
+        "Q11545899",
+        "Q1865249"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 18
+      }
+    },
+    {
+      "qids": [
+        "Q140078894"
+      ],
+      "name": "富士見市立考古館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "historical_closed",
+      "reasonCode": "historical_policy",
+      "directTypeIds": [
+        "Q123124127",
+        "Q3329412"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 10
+      }
+    },
+    {
+      "qids": [
+        "Q11652552"
+      ],
+      "name": "長崎市野口彌太郎記念美術館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q10624527",
+        "Q207694"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 20
+      }
+    },
+    {
+      "qids": [
+        "Q140227368"
+      ],
+      "name": "ペテルブルグ美術館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "historical_closed",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q123124127",
+        "Q207694"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 18
+      }
+    },
+    {
+      "qids": [
+        "Q4458048"
+      ],
+      "name": "知覧特攻平和会館",
+      "previousDecision": "exclude",
+      "decision": "review",
+      "facilityCategory": "archaeology_history",
+      "reasonCode": "boundary_category_requires_evidence",
+      "directTypeIds": [
+        "Q16735822",
+        "Q2772772",
+        "Q4828724",
+        "Q7157526"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 18
+      }
+    },
+    {
+      "qids": [
+        "Q11552583"
+      ],
+      "name": "沖縄こどもの国",
+      "previousDecision": "exclude",
+      "decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "reasonCode": "boundary_category_requires_evidence",
+      "directTypeIds": [
+        "Q11266550",
+        "Q33506",
+        "Q43501"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 18
+      }
+    },
+    {
+      "qids": [
+        "Q11388956"
+      ],
+      "name": "入江泰𠮷記念奈良市写真美術館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q10624527",
+        "Q26944969"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 21
+      }
+    },
+    {
+      "qids": [
+        "Q11459856"
+      ],
+      "name": "小山市立車屋美術館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "historical_closed",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q207694",
+        "Q2087181"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 25
+      }
+    },
+    {
+      "qids": [
+        "Q132496860"
+      ],
+      "name": "赤間神宮宝物殿",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "treasure_hall",
+      "reasonCode": "boundary_category_requires_evidence",
+      "directTypeIds": [
+        "Q133269026"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": true,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 4,
+        "auditHistoryTotal": 15
+      }
+    },
+    {
+      "qids": [
+        "Q102045964"
+      ],
+      "name": "赤星直忠博士文化財資料館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "reasonCode": "boundary_category_requires_evidence",
+      "directTypeIds": [
+        "Q10624527",
+        "Q3329412"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 15
+      }
+    },
+    {
+      "qids": [
+        "Q11193101"
+      ],
+      "name": "CCA北九州",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "historical_closed",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q108860927",
+        "Q123124127",
+        "Q2190251"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 20
+      }
+    },
+    {
+      "qids": [
+        "Q11403934"
+      ],
+      "name": "北網圏北見文化センター",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "archaeology_history",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q16735822",
+        "Q207694",
+        "Q588140"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 17
+      }
+    },
+    {
+      "qids": [
+        "Q86743350"
+      ],
+      "name": "袋屋美術館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q10624527",
+        "Q207694"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 19
+      }
+    },
+    {
+      "qids": [
+        "Q521611"
+      ],
+      "name": "群馬県立館林美術館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "mixed_cultural",
+      "reasonCode": "mixed_class_conflict",
+      "directTypeIds": [
+        "Q207694",
+        "Q4409567"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 19
+      }
+    },
+    {
+      "qids": [
+        "Q123145594"
+      ],
+      "name": "元興寺法輪館",
+      "previousDecision": "keep",
+      "decision": "review",
+      "facilityCategory": "treasure_hall",
+      "reasonCode": "boundary_category_requires_evidence",
+      "directTypeIds": [
+        "Q133269026"
+      ],
+      "relationImpact": {
+        "hasServiceProtection": false,
+        "hasAuditHistory": true,
+        "serviceProtectionTotal": 0,
+        "auditHistoryTotal": 15
+      }
+    }
+  ],
+  "target": "Production read-only",
+  "activeProductionPolicyUnchanged": "2026-12-01.2",
+  "activeProductionChecksumUnchanged": "8703a05c6fe768ff343191fa78bf401f2386838a256b969ec0650414fda64416",
+  "privateArtifact": "artifacts/order3442/venue-eligibility-manifest.v3.json (Git-ignored)"
+}

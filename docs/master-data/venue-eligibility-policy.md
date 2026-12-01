@@ -2,6 +2,8 @@
 
 Status: Order 344.2 Phase B.2 approved reversible-isolation contract. Physical cleanup is not authorized by this document.
 
+> Phase C.1 note: Production still runs Manifest v2. The independent precision review and non-active Manifest v3 proposal are documented in [Venue Precision Audit — Manifest v3 Proposal](./venue-precision-audit.md). Nothing in that proposal changes the active ledger without a later approval.
+
 ## Purpose
 
 MuuzeeのVenue Masterは、美術作品・展覧会・Artistを理解するためのMuseum / Gallery / Art Spaceを対象とする。Wikidata上の広義`museum`分類だけを根拠にCanonical Venueを作成しない。
@@ -63,9 +65,9 @@ ImporterはDiscovery rootを`museum`へ変換し、既存QID matchがない候�
 
 ## Decision contract
 
-### Keep
+### Keep — active v2 historical contract
 
-保存済みdirect classが、`art museum`、`art gallery`、または監査済みのart-specific subclassである場合。混合classではart-specific evidenceを優先する。例: archaeological museumが同時にart museum subclassである場合はKeep。
+保存済みdirect classが、`art museum`、`art gallery`、または監査済みのart-specific subclassである場合。v2では混合classのart-specific evidenceを優先し、archaeological museum / treasure hallもart classとして扱う。この挙動はPhase C.1で精度問題と判定され、v3 proposalでは廃止する。Production active v2の説明としてのみ残す。
 
 ### Exclude
 
@@ -101,7 +103,7 @@ Reviewは安全な隔離であり、取得全体のsystem failureではない。
 
 ## Relation and FK impact
 
-Production schemaにはVenueを参照するFKが23本ある。v2 auditはsystem catalogから23本を列挙し、各FKの実件数をread-only集計した。取得失敗、欠損、不正値を0件へ変換しない。
+v2監査時点のProduction schemaにはVenueを参照するFKが23本あった。Phase C.1の再監査では、Eligibility Ledger自身の`venue_eligibility_decisions.venue_id`が加わり24本となった。いずれもsystem catalogから動的列挙し、取得失敗、欠損、不正値を0件へ変換しない。
 
 Service protectionはcollection holding、Work candidate/presentation、Exhibition occurrence、User personal action、mediaを対象とし、relationを持つVenueはKeep 116 / Review 4 / Exclude 0。Audit/historyはsource records、Inventory、field source、search key、external/merge/coordinate candidate等を別集計し、全Venueに履歴があるためEligibility判定と物理削除影響を混同しない。
 
@@ -150,6 +152,6 @@ Physical delete、Archive、source unlink、Works rematch、画像取得、Right
 
 ## Image acquisition handoff
 
-監査時点のVenue image candidate / media assetは0。Order 344.3の画像取得集合はManifest v2 Keep 1,462件を基本とし、Review / Excludeへは開始しない。Coverage gap 7件は別ApprovalでVenue取得・Identity確認後にのみ画像対象へ加える。
+監査時点のVenue image candidate / media assetは0。Phase C.1のHuman feedbackにより、Manifest v2 Keep 1,462件を画像取得集合として使う判断は保留する。Order 344.3へは、承認済みのeligibility manifestだけを引き渡し、v3 proposalまたはCoverage gapを先行して画像対象にしない。
 
 画像探索は既存Primary保護、Rights `needs_review`、自動Publish禁止を維持する。本PolicyはRights判断を変更しない。
