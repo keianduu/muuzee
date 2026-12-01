@@ -1,0 +1,42 @@
+{
+  "version": "2026-12-01.2",
+  "purpose": "Independent eligibility and acquisition-coverage benchmark. Evidence does not authorize identity linking.",
+  "expectedKeep": [
+    { "qid": "Q653433", "name": "東京国立博物館", "category": "national", "evidenceUrl": "https://www.tnm.jp/" },
+    { "qid": "Q1359908", "name": "東京国立近代美術館", "category": "national_public", "evidenceUrl": "https://www.momat.go.jp/" },
+    { "qid": "Q1362638", "name": "国立新美術館", "category": "national_public", "evidenceUrl": "https://www.nact.jp/" },
+    { "qid": "Q1362629", "name": "国立西洋美術館", "category": "national_public", "evidenceUrl": "https://www.nmwa.go.jp/" },
+    { "qid": "Q101001030", "name": "国立工芸館", "category": "craft", "evidenceUrl": "https://www.momat.go.jp/craft/" },
+    { "qid": "Q1649688", "name": "東京都現代美術館", "category": "contemporary_public", "evidenceUrl": "https://www.mot-art-museum.jp/" },
+    { "qid": "Q862884", "name": "東京都写真美術館", "category": "photography_public", "evidenceUrl": "https://topmuseum.jp/" },
+    { "qid": "Q4410434", "name": "森美術館", "category": "contemporary_private", "evidenceUrl": "https://www.mori.art.museum/" },
+    { "qid": "Q1268542", "name": "MIHO MUSEUM", "category": "private", "evidenceUrl": "https://www.miho.jp/" },
+    { "qid": "Q1574475", "name": "ポーラ美術館", "category": "private", "evidenceUrl": "https://www.polamuseum.or.jp/" },
+    { "qid": "Q3242206", "name": "金沢21世紀美術館", "category": "contemporary_local_public", "evidenceUrl": "https://www.kanazawa21.jp/" },
+    { "qid": "Q4461630", "name": "豊田市美術館", "category": "local_public", "evidenceUrl": "https://www.museum.toyota.aichi.jp/" },
+    { "qid": "Q11404944", "name": "十和田市現代美術館", "category": "contemporary_local_public", "evidenceUrl": "https://towadaartcenter.com/" },
+    { "qid": "Q11662266", "name": "青森県立美術館", "category": "prefectural_public", "evidenceUrl": "https://www.aomori-museum.jp/" },
+    { "qid": "Q2977589", "name": "大原美術館", "category": "private", "evidenceUrl": "https://www.ohara.or.jp/" },
+    { "qid": "Q4556499", "name": "地中美術館", "category": "contemporary_private", "evidenceUrl": "https://benesse-artsite.jp/art/chichu.html" },
+    { "qid": "Q863044", "name": "21_21 DESIGN SIGHT", "category": "design", "evidenceUrl": "https://www.2121designsight.jp/designsight/" },
+    { "qid": "Q11525123", "name": "東京藝術大学大学美術館", "category": "university_art", "evidenceUrl": "https://museum.geidai.ac.jp/" },
+    { "qid": "Q11564683", "name": "滋賀県立美術館", "category": "prefectural_public", "evidenceUrl": "https://www.shigamuseum.jp/" },
+    { "qid": "Q93425", "name": "広島市現代美術館", "category": "contemporary_local_public", "evidenceUrl": "https://www.hiroshima-moca.jp/" }
+  ],
+  "expectedExclude": [
+    { "qid": "Q74940", "name": "国立科学博物館", "category": "science", "evidenceUrl": "https://www.kahaku.go.jp/" },
+    { "qid": "Q846106", "name": "鉄道博物館", "category": "railway", "evidenceUrl": "https://www.railway-museum.jp/" },
+    { "qid": "Q24014029", "name": "京都鉄道博物館", "category": "railway", "evidenceUrl": "https://www.kyotorailwaymuseum.jp/" },
+    { "qid": "Q11508954", "name": "トヨタ博物館", "category": "automobile", "evidenceUrl": "https://toyota-automobile-museum.jp/" },
+    { "qid": "Q3805303", "name": "海上自衛隊呉史料館", "category": "military_naval", "evidenceUrl": "https://www.jmsdf-kure-museum.go.jp/" }
+  ],
+  "expectedCoverage": [
+    { "name": "SCAI THE BATHHOUSE", "category": "commercial_gallery", "evidenceUrl": "https://www.scaithebathhouse.com/" },
+    { "name": "Taka Ishii Gallery", "category": "commercial_gallery", "evidenceUrl": "https://www.takaishiigallery.com/" },
+    { "name": "Ota Fine Arts", "category": "commercial_gallery", "evidenceUrl": "https://www.otafinearts.com/" },
+    { "name": "Gallery Koyanagi", "category": "commercial_gallery", "evidenceUrl": "https://www.gallerykoyanagi.com/" },
+    { "name": "ShugoArts", "category": "commercial_gallery", "evidenceUrl": "https://shugoarts.com/" },
+    { "name": "BankART KAIKO", "category": "nonprofit_art_space", "evidenceUrl": "https://bankart1929.com/" },
+    { "name": "Art Center Ongoing", "category": "independent_art_space", "evidenceUrl": "https://www.ongoing.jp/" }
+  ]
+}

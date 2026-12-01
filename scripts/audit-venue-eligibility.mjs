@@ -11,9 +11,23 @@ import {
 import { APPROVED_PROD_PROJECT_REF } from "./lib/venue-discovery-inventory-generator.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const PRIVATE_ARTIFACT = join(ROOT, "artifacts/order3442/venue-eligibility-manifest.v1.json");
-const PUBLIC_SUMMARY = join(ROOT, "data/venue-eligibility/venue-eligibility-summary.v1.json");
-const BENCHMARK = join(ROOT, "data/venue-eligibility/venue-quality-benchmark.v1.json");
+const PREVIOUS_PRIVATE_ARTIFACT = join(ROOT, "artifacts/order3442/venue-eligibility-manifest.v1.json");
+const PRIVATE_ARTIFACT = join(ROOT, "artifacts/order3442/venue-eligibility-manifest.v2.json");
+const PUBLIC_SUMMARY = join(ROOT, "data/venue-eligibility/venue-eligibility-summary.v2.json");
+const COVERAGE_GAPS = join(ROOT, "data/venue-eligibility/venue-coverage-gaps.v2.json");
+const BENCHMARK = join(ROOT, "data/venue-eligibility/venue-quality-benchmark.v2.json");
+
+const SERVICE_RELATION_TABLES = new Set([
+  "collection_holdings",
+  "exhibition_occurrences",
+  "media_assets",
+  "user_artwall_items",
+  "user_favorite_items",
+  "user_saved_items",
+  "user_seen_items",
+  "work_import_candidates",
+  "work_presentations",
+]);
 
 const VENUE_QUERY = `with wikidata as (
   select
@@ -36,23 +50,6 @@ const VENUE_QUERY = `with wikidata as (
   ) discovery_root(value) on true
   where sr.venue_id is not null
   group by sr.venue_id
-), holdings as (
-  select venue_id, count(*)::integer as count from public.collection_holdings group by venue_id
-), presentations as (
-  select venue_id, count(*)::integer as count from public.work_presentations group by venue_id
-), work_candidates as (
-  select matched_venue_id as venue_id, count(*)::integer as count
-  from public.work_import_candidates where matched_venue_id is not null group by matched_venue_id
-), occurrences as (
-  select venue_id, count(*)::integer as count from public.exhibition_occurrences group by venue_id
-), media as (
-  select venue_id, count(*)::integer as count from public.media_assets where venue_id is not null group by venue_id
-), personal as (
-  select venue_id, count(*)::integer as count from (
-    select venue_id from public.user_saved_items where venue_id is not null
-    union all select venue_id from public.user_seen_items where venue_id is not null
-    union all select venue_id from public.user_favorite_items where venue_id is not null
-  ) actions group by venue_id
 )
 select
   v.id::text as venue_id,
@@ -63,21 +60,9 @@ select
   v.official_url,
   coalesce(w.qids, '{}'::text[]) as qids,
   coalesce(w.direct_type_ids, '{}'::text[]) as direct_type_ids,
-  coalesce(w.discovery_root_ids, '{}'::text[]) as discovery_root_ids,
-  coalesce(h.count, 0) as collection_holdings,
-  coalesce(p.count, 0) as work_presentations,
-  coalesce(c.count, 0) as work_candidates,
-  coalesce(o.count, 0) as exhibition_occurrences,
-  coalesce(m.count, 0) as media_assets,
-  coalesce(a.count, 0) as personal_actions
+  coalesce(w.discovery_root_ids, '{}'::text[]) as discovery_root_ids
 from public.venues v
 left join wikidata w on w.venue_id = v.id
-left join holdings h on h.venue_id = v.id
-left join presentations p on p.venue_id = v.id
-left join work_candidates c on c.venue_id = v.id
-left join occurrences o on o.venue_id = v.id
-left join media m on m.venue_id = v.id
-left join personal a on a.venue_id = v.id
 order by v.id;`;
 
 const FOREIGN_KEY_QUERY = `select
@@ -136,24 +121,136 @@ function stableChecksum(value) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
 
-function relationCounts(row) {
+function safeIdentifier(value) {
+  if (!/^[a-z][a-z0-9_]*$/.test(value)) throw new Error(`Unsafe schema identifier: ${value}`);
+  return value;
+}
+
+function relationKey(foreignKey) {
+  return `${foreignKey.table_name}.${foreignKey.column_name}`;
+}
+
+export function classifyVenueForeignKey(foreignKey) {
+  return SERVICE_RELATION_TABLES.has(foreignKey.table_name) ? "serviceProtection" : "auditHistory";
+}
+
+export function buildVenueRelationCountQuery(foreignKeys) {
+  if (!foreignKeys.length) throw new Error("Venue foreign-key metadata is empty.");
+  return foreignKeys.map((foreignKey) => {
+    const schema = safeIdentifier(foreignKey.schema_name);
+    const table = safeIdentifier(foreignKey.table_name);
+    const column = safeIdentifier(foreignKey.column_name);
+    return `select '${relationKey(foreignKey)}'::text as relation_key, ${column}::text as venue_id, count(*)::integer as relation_count
+from ${schema}.${table}
+where ${column} is not null
+group by ${column}`;
+  }).join("\nunion all\n");
+}
+
+export function indexVenueRelationCounts(venueIds, foreignKeys, countRows) {
+  const relationKeys = foreignKeys.map(relationKey);
+  if (new Set(relationKeys).size !== relationKeys.length) throw new Error("Duplicate Venue foreign-key metadata.");
+  const byVenue = new Map(venueIds.map((venueId) => [venueId, {
+    all: Object.fromEntries(relationKeys.map((key) => [key, 0])),
+    serviceProtection: {},
+    auditHistory: {},
+  }]));
+  const metadataByKey = new Map(foreignKeys.map((foreignKey) => [relationKey(foreignKey), foreignKey]));
+  for (const row of countRows) {
+    const metadata = metadataByKey.get(row.relation_key);
+    if (!metadata) throw new Error(`Unknown Venue relation key: ${row.relation_key}`);
+    const venue = byVenue.get(row.venue_id);
+    if (!venue) throw new Error(`Venue relation count references an unknown Canonical: ${row.venue_id}`);
+    const count = Number(row.relation_count);
+    if (!Number.isFinite(count) || count < 0) throw new Error(`Invalid Venue relation count for ${row.relation_key}`);
+    venue.all[row.relation_key] = count;
+  }
+  for (const venue of byVenue.values()) {
+    for (const foreignKey of foreignKeys) {
+      const key = relationKey(foreignKey);
+      venue[classifyVenueForeignKey(foreignKey)][key] = venue.all[key];
+    }
+  }
+  return byVenue;
+}
+
+function legacyRelationCounts(row) {
   return {
-    collectionHoldings: Number(row.collection_holdings),
-    workPresentations: Number(row.work_presentations),
-    workCandidates: Number(row.work_candidates),
-    exhibitionOccurrences: Number(row.exhibition_occurrences),
-    mediaAssets: Number(row.media_assets),
-    personalActions: Number(row.personal_actions),
+    "collection_holdings.venue_id": Number(row.collection_holdings || 0),
+    "work_presentations.venue_id": Number(row.work_presentations || 0),
+    "work_import_candidates.matched_venue_id": Number(row.work_candidates || 0),
+    "exhibition_occurrences.venue_id": Number(row.exhibition_occurrences || 0),
+    "media_assets.venue_id": Number(row.media_assets || 0),
+    "user_actions.venue_id": Number(row.personal_actions || 0),
   };
 }
 
-export function buildVenueEligibilityManifest(rows, benchmark, generatedAt) {
+function hostname(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+  } catch {
+    return null;
+  }
+}
+
+function buildBenchmarkResult(records, benchmark) {
+  const byQid = new Map(records.flatMap((record) => record.qids.map((qid) => [qid, record])));
+  const normalizedNames = new Map();
+  const officialDomains = new Map();
+  for (const record of records) {
+    for (const name of [record.name, record.nameEn].filter(Boolean)) {
+      const key = normalizeVenueIdentity(String(name));
+      if (key) normalizedNames.set(key, [...(normalizedNames.get(key) || []), record]);
+    }
+    const domain = hostname(record.officialUrl);
+    if (domain) officialDomains.set(domain, [...(officialDomains.get(domain) || []), record]);
+  }
+  const evaluate = (item) => {
+    const qidMatch = item.qid ? byQid.get(item.qid) : null;
+    const nameMatches = normalizedNames.get(normalizeVenueIdentity(item.name)) || [];
+    const domainMatches = officialDomains.get(hostname(item.evidenceUrl)) || [];
+    const record = qidMatch || (nameMatches.length === 1 ? nameMatches[0] : null) || (domainMatches.length === 1 ? domainMatches[0] : null);
+    return {
+      ...item,
+      present: Boolean(record),
+      matchBasis: qidMatch ? "qid" : nameMatches.length === 1 ? "normalized_name" : domainMatches.length === 1 ? "official_domain" : "none",
+      decision: record?.decision || "missing",
+      reasonCode: record?.reasonCode || null,
+    };
+  };
+  return {
+    expectedKeep: benchmark.expectedKeep.map(evaluate),
+    expectedExclude: benchmark.expectedExclude.map(evaluate),
+    expectedCoverage: benchmark.expectedCoverage.map(evaluate),
+  };
+}
+
+function emptyTransitionMatrix() {
+  return Object.fromEntries(["keep", "exclude", "review"].map((from) => [
+    from,
+    { keep: 0, exclude: 0, review: 0 },
+  ]));
+}
+
+export function buildVenueEligibilityManifest(rows, benchmark, generatedAt, options = {}) {
+  const previousByVenue = new Map((options.previousRecords || []).map((record) => [record.venueId, record]));
   const records = rows.map((row) => {
     const qids = arrayValue(row.qids);
     const directTypeIds = arrayValue(row.direct_type_ids);
     const discoveryRootIds = arrayValue(row.discovery_root_ids);
-    const relations = relationCounts(row);
-    const assessment = assessVenueEligibility({ qids, directTypeIds, discoveryRootIds, relationCounts: relations });
+    const relationGroups = options.relationCountsByVenue?.get(row.venue_id) || {
+      all: legacyRelationCounts(row),
+      serviceProtection: legacyRelationCounts(row),
+      auditHistory: {},
+    };
+    const assessment = assessVenueEligibility({
+      qids,
+      directTypeIds,
+      discoveryRootIds,
+      relationCounts: relationGroups.serviceProtection,
+      relationCountsComplete: true,
+    });
+    const previous = previousByVenue.get(row.venue_id);
     return {
       venueId: row.venue_id,
       qids,
@@ -165,11 +262,23 @@ export function buildVenueEligibilityManifest(rows, benchmark, generatedAt) {
       directTypeIds,
       discoveryRootIds,
       decision: assessment.decision,
+      previousDecision: previous?.decision || null,
+      transition: previous ? `${previous.decision}->${assessment.decision}` : "new",
       confidence: assessment.confidence,
       reasonCode: assessment.reasonCode,
       matchedClassIds: assessment.matchedClassIds,
       evidenceUrls: assessment.evidenceUrls,
-      relationCounts: relations,
+      evidenceSources: assessment.evidenceUrls.length > 0
+        ? ["official_website"]
+        : qids.length > 0
+          ? ["wikidata_saved_payload"]
+          : [],
+      identityConflicts: {
+        multipleQids: qids.length > 1,
+        conflictingEvidence: assessment.reasonCode === "conflicting_identity_evidence",
+      },
+      relationStateComplete: assessment.relationStateComplete,
+      relationCounts: relationGroups,
     };
   }).sort((a, b) => a.venueId.localeCompare(b.venueId));
 
@@ -178,36 +287,46 @@ export function buildVenueEligibilityManifest(rows, benchmark, generatedAt) {
   if (records.some((record) => !["keep", "exclude", "review"].includes(record.decision))) {
     throw new Error("Venue audit produced a missing eligibility decision.");
   }
+  if (records.some((record) => !record.relationStateComplete)) {
+    throw new Error("Venue audit produced an incomplete relation state.");
+  }
 
-  const byQid = new Map(records.flatMap((record) => record.qids.map((qid) => [qid, record])));
-  const positiveBenchmark = benchmark.expectedKeep.map((item) => {
-    const record = byQid.get(item.qid);
-    return { ...item, present: Boolean(record), decision: record?.decision || "missing", reasonCode: record?.reasonCode || null };
-  });
-  const normalizedNames = new Set(records.flatMap((record) => [record.name, record.nameEn].filter(Boolean).map((name) => String(name).trim().toLowerCase())));
-  const coverageBenchmark = benchmark.expectedCoverage.map((item) => ({
-    ...item,
-    presentByExactName: normalizedNames.has(item.name.toLowerCase()),
-  }));
+  const benchmarkResult = buildBenchmarkResult(records, benchmark);
   const counts = { keep: 0, exclude: 0, review: 0 };
   const reasonCounts = {};
-  const relationImpact = { keep: 0, exclude: 0, review: 0 };
+  const relationImpact = {
+    serviceProtection: { keep: 0, exclude: 0, review: 0 },
+    auditHistory: { keep: 0, exclude: 0, review: 0 },
+  };
+  const relationTotals = { serviceProtection: {}, auditHistory: {} };
   const confidenceCounts = { high: 0, medium: 0, low: 0 };
   const discoveryRootCounts = {};
   const directTypeCounts = {};
+  const transitionMatrix = emptyTransitionMatrix();
+  const identityConflicts = { multipleQids: 0, conflictingEvidence: 0 };
+  const evidenceSourceCounts = {};
   for (const record of records) {
     counts[record.decision] += 1;
     confidenceCounts[record.confidence] += 1;
     reasonCounts[record.reasonCode] = (reasonCounts[record.reasonCode] || 0) + 1;
-    if (Object.values(record.relationCounts).some((value) => value > 0)) relationImpact[record.decision] += 1;
+    for (const category of ["serviceProtection", "auditHistory"]) {
+      const categoryCounts = record.relationCounts[category];
+      if (Object.values(categoryCounts).some((value) => value > 0)) relationImpact[category][record.decision] += 1;
+      for (const [key, count] of Object.entries(categoryCounts)) {
+        relationTotals[category][key] = (relationTotals[category][key] || 0) + count;
+      }
+    }
     for (const rootId of record.discoveryRootIds) discoveryRootCounts[rootId] = (discoveryRootCounts[rootId] || 0) + 1;
     for (const typeId of record.directTypeIds) directTypeCounts[typeId] = (directTypeCounts[typeId] || 0) + 1;
+    if (record.identityConflicts.multipleQids) identityConflicts.multipleQids += 1;
+    if (record.identityConflicts.conflictingEvidence) identityConflicts.conflictingEvidence += 1;
+    for (const source of record.evidenceSources) evidenceSourceCounts[source] = (evidenceSourceCounts[source] || 0) + 1;
+    if (record.previousDecision) transitionMatrix[record.previousDecision][record.decision] += 1;
   }
   const checksumCore = { policyVersion: VENUE_ELIGIBILITY_POLICY_VERSION, records };
   const checksum = stableChecksum(checksumCore);
-  const manifestCore = { policyVersion: VENUE_ELIGIBILITY_POLICY_VERSION, generatedAt, records };
   return {
-    manifest: { ...manifestCore, checksum },
+    manifest: { policyVersion: VENUE_ELIGIBILITY_POLICY_VERSION, generatedAt, records, checksum },
     summary: {
       policyVersion: VENUE_ELIGIBILITY_POLICY_VERSION,
       generatedAt,
@@ -215,21 +334,43 @@ export function buildVenueEligibilityManifest(rows, benchmark, generatedAt) {
       counts,
       reasonCounts,
       confidenceCounts,
+      transitionMatrix,
+      changedFromPrevious: records.filter((record) => record.previousDecision && record.previousDecision !== record.decision).length,
+      identityConflicts,
+      evidenceSourceCounts,
       relationImpact,
+      relationTotals,
       discoveryRootCounts,
-      topDirectTypeCounts: Object.entries(directTypeCounts).sort((left, right) => right[1] - left[1] || left[0].localeCompare(right[0])).slice(0, 30).map(([qid, count]) => ({ qid, count })),
-      integrity: { duplicateVenueIds: duplicateIds, missingDecisions: 0, partitionMatchesTotal: Object.values(counts).reduce((sum, count) => sum + count, 0) === records.length },
+      topDirectTypeCounts: Object.entries(directTypeCounts)
+        .sort((left, right) => right[1] - left[1] || left[0].localeCompare(right[0]))
+        .slice(0, 40)
+        .map(([qid, count]) => ({ qid, count })),
+      integrity: {
+        duplicateVenueIds: duplicateIds,
+        missingDecisions: 0,
+        incompleteRelationStates: 0,
+        partitionMatchesTotal: Object.values(counts).reduce((sum, count) => sum + count, 0) === records.length,
+        excludedWithServiceProtection: records.filter((record) =>
+          record.decision === "exclude"
+          && Object.values(record.relationCounts.serviceProtection).some((count) => count > 0)).length,
+      },
       benchmark: {
-        expectedKeep: positiveBenchmark,
-        automaticKeep: positiveBenchmark.filter((item) => item.decision === "keep").length,
-        reviewNotExcluded: positiveBenchmark.filter((item) => item.decision === "review").length,
-        incorrectlyExcluded: positiveBenchmark.filter((item) => item.decision === "exclude").length,
-        missingExpectedCoverage: coverageBenchmark.filter((item) => !item.presentByExactName),
+        ...benchmarkResult,
+        automaticKeep: benchmarkResult.expectedKeep.filter((item) => item.decision === "keep").length,
+        incorrectlyExcluded: benchmarkResult.expectedKeep.filter((item) => item.decision === "exclude").length,
+        automaticExclude: benchmarkResult.expectedExclude.filter((item) => item.decision === "exclude").length,
+        incorrectlyKept: benchmarkResult.expectedExclude.filter((item) => item.decision === "keep").length,
+        missingExpectedCoverage: benchmarkResult.expectedCoverage.filter((item) => !item.present),
       },
       checksum,
       examples: {
-        exclude: records.filter((record) => record.decision === "exclude").slice(0, 12).map(({ qids, name, reasonCode, matchedClassIds }) => ({ qids, name, reasonCode, matchedClassIds })),
-        review: records.filter((record) => record.decision === "review").slice(0, 12).map(({ qids, name, reasonCode, matchedClassIds }) => ({ qids, name, reasonCode, matchedClassIds })),
+        changed: records.filter((record) => record.previousDecision && record.previousDecision !== record.decision)
+          .slice(0, 30).map(({ qids, name, previousDecision, decision, reasonCode, matchedClassIds, evidenceUrls }) =>
+            ({ qids, name, previousDecision, decision, reasonCode, matchedClassIds, evidenceUrls })),
+        exclude: records.filter((record) => record.decision === "exclude").slice(0, 12)
+          .map(({ qids, name, reasonCode, matchedClassIds }) => ({ qids, name, reasonCode, matchedClassIds })),
+        review: records.filter((record) => record.decision === "review").slice(0, 12)
+          .map(({ qids, name, reasonCode, matchedClassIds }) => ({ qids, name, reasonCode, matchedClassIds })),
       },
     },
   };
@@ -241,9 +382,7 @@ export function reassessWorkReviewCandidates(candidates, venueRecords) {
     for (const name of [venue.name, venue.nameEn].filter(Boolean)) {
       const normalized = normalizeVenueIdentity(name);
       if (!normalized) continue;
-      const matches = byName.get(normalized) || [];
-      matches.push(venue);
-      byName.set(normalized, matches);
+      byName.set(normalized, [...(byName.get(normalized) || []), venue]);
     }
   }
   const records = candidates.map((candidate) => {
@@ -274,18 +413,40 @@ function writeJson(path, value) {
 
 async function run() {
   if (process.argv.slice(2).join(" ") !== "--prod") throw new Error("Exact --prod intent is required.");
-  const execute = createSupabaseCliExecutor({ approvedProjectRef: APPROVED_PROD_PROJECT_REF, timeoutMs: 180_000, maxBufferBytes: 32 * 1024 * 1024 });
+  const execute = createSupabaseCliExecutor({
+    approvedProjectRef: APPROVED_PROD_PROJECT_REF,
+    timeoutMs: 180_000,
+    maxBufferBytes: 32 * 1024 * 1024,
+  });
   const read = (sql) => execute(["db", "query", sql, "--read-only", APPROVED_PROD_REMOTE_ARGUMENT, "--output-format=json"]);
   const target = read(`select '${APPROVED_PROD_PROJECT_REF}'::text as approved_project_ref;`).rows[0];
   if (target?.approved_project_ref !== APPROVED_PROD_PROJECT_REF) throw new Error("Production target verification failed.");
+
   const benchmark = JSON.parse(readFileSync(BENCHMARK, "utf8"));
-  const generatedAt = new Date().toISOString();
-  const { manifest, summary } = buildVenueEligibilityManifest(read(VENUE_QUERY).rows, benchmark, generatedAt);
-  const baseline = read(BASELINE_QUERY).rows[0]?.baseline;
+  const previous = JSON.parse(readFileSync(PREVIOUS_PRIVATE_ARTIFACT, "utf8"));
+  const venueRows = read(VENUE_QUERY).rows;
   const foreignKeys = read(FOREIGN_KEY_QUERY).rows;
+  const relationCountRows = read(buildVenueRelationCountQuery(foreignKeys)).rows;
+  const relationCountsByVenue = indexVenueRelationCounts(
+    venueRows.map((row) => row.venue_id),
+    foreignKeys,
+    relationCountRows,
+  );
+  const generatedAt = new Date().toISOString();
+  const { manifest, summary } = buildVenueEligibilityManifest(venueRows, benchmark, generatedAt, {
+    previousRecords: previous.records,
+    relationCountsByVenue,
+  });
+  const baseline = read(BASELINE_QUERY).rows[0]?.baseline;
   const workReviewCandidates = read(WORK_REVIEW_QUERY).rows;
   const workReview = reassessWorkReviewCandidates(workReviewCandidates, manifest.records);
-  const privateArtifact = { target: APPROVED_PROD_PROJECT_REF, ...manifest, baseline, foreignKeys, workReviewCandidates: workReview.records };
+  const privateArtifact = {
+    target: APPROVED_PROD_PROJECT_REF,
+    ...manifest,
+    baseline,
+    foreignKeys,
+    workReviewCandidates: workReview.records,
+  };
   const publicSummary = {
     ...summary,
     target: "Production read-only",
@@ -297,16 +458,24 @@ async function run() {
       withoutMatchedVenue: workReviewCandidates.filter((row) => !row.matched_venue_id).length,
       recommendations: workReview.counts,
     },
-    privateArtifact: "artifacts/order3442/venue-eligibility-manifest.v1.json (Git-ignored)",
+    privateArtifact: "artifacts/order3442/venue-eligibility-manifest.v2.json (Git-ignored)",
   };
   writeJson(PRIVATE_ARTIFACT, privateArtifact);
   writeJson(PUBLIC_SUMMARY, publicSummary);
+  writeJson(COVERAGE_GAPS, {
+    policyVersion: VENUE_ELIGIBILITY_POLICY_VERSION,
+    generatedAt,
+    gaps: summary.benchmark.missingExpectedCoverage,
+    note: "Coverage evidence only. Name/domain matches never authorize identity linking.",
+  });
   process.stdout.write(`${JSON.stringify({
     target: APPROVED_PROD_PROJECT_REF,
     readOnly: true,
     total: publicSummary.total,
     counts: publicSummary.counts,
+    transitionMatrix: publicSummary.transitionMatrix,
     checksum: publicSummary.checksum,
+    foreignKeyCount: publicSummary.foreignKeyCount,
     workReview: publicSummary.workReview,
     privateArtifact: publicSummary.privateArtifact,
   }, null, 2)}\n`);

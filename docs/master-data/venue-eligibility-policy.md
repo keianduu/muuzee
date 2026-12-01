@@ -1,6 +1,6 @@
 # Venue Master Eligibility Policy
 
-Status: Order 344.2 Phase A audit contract. Production cleanup is not authorized by this document.
+Status: Order 344.2 Phase A.2 audit contract. Production cleanup is not authorized by this document.
 
 ## Purpose
 
@@ -8,7 +8,30 @@ MuuzeeのVenue Masterは、美術作品・展覧会・Artistを理解するた�
 
 このPolicyは、既存Venueのread-only監査と、将来の自動取得をfail closedにするための共通判定を定義する。判定は`Keep`、`Exclude`、`Review`の3値で、`Review`を自動削除・invalid化・公開可として扱わない。
 
-## Current Production audit
+## Current Production audit — Manifest v2
+
+Audit target: Supabase Production `lqinmolonctddovltujy`。実行日: 2026-12-01。対象4,946 Canonical Venueを一意にpartitionした。
+
+| Decision | v2 | v1 | Change |
+| --- | ---: | ---: | ---: |
+| Keep | 1,462 | 1,342 | +120 |
+| Exclude | 670 | 565 | +105 |
+| Review | 2,814 | 3,039 | -225 |
+
+Manifest v2 checksum: `8703a05c6fe768ff343191fa78bf401f2386838a256b969ec0650414fda64416`。v1 checksumは履歴として保持する。v1→v2 transitionはKeep→Keep 1,342、Exclude→Keep 1、Exclude→Exclude 563、Exclude→Review 1、Review→Keep 119、Review→Exclude 107、Review→Review 2,813。判定変更は228件で、既存Keepからの降格は0。
+
+v2は保存済みWikidata direct classを、検証済みのdesign / university art / craft / textile / calligraphy / picture-book / photography / architecture museumへ拡張した。明確なnaval / sake / agriculture / astronomy / medical / transport / pharmaceutical / tsunami / geology museum classも追加した。広義museumの子孫という理由だけではKeepにしない。
+
+公開可能な集計は`data/venue-eligibility/venue-eligibility-summary.v2.json`、全個票はGit-ignoredの`artifacts/order3442/venue-eligibility-manifest.v2.json`に保存する。v1成果物は削除・上書きしない。外部Evidenceの選定・利用境界は[Venue Eligibility Evidence Sources](./venue-eligibility-evidence.md)を参照する。
+
+Integrity result:
+
+- duplicate Canonical ID / missing decision / incomplete relation state: 0
+- `Keep + Exclude + Review = 4,946`
+- `Exclude`かつservice protection relationあり: 0
+- Production mutation / migration / image acquisition: 0
+
+## Historical Production audit — Manifest v1
 
 Audit target: Supabase Production `lqinmolonctddovltujy`。実行日: 2026-12-01。対象4,946 Canonical Venueを一意にpartitionした。
 
@@ -68,18 +91,19 @@ Reviewは安全な隔離であり、取得全体のsystem failureではない。
 
 ## Independent benchmark
 
-`data/venue-eligibility/venue-quality-benchmark.v1.json`は、監査Policyと独立した公式サイト根拠を持つ。
+`data/venue-eligibility/venue-quality-benchmark.v2.json`は、監査Policyと独立した公式サイト根拠を持つ。v1も履歴として保持する。
 
-- expected Keep 15件: 13件を自動Keep、21_21 DESIGN SIGHTと東京国立博物館の2件はReview、誤Exclude 0。
-- major commercial gallery 5件: Canonical exact-name coverage 0。これはcleanupの誤判定ではなく、museum-root中心Discoveryによるacquisition coverage gapである。
+- expected Keep 20件: 20件Keep、誤Exclude 0。東京国立博物館は公式美術展示Evidence、21_21 DESIGN SIGHT、滋賀県立美術館、東京藝術大学大学美術館はart-specific classと公式情報でKeep。
+- expected Exclude 5件: 5件Exclude、誤Keep 0。
+- commercial gallery 5件、nonprofit / independent art space 2件: QID、normalized name、official domainのいずれでもCanonical coverage 0。これはcleanupの誤判定ではなく、museum-root中心Discoveryによるacquisition coverage gapである。
 
-Reviewに倒した2件はfalse exclusionではない。次Phaseでofficial evidenceを追加し、Keepへ昇格できる。
+京菓子資料館は食品史に加え工芸菓子、画家の図案、現代作家作品を公式に展示しているため、v1 Excludeからv2 Reviewへ戻した。Evidence不足をExclude理由にしない。
 
 ## Relation and FK impact
 
-Production schemaにはVenueを参照するFKが23本ある。`collection_holdings`、`exhibition_occurrences`、`work_presentations`、User personal actions等は`RESTRICT`、`source_records`、Inventory、unresolved mentions、Work candidates等は`SET NULL`、provenance / media / search keys等は`CASCADE`を含む。
+Production schemaにはVenueを参照するFKが23本ある。v2 auditはsystem catalogから23本を列挙し、各FKの実件数をread-only集計した。取得失敗、欠損、不正値を0件へ変換しない。
 
-監査時点でrelationを持つVenueはKeep 113件、Review 7件、Exclude 0件。Review 7件には東京国立博物館、滋賀県立美術館、東京芸術大学大学美術館等が含まれ、cleanup対象へ自動移動しない。
+Service protectionはcollection holding、Work candidate/presentation、Exhibition occurrence、User personal action、mediaを対象とし、relationを持つVenueはKeep 116 / Review 4 / Exclude 0。Audit/historyはsource records、Inventory、field source、search key、external/merge/coordinate candidate等を別集計し、全Venueに履歴があるためEligibility判定と物理削除影響を混同しない。
 
 Work importの要確認Candidateは98件、全件`matched_venue_id = null`。現行Canonical name / name_enとの同一normalization exact matchは0件であり、本監査だけで安全に再matchできる候補は0。Works rematchは別のHuman-reviewed resolution taskで行う。
 
@@ -94,7 +118,9 @@ Human approval後の別Phaseで、次の順序を守る。
 5. FK / ownership mismatch、Works / Exhibition / User relationのpostconditionをtransaction内で確認する。
 6. Reviewは変更しない。
 
-現在のschemaにはeligibility decision ledgerがない。`venue_discovery_inventory.state`へ意味を流用せず、次Phaseでdedicated eligibility state/reason/version/checksumを設計してからProductionへ適用する。
+現在のschemaにはeligibility decision ledgerがない。`venue_discovery_inventory.state`へ意味を流用せず、次Phaseでdedicated eligibility ledgerを設計してからProductionへ適用する。最小contractはvenue ID、state、reason、Policy version、Manifest checksum、Evidence URL/source、review history、Human override、effective timeを持つappend-oriented履歴である。
+
+Excludeは物理削除せず、通常一覧・検索・画像取得・将来自動取得から可逆的に外す。Publication / `is_active` / completenessとは独立させる。Human overrideは元Evidenceを破棄せず新しいdecision eventとして記録する。再取得時はQID/source identityでledgerを確認し、KeepだけCanonical mutationへ進め、Reviewは隔離、Excludeは再作成せずsettleする。
 
 ## Reacquisition prevention
 
@@ -109,8 +135,21 @@ Phase Aでは既存consumerへ接続しない。理由は、Reviewを永続化�
 - existing Exact QID / ownership / provenance rulesの維持
 - official-evidence overrideのversioned review
 
+## Next-phase approval envelope proposal
+
+次PhaseはManifest v2を変更せず、次の範囲に限定する。
+
+1. dedicated eligibility ledger migrationとread/write contractをLOCAL/STGで検証する。
+2. exact policy version / checksumをguardし、4,946件のv2 decisionをledgerへidempotent backfillする。
+3. current decision viewを通常一覧、検索、画像対象、future acquisition Gateへ接続する。
+4. ReviewはCanonicalを保持して通常取得対象から隔離し、Excludeはreversibleな非対象stateとする。
+5. Production apply前後で全23 FK、Publication、ownership、source/provenance、Inventoryを照合する。
+6. physical delete、hard archive、Works rematch、画像取得、Publishは対象外とする。
+
+Approval時にはexact migration、expected row counts、rollback、STG canary、Production checksum guardを別途提示する。
+
 ## Image acquisition handoff
 
-監査時点のVenue image candidate / media assetは0。画像取得はKeep確定後にのみ行い、Review / Excludeへは開始しない。Keep 1,342件を優先順位付けする前に、Reviewからofficial evidenceでKeepへ昇格する施設を確定する。
+監査時点のVenue image candidate / media assetは0。Order 344.3の画像取得集合はManifest v2 Keep 1,462件を基本とし、Review / Excludeへは開始しない。Coverage gap 7件は別ApprovalでVenue取得・Identity確認後にのみ画像対象へ加える。
 
 画像探索は既存Primary保護、Rights `needs_review`、自動Publish禁止を維持する。本PolicyはRights判断を変更しない。

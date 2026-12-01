@@ -1,0 +1,1293 @@
+{
+  "policyVersion": "2026-12-01.2",
+  "generatedAt": "2026-12-01T09:17:48.064Z",
+  "total": 4946,
+  "counts": {
+    "keep": 1462,
+    "exclude": 670,
+    "review": 2814
+  },
+  "reasonCounts": {
+    "broad_discovery_only": 2755,
+    "art_class": 1461,
+    "non_art_class": 669,
+    "mixed_cultural_evidence": 1,
+    "historical_policy": 58,
+    "official_art_evidence": 1,
+    "official_non_art_evidence": 1
+  },
+  "confidenceCounts": {
+    "high": 2132,
+    "medium": 59,
+    "low": 2755
+  },
+  "transitionMatrix": {
+    "keep": {
+      "keep": 1342,
+      "exclude": 0,
+      "review": 0
+    },
+    "exclude": {
+      "keep": 1,
+      "exclude": 563,
+      "review": 1
+    },
+    "review": {
+      "keep": 119,
+      "exclude": 107,
+      "review": 2813
+    }
+  },
+  "changedFromPrevious": 228,
+  "identityConflicts": {
+    "multipleQids": 5,
+    "conflictingEvidence": 0
+  },
+  "evidenceSourceCounts": {
+    "wikidata_saved_payload": 4943,
+    "official_website": 3
+  },
+  "relationImpact": {
+    "serviceProtection": {
+      "keep": 116,
+      "exclude": 0,
+      "review": 4
+    },
+    "auditHistory": {
+      "keep": 1462,
+      "exclude": 670,
+      "review": 2814
+    }
+  },
+  "relationTotals": {
+    "serviceProtection": {
+      "collection_holdings.venue_id": 2840,
+      "exhibition_occurrences.venue_id": 0,
+      "media_assets.venue_id": 0,
+      "user_favorite_items.venue_id": 0,
+      "user_saved_items.venue_id": 0,
+      "user_seen_items.venue_id": 0,
+      "work_import_candidates.matched_venue_id": 2840,
+      "work_presentations.venue_id": 0
+    },
+    "auditHistory": {
+      "exhibition_venue_mentions.matched_venue_id": 0,
+      "official_venue_crawl_results.venue_id": 0,
+      "source_records.venue_id": 4951,
+      "venue_canonical_merge_candidates.candidate_venue_id": 0,
+      "venue_canonical_merge_candidates.canonical_venue_id": 0,
+      "venue_canonical_merge_candidates.source_venue_id": 0,
+      "venue_coordinate_candidates.venue_id": 0,
+      "venue_discovery_inventory.linked_venue_id": 4951,
+      "venue_external_match_candidates.venue_id": 4958,
+      "venue_field_sources.venue_id": 46098,
+      "venue_merge_audit.canonical_venue_id": 0,
+      "venue_merge_audit.source_venue_id": 0,
+      "venue_search_keys.venue_id": 19591,
+      "venue_tags.venue_id": 0,
+      "venues.merged_into_venue_id": 0
+    }
+  },
+  "discoveryRootCounts": {
+    "Q33506": 4865,
+    "Q1007870": 96
+  },
+  "topDirectTypeCounts": [
+    {
+      "qid": "Q33506",
+      "count": 1160
+    },
+    {
+      "qid": "Q207694",
+      "count": 909
+    },
+    {
+      "qid": "Q10624527",
+      "count": 389
+    },
+    {
+      "qid": "Q16735822",
+      "count": 374
+    },
+    {
+      "qid": "Q1595639",
+      "count": 216
+    },
+    {
+      "qid": "Q588140",
+      "count": 158
+    },
+    {
+      "qid": "Q4409567",
+      "count": 156
+    },
+    {
+      "qid": "Q3329412",
+      "count": 146
+    },
+    {
+      "qid": "Q25047682",
+      "count": 145
+    },
+    {
+      "qid": "Q1865249",
+      "count": 131
+    },
+    {
+      "qid": "Q105725005",
+      "count": 122
+    },
+    {
+      "qid": "Q123124127",
+      "count": 116
+    },
+    {
+      "qid": "Q3867745",
+      "count": 110
+    },
+    {
+      "qid": "Q866133",
+      "count": 108
+    },
+    {
+      "qid": "Q2327632",
+      "count": 97
+    },
+    {
+      "qid": "Q1007870",
+      "count": 95
+    },
+    {
+      "qid": "Q2087181",
+      "count": 89
+    },
+    {
+      "qid": "Q133269026",
+      "count": 81
+    },
+    {
+      "qid": "Q25964553",
+      "count": 70
+    },
+    {
+      "qid": "Q11425913",
+      "count": 67
+    },
+    {
+      "qid": "Q1970365",
+      "count": 58
+    },
+    {
+      "qid": "Q18704634",
+      "count": 48
+    },
+    {
+      "qid": "Q1575307",
+      "count": 44
+    },
+    {
+      "qid": "Q18411786",
+      "count": 39
+    },
+    {
+      "qid": "Q7157526",
+      "count": 35
+    },
+    {
+      "qid": "Q2772772",
+      "count": 32
+    },
+    {
+      "qid": "Q756102",
+      "count": 31
+    },
+    {
+      "qid": "Q1863818",
+      "count": 30
+    },
+    {
+      "qid": "Q819426",
+      "count": 30
+    },
+    {
+      "qid": "Q65611482",
+      "count": 29
+    },
+    {
+      "qid": "Q842478",
+      "count": 29
+    },
+    {
+      "qid": "Q108860927",
+      "count": 25
+    },
+    {
+      "qid": "Q2398990",
+      "count": 25
+    },
+    {
+      "qid": "Q28737012",
+      "count": 25
+    },
+    {
+      "qid": "Q17000324",
+      "count": 24
+    },
+    {
+      "qid": "Q2310465",
+      "count": 24
+    },
+    {
+      "qid": "Q25183395",
+      "count": 24
+    },
+    {
+      "qid": "Q5465500",
+      "count": 24
+    },
+    {
+      "qid": "Q787934",
+      "count": 24
+    },
+    {
+      "qid": "Q134546165",
+      "count": 22
+    }
+  ],
+  "integrity": {
+    "duplicateVenueIds": 0,
+    "missingDecisions": 0,
+    "incompleteRelationStates": 0,
+    "partitionMatchesTotal": true,
+    "excludedWithServiceProtection": 0
+  },
+  "benchmark": {
+    "expectedKeep": [
+      {
+        "qid": "Q653433",
+        "name": "東京国立博物館",
+        "category": "national",
+        "evidenceUrl": "https://www.tnm.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "official_art_evidence"
+      },
+      {
+        "qid": "Q1359908",
+        "name": "東京国立近代美術館",
+        "category": "national_public",
+        "evidenceUrl": "https://www.momat.go.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q1362638",
+        "name": "国立新美術館",
+        "category": "national_public",
+        "evidenceUrl": "https://www.nact.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q1362629",
+        "name": "国立西洋美術館",
+        "category": "national_public",
+        "evidenceUrl": "https://www.nmwa.go.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q101001030",
+        "name": "国立工芸館",
+        "category": "craft",
+        "evidenceUrl": "https://www.momat.go.jp/craft/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q1649688",
+        "name": "東京都現代美術館",
+        "category": "contemporary_public",
+        "evidenceUrl": "https://www.mot-art-museum.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q862884",
+        "name": "東京都写真美術館",
+        "category": "photography_public",
+        "evidenceUrl": "https://topmuseum.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q4410434",
+        "name": "森美術館",
+        "category": "contemporary_private",
+        "evidenceUrl": "https://www.mori.art.museum/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q1268542",
+        "name": "MIHO MUSEUM",
+        "category": "private",
+        "evidenceUrl": "https://www.miho.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q1574475",
+        "name": "ポーラ美術館",
+        "category": "private",
+        "evidenceUrl": "https://www.polamuseum.or.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q3242206",
+        "name": "金沢21世紀美術館",
+        "category": "contemporary_local_public",
+        "evidenceUrl": "https://www.kanazawa21.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q4461630",
+        "name": "豊田市美術館",
+        "category": "local_public",
+        "evidenceUrl": "https://www.museum.toyota.aichi.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q11404944",
+        "name": "十和田市現代美術館",
+        "category": "contemporary_local_public",
+        "evidenceUrl": "https://towadaartcenter.com/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q11662266",
+        "name": "青森県立美術館",
+        "category": "prefectural_public",
+        "evidenceUrl": "https://www.aomori-museum.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q2977589",
+        "name": "大原美術館",
+        "category": "private",
+        "evidenceUrl": "https://www.ohara.or.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q4556499",
+        "name": "地中美術館",
+        "category": "contemporary_private",
+        "evidenceUrl": "https://benesse-artsite.jp/art/chichu.html",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q863044",
+        "name": "21_21 DESIGN SIGHT",
+        "category": "design",
+        "evidenceUrl": "https://www.2121designsight.jp/designsight/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q11525123",
+        "name": "東京藝術大学大学美術館",
+        "category": "university_art",
+        "evidenceUrl": "https://museum.geidai.ac.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q11564683",
+        "name": "滋賀県立美術館",
+        "category": "prefectural_public",
+        "evidenceUrl": "https://www.shigamuseum.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q93425",
+        "name": "広島市現代美術館",
+        "category": "contemporary_local_public",
+        "evidenceUrl": "https://www.hiroshima-moca.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep",
+        "reasonCode": "art_class"
+      }
+    ],
+    "expectedExclude": [
+      {
+        "qid": "Q74940",
+        "name": "国立科学博物館",
+        "category": "science",
+        "evidenceUrl": "https://www.kahaku.go.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "exclude",
+        "reasonCode": "non_art_class"
+      },
+      {
+        "qid": "Q846106",
+        "name": "鉄道博物館",
+        "category": "railway",
+        "evidenceUrl": "https://www.railway-museum.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "exclude",
+        "reasonCode": "non_art_class"
+      },
+      {
+        "qid": "Q24014029",
+        "name": "京都鉄道博物館",
+        "category": "railway",
+        "evidenceUrl": "https://www.kyotorailwaymuseum.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "exclude",
+        "reasonCode": "non_art_class"
+      },
+      {
+        "qid": "Q11508954",
+        "name": "トヨタ博物館",
+        "category": "automobile",
+        "evidenceUrl": "https://toyota-automobile-museum.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "exclude",
+        "reasonCode": "non_art_class"
+      },
+      {
+        "qid": "Q3805303",
+        "name": "海上自衛隊呉史料館",
+        "category": "military_naval",
+        "evidenceUrl": "https://www.jmsdf-kure-museum.go.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "exclude",
+        "reasonCode": "non_art_class"
+      }
+    ],
+    "expectedCoverage": [
+      {
+        "name": "SCAI THE BATHHOUSE",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://www.scaithebathhouse.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "reasonCode": null
+      },
+      {
+        "name": "Taka Ishii Gallery",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://www.takaishiigallery.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "reasonCode": null
+      },
+      {
+        "name": "Ota Fine Arts",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://www.otafinearts.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "reasonCode": null
+      },
+      {
+        "name": "Gallery Koyanagi",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://www.gallerykoyanagi.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "reasonCode": null
+      },
+      {
+        "name": "ShugoArts",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://shugoarts.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "reasonCode": null
+      },
+      {
+        "name": "BankART KAIKO",
+        "category": "nonprofit_art_space",
+        "evidenceUrl": "https://bankart1929.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "reasonCode": null
+      },
+      {
+        "name": "Art Center Ongoing",
+        "category": "independent_art_space",
+        "evidenceUrl": "https://www.ongoing.jp/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "reasonCode": null
+      }
+    ],
+    "automaticKeep": 20,
+    "incorrectlyExcluded": 0,
+    "automaticExclude": 5,
+    "incorrectlyKept": 0,
+    "missingExpectedCoverage": [
+      {
+        "name": "SCAI THE BATHHOUSE",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://www.scaithebathhouse.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "reasonCode": null
+      },
+      {
+        "name": "Taka Ishii Gallery",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://www.takaishiigallery.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "reasonCode": null
+      },
+      {
+        "name": "Ota Fine Arts",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://www.otafinearts.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "reasonCode": null
+      },
+      {
+        "name": "Gallery Koyanagi",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://www.gallerykoyanagi.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "reasonCode": null
+      },
+      {
+        "name": "ShugoArts",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://shugoarts.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "reasonCode": null
+      },
+      {
+        "name": "BankART KAIKO",
+        "category": "nonprofit_art_space",
+        "evidenceUrl": "https://bankart1929.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "reasonCode": null
+      },
+      {
+        "name": "Art Center Ongoing",
+        "category": "independent_art_space",
+        "evidenceUrl": "https://www.ongoing.jp/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing",
+        "reasonCode": null
+      }
+    ]
+  },
+  "checksum": "8703a05c6fe768ff343191fa78bf401f2386838a256b969ec0650414fda64416",
+  "examples": {
+    "changed": [
+      {
+        "qids": [
+          "Q127600947"
+        ],
+        "name": "日図デザイン博物館",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "art_class",
+        "matchedClassIds": [
+          "Q1200701"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q104721114"
+        ],
+        "name": "京菓子資料館",
+        "previousDecision": "exclude",
+        "decision": "review",
+        "reasonCode": "mixed_cultural_evidence",
+        "matchedClassIds": [],
+        "evidenceUrls": [
+          "https://kyogashi.co.jp/shiryoukan/",
+          "https://kyogashi.co.jp/sm/shiryoukan/s_02.php"
+        ]
+      },
+      {
+        "qids": [
+          "Q65278468"
+        ],
+        "name": "絵本の家ゆきぼうし",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "art_class",
+        "matchedClassIds": [
+          "Q11606865"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q123531589"
+        ],
+        "name": "愛媛民芸館",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "art_class",
+        "matchedClassIds": [
+          "Q1575307"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q11573398"
+        ],
+        "name": "現代医学教育博物館",
+        "previousDecision": "review",
+        "decision": "exclude",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q3329663"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q11450770"
+        ],
+        "name": "安曇野ちひろ美術館",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "art_class",
+        "matchedClassIds": [
+          "Q11606865"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q138834269"
+        ],
+        "name": "八女伝統工芸館",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "art_class",
+        "matchedClassIds": [
+          "Q1575307"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q132450989"
+        ],
+        "name": "かけや酒蔵資料館",
+        "previousDecision": "review",
+        "decision": "exclude",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q123124989"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q135972011"
+        ],
+        "name": "金田心象書道美術館",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "art_class",
+        "matchedClassIds": [
+          "Q132718497"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q11388956"
+        ],
+        "name": "入江泰𠮷記念奈良市写真美術館",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "art_class",
+        "matchedClassIds": [
+          "Q26944969"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q132156483"
+        ],
+        "name": "諸見民芸館",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "art_class",
+        "matchedClassIds": [
+          "Q1575307"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q139382573"
+        ],
+        "name": "隠岐自然館",
+        "previousDecision": "review",
+        "decision": "exclude",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q26958726"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q653433"
+        ],
+        "name": "東京国立博物館",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "official_art_evidence",
+        "matchedClassIds": [],
+        "evidenceUrls": [
+          "https://www.tnm.jp/modules/r_exhibition/?controller=hall&hid=12"
+        ]
+      },
+      {
+        "qids": [
+          "Q140269312"
+        ],
+        "name": "高田クリスタルミュージアム",
+        "previousDecision": "review",
+        "decision": "exclude",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q26958726"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q136481568"
+        ],
+        "name": "吉兆庵美術館",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "art_class",
+        "matchedClassIds": [
+          "Q3196771"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q85883183"
+        ],
+        "name": "絵本美術館 森のおうち",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "art_class",
+        "matchedClassIds": [
+          "Q11606865"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q127513152"
+        ],
+        "name": "綾国際クラフトの城",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "art_class",
+        "matchedClassIds": [
+          "Q1575307"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q5362006"
+        ],
+        "name": "ニコンサロン",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "art_class",
+        "matchedClassIds": [
+          "Q26944969"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q11409093"
+        ],
+        "name": "印旛医科器械歴史資料館",
+        "previousDecision": "review",
+        "decision": "exclude",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q3329663"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q137776686"
+        ],
+        "name": "神宮農業館",
+        "previousDecision": "review",
+        "decision": "exclude",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q19890860"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q117818900"
+        ],
+        "name": "みかんの里資料館",
+        "previousDecision": "review",
+        "decision": "exclude",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q19890860"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q11641867"
+        ],
+        "name": "春日井市道風記念館",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "art_class",
+        "matchedClassIds": [
+          "Q132718497"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q11507150"
+        ],
+        "name": "日本丸館",
+        "previousDecision": "review",
+        "decision": "exclude",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q26959023"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q123472808"
+        ],
+        "name": "安芸市立書道美術館",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "art_class",
+        "matchedClassIds": [
+          "Q132718497"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q11422465"
+        ],
+        "name": "国際染織美術館",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "art_class",
+        "matchedClassIds": [
+          "Q25183395"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q140158010"
+        ],
+        "name": "酒の民俗文化博物館",
+        "previousDecision": "review",
+        "decision": "exclude",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q123124989"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q11581651"
+        ],
+        "name": "目黒寄生虫館",
+        "previousDecision": "review",
+        "decision": "exclude",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q3329663"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q17214457"
+        ],
+        "name": "くすりの道修町資料館",
+        "previousDecision": "review",
+        "decision": "exclude",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q26959023"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q11511148"
+        ],
+        "name": "旧長崎税関下り松派出所",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "art_class",
+        "matchedClassIds": [
+          "Q1575307"
+        ],
+        "evidenceUrls": []
+      },
+      {
+        "qids": [
+          "Q132408131"
+        ],
+        "name": "出雲民芸館",
+        "previousDecision": "review",
+        "decision": "keep",
+        "reasonCode": "art_class",
+        "matchedClassIds": [
+          "Q1575307"
+        ],
+        "evidenceUrls": []
+      }
+    ],
+    "exclude": [
+      {
+        "qids": [
+          "Q60987381"
+        ],
+        "name": "旧釜石鉱山事務所",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q819426"
+        ]
+      },
+      {
+        "qids": [
+          "Q117052982"
+        ],
+        "name": "長崎市恐竜博物館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q65611482"
+        ]
+      },
+      {
+        "qids": [
+          "Q117312350"
+        ],
+        "name": "洞爺湖町立火山科学館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q588140"
+        ]
+      },
+      {
+        "qids": [
+          "Q11374639"
+        ],
+        "name": "京王資料館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q18704634"
+        ]
+      },
+      {
+        "qids": [
+          "Q132553185"
+        ],
+        "name": "余市宇宙記念館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q588140"
+        ]
+      },
+      {
+        "qids": [
+          "Q11400906"
+        ],
+        "name": "北九州イノベーションギャラリー",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q2398990"
+        ]
+      },
+      {
+        "qids": [
+          "Q55521274"
+        ],
+        "name": "豊橋市自然史博物館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q1970365"
+        ]
+      },
+      {
+        "qids": [
+          "Q11573398"
+        ],
+        "name": "現代医学教育博物館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q3329663"
+        ]
+      },
+      {
+        "qids": [
+          "Q11602784"
+        ],
+        "name": "筑前町立大刀洗平和記念館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q2772772",
+          "Q4828724"
+        ]
+      },
+      {
+        "qids": [
+          "Q11596687"
+        ],
+        "name": "稲毛民間航空記念館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q4828724"
+        ]
+      },
+      {
+        "qids": [
+          "Q11440200"
+        ],
+        "name": "大阪市下水道科学館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q11549301",
+          "Q588140"
+        ]
+      },
+      {
+        "qids": [
+          "Q132450989"
+        ],
+        "name": "かけや酒蔵資料館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q123124989"
+        ]
+      }
+    ],
+    "review": [
+      {
+        "qids": [
+          "Q21654765"
+        ],
+        "name": "三沢市寺山修司記念館",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q48748624"
+        ],
+        "name": "旧遠山家民俗館",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q18700518"
+        ],
+        "name": "アンネのバラの教会",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q17226430"
+        ],
+        "name": "刈谷市郷土資料館",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q112579027"
+        ],
+        "name": "會津壹番館",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q123498715"
+        ],
+        "name": "十和田市郷土館",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q109358576"
+        ],
+        "name": "エコミュージアム関ケ原",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q11446206"
+        ],
+        "name": "女たちの戦争と平和資料館",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q139973974"
+        ],
+        "name": "JAL SKY MUSEUM",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q116917907"
+        ],
+        "name": "サムライミュージアム",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q125386108"
+        ],
+        "name": "宮沢賢治イーハトーブ館",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q132184263"
+        ],
+        "name": "利尻町立博物館",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      }
+    ]
+  },
+  "target": "Production read-only",
+  "baseline": {
+    "holdings": 2840,
+    "imageCandidates": 0,
+    "inventoryPending": 0,
+    "inventoryProcessing": 0,
+    "inventoryTotal": 4960,
+    "mediaAssets": 0,
+    "published": 0,
+    "venues": 4946
+  },
+  "foreignKeyCount": 23,
+  "workReview": {
+    "total": 98,
+    "withMatchedVenue": 0,
+    "withoutMatchedVenue": 98,
+    "recommendations": {
+      "no_exact_name": 98
+    }
+  },
+  "privateArtifact": "artifacts/order3442/venue-eligibility-manifest.v2.json (Git-ignored)"
+}

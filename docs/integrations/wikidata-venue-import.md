@@ -163,4 +163,4 @@ Source Aの全件投入機構は、安定したJapan museum / gallery seed sourc
 - Safe rootのためmuseum / art gallery系統に分類されないArt Spaceは落ちる。
 - Admin request内の長時間同期。大規模運用ではJob Queue / progress UIが必要。
 - Sourceから消えたQIDの`not seen`表示は未実装。自動削除禁止は維持する。
-- 旧Discoveryは広義`museum` subclassをart eligibilityなしにCanonical化した。Order 344.2監査では4,946件をKeep 1,342 / Exclude 565 / Review 3,039へpartitionした。Production cleanupは未実施。
+- 旧Discoveryは広義`museum` subclassをart eligibilityなしにCanonical化した。Order 344.2 Phase A.2監査では4,946件をKeep 1,462 / Exclude 670 / Review 2,814へpartitionした。Production cleanupは未実施。v1（1,342 / 565 / 3,039）は履歴として保持する。

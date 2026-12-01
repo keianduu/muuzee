@@ -1,0 +1,70 @@
+{
+  "policyVersion": "2026-12-01.2",
+  "generatedAt": "2026-12-01T09:17:48.064Z",
+  "gaps": [
+    {
+      "name": "SCAI THE BATHHOUSE",
+      "category": "commercial_gallery",
+      "evidenceUrl": "https://www.scaithebathhouse.com/",
+      "present": false,
+      "matchBasis": "none",
+      "decision": "missing",
+      "reasonCode": null
+    },
+    {
+      "name": "Taka Ishii Gallery",
+      "category": "commercial_gallery",
+      "evidenceUrl": "https://www.takaishiigallery.com/",
+      "present": false,
+      "matchBasis": "none",
+      "decision": "missing",
+      "reasonCode": null
+    },
+    {
+      "name": "Ota Fine Arts",
+      "category": "commercial_gallery",
+      "evidenceUrl": "https://www.otafinearts.com/",
+      "present": false,
+      "matchBasis": "none",
+      "decision": "missing",
+      "reasonCode": null
+    },
+    {
+      "name": "Gallery Koyanagi",
+      "category": "commercial_gallery",
+      "evidenceUrl": "https://www.gallerykoyanagi.com/",
+      "present": false,
+      "matchBasis": "none",
+      "decision": "missing",
+      "reasonCode": null
+    },
+    {
+      "name": "ShugoArts",
+      "category": "commercial_gallery",
+      "evidenceUrl": "https://shugoarts.com/",
+      "present": false,
+      "matchBasis": "none",
+      "decision": "missing",
+      "reasonCode": null
+    },
+    {
+      "name": "BankART KAIKO",
+      "category": "nonprofit_art_space",
+      "evidenceUrl": "https://bankart1929.com/",
+      "present": false,
+      "matchBasis": "none",
+      "decision": "missing",
+      "reasonCode": null
+    },
+    {
+      "name": "Art Center Ongoing",
+      "category": "independent_art_space",
+      "evidenceUrl": "https://www.ongoing.jp/",
+      "present": false,
+      "matchBasis": "none",
+      "decision": "missing",
+      "reasonCode": null
+    }
+  ],
+  "note": "Coverage evidence only. Name/domain matches never authorize identity linking."
+}
