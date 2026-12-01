@@ -396,7 +396,7 @@ begin
   if p_policy_version <> '2026-12-01.2'
     or p_manifest_checksum <> '8703a05c6fe768ff343191fa78bf401f2386838a256b969ec0650414fda64416'
   then raise exception 'Venue eligibility manifest contract mismatch'; end if;
-  if encode(digest(convert_to(p_manifest_content, 'UTF8'), 'sha256'), 'hex') <> p_manifest_checksum then
+  if encode(extensions.digest(convert_to(p_manifest_content, 'UTF8'), 'sha256'), 'hex') <> p_manifest_checksum then
     raise exception 'Venue eligibility manifest content checksum mismatch';
   end if;
   if p_manifest_content::jsonb is distinct from jsonb_build_object('policyVersion', p_policy_version, 'records', p_records) then
