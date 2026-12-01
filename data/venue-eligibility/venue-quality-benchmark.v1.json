@@ -1,0 +1,28 @@
+{
+  "version": "2026-12-01.1",
+  "purpose": "Independent positive-retention and acquisition-coverage benchmark for the Venue eligibility audit.",
+  "expectedKeep": [
+    { "qid": "Q1359908", "name": "東京国立近代美術館", "evidenceUrl": "https://www.momat.go.jp/" },
+    { "qid": "Q1362638", "name": "国立新美術館", "evidenceUrl": "https://www.nact.jp/" },
+    { "qid": "Q1362629", "name": "国立西洋美術館", "evidenceUrl": "https://www.nmwa.go.jp/" },
+    { "qid": "Q1649688", "name": "東京都現代美術館", "evidenceUrl": "https://www.mot-art-museum.jp/" },
+    { "qid": "Q4410434", "name": "森美術館", "evidenceUrl": "https://www.mori.art.museum/" },
+    { "qid": "Q3242206", "name": "金沢21世紀美術館", "evidenceUrl": "https://www.kanazawa21.jp/" },
+    { "qid": "Q4461630", "name": "豊田市美術館", "evidenceUrl": "https://www.museum.toyota.aichi.jp/" },
+    { "qid": "Q11402992", "name": "北海道立近代美術館", "evidenceUrl": "https://artmuseum.pref.hokkaido.lg.jp/knb/" },
+    { "qid": "Q11662266", "name": "青森県立美術館", "evidenceUrl": "https://www.aomori-museum.jp/" },
+    { "qid": "Q2977589", "name": "大原美術館", "evidenceUrl": "https://www.ohara.or.jp/" },
+    { "qid": "Q1055628", "name": "京都国立近代美術館", "evidenceUrl": "https://www.momak.go.jp/" },
+    { "qid": "Q1055037", "name": "国立国際美術館", "evidenceUrl": "https://www.nmao.go.jp/" },
+    { "qid": "Q862884", "name": "東京都写真美術館", "evidenceUrl": "https://topmuseum.jp/" },
+    { "qid": "Q863044", "name": "21_21 DESIGN SIGHT", "evidenceUrl": "https://www.2121designsight.jp/" },
+    { "qid": "Q653433", "name": "東京国立博物館", "evidenceUrl": "https://www.tnm.jp/" }
+  ],
+  "expectedCoverage": [
+    { "name": "SCAI THE BATHHOUSE", "evidenceUrl": "https://www.scaithebathhouse.com/" },
+    { "name": "Taka Ishii Gallery", "evidenceUrl": "https://www.takaishiigallery.com/" },
+    { "name": "Ota Fine Arts", "evidenceUrl": "https://www.otafinearts.com/" },
+    { "name": "Gallery Koyanagi", "evidenceUrl": "https://www.gallerykoyanagi.com/" },
+    { "name": "ShugoArts", "evidenceUrl": "https://shugoarts.com/" }
+  ]
+}

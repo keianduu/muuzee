@@ -120,6 +120,7 @@ export function createSupabaseCliExecutor({
   executable = SUPABASE_CLI_EXECUTABLE,
   spawn = spawnSync,
   timeoutMs = 60_000,
+  maxBufferBytes = 1024 * 1024,
 } = {}) {
   if (![APPROVED_STG_PROJECT_REF, APPROVED_PROD_PROJECT_REF].includes(approvedProjectRef)) {
     fail("An approved remote project ref is required.");
@@ -135,7 +136,7 @@ export function createSupabaseCliExecutor({
     }
     const result = spawn(executable, args, {
       encoding: "utf8",
-      maxBuffer: 1024 * 1024,
+      maxBuffer: maxBufferBytes,
       shell: false,
       timeout: timeoutMs,
     });

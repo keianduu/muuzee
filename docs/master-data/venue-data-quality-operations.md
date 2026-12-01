@@ -2,6 +2,16 @@
 
 Status: Draft. 初期MVPのVenue Master整備を、全4,980件ではなくPriority Tier A〜Cへ集中するための運用仕様。
 
+## Eligibility before quality enrichment
+
+Priority Tier、Source B、画像探索より先に、[`Venue Master Eligibility Policy`](./venue-eligibility-policy.md)のKeep判定を適用する。Order 344.2 Phase AのProduction read-only監査では4,946件をKeep 1,342 / Exclude 565 / Review 3,039へpartitionした。
+
+- Keepだけが通常のquality enrichment / image acquisition対象。
+- ExcludeはHuman承認済みcleanupまで変更しない。
+- Reviewはofficial evidenceまたは歴史・閉館Policy判断まで保留する。
+- dependent relationを持つVenueを自動Excludeしない。
+- EligibilityはPublication、Priority Tier、Completenessと独立したstateである。
+
 ## Priority Tier and targets
 
 `venues.auto_priority_tier`を共通計算、`manual_priority_tier`を明示的な上書き、`effective_priority_tier`を実運用値とする。TierはPublicationと独立し、AでもDraftは非公開のまま。

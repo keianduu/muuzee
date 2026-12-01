@@ -8,6 +8,8 @@ v1はJapanのみ。主対象はMaster discovery、名称、英語名、alias、�
 
 ## Discovery logic and target classes
 
+> **Eligibility boundary (Order 344.2):** `P31/P279*`によるmuseum / gallery Discoveryは候補母集団であり、Canonical作成資格ではない。Keep / Exclude / Reviewの判定、Production監査結果、再取得防止Gateは[`venue-eligibility-policy.md`](../master-data/venue-eligibility-policy.md)をSource of Truthとする。既存ImporterはこのGateへ未接続であり、dedicated eligibility ledgerを追加する次Phaseまで追加全量取得を行わない。
+
 Wikidata Query ServiceでQIDを列挙し、Action API `wbgetentities`で50件ずつ詳細を取得する。
 
 ```text
@@ -161,3 +163,4 @@ Source Aの全件投入機構は、安定したJapan museum / gallery seed sourc
 - Safe rootのためmuseum / art gallery系統に分類されないArt Spaceは落ちる。
 - Admin request内の長時間同期。大規模運用ではJob Queue / progress UIが必要。
 - Sourceから消えたQIDの`not seen`表示は未実装。自動削除禁止は維持する。
+- 旧Discoveryは広義`museum` subclassをart eligibilityなしにCanonical化した。Order 344.2監査では4,946件をKeep 1,342 / Exclude 565 / Review 3,039へpartitionした。Production cleanupは未実施。

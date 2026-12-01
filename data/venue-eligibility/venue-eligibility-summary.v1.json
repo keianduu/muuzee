@@ -1,0 +1,553 @@
+{
+  "policyVersion": "2026-12-01.1",
+  "generatedAt": "2026-12-01T04:56:03.520Z",
+  "total": 4946,
+  "counts": {
+    "keep": 1342,
+    "exclude": 565,
+    "review": 3039
+  },
+  "reasonCounts": {
+    "broad_discovery_only": 2977,
+    "art_class": 1342,
+    "non_art_class": 564,
+    "historical_policy": 62,
+    "official_non_art_evidence": 1
+  },
+  "relationImpact": {
+    "keep": 113,
+    "exclude": 0,
+    "review": 7
+  },
+  "discoveryRootCounts": {
+    "Q33506": 4865,
+    "Q1007870": 96
+  },
+  "topDirectTypeCounts": [
+    {
+      "qid": "Q33506",
+      "count": 1160
+    },
+    {
+      "qid": "Q207694",
+      "count": 909
+    },
+    {
+      "qid": "Q10624527",
+      "count": 389
+    },
+    {
+      "qid": "Q16735822",
+      "count": 374
+    },
+    {
+      "qid": "Q1595639",
+      "count": 216
+    },
+    {
+      "qid": "Q588140",
+      "count": 158
+    },
+    {
+      "qid": "Q4409567",
+      "count": 156
+    },
+    {
+      "qid": "Q3329412",
+      "count": 146
+    },
+    {
+      "qid": "Q25047682",
+      "count": 145
+    },
+    {
+      "qid": "Q1865249",
+      "count": 131
+    },
+    {
+      "qid": "Q105725005",
+      "count": 122
+    },
+    {
+      "qid": "Q123124127",
+      "count": 116
+    },
+    {
+      "qid": "Q3867745",
+      "count": 110
+    },
+    {
+      "qid": "Q866133",
+      "count": 108
+    },
+    {
+      "qid": "Q2327632",
+      "count": 97
+    },
+    {
+      "qid": "Q1007870",
+      "count": 95
+    },
+    {
+      "qid": "Q2087181",
+      "count": 89
+    },
+    {
+      "qid": "Q133269026",
+      "count": 81
+    },
+    {
+      "qid": "Q25964553",
+      "count": 70
+    },
+    {
+      "qid": "Q11425913",
+      "count": 67
+    },
+    {
+      "qid": "Q1970365",
+      "count": 58
+    },
+    {
+      "qid": "Q18704634",
+      "count": 48
+    },
+    {
+      "qid": "Q1575307",
+      "count": 44
+    },
+    {
+      "qid": "Q18411786",
+      "count": 39
+    },
+    {
+      "qid": "Q7157526",
+      "count": 35
+    },
+    {
+      "qid": "Q2772772",
+      "count": 32
+    },
+    {
+      "qid": "Q756102",
+      "count": 31
+    },
+    {
+      "qid": "Q1863818",
+      "count": 30
+    },
+    {
+      "qid": "Q819426",
+      "count": 30
+    },
+    {
+      "qid": "Q65611482",
+      "count": 29
+    }
+  ],
+  "integrity": {
+    "duplicateVenueIds": 0,
+    "missingDecisions": 0,
+    "partitionMatchesTotal": true
+  },
+  "benchmark": {
+    "expectedKeep": [
+      {
+        "qid": "Q1359908",
+        "name": "東京国立近代美術館",
+        "evidenceUrl": "https://www.momat.go.jp/",
+        "present": true,
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q1362638",
+        "name": "国立新美術館",
+        "evidenceUrl": "https://www.nact.jp/",
+        "present": true,
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q1362629",
+        "name": "国立西洋美術館",
+        "evidenceUrl": "https://www.nmwa.go.jp/",
+        "present": true,
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q1649688",
+        "name": "東京都現代美術館",
+        "evidenceUrl": "https://www.mot-art-museum.jp/",
+        "present": true,
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q4410434",
+        "name": "森美術館",
+        "evidenceUrl": "https://www.mori.art.museum/",
+        "present": true,
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q3242206",
+        "name": "金沢21世紀美術館",
+        "evidenceUrl": "https://www.kanazawa21.jp/",
+        "present": true,
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q4461630",
+        "name": "豊田市美術館",
+        "evidenceUrl": "https://www.museum.toyota.aichi.jp/",
+        "present": true,
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q11402992",
+        "name": "北海道立近代美術館",
+        "evidenceUrl": "https://artmuseum.pref.hokkaido.lg.jp/knb/",
+        "present": true,
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q11662266",
+        "name": "青森県立美術館",
+        "evidenceUrl": "https://www.aomori-museum.jp/",
+        "present": true,
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q2977589",
+        "name": "大原美術館",
+        "evidenceUrl": "https://www.ohara.or.jp/",
+        "present": true,
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q1055628",
+        "name": "京都国立近代美術館",
+        "evidenceUrl": "https://www.momak.go.jp/",
+        "present": true,
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q1055037",
+        "name": "国立国際美術館",
+        "evidenceUrl": "https://www.nmao.go.jp/",
+        "present": true,
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q862884",
+        "name": "東京都写真美術館",
+        "evidenceUrl": "https://topmuseum.jp/",
+        "present": true,
+        "decision": "keep",
+        "reasonCode": "art_class"
+      },
+      {
+        "qid": "Q863044",
+        "name": "21_21 DESIGN SIGHT",
+        "evidenceUrl": "https://www.2121designsight.jp/",
+        "present": true,
+        "decision": "review",
+        "reasonCode": "broad_discovery_only"
+      },
+      {
+        "qid": "Q653433",
+        "name": "東京国立博物館",
+        "evidenceUrl": "https://www.tnm.jp/",
+        "present": true,
+        "decision": "review",
+        "reasonCode": "broad_discovery_only"
+      }
+    ],
+    "automaticKeep": 13,
+    "reviewNotExcluded": 2,
+    "incorrectlyExcluded": 0,
+    "missingExpectedCoverage": [
+      {
+        "name": "SCAI THE BATHHOUSE",
+        "evidenceUrl": "https://www.scaithebathhouse.com/",
+        "presentByExactName": false
+      },
+      {
+        "name": "Taka Ishii Gallery",
+        "evidenceUrl": "https://www.takaishiigallery.com/",
+        "presentByExactName": false
+      },
+      {
+        "name": "Ota Fine Arts",
+        "evidenceUrl": "https://www.otafinearts.com/",
+        "presentByExactName": false
+      },
+      {
+        "name": "Gallery Koyanagi",
+        "evidenceUrl": "https://www.gallerykoyanagi.com/",
+        "presentByExactName": false
+      },
+      {
+        "name": "ShugoArts",
+        "evidenceUrl": "https://shugoarts.com/",
+        "presentByExactName": false
+      }
+    ]
+  },
+  "checksum": "b55800e59536590c8773381bd3f58c2745173a5a1bc027db47fcab57fd614b2e",
+  "examples": {
+    "exclude": [
+      {
+        "qids": [
+          "Q60987381"
+        ],
+        "name": "旧釜石鉱山事務所",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q819426"
+        ]
+      },
+      {
+        "qids": [
+          "Q117052982"
+        ],
+        "name": "長崎市恐竜博物館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q65611482"
+        ]
+      },
+      {
+        "qids": [
+          "Q104721114"
+        ],
+        "name": "京菓子資料館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q5465500"
+        ]
+      },
+      {
+        "qids": [
+          "Q117312350"
+        ],
+        "name": "洞爺湖町立火山科学館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q588140"
+        ]
+      },
+      {
+        "qids": [
+          "Q11374639"
+        ],
+        "name": "京王資料館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q18704634"
+        ]
+      },
+      {
+        "qids": [
+          "Q132553185"
+        ],
+        "name": "余市宇宙記念館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q588140"
+        ]
+      },
+      {
+        "qids": [
+          "Q11400906"
+        ],
+        "name": "北九州イノベーションギャラリー",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q2398990"
+        ]
+      },
+      {
+        "qids": [
+          "Q55521274"
+        ],
+        "name": "豊橋市自然史博物館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q1970365"
+        ]
+      },
+      {
+        "qids": [
+          "Q11602784"
+        ],
+        "name": "筑前町立大刀洗平和記念館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q2772772",
+          "Q4828724"
+        ]
+      },
+      {
+        "qids": [
+          "Q11596687"
+        ],
+        "name": "稲毛民間航空記念館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q4828724"
+        ]
+      },
+      {
+        "qids": [
+          "Q11440200"
+        ],
+        "name": "大阪市下水道科学館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q11549301",
+          "Q588140"
+        ]
+      },
+      {
+        "qids": [
+          "Q17229781"
+        ],
+        "name": "八王子市こども科学館",
+        "reasonCode": "non_art_class",
+        "matchedClassIds": [
+          "Q588140"
+        ]
+      }
+    ],
+    "review": [
+      {
+        "qids": [
+          "Q21654765"
+        ],
+        "name": "三沢市寺山修司記念館",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q48748624"
+        ],
+        "name": "旧遠山家民俗館",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q18700518"
+        ],
+        "name": "アンネのバラの教会",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q17226430"
+        ],
+        "name": "刈谷市郷土資料館",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q112579027"
+        ],
+        "name": "會津壹番館",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q123498715"
+        ],
+        "name": "十和田市郷土館",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q109358576"
+        ],
+        "name": "エコミュージアム関ケ原",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q11446206"
+        ],
+        "name": "女たちの戦争と平和資料館",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q139973974"
+        ],
+        "name": "JAL SKY MUSEUM",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q127600947"
+        ],
+        "name": "日図デザイン博物館",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q116917907"
+        ],
+        "name": "サムライミュージアム",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      },
+      {
+        "qids": [
+          "Q125386108"
+        ],
+        "name": "宮沢賢治イーハトーブ館",
+        "reasonCode": "broad_discovery_only",
+        "matchedClassIds": []
+      }
+    ]
+  },
+  "target": "Production read-only",
+  "baseline": {
+    "holdings": 2840,
+    "imageCandidates": 0,
+    "inventoryPending": 0,
+    "inventoryProcessing": 0,
+    "inventoryTotal": 4960,
+    "mediaAssets": 0,
+    "published": 0,
+    "venues": 4946
+  },
+  "foreignKeyCount": 23,
+  "workReview": {
+    "total": 98,
+    "withMatchedVenue": 0,
+    "withoutMatchedVenue": 98,
+    "recommendations": {
+      "no_exact_name": 98
+    }
+  },
+  "privateArtifact": "artifacts/order3442/venue-eligibility-manifest.v1.json (Git-ignored)"
+}
