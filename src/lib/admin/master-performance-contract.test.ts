@@ -21,11 +21,27 @@ describe("Admin master performance boundaries", () => {
   it("returns a minimal list payload from one RPC", () => {
     expect(repository).toContain('db.rpc("admin_list_master_ids"');
     expect(repository).not.toContain("MASTER_LIST_SELECTS");
-    expect(repository).not.toContain(".in(\"id\", pageIds)");
+    expect(repository).toContain("Array.isArray(pageResult.rows)");
+    expect(repository).toContain("MASTER_LIST_COMPATIBILITY_SELECTS[entity]");
+    expect(repository).toContain('.in("id", pageIds)');
     expect(stableMigration).toContain("'rows', public.admin_master_list_rows(p_entity, v_ids)");
     expect(rowHelper).not.toContain("raw_payload");
     expect(rowHelper).not.toContain("source_image_candidates");
     expect(rowHelper).not.toContain("venue_external_match_candidates");
+  });
+
+  it("keeps the reviewed application safe before and after the stable-list migration", () => {
+    expect(repository).toContain("Array.isArray(pageResult.rows)");
+    expect(repository).toContain("Array.isArray(pageResult.ids)");
+    expect(repository).toContain('code === "PGRST202"');
+    expect(repository).toContain("const order = new Map(pageIds.map");
+    expect(repository).toContain("normalizeCompatibilityListRows(entity");
+    expect(repository).toContain("exhibition_occurrences.length");
+    expect(repository).toContain("collection_holdings.length");
+    expect(repository).toContain("exhibition_artists.length");
+    expect(repository).toContain("work_artists.length");
+    expect(stableMigration).toContain("'ids', to_jsonb(v_ids)");
+    expect(stableMigration).toContain("'rows', public.admin_master_list_rows(p_entity, v_ids)");
   });
 
   it("uses a dedicated lightweight list-row endpoint after preserved-order mutations", () => {
@@ -33,6 +49,22 @@ describe("Admin master performance boundaries", () => {
     expect(component).toContain("/${detail.id}/list-row");
     expect(component).toContain("replaceRowInPlace(current, body)");
     expect(component).not.toContain("/${detail.id}`, { cache: \"no-store\" }");
+  });
+
+  it("reconciles loaded pages when an updated row leaves the active filter", () => {
+    const component = readFileSync(new URL("../../components/admin/master-list.tsx", import.meta.url), "utf8");
+    expect(component).toContain("latestRows.current.some((row) => row.id === body.id)");
+    expect(component).toContain("await reconcileLoadedPages(page, requestVersion)");
+    expect(component).not.toContain("current.filter((row) => row.id !== body.id)");
+    expect(component).not.toContain("Math.max(0, current - 1)");
+  });
+
+  it("drops duplicate and stale mutation responses without reloading unrelated lists", () => {
+    const component = readFileSync(new URL("../../components/admin/master-list.tsx", import.meta.url), "utf8");
+    expect(component).toContain("detail?.entity && detail.entity !== entity");
+    expect(component).toContain("requestVersion !== mutationRequestVersion.current");
+    expect(component).toContain("mutationRequestVersion.current += 1");
+    expect(component).toContain("requestVersion === mutationRequestVersion.current");
   });
 
   it("keeps immediate media state and skips unrelated core/Data refetches", () => {

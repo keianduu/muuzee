@@ -82,8 +82,36 @@ export const MASTER_DETAIL_DATA_SELECTS: Record<MasterEntity, string> = {
   works: "id, work_field_sources(*), source_records!source_records_work_id_fkey(*, data_sources(name,key), source_image_candidates(*))",
 };
 
+// Deployment compatibility only: Phase D applies the database migration before
+// the reviewed application deployment becomes active, but a build may briefly
+// execute against the previous RPC contract. Keep the former bounded page-row
+// query until every remote target has 202612010002.
+export const MASTER_LIST_COMPATIBILITY_SELECTS: Record<MasterEntity, string> = {
+  venues: "*, media_assets(id,is_primary,rights_status,storage_path), source_records!source_records_venue_id_fkey(id,data_sources(key),source_image_candidates(id,is_active,review_status,rights_status)), venue_external_match_candidates(id,status), exhibition_occurrences(id), collection_holdings(id)",
+  artists: "*, media_assets(id,is_primary,rights_status,storage_path), source_records!source_records_artist_id_fkey(id,source_image_candidates(id,is_active,review_status,rights_status)), artist_external_match_candidates(id,status), exhibition_artists(id), work_artists(id)",
+  works: "*, media_assets(id,is_primary,rights_status,storage_path), work_artists(id,artist_id,artists(id,name)), collection_holdings(id,venue_id,venues(id,name)), work_presentations(id,venue_id,presentation_type,status,venues(id,name))",
+};
+
 function asRecords(value: unknown) { return (value || []) as MasterRecord[]; }
 function asRecord(value: unknown) { return value as MasterRecord; }
+
+function normalizeCompatibilityListRows(entity: MasterEntity, rows: MasterRecord[]) {
+  if (entity === "venues") {
+    return rows.map((row) => ({
+      ...row,
+      exhibition_count: Array.isArray(row.exhibition_occurrences) ? row.exhibition_occurrences.length : 0,
+      work_count: Array.isArray(row.collection_holdings) ? row.collection_holdings.length : 0,
+    }));
+  }
+  if (entity === "artists") {
+    return rows.map((row) => ({
+      ...row,
+      exhibition_count: Array.isArray(row.exhibition_artists) ? row.exhibition_artists.length : 0,
+      work_count: Array.isArray(row.work_artists) ? row.work_artists.length : 0,
+    }));
+  }
+  return rows;
+}
 
 type SignedMasterRecord = MasterRecord & { media_assets: Array<Record<string, unknown>>; signedImageUrl: string | null };
 
@@ -237,9 +265,21 @@ export async function listMasters(entity: MasterEntity, options: MasterListOptio
     });
     if (pageError) throw pageError;
     const pageResult = (pageData || {}) as { ids?: unknown; rows?: unknown; total?: unknown; allTotal?: unknown };
+    const pageIds = Array.isArray(pageResult.ids) ? pageResult.ids.filter((id): id is string => typeof id === "string") : [];
     const total = Number(pageResult.total) || 0;
     const allTotal = Number(pageResult.allTotal) || 0;
-    const rows = await signPrimaryImages(asRecords(pageResult.rows));
+    let rawRows: MasterRecord[];
+    if (Array.isArray(pageResult.rows)) {
+      rawRows = asRecords(pageResult.rows);
+    } else if (pageIds.length) {
+      const { data, error } = await db.from(entity).select(MASTER_LIST_COMPATIBILITY_SELECTS[entity]).in("id", pageIds);
+      if (error) throw error;
+      const order = new Map(pageIds.map((id, index) => [id, index]));
+      rawRows = normalizeCompatibilityListRows(entity, asRecords(data)).sort((a, b) => order.get(a.id)! - order.get(b.id)!);
+    } else {
+      rawRows = [];
+    }
+    const rows = await signPrimaryImages(rawRows);
     return { rows, total, allTotal, page, pageSize, totalPages: Math.max(1, Math.ceil(total / pageSize)), configured: true, error: null };
   } catch (error) {
     return { ...fallback, configured: true, error: error instanceof Error ? error.message : "Master listの取得に失敗しました。" };
@@ -282,8 +322,21 @@ export async function getMasterListRow(entity: MasterEntity, id: string) {
   try {
     const db = createSupabaseAdminClient();
     const { data, error } = await db.rpc("admin_master_list_rows", { p_entity: entity, p_ids: [id] });
-    if (error) throw error;
-    const [row] = await signPrimaryImages(asRecords(data));
+    let rawRows: MasterRecord[];
+    if (!error) {
+      rawRows = asRecords(data);
+    } else if ((error as { code?: string }).code === "PGRST202") {
+      const { data: compatibilityData, error: compatibilityError } = await db
+        .from(entity)
+        .select(MASTER_LIST_COMPATIBILITY_SELECTS[entity])
+        .eq("id", id)
+        .single();
+      if (compatibilityError) throw compatibilityError;
+      rawRows = normalizeCompatibilityListRows(entity, [asRecord(compatibilityData)]);
+    } else {
+      throw error;
+    }
+    const [row] = await signPrimaryImages(rawRows);
     if (!row) return { data: null, error: "一覧行が見つかりません。", configured: true };
     return { data: row, error: null, configured: true };
   } catch (error) { return { data: null, error: error instanceof Error ? error.message : "一覧行の取得に失敗しました。", configured: true }; }

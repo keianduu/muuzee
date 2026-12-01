@@ -80,6 +80,9 @@ export function MasterList({ entity, result, queryString, workView = "adopted" }
   latestInitialRows.current = result.rows;
   const latestInitialTotal = useRef(result.total);
   latestInitialTotal.current = result.total;
+  const latestRows = useRef(rows);
+  latestRows.current = rows;
+  const mutationRequestVersion = useRef(0);
   const [selected, setSelected] = useState<string[]>([]);
   const [activeSelectedId, setActiveSelectedId] = useState<string | undefined>(routeSelectedId);
   const [busy, setBusy] = useState(false);
@@ -92,7 +95,14 @@ export function MasterList({ entity, result, queryString, workView = "adopted" }
   const hasMore = rows.length < total;
   const bulkAvailable = entity !== "works" || workView === "adopted";
 
-  useEffect(() => { setRows(latestInitialRows.current); setTotal(latestInitialTotal.current); setPage(1); setLoadError(""); setSelected([]); }, [queryString]);
+  useEffect(() => {
+    mutationRequestVersion.current += 1;
+    setRows(latestInitialRows.current);
+    setTotal(latestInitialTotal.current);
+    setPage(1);
+    setLoadError("");
+    setSelected([]);
+  }, [queryString]);
 
   useEffect(() => { setActiveSelectedId(routeSelectedId); }, [routeSelectedId]);
 
@@ -132,48 +142,67 @@ export function MasterList({ entity, result, queryString, workView = "adopted" }
   }, [entity]);
 
   useEffect(() => {
-    const reconcileLoadedPages = async (pageDepth: number) => {
+    let disposed = false;
+    const reconcileLoadedPages = async (pageDepth: number, requestVersion: number) => {
       const loaded = await Promise.all(Array.from({ length: pageDepth }, async (_, index) => {
         const response = await fetch(`/api/admin/masters/${entity}?${pageQuery(queryString, index + 1)}`, { cache: "no-store" });
         const body = await response.json() as MasterListResult;
         if (!response.ok || body.error) throw new Error(body.error || "一覧の再取得に失敗しました。");
         return body;
       }));
+      if (disposed || requestVersion !== mutationRequestVersion.current) return false;
       setRows(rebuildLoadedRows(loaded.map((item) => item.rows)));
       setTotal(loaded[0]?.total || 0);
       setPage(pageDepth);
       setLoadError("");
+      return true;
     };
     const reloadList = async (event: Event) => {
+      const detail = event instanceof CustomEvent ? event.detail as { entity?: MasterEntity; id?: string; preserveListOrder?: boolean } : null;
+      if (detail?.entity && detail.entity !== entity) return;
+      const requestVersion = mutationRequestVersion.current + 1;
+      mutationRequestVersion.current = requestVersion;
       try {
-        const detail = event instanceof CustomEvent ? event.detail as { entity?: MasterEntity; id?: string; preserveListOrder?: boolean } : null;
         if (detail?.preserveListOrder && detail.entity === entity && detail.id) {
           if (hasCompatibilityListFilter(queryString)) {
             const scrollTop = window.scrollY;
-            await reconcileLoadedPages(page);
-            requestAnimationFrame(() => window.scrollTo({ top: scrollTop, behavior: "auto" }));
+            if (await reconcileLoadedPages(page, requestVersion)) {
+              requestAnimationFrame(() => window.scrollTo({ top: scrollTop, behavior: "auto" }));
+            }
             return;
           }
           const response = await fetch(`/api/admin/masters/${entity}/${detail.id}/list-row`, { cache: "no-store" });
           const body = await response.json() as ListRow & { error?: string };
           if (!response.ok || body.error) throw new Error(body.error || "一覧の更新に失敗しました。");
+          if (disposed || requestVersion !== mutationRequestVersion.current) return;
           if (masterRowMatchesQuery(entity, body, queryString)) {
             setRows((current) => replaceRowInPlace(current, body));
-          } else {
-            setRows((current) => current.filter((row) => row.id !== body.id));
-            setTotal((current) => Math.max(0, current - 1));
-            setMessage("更新した項目は現在の絞り込み条件から外れました。絞り込みを変更すると再表示できます。");
+          } else if (latestRows.current.some((row) => row.id === body.id)) {
+            const scrollTop = window.scrollY;
+            if (await reconcileLoadedPages(page, requestVersion)) {
+              setMessage("更新した項目は現在の絞り込み条件から外れました。絞り込みを変更すると再表示できます。");
+              requestAnimationFrame(() => window.scrollTo({ top: scrollTop, behavior: "auto" }));
+            }
           }
           return;
         }
         const response = await fetch(`/api/admin/masters/${entity}?${pageQuery(queryString, 1)}`, { cache: "no-store" });
         const body = await response.json() as MasterListResult;
         if (!response.ok || body.error) throw new Error(body.error || "一覧の更新に失敗しました。");
+        if (disposed || requestVersion !== mutationRequestVersion.current) return;
         setRows(body.rows); setTotal(body.total); setPage(1); setLoadError("");
-      } catch (error) { setLoadError(error instanceof Error ? error.message : "一覧の更新に失敗しました。"); }
+      } catch (error) {
+        if (!disposed && requestVersion === mutationRequestVersion.current) {
+          setLoadError(error instanceof Error ? error.message : "一覧の更新に失敗しました。");
+        }
+      }
     };
     window.addEventListener("muuzee:master-updated", reloadList);
-    return () => window.removeEventListener("muuzee:master-updated", reloadList);
+    return () => {
+      disposed = true;
+      mutationRequestVersion.current += 1;
+      window.removeEventListener("muuzee:master-updated", reloadList);
+    };
   }, [entity, page, queryString]);
 
   useEffect(() => {
