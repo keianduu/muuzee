@@ -166,6 +166,12 @@ describe("master list URL and append state", () => {
     expect(splitListValue("museum,gallery,museum")).toEqual(["museum", "gallery"]);
   });
 
+  it("defaults Venue eligibility to Keep and preserves explicit Review/Exclude filters", () => {
+    expect(listFilterQuery("status=unpublished&eligibility=exclude", "venues")).toBe("status=unpublished");
+    expect(listFilterQuery("status=unpublished", "venues", { eligibility: "review" })).toBe("status=unpublished&eligibility=review");
+    expect(listFilterQuery("status=unpublished", "venues", { eligibility: "exclude" })).toBe("status=unpublished&eligibility=exclude");
+  });
+
   it("treats both or neither binary choices as an unfiltered value", () => {
     expect(binaryListValue(true, true)).toBeUndefined();
     expect(binaryListValue(false, false)).toBeUndefined();

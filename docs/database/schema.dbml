@@ -1,6 +1,6 @@
 // GENERATED FILE — DO NOT EDIT DIRECTLY
 // Source of Truth: supabase/migrations/*.sql
-// Applied migrations: 202609040001_admin_v0.sql .. 202612010002_admin_master_stable_list_order.sql
+// Applied migrations: 202609040001_admin_v0.sql .. 202612010003_venue_eligibility_ledger.sql
 // Regenerate: npm run db:docs
 
 Table artist_discovery_inventory {
@@ -675,6 +675,38 @@ Table venue_discovery_inventory {
   indexes {
     (data_source_id, external_id) [unique]
   }
+}
+
+Table venue_eligibility_decisions {
+  id uuid [pk, default: `gen_random_uuid()`]
+  venue_id uuid [ref: > venues.id]
+  source_key text [not null]
+  external_id text [not null]
+  identity_key text [not null]
+  decision text [not null]
+  reason_code text [not null]
+  evidence jsonb [not null, default: `'{}'::jsonb`]
+  policy_version text [not null]
+  manifest_checksum text [not null]
+  decision_origin text [not null]
+  event_key text [not null, unique]
+  supersedes_decision_id uuid [ref: > venue_eligibility_decisions.id]
+  effective_at timestamptz [not null, default: `now()`]
+  is_current boolean [not null, default: true]
+  created_by uuid [ref: > auth.users.id]
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Table venue_eligibility_policy_activations {
+  policy_version text [pk]
+  manifest_checksum text [not null, unique]
+  expected_total integer [not null]
+  expected_keep integer [not null]
+  expected_review integer [not null]
+  expected_exclude integer [not null]
+  is_active boolean [not null, default: false]
+  activated_at timestamptz
+  created_at timestamptz [not null, default: `now()`]
 }
 
 Table venue_external_match_candidates {

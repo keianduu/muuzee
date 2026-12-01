@@ -11,6 +11,7 @@ import { normalizeIdentity } from "@/lib/work-collection/mapping";
 import { hasWorkTitle } from "@/lib/work-title";
 import { resolveVenue } from "@/lib/venue-resolution/shared";
 import { normalizePublicationStatus } from "./master-list-state";
+import { recordManualVenueEligibility } from "@/lib/wikidata/venue-eligibility-ledger";
 
 export type MasterRecord = Record<string, unknown> & {
   id: string;
@@ -35,6 +36,7 @@ export type MasterListOptions = {
   artistRelation?: string;
   holdingRelation?: string;
   presentation?: string;
+  eligibility?: string;
   page?: number;
   pageSize?: number;
 };
@@ -71,7 +73,7 @@ export type ArtistQualityDashboard = {
 };
 
 export const MASTER_DETAIL_CORE_SELECTS: Record<MasterEntity, string> = {
-  venues: "*, media_assets(id,is_primary,rights_status), venue_field_sources(field_name,source,source_url,is_current), venue_tags(tag_id,tags(id,type,name,slug)), source_records!source_records_venue_id_fkey(id,external_id,source_url,data_sources(name,key),source_image_candidates(id,is_active,review_status,rights_status,discovery_source)), exhibition_occurrences(id,start_date,end_date,exhibition_id,relation_status,visibility_status,visibility_overridden,hidden_reason,visibility_updated_at,exhibitions(id,title,publication_status)), collection_holdings(id,work_id,holding_type,source,source_url,visibility_status,visibility_overridden,hidden_reason,visibility_updated_at,works(id,title,title_ja,title_en,title_original,original_language))",
+  venues: "*, media_assets(id,is_primary,rights_status), venue_field_sources(field_name,source,source_url,is_current), venue_tags(tag_id,tags(id,type,name,slug)), venue_eligibility_decisions(id,decision,reason_code,evidence,policy_version,manifest_checksum,decision_origin,effective_at,is_current,created_at), source_records!source_records_venue_id_fkey(id,external_id,source_url,data_sources(name,key),source_image_candidates(id,is_active,review_status,rights_status,discovery_source)), exhibition_occurrences(id,start_date,end_date,exhibition_id,relation_status,visibility_status,visibility_overridden,hidden_reason,visibility_updated_at,exhibitions(id,title,publication_status)), collection_holdings(id,work_id,holding_type,source,source_url,visibility_status,visibility_overridden,hidden_reason,visibility_updated_at,works(id,title,title_ja,title_en,title_original,original_language))",
   artists: "*, media_assets(id,is_primary,rights_status), artist_field_sources(field_name,source,source_url,is_current), artist_tags(tag_id,tags(id,type,name,slug)), source_records!source_records_artist_id_fkey(id,external_id,source_url,data_sources(name,key),source_image_candidates(id,is_active,review_status,rights_status,discovery_source)), exhibition_artists(id,exhibition_id,role,exhibitions(id,title,publication_status)), work_artists(id,work_id,role,works(id,title,title_ja,title_en,title_original,original_language,publication_status))",
   works: "*, media_assets(id,is_primary,rights_status), work_field_sources(field_name,source,source_url,is_current), work_tags(tag_id,tags(id,type,name,slug)), source_records!source_records_work_id_fkey(id,external_id,source_url,data_sources(name,key),source_image_candidates(id,is_active,review_status,rights_status,discovery_source)), work_artists(id,artist_id,role,source,source_url,source_record_id,verified_at,visibility_status,visibility_overridden,hidden_reason,visibility_updated_at,artists(id,name)), collection_holdings(id,venue_id,holding_type,inventory_number,source,source_url,source_record_id,verified_at,visibility_status,visibility_overridden,hidden_reason,visibility_updated_at,venues(id,name)), work_presentations(id,venue_id,presentation_type,status,start_date,end_date,source,source_url,venues(id,name))",
 };
@@ -257,12 +259,9 @@ export async function listMasters(entity: MasterEntity, options: MasterListOptio
     );
     delete rpcOptions.page;
     delete rpcOptions.pageSize;
-    const { data: pageData, error: pageError } = await db.rpc("admin_list_master_ids", {
-      p_entity: entity,
-      p_options: rpcOptions,
-      p_page: page,
-      p_page_size: pageSize,
-    });
+    const { data: pageData, error: pageError } = entity === "venues"
+      ? await db.rpc("admin_list_venue_ids", { p_options: rpcOptions, p_page: page, p_page_size: pageSize })
+      : await db.rpc("admin_list_master_ids", { p_entity: entity, p_options: rpcOptions, p_page: page, p_page_size: pageSize });
     if (pageError) throw pageError;
     const pageResult = (pageData || {}) as { ids?: unknown; rows?: unknown; total?: unknown; allTotal?: unknown };
     const pageIds = Array.isArray(pageResult.ids) ? pageResult.ids.filter((id): id is string => typeof id === "string") : [];
@@ -396,6 +395,7 @@ export async function createMaster(entity: MasterEntity, input: Record<string, u
   const { data, error } = await db.from(entity).insert({ ...entitySpecificValues(entity, values), slug }).select("id").single();
   if (error) throw error;
   await recordProvenance(entity, data.id, values, typeof context === "string" ? { source: context } : context);
+  if (entity === "venues") await recordManualVenueEligibility(db, data.id, typeof context === "string" ? context : context.source, data.id);
   return data.id as string;
 }
 

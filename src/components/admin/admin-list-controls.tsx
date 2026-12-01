@@ -135,6 +135,7 @@ export function AdminListControls({ entity, params, publicationStatus, publicati
   const [holdingRelation, setHoldingRelation] = useState(() => initialBinary(params.holdingRelation));
   const [presentation, setPresentation] = useState(params.presentation ?? "");
   const [schedule, setSchedule] = useState(() => normalizeExhibitionSchedule(params.schedule));
+  const [eligibility, setEligibility] = useState(params.eligibility || "keep");
 
   useEffect(() => {
     if (open) return;
@@ -147,6 +148,7 @@ export function AdminListControls({ entity, params, publicationStatus, publicati
     setHoldingRelation(initialBinary(current.get("holdingRelation") ?? undefined));
     setPresentation(current.get("presentation") ?? "");
     setSchedule(normalizeExhibitionSchedule(current.get("schedule")));
+    setEligibility(current.get("eligibility") || "keep");
   }, [open, searchParamsKey]);
 
   useEffect(() => {
@@ -169,6 +171,7 @@ export function AdminListControls({ entity, params, publicationStatus, publicati
       holdingRelation: binaryListValue(holdingRelation.present, holdingRelation.missing),
       presentation,
       schedule,
+      eligibility,
     });
     navigate(router, pathname, query);
     close();
@@ -183,6 +186,7 @@ export function AdminListControls({ entity, params, publicationStatus, publicati
     setHoldingRelation({ present: true, missing: true });
     setPresentation("");
     setSchedule("current_upcoming");
+    setEligibility("keep");
     navigate(router, pathname, listFilterQuery(searchParams.toString(), entity));
     close();
   };
@@ -214,6 +218,7 @@ export function AdminListControls({ entity, params, publicationStatus, publicati
             </fieldset>}
             <BinaryCheckboxes legend="Image（画像）" value={image} onChange={setImage}/>
             {entity === "venues" && <BinaryCheckboxes legend="Coordinates（座標）" value={coordinates} onChange={setCoordinates}/>}
+            {entity === "venues" && <div className="field"><label htmlFor="admin-filter-eligibility">Eligibility（対象判定）</label><select id="admin-filter-eligibility" value={eligibility} onChange={(event) => setEligibility(event.target.value)}><option value="keep">Keep</option><option value="review">Review</option><option value="exclude">Exclude</option><option value="all">すべて</option></select></div>}
             {entity === "works" && <>
               <BinaryCheckboxes legend="Artist relation" value={artistRelation} onChange={setArtistRelation}/>
               <BinaryCheckboxes legend="Holding relation" value={holdingRelation} onChange={setHoldingRelation}/>

@@ -6,6 +6,7 @@ const core = repository.slice(repository.indexOf("export const MASTER_DETAIL_COR
 const data = repository.slice(repository.indexOf("export const MASTER_DETAIL_DATA_SELECTS"), repository.indexOf("function asRecords"));
 const baseMigration = readFileSync(new URL("../../../supabase/migrations/202612010001_admin_master_list_performance.sql", import.meta.url), "utf8");
 const stableMigration = readFileSync(new URL("../../../supabase/migrations/202612010002_admin_master_stable_list_order.sql", import.meta.url), "utf8");
+const eligibilityMigration = readFileSync(new URL("../../../supabase/migrations/202612010003_venue_eligibility_ledger.sql", import.meta.url), "utf8");
 const rowHelper = stableMigration.slice(stableMigration.indexOf("create or replace function public.admin_master_list_rows"), stableMigration.indexOf("create or replace function public.admin_list_master_ids"));
 
 describe("Admin master performance boundaries", () => {
@@ -99,6 +100,21 @@ describe("Admin master performance boundaries", () => {
     expect(stableMigration).toContain("grant execute on function public.admin_master_list_rows");
     expect(stableMigration).toContain("revoke all on function public.admin_list_master_ids");
     expect(stableMigration).toContain("grant execute on function public.admin_list_master_ids");
+  });
+
+  it("keeps Venue eligibility filtering inside one stable service-role RPC", () => {
+    expect(repository).toContain('db.rpc("admin_list_venue_ids"');
+    expect(eligibilityMigration).toContain("create or replace function public.admin_list_venue_ids");
+    expect(eligibilityMigration).toContain("order by created_at desc, id desc");
+    expect(eligibilityMigration).toContain("eligibility.decision = v_eligibility");
+    expect(eligibilityMigration).toContain("grant execute on function public.admin_list_venue_ids(jsonb, integer, integer) to service_role");
+  });
+
+  it("keeps ledger activation complete, relation-guarded, and reversible", () => {
+    expect(eligibilityMigration).toContain("venue_eligibility_isolation_active");
+    expect(eligibilityMigration).toContain("apply_venue_eligibility_manifest_v2");
+    expect(eligibilityMigration).toContain("deactivate_venue_eligibility_policy");
+    expect(eligibilityMigration).toContain("p_relation_snapshot is distinct from public.venue_eligibility_foreign_key_snapshot()");
   });
 
   it("keeps special search characters literal instead of treating them as SQL wildcards", () => {

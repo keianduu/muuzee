@@ -10,6 +10,7 @@ import { discoverWikidataVenuePage, discoverWikidataVenues, type DiscoveredWikid
 import { mapWikidataVenue } from "./venue-mapper";
 import { WIKIDATA_VENUE_CLASSES } from "./venue-type-mapper";
 import type { WikidataVenue, WikidataVenueImportSummary } from "./venue-import-types";
+import { evaluateVenueAcquisitionEligibility, recordAutomaticVenueEligibility } from "./venue-eligibility-ledger";
 import {
   claimVenueDiscoveryInventory,
   HOSTED_VENUE_INVENTORY_BATCH_SIZE,
@@ -430,6 +431,20 @@ async function processWikidataVenueCore(input: {
     if (linkedCandidateError) throw linkedCandidateError;
     target = linkedCandidate?.venue_id ? existing.find((row) => row.id === linkedCandidate.venue_id) || null : null;
   }
+  const eligibility = await evaluateVenueAcquisitionEligibility(db, {
+    venueId: target?.id || null,
+    sourceKey: "wikidata",
+    externalId: venue.qid,
+    qids: [venue.qid],
+    directTypeIds: venue.rawTypeIds,
+    discoveryRootIds: venue.discoveryRootIds,
+    relationCounts: {},
+    relationCountsComplete: true,
+  });
+  if (!eligibility.allowed) {
+    if (eligibility.gate.decision === "review") result.sourceSelectionRequired += 1;
+    return { linkedVenueId: target?.id || null, outcome: "review" };
+  }
   if (!target) {
     const match = bestExistingMatch(existing, venue);
     const classification = classifyWikidataVenueMatch(match?.scored.confidence || 0);
@@ -461,6 +476,12 @@ async function processWikidataVenueCore(input: {
       created = true;
       result.newVenues += 1;
       await saveMatchCandidate(db, target.id, venue, 1, ["Created from Wikidata Source A"], "matched");
+      if (eligibility.assessment) await recordAutomaticVenueEligibility(db, {
+        venueId: target.id,
+        sourceKey: "wikidata",
+        externalId: venue.qid,
+        assessment: eligibility.assessment,
+      });
     }
   }
 

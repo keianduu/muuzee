@@ -143,6 +143,7 @@ const LIST_FILTER_KEYS = [
   "type",
   "image",
   "coordinates",
+  "eligibility",
   "artistRelation",
   "holdingRelation",
   "presentation",
@@ -246,6 +247,7 @@ export type ListFilterValues = {
   holdingRelation?: string;
   presentation?: string;
   schedule?: ExhibitionSchedule;
+  eligibility?: string;
 };
 
 export function listFilterQuery(current: string, entity: AdminListEntity, values: ListFilterValues = {}) {
@@ -264,6 +266,7 @@ export function listFilterQuery(current: string, entity: AdminListEntity, values
   if (entity === "venues") {
     if (values.type?.length) params.set("type", [...new Set(values.type)].join(","));
     setValue("coordinates", values.coordinates);
+    setValue("eligibility", values.eligibility && values.eligibility !== "keep" ? values.eligibility : undefined);
   }
   if (entity === "works") {
     setValue("artistRelation", values.artistRelation);

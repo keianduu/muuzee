@@ -8,6 +8,7 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createImageResearchPrompt } from "@/lib/admin/image-research-prompt";
 import { evaluatePublication } from "@/lib/admin/publication";
 import { firstRelation, getExhibition } from "@/lib/admin/queries";
+import { filterEligibleVenueIds, recordManualVenueEligibility } from "@/lib/wikidata/venue-eligibility-ledger";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -43,8 +44,9 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     if (currentNormalizedName !== normalizedName || currentNormalizedAddress !== normalizedAddress) {
       let matchQuery = db.from("venues").select("id").eq("normalized_name", normalizedName); matchQuery = normalizedAddress ? matchQuery.eq("normalized_address", normalizedAddress) : matchQuery.is("normalized_address", null);
       const { data: matched, error: matchError } = await matchQuery.limit(2); if (matchError) throw matchError;
-      if (matched?.length === 1) venueId = matched[0].id;
-      else { const { data: created, error: createError } = await db.from("venues").insert({ slug: `${slugify(venueName)}-${randomUUID().slice(0, 8)}`, name: venueName, address: venueAddress, normalized_name: normalizedName, normalized_address: normalizedAddress, venue_type: "other" }).select("id").single(); if (createError) throw createError; venueId = created.id; }
+      const eligibleMatches = await filterEligibleVenueIds(db, (matched || []).map((row) => row.id));
+      if (eligibleMatches.length === 1) venueId = eligibleMatches[0];
+      else { const { data: created, error: createError } = await db.from("venues").insert({ slug: `${slugify(venueName)}-${randomUUID().slice(0, 8)}`, name: venueName, address: venueAddress, normalized_name: normalizedName, normalized_address: normalizedAddress, venue_type: "other" }).select("id").single(); if (createError) throw createError; venueId = created.id; await recordManualVenueEligibility(db, venueId, "manual_exhibition", id); }
     }
     const { error: dateError } = await db.from("exhibition_occurrences").update({ venue_id: venueId, start_date: nullableText(body.start_date), end_date: nullableText(body.end_date), opening_hours_text: nullableText(body.opening_hours_text), closed_days_text: nullableText(body.closed_days_text), ticket_url: ticketUrl }).eq("id", occurrence.id); if (dateError) throw dateError;
     revalidatePath("/admin"); revalidatePath("/admin/exhibitions"); revalidatePath(`/admin/exhibitions/${id}`);

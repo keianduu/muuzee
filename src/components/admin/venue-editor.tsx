@@ -15,6 +15,7 @@ import { AdminFeedback } from "./admin-feedback";
 import { dispatchAdminMediaMutation } from "@/lib/admin/media-asset-state";
 import { AdminTabs } from "./admin-tabs";
 import { AdminDataReview, AdminDataSection, AdminExternalSourceList, AdminProvenanceSummary, AdminReviewQueue } from "./admin-data-review";
+import { formatAdminDateTime } from "@/lib/admin/admin-date-time";
 
 type PanelOptions = { candidateId?: string | null; runId?: string | null; targetUrl?: string | null };
 
@@ -78,6 +79,8 @@ export function VenueEditor({ venue, showBasicForm = true, view = "all", tagRows
   const imageCandidates = (venue.source_records || []).flatMap((source) => source.source_image_candidates || []);
   const coordinateCandidates = [...(venue.venue_coordinate_candidates || [])].sort((a, b) => b.updated_at.localeCompare(a.updated_at));
   const pendingCoordinateCandidates = coordinateCandidates.filter((candidate) => candidate.review_status === "candidate");
+  const eligibilityHistory = [...(((venue as unknown as Record<string, unknown>).venue_eligibility_decisions || []) as Array<Record<string, unknown>>)]
+    .sort((a, b) => String(b.effective_at || b.created_at).localeCompare(String(a.effective_at || a.created_at)));
 
   return <>
     {(view === "all" || view === "edit") && <div className="venue-edit-surface">
@@ -93,6 +96,8 @@ export function VenueEditor({ venue, showBasicForm = true, view = "all", tagRows
       <AdminDataSection title="項目の出典"><AdminProvenanceSummary record={venue as unknown as Record<string, unknown>} fields={VENUE_PROVENANCE_FIELDS} sources={venue.venue_field_sources || []} sourceLabel={venueSourceLabel}/></AdminDataSection>
 
       <AdminDataSection title="外部データ"><AdminExternalSourceList sourceRecords={venue.source_records || []}/></AdminDataSection>
+
+      <AdminDataSection title="Eligibility Evidence（対象判定履歴）"><div className="table-wrap"><table><thead><tr><th>判定</th><th>理由</th><th>Origin</th><th>Policy</th><th>日時</th></tr></thead><tbody>{eligibilityHistory.map((item) => <tr key={String(item.id)}><td>{String(item.decision)}{item.is_current ? " · Current" : ""}</td><td>{String(item.reason_code || "—")}</td><td>{String(item.decision_origin || "—")}</td><td>{String(item.policy_version || "—")}</td><td>{formatAdminDateTime(item.effective_at ? String(item.effective_at) : item.created_at ? String(item.created_at) : null)}</td></tr>)}{!eligibilityHistory.length && <tr><td colSpan={5} className="empty-state">Eligibility ledgerは未適用です。</td></tr>}</tbody></table></div></AdminDataSection>
 
       {(pendingIdentityCandidates.length > 0 || pendingCoordinateCandidates.length > 0) && <AdminDataSection title="要確認">
         <AdminReviewQueue title="Wikidata identity候補" items={pendingIdentityCandidates.map((candidate) => ({

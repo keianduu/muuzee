@@ -24,6 +24,7 @@
     "db:generate:venue-discovery:stg": "node scripts/generate-venue-discovery-inventory.mjs",
     "db:generate:venue-discovery:prod": "node scripts/generate-venue-discovery-inventory.mjs",
     "db:audit:venue-eligibility:prod": "vite-node -c vitest.config.ts scripts/audit-venue-eligibility.mjs --prod",
+    "db:apply:venue-eligibility:prod": "node scripts/apply-venue-eligibility-manifest.mjs --prod",
     "db:generate:artist-discovery:local": "node --env-file=.env.local scripts/generate-artist-discovery-inventory.mjs",
     "db:manifest:artist:build": "node scripts/build-artist-seed-manifest-v3.mjs",
     "db:manifest:artist:audit": "node scripts/audit-artist-seed-manifest-eligibility.mjs",

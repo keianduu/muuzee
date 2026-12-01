@@ -326,7 +326,7 @@ describe("Venue periodic refresh", () => {
     const applyPlan = vi.fn();
     const finishRun = vi.fn();
     const value = target();
-    const result = await runVenuePeriodicRefresh({ dryRun: true, limit: 20 }, {} as SupabaseClient, {
+    const result = await runVenuePeriodicRefresh({ dryRun: true, limit: 20 }, eligibilityDb(), {
       loadCoverageCursor: noCoverageCursor(),
       loadTargets: vi.fn().mockResolvedValue(batch([value])),
       fetchVenues: vi.fn().mockResolvedValue({ venues: new Map([["Q123", venue()]]), errors: new Map() }),
@@ -360,8 +360,8 @@ describe("Venue periodic refresh", () => {
       applyPlan: vi.fn(),
       finishRun,
     };
-    const dryResult = await runVenuePeriodicRefresh({ dryRun: true, limit: 2 }, {} as SupabaseClient, dependencies);
-    const applyResult = await runVenuePeriodicRefresh({ dryRun: false, limit: 2 }, {} as SupabaseClient, dependencies);
+    const dryResult = await runVenuePeriodicRefresh({ dryRun: true, limit: 2 }, eligibilityDb(), dependencies);
+    const applyResult = await runVenuePeriodicRefresh({ dryRun: false, limit: 2 }, eligibilityDb(), dependencies);
 
     expect(dryResult.records.map((record) => record.venueId)).toEqual(applyResult.records.map((record) => record.venueId));
     expect(loadTargets).toHaveBeenNthCalledWith(1, expect.anything(), 2, cursor);
@@ -399,8 +399,8 @@ describe("Venue periodic refresh", () => {
       finishRun,
     };
 
-    const first = await runVenuePeriodicRefresh({ dryRun: false, limit: 2 }, {} as SupabaseClient, dependencies);
-    const second = await runVenuePeriodicRefresh({ dryRun: false, limit: 2 }, {} as SupabaseClient, dependencies);
+    const first = await runVenuePeriodicRefresh({ dryRun: false, limit: 2 }, eligibilityDb(), dependencies);
+    const second = await runVenuePeriodicRefresh({ dryRun: false, limit: 2 }, eligibilityDb(), dependencies);
 
     expect(first.records.map((record) => record.venueId)).toEqual(["venue-001", "venue-002"]);
     expect(second.records.map((record) => record.venueId)).toEqual(["venue-003", "venue-004"]);
@@ -437,8 +437,8 @@ describe("Venue periodic refresh", () => {
       finishRun: vi.fn(async (_db: SupabaseClient, _result: unknown, coverage: unknown) => { storedMetrics = coverage; }),
     };
 
-    const endRun = await runVenuePeriodicRefresh({ dryRun: false, limit: 20 }, {} as SupabaseClient, dependencies);
-    const wrappedRun = await runVenuePeriodicRefresh({ dryRun: false, limit: 20 }, {} as SupabaseClient, dependencies);
+    const endRun = await runVenuePeriodicRefresh({ dryRun: false, limit: 20 }, eligibilityDb(), dependencies);
+    const wrappedRun = await runVenuePeriodicRefresh({ dryRun: false, limit: 20 }, eligibilityDb(), dependencies);
     expect(endRun.records.map((record) => record.venueId)).toEqual(["venue-002"]);
     expect(wrappedRun.records.map((record) => record.venueId)).toEqual(["venue-001"]);
     expect(loadTargets).toHaveBeenNthCalledWith(1, expect.anything(), 20, { venueId: "venue-001" });
@@ -476,7 +476,7 @@ describe("Venue periodic refresh", () => {
     const ambiguity: VenueIdentityAmbiguity = {
       venueId: "venue-1", venueName: "曖昧Venue", qids: ["Q1", "Q2"], qidCount: 2, status: "identity_ambiguous",
     };
-    const result = await runVenuePeriodicRefresh({ dryRun: false }, {} as SupabaseClient, {
+    const result = await runVenuePeriodicRefresh({ dryRun: false }, eligibilityDb(), {
       loadCoverageCursor: noCoverageCursor(),
       loadTargets: vi.fn().mockResolvedValue(batch([], [ambiguity])),
       fetchVenues, createRun, applyPlan, finishRun,
@@ -493,7 +493,7 @@ describe("Venue periodic refresh", () => {
     const createRun = vi.fn().mockResolvedValue("run-1");
     const applyPlan = vi.fn().mockResolvedValue(undefined);
     const finishRun = vi.fn().mockResolvedValue(undefined);
-    const result = await runVenuePeriodicRefresh({ dryRun: false }, {} as SupabaseClient, {
+    const result = await runVenuePeriodicRefresh({ dryRun: false }, eligibilityDb(), {
       loadCoverageCursor: noCoverageCursor(),
       loadTargets: vi.fn().mockResolvedValue(batch(values)),
       fetchVenues: vi.fn().mockResolvedValue({ venues: new Map([["Q123", venue()], ["Q456", venue({ qid: "Q456", name: "同一", officialUrl: null, venueType: "other" })]]), errors: new Map() }),
@@ -510,7 +510,7 @@ describe("Venue periodic refresh", () => {
 
   it("records a fetch failure without guessing or applying that Venue", async () => {
     const applyPlan = vi.fn();
-    const result = await runVenuePeriodicRefresh({ dryRun: false }, {} as SupabaseClient, {
+    const result = await runVenuePeriodicRefresh({ dryRun: false }, eligibilityDb(), {
       loadCoverageCursor: noCoverageCursor(),
       loadTargets: vi.fn().mockResolvedValue(batch([target()])),
       fetchVenues: vi.fn().mockResolvedValue({ venues: new Map(), errors: new Map([["Q123", "upstream failed"]]) }),
@@ -519,4 +519,25 @@ describe("Venue periodic refresh", () => {
     expect(result.errors).toEqual([{ qid: "Q123", venueId: "venue-1", message: "upstream failed" }]);
     expect(applyPlan).not.toHaveBeenCalled();
   });
+
+  it("does not refresh Review or Exclude Venues after eligibility activation", async () => {
+    const value = target();
+    const db = { rpc: vi.fn(async () => ({ data: [], error: null })) } as unknown as SupabaseClient;
+    const fetchVenues = vi.fn();
+    const applyPlan = vi.fn();
+    const result = await runVenuePeriodicRefresh({ dryRun: false }, db, {
+      loadCoverageCursor: noCoverageCursor(),
+      loadTargets: vi.fn().mockResolvedValue(batch([value])),
+      fetchVenues,
+      createRun: vi.fn().mockResolvedValue("run-eligibility"),
+      applyPlan,
+      finishRun: vi.fn(),
+    });
+    expect(result).toMatchObject({ scanned: 0, fetched: 0, changed: 0 });
+    expect(fetchVenues).not.toHaveBeenCalled();
+    expect(applyPlan).not.toHaveBeenCalled();
+  });
 });
+function eligibilityDb() {
+  return { rpc: vi.fn(async (_name: string, args: { p_ids?: string[] }) => ({ data: args.p_ids || [], error: null })) } as unknown as SupabaseClient;
+}

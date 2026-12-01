@@ -8,6 +8,7 @@ import { shouldApplySourceField, wikidataFields } from "@/lib/venue-enrichment/s
 import { getWikidataEntities } from "./client";
 import { mapWikidataVenue } from "./venue-mapper";
 import type { WikidataVenue } from "./venue-import-types";
+import { filterEligibleVenueIds } from "./venue-eligibility-ledger";
 
 const OPERATION_TYPE = "venue_periodic_refresh";
 const DEFAULT_LIMIT = 20;
@@ -490,7 +491,8 @@ export async function runVenuePeriodicRefresh(
     scanEndCursor: batch.scanEndCursor,
     reachedCorpusEnd: batch.reachedCorpusEnd,
   };
-  const targets = batch.targets;
+  const eligibleVenueIds = new Set(await filterEligibleVenueIds(db, batch.targets.map((target) => target.venue.id)));
+  const targets = batch.targets.filter((target) => eligibleVenueIds.has(target.venue.id));
   const records: VenuePeriodicRefreshResult["records"] = [];
   const result: VenuePeriodicRefreshResult = {
     dryRun, runId: null, limit, requested: limit, scanned: targets.length, fetched: 0, changed: 0, unchanged: 0,

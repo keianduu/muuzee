@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { filterEligibleVenueIds } from "@/lib/wikidata/venue-eligibility-ledger";
 
 export type VenueResolutionStatus = "resolved" | "ambiguous" | "unresolved";
 export type VenueResolutionInput = {
@@ -103,10 +104,13 @@ export async function resolveVenues(db: SupabaseClient, inputs: VenueResolutionI
       externalRows.push(...(data || []).map((row) => ({ ...row, source_key: sourceKey })));
     }
   }
+  const eligibleExternalIds = new Set(await filterEligibleVenueIds(db, externalRows
+    .map((row) => row.venue_id)
+    .filter((id): id is string => typeof id === "string")));
   for (const input of externalInputs) {
     const valid = externalRows.filter((row) => row.source_key === input.sourceKey && row.external_id === input.externalId).filter((row) => {
       const venue = (Array.isArray(row.venues) ? row.venues[0] : row.venues) as { is_active?: boolean; merged_into_venue_id?: string | null } | null;
-      return row.venue_id && venue && venue.is_active !== false && !venue.merged_into_venue_id;
+      return row.venue_id && eligibleExternalIds.has(String(row.venue_id)) && venue && venue.is_active !== false && !venue.merged_into_venue_id;
     });
     const ids = [...new Set(valid.map((row) => row.venue_id as string))];
     const externalResolution = chooseExternalVenueResolution(ids);
@@ -123,9 +127,12 @@ export async function resolveVenues(db: SupabaseClient, inputs: VenueResolutionI
     if (error) throw error;
     rows.push(...(data || []));
   }
+  const eligibleSearchIds = new Set(await filterEligibleVenueIds(db, rows
+    .map((row) => row.venue_id)
+    .filter((id): id is string => typeof id === "string")));
   for (const input of remaining) {
     const names = new Set([normalizeVenueSearchKey(input.sourceName), normalizeVenueSearchKey(input.officialUrl)].filter(Boolean));
-    const candidates = rows.filter((row) => names.has(String(row.normalized_value))).map((row) => {
+    const candidates = rows.filter((row) => names.has(String(row.normalized_value)) && eligibleSearchIds.has(String(row.venue_id))).map((row) => {
       const venue = row.venues as unknown as { id: string; name: string; name_en: string | null; address: string | null };
       return { id: venue.id, name: venue.name, nameEn: venue.name_en, address: venue.address, keyType: row.key_type as VenueResolutionCandidate["keyType"] };
     });
