@@ -18,7 +18,7 @@ Audit target: Supabase Production `lqinmolonctddovltujy`。実行日: 2026-12-01
 | Exclude | 565 | 明確な非美術class、または公式情報による非美術判定。既存relationは0 |
 | Review | 3,039 | 広義museumだけ、歴史・閉館Policy依存、証拠不足、またはrelation保護が必要 |
 
-Manifest checksum: `b55800e59536590c8773381bd3f58c2745173a5a1bc027db47fcab57fd614b2e`。checksumは生成時刻を含まず、Policy versionとCanonical順に整列したrecordsだけから決定する。
+Manifest checksum: `47f056611f428e35a28a98f9015b2fe8c87810cc473a22533ab8073b4baafd7b`。checksumは生成時刻を含まず、Policy versionとCanonical順に整列したrecordsだけから決定する。明示confidenceはhigh 1,907 / medium 62 / low 2,977。
 
 公開可能な集計は`data/venue-eligibility/venue-eligibility-summary.v1.json`、全個票はGit-ignoredの`artifacts/order3442/venue-eligibility-manifest.v1.json`に保存する。個票はCanonical UUID、QID、name、保存済みclass、判定根拠、relation countを持つ。
 

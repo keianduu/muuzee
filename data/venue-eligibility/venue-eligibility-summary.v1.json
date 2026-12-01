@@ -1,6 +1,6 @@
 {
   "policyVersion": "2026-12-01.1",
-  "generatedAt": "2026-12-01T04:56:03.520Z",
+  "generatedAt": "2026-12-01T05:00:29.641Z",
   "total": 4946,
   "counts": {
     "keep": 1342,
@@ -13,6 +13,11 @@
     "non_art_class": 564,
     "historical_policy": 62,
     "official_non_art_evidence": 1
+  },
+  "confidenceCounts": {
+    "high": 1907,
+    "medium": 62,
+    "low": 2977
   },
   "relationImpact": {
     "keep": 113,
@@ -304,7 +309,7 @@
       }
     ]
   },
-  "checksum": "b55800e59536590c8773381bd3f58c2745173a5a1bc027db47fcab57fd614b2e",
+  "checksum": "47f056611f428e35a28a98f9015b2fe8c87810cc473a22533ab8073b4baafd7b",
   "examples": {
     "exclude": [
       {

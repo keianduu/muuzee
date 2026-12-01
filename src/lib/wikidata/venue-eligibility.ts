@@ -64,6 +64,7 @@ export type VenueEligibilityInput = {
 
 export type VenueEligibilityAssessment = {
   decision: VenueEligibilityDecision;
+  confidence: "high" | "medium" | "low";
   reasonCode:
     | "art_class"
     | "non_art_class"
@@ -95,6 +96,7 @@ export function assessVenueEligibility(input: VenueEligibilityInput): VenueEligi
   if (override) {
     return {
       decision: hasRelations ? "review" : override.decision,
+      confidence: hasRelations ? "medium" : "high",
       reasonCode: hasRelations ? "non_art_with_relations" : override.reasonCode,
       matchedClassIds: [],
       hasRelations,
@@ -103,18 +105,19 @@ export function assessVenueEligibility(input: VenueEligibilityInput): VenueEligi
   }
 
   if (artMatches.length) {
-    return { decision: "keep", reasonCode: "art_class", matchedClassIds: artMatches, hasRelations, evidenceUrls: [] };
+    return { decision: "keep", confidence: "high", reasonCode: "art_class", matchedClassIds: artMatches, hasRelations, evidenceUrls: [] };
   }
 
   const policyMatches = directTypeIds.filter((id) => VENUE_ELIGIBILITY_CLASSES.policyDependent.has(id));
   if (policyMatches.length) {
-    return { decision: "review", reasonCode: "historical_policy", matchedClassIds: policyMatches, hasRelations, evidenceUrls: [] };
+    return { decision: "review", confidence: "medium", reasonCode: "historical_policy", matchedClassIds: policyMatches, hasRelations, evidenceUrls: [] };
   }
 
   const nonArtMatches = directTypeIds.filter((id) => VENUE_ELIGIBILITY_CLASSES.clearNonArt.has(id));
   if (nonArtMatches.length) {
     return {
       decision: hasRelations ? "review" : "exclude",
+      confidence: hasRelations ? "medium" : "high",
       reasonCode: hasRelations ? "non_art_with_relations" : "non_art_class",
       matchedClassIds: nonArtMatches,
       hasRelations,
@@ -123,10 +126,10 @@ export function assessVenueEligibility(input: VenueEligibilityInput): VenueEligi
   }
 
   if (input.qids.length === 0 || directTypeIds.length === 0) {
-    return { decision: "review", reasonCode: "missing_wikidata_evidence", matchedClassIds: [], hasRelations, evidenceUrls: [] };
+    return { decision: "review", confidence: "low", reasonCode: "missing_wikidata_evidence", matchedClassIds: [], hasRelations, evidenceUrls: [] };
   }
 
-  return { decision: "review", reasonCode: "broad_discovery_only", matchedClassIds: [], hasRelations, evidenceUrls: [] };
+  return { decision: "review", confidence: "low", reasonCode: "broad_discovery_only", matchedClassIds: [], hasRelations, evidenceUrls: [] };
 }
 
 export function canAutoAcquireVenue(input: VenueEligibilityInput) {

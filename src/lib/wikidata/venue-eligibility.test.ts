@@ -4,7 +4,7 @@ import { assessVenueEligibility, canAutoAcquireVenue } from "./venue-eligibility
 describe("Venue eligibility policy", () => {
   it("keeps explicit art-museum and gallery classes", () => {
     expect(assessVenueEligibility({ qids: ["Q1"], directTypeIds: ["Q207694"], discoveryRootIds: ["Q33506"] }))
-      .toMatchObject({ decision: "keep", reasonCode: "art_class" });
+      .toMatchObject({ decision: "keep", confidence: "high", reasonCode: "art_class" });
     expect(assessVenueEligibility({ qids: ["Q2"], directTypeIds: ["Q1007870"], discoveryRootIds: ["Q1007870"] }))
       .toMatchObject({ decision: "keep", reasonCode: "art_class" });
   });
@@ -21,13 +21,13 @@ describe("Venue eligibility policy", () => {
 
   it("applies a versioned official-evidence override without weakening relation safety", () => {
     expect(assessVenueEligibility({ qids: ["Q11224217"], directTypeIds: ["Q33506"], discoveryRootIds: ["Q33506"] }))
-      .toMatchObject({ decision: "exclude", reasonCode: "official_non_art_evidence" });
+      .toMatchObject({ decision: "exclude", confidence: "high", reasonCode: "official_non_art_evidence" });
     expect(assessVenueEligibility({
       qids: ["Q11224217"],
       directTypeIds: ["Q33506"],
       discoveryRootIds: ["Q33506"],
       relationCounts: { exhibitionOccurrences: 1 },
-    })).toMatchObject({ decision: "review", reasonCode: "non_art_with_relations" });
+    })).toMatchObject({ decision: "review", confidence: "medium", reasonCode: "non_art_with_relations" });
   });
 
   it("sends clear non-art records with Works or Exhibition relations to review", () => {
@@ -41,9 +41,9 @@ describe("Venue eligibility policy", () => {
 
   it("does not auto-decide defunct or broad museum records", () => {
     expect(assessVenueEligibility({ qids: ["Q5"], directTypeIds: ["Q123124127"], discoveryRootIds: ["Q33506"] }))
-      .toMatchObject({ decision: "review", reasonCode: "historical_policy" });
+      .toMatchObject({ decision: "review", confidence: "medium", reasonCode: "historical_policy" });
     expect(assessVenueEligibility({ qids: ["Q6"], directTypeIds: ["Q33506"], discoveryRootIds: ["Q33506"] }))
-      .toMatchObject({ decision: "review", reasonCode: "broad_discovery_only" });
+      .toMatchObject({ decision: "review", confidence: "low", reasonCode: "broad_discovery_only" });
   });
 
   it("fails closed for future automatic acquisition", () => {

@@ -165,6 +165,7 @@ export function buildVenueEligibilityManifest(rows, benchmark, generatedAt) {
       directTypeIds,
       discoveryRootIds,
       decision: assessment.decision,
+      confidence: assessment.confidence,
       reasonCode: assessment.reasonCode,
       matchedClassIds: assessment.matchedClassIds,
       evidenceUrls: assessment.evidenceUrls,
@@ -191,10 +192,12 @@ export function buildVenueEligibilityManifest(rows, benchmark, generatedAt) {
   const counts = { keep: 0, exclude: 0, review: 0 };
   const reasonCounts = {};
   const relationImpact = { keep: 0, exclude: 0, review: 0 };
+  const confidenceCounts = { high: 0, medium: 0, low: 0 };
   const discoveryRootCounts = {};
   const directTypeCounts = {};
   for (const record of records) {
     counts[record.decision] += 1;
+    confidenceCounts[record.confidence] += 1;
     reasonCounts[record.reasonCode] = (reasonCounts[record.reasonCode] || 0) + 1;
     if (Object.values(record.relationCounts).some((value) => value > 0)) relationImpact[record.decision] += 1;
     for (const rootId of record.discoveryRootIds) discoveryRootCounts[rootId] = (discoveryRootCounts[rootId] || 0) + 1;
@@ -211,6 +214,7 @@ export function buildVenueEligibilityManifest(rows, benchmark, generatedAt) {
       total: records.length,
       counts,
       reasonCounts,
+      confidenceCounts,
       relationImpact,
       discoveryRootCounts,
       topDirectTypeCounts: Object.entries(directTypeCounts).sort((left, right) => right[1] - left[1] || left[0].localeCompare(right[0])).slice(0, 30).map(([qid, count]) => ({ qid, count })),
