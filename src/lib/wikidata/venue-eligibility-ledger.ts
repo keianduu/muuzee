@@ -19,6 +19,21 @@ export type VenueEligibilityGate = {
   origin?: string;
 };
 
+type SupabaseLikeError = { code?: string | null; message?: string | null; details?: string | null };
+
+export function isVenueEligibilitySchemaMissing(error: unknown) {
+  const candidate = (error || {}) as SupabaseLikeError;
+  const message = `${candidate.message || ""} ${candidate.details || ""}`.toLowerCase();
+  return candidate.code === "PGRST202"
+    || candidate.code === "42883"
+    || candidate.code === "42P01"
+    || message.includes("could not find the function public.venue_eligibility_")
+    || message.includes("could not find the function public.filter_venue_resolution_ids")
+    || message.includes("could not find the function public.create_venue_with_eligibility")
+    || message.includes("relation \"public.venue_eligibility_")
+    || (message.includes("venue_eligibility_decisions") && (message.includes("schema cache") || message.includes("relationship")));
+}
+
 function gateRecord(value: unknown): VenueEligibilityGate {
   const row = (value || {}) as Record<string, unknown>;
   const decision = row.decision === "keep" || row.decision === "review" || row.decision === "exclude" ? row.decision : null;
@@ -41,6 +56,9 @@ export async function getVenueEligibilityGate(
     p_source_key: input.sourceKey || "wikidata",
     p_external_id: input.externalId || "",
   });
+  if (error && isVenueEligibilitySchemaMissing(error)) {
+    return { active: false, decision: null, reasonCode: "schema_pending" } satisfies VenueEligibilityGate;
+  }
   if (error) throw error;
   return gateRecord(data);
 }
@@ -48,6 +66,7 @@ export async function getVenueEligibilityGate(
 export async function filterEligibleVenueIds(db: SupabaseClient, venueIds: string[]) {
   if (!venueIds.length) return [];
   const { data, error } = await db.rpc("filter_venue_resolution_ids", { p_ids: [...new Set(venueIds)] });
+  if (error && isVenueEligibilitySchemaMissing(error)) return [...new Set(venueIds)];
   if (error) throw error;
   return Array.isArray(data) ? data.filter((id): id is string => typeof id === "string") : [];
 }
@@ -77,6 +96,7 @@ export async function recordAutomaticVenueEligibility(
     p_decision_origin: "automatic_gate",
     p_event_key: acquisitionEligibilityEventKey(input.sourceKey, input.externalId, input.assessment, input.venueId),
   });
+  if (error && isVenueEligibilitySchemaMissing(error)) return;
   if (error) throw error;
 }
 
@@ -93,7 +113,60 @@ export async function recordManualVenueEligibility(db: SupabaseClient, venueId: 
     p_decision_origin: "manual_admin_creation",
     p_event_key: `manual:${venueId}`,
   });
+  if (error && isVenueEligibilitySchemaMissing(error)) return;
   if (error) throw error;
+}
+
+export async function createVenueWithEligibility<T extends Record<string, unknown>>(
+  db: SupabaseClient,
+  values: T,
+  input: {
+    sourceKey: string;
+    externalId: string;
+    reasonCode: string;
+    evidence: Record<string, unknown>;
+    decisionOrigin: "automatic_gate" | "manual_admin_creation";
+    eventKey: string;
+  },
+) {
+  const { data, error } = await db.rpc("create_venue_with_eligibility", {
+    p_values: values,
+    p_source_key: input.sourceKey,
+    p_external_id: input.externalId,
+    p_reason_code: input.reasonCode,
+    p_evidence: input.evidence,
+    p_policy_version: VENUE_ELIGIBILITY_POLICY_VERSION,
+    p_manifest_checksum: VENUE_ELIGIBILITY_MANIFEST_V2_CHECKSUM,
+    p_decision_origin: input.decisionOrigin,
+    p_event_key: input.eventKey,
+  });
+  if (!error) return data as T & { id: string };
+  if (!isVenueEligibilitySchemaMissing(error)) throw error;
+
+  // Deployment compatibility only: a reviewed application build may briefly
+  // execute before 202612010003 reaches the target database. Once the RPC and
+  // trigger exist, every Venue creation is atomic and DB-enforced.
+  const { data: created, error: createError } = await db.from("venues").insert(values).select("*").single();
+  if (createError || !created) throw createError || new Error("Venue could not be created");
+  if (input.decisionOrigin === "manual_admin_creation") {
+    await recordManualVenueEligibility(db, created.id, input.sourceKey, input.externalId);
+  } else {
+    await recordAutomaticVenueEligibility(db, {
+      venueId: created.id,
+      sourceKey: input.sourceKey,
+      externalId: input.externalId,
+      assessment: {
+        decision: "keep",
+        reasonCode: input.reasonCode as VenueEligibilityAssessment["reasonCode"],
+        confidence: typeof input.evidence.confidence === "string" ? input.evidence.confidence as VenueEligibilityAssessment["confidence"] : "high",
+        matchedClassIds: Array.isArray(input.evidence.matchedClassIds) ? input.evidence.matchedClassIds.filter((value): value is string => typeof value === "string") : [],
+        evidenceUrls: Array.isArray(input.evidence.evidenceUrls) ? input.evidence.evidenceUrls.filter((value): value is string => typeof value === "string") : [],
+        hasRelations: input.evidence.hasRelations === true,
+        relationStateComplete: input.evidence.relationStateComplete === true,
+      },
+    });
+  }
+  return created as T & { id: string };
 }
 
 export async function evaluateVenueAcquisitionEligibility(

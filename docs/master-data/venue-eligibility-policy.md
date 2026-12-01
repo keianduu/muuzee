@@ -1,6 +1,6 @@
 # Venue Master Eligibility Policy
 
-Status: Order 344.2 Phase A.2 audit contract. Production cleanup is not authorized by this document.
+Status: Order 344.2 Phase B.2 approved reversible-isolation contract. Physical cleanup is not authorized by this document.
 
 ## Purpose
 
@@ -107,9 +107,9 @@ Service protectionはcollection holding、Work candidate/presentation、Exhibiti
 
 Work importの要確認Candidateは98件、全件`matched_venue_id = null`。現行Canonical name / name_enとの同一normalization exact matchは0件であり、本監査だけで安全に再matchできる候補は0。Works rematchは別のHuman-reviewed resolution taskで行う。
 
-## Cleanup proposal
+## Reversible isolation rollout
 
-Human approval後の別Phaseで、次の順序を守る。
+Phase B.2 approvalにより、Manifest v2をdedicated ledgerへ反映し、可逆的な通常取得対象の境界を有効化する。次の順序を守る。
 
 1. checksumとexact Production targetを再確認する。
 2. Keep / Exclude / Reviewの件数とrelation countsがManifestから変化していないことを確認する。
@@ -118,7 +118,7 @@ Human approval後の別Phaseで、次の順序を守る。
 5. FK / ownership mismatch、Works / Exhibition / User relationのpostconditionをtransaction内で確認する。
 6. Reviewは変更しない。
 
-現在のschemaにはeligibility decision ledgerがない。`venue_discovery_inventory.state`へ意味を流用せず、次Phaseでdedicated eligibility ledgerを設計してからProductionへ適用する。最小contractはvenue ID、state、reason、Policy version、Manifest checksum、Evidence URL/source、review history、Human override、effective timeを持つappend-oriented履歴である。
+Migration `202612010003_venue_eligibility_ledger.sql`がdedicated eligibility ledger、activation、resolver/list gate、atomic classified creation、旧Application迂回防止を所有する。`venue_discovery_inventory.state`へEligibilityの意味を流用しない。Ledgerはvenue ID、decision、reason、Policy version、Manifest checksum、Evidence、review history、Human override、effective timeを持つappend-oriented履歴である。
 
 Excludeは物理削除せず、通常一覧・検索・画像取得・将来自動取得から可逆的に外す。Publication / `is_active` / completenessとは独立させる。Human overrideは元Evidenceを破棄せず新しいdecision eventとして記録する。再取得時はQID/source identityでledgerを確認し、KeepだけCanonical mutationへ進め、Reviewは隔離、Excludeは再作成せずsettleする。
 
@@ -126,7 +126,7 @@ Excludeは物理削除せず、通常一覧・検索・画像取得・将来自�
 
 `src/lib/wikidata/venue-eligibility.ts`が判定の共通contractである。`canAutoAcquireVenue()`はKeepだけを許可し、Review / Excludeをfail closedにする。
 
-Phase Aでは既存consumerへ接続しない。理由は、Reviewを永続化する専用stateがなく、既存の`processed` / `invalid`へ押し込むと証拠・再審査abilityを失うためである。次Phaseは次を同じ変更に含める。
+Phase Bでは既存consumer / resolverへ共通Gateを接続する。Reviewを`processed` / `invalid`へ押し込まず、専用ledgerで証拠と再審査abilityを保持する。実装は次を同じ変更に含める。
 
 - dedicated eligibility ledger / reason / Policy version / checksum
 - claim後、Canonical mutation前のGate
@@ -135,9 +135,9 @@ Phase Aでは既存consumerへ接続しない。理由は、Reviewを永続化�
 - existing Exact QID / ownership / provenance rulesの維持
 - official-evidence overrideのversioned review
 
-## Next-phase approval envelope proposal
+## Phase B.2 approved boundary
 
-次PhaseはManifest v2を変更せず、次の範囲に限定する。
+Manifest v2を変更せず、次の範囲に限定する。
 
 1. dedicated eligibility ledger migrationとread/write contractをLOCAL/STGで検証する。
 2. exact policy version / checksumをguardし、4,946件のv2 decisionをledgerへidempotent backfillする。
@@ -146,7 +146,7 @@ Phase Aでは既存consumerへ接続しない。理由は、Reviewを永続化�
 5. Production apply前後で全23 FK、Publication、ownership、source/provenance、Inventoryを照合する。
 6. physical delete、hard archive、Works rematch、画像取得、Publishは対象外とする。
 
-Approval時にはexact migration、expected row counts、rollback、STG canary、Production checksum guardを別途提示する。
+Physical delete、Archive、source unlink、Works rematch、画像取得、Rights、Publishはこの境界に含めない。
 
 ## Image acquisition handoff
 

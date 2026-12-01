@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,6 +8,7 @@ import {
   createSupabaseCliExecutor,
 } from "./lib/venue-discovery-inventory-persistence.mjs";
 import { APPROVED_PROD_PROJECT_REF } from "./lib/venue-discovery-inventory-generator.mjs";
+import { venueEligibilityManifestChecksum } from "./lib/venue-eligibility-manifest.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const PREVIOUS_PRIVATE_ARTIFACT = join(ROOT, "artifacts/order3442/venue-eligibility-manifest.v1.json");
@@ -115,10 +115,6 @@ function arrayValue(value) {
     return value.slice(1, -1).split(",").filter(Boolean).map((item) => item.replace(/^"|"$/g, ""));
   }
   throw new Error("Unexpected PostgreSQL array representation.");
-}
-
-function stableChecksum(value) {
-  return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
 
 function safeIdentifier(value) {
@@ -323,8 +319,7 @@ export function buildVenueEligibilityManifest(rows, benchmark, generatedAt, opti
     for (const source of record.evidenceSources) evidenceSourceCounts[source] = (evidenceSourceCounts[source] || 0) + 1;
     if (record.previousDecision) transitionMatrix[record.previousDecision][record.decision] += 1;
   }
-  const checksumCore = { policyVersion: VENUE_ELIGIBILITY_POLICY_VERSION, records };
-  const checksum = stableChecksum(checksumCore);
+  const checksum = venueEligibilityManifestChecksum(VENUE_ELIGIBILITY_POLICY_VERSION, records);
   return {
     manifest: { policyVersion: VENUE_ELIGIBILITY_POLICY_VERSION, generatedAt, records, checksum },
     summary: {

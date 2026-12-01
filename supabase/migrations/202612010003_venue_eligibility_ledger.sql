@@ -73,7 +73,6 @@ as $$
     from public.venue_eligibility_policy_activations activation
     where activation.is_active
       and activation.activated_at is not null
-      and (select count(*) from public.venue_eligibility_decisions decision where decision.is_current and decision.venue_id is not null) = activation.expected_total
   );
 $$;
 
@@ -134,6 +133,145 @@ begin
   ) returning * into v_saved;
 
   return v_saved;
+end;
+$$;
+
+create or replace function public.enforce_venue_eligibility_mutation()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if not public.venue_eligibility_isolation_active() then return new; end if;
+
+  if tg_op = 'INSERT' then
+    if coalesce(current_setting('muuzee.venue_eligibility_insert', true), '') <> 'allowed' then
+      raise exception 'Active Venue eligibility policy requires atomic classified creation';
+    end if;
+    return new;
+  end if;
+
+  if not exists (
+    select 1
+    from public.venue_eligibility_decisions decision
+    where decision.venue_id = old.id
+      and decision.is_current
+      and decision.decision = 'keep'
+  ) then
+    raise exception 'Active Venue eligibility policy blocks mutation of a non-Keep Venue';
+  end if;
+  return new;
+end;
+$$;
+
+create trigger enforce_venue_eligibility_mutation_trigger
+before insert or update on public.venues
+for each row execute function public.enforce_venue_eligibility_mutation();
+
+create or replace function public.create_venue_with_eligibility(
+  p_values jsonb,
+  p_source_key text,
+  p_external_id text,
+  p_reason_code text,
+  p_evidence jsonb,
+  p_policy_version text,
+  p_manifest_checksum text,
+  p_decision_origin text,
+  p_event_key text
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_columns text;
+  v_created jsonb;
+  v_venue_id uuid;
+  v_active_policy public.venue_eligibility_policy_activations%rowtype;
+  v_existing public.venue_eligibility_decisions%rowtype;
+begin
+  if p_values is null or jsonb_typeof(p_values) <> 'object' or p_values = '{}'::jsonb then
+    raise exception 'Venue creation values must be a non-empty object';
+  end if;
+  if p_values ? 'id' then raise exception 'Venue creation cannot supply an id'; end if;
+  if coalesce(p_source_key, '') = '' or coalesce(p_external_id, '') = '' then
+    raise exception 'Venue creation source identity is required';
+  end if;
+  if p_decision_origin not in ('automatic_gate', 'manual_admin_creation') then
+    raise exception 'Venue creation origin is not allowed';
+  end if;
+  if p_manifest_checksum !~ '^[0-9a-f]{64}$' then raise exception 'Invalid Venue eligibility checksum'; end if;
+  if p_evidence is null or jsonb_typeof(p_evidence) <> 'object' then
+    raise exception 'Venue eligibility evidence must be an object';
+  end if;
+
+  select * into v_existing
+  from public.venue_eligibility_decisions
+  where event_key = p_event_key;
+  if v_existing.id is not null then
+    if v_existing.venue_id is null
+      or v_existing.source_key is distinct from p_source_key
+      or v_existing.external_id is distinct from p_external_id
+      or v_existing.decision is distinct from 'keep'
+      or v_existing.policy_version is distinct from p_policy_version
+      or v_existing.manifest_checksum is distinct from p_manifest_checksum
+      or v_existing.decision_origin is distinct from p_decision_origin
+    then raise exception 'Venue creation event key conflicts with an existing decision'; end if;
+    select to_jsonb(venue.*) into v_created from public.venues venue where venue.id = v_existing.venue_id;
+    if v_created is null then raise exception 'Venue creation event references a missing Canonical'; end if;
+    return v_created;
+  end if;
+
+  select * into v_active_policy
+  from public.venue_eligibility_policy_activations
+  where is_active and activated_at is not null;
+  if v_active_policy.policy_version is not null
+    and (v_active_policy.policy_version is distinct from p_policy_version
+      or v_active_policy.manifest_checksum is distinct from p_manifest_checksum)
+  then raise exception 'Venue creation policy does not match the active policy'; end if;
+
+  if exists (
+    select 1
+    from jsonb_object_keys(p_values) supplied(column_name)
+    left join pg_attribute attribute
+      on attribute.attrelid = 'public.venues'::regclass
+     and attribute.attname = supplied.column_name
+     and attribute.attnum > 0
+     and not attribute.attisdropped
+     and attribute.attgenerated = ''
+     and attribute.attidentity = ''
+    where attribute.attname is null
+  ) then raise exception 'Venue creation contains an unsupported column'; end if;
+
+  select string_agg(format('%I', attribute.attname), ', ' order by attribute.attnum)
+  into v_columns
+  from pg_attribute attribute
+  where attribute.attrelid = 'public.venues'::regclass
+    and attribute.attnum > 0
+    and not attribute.attisdropped
+    and attribute.attgenerated = ''
+    and attribute.attidentity = ''
+    and p_values ? attribute.attname;
+  if coalesce(v_columns, '') = '' then raise exception 'Venue creation has no supported values'; end if;
+
+  perform set_config('muuzee.venue_eligibility_insert', 'allowed', true);
+  execute format(
+    'insert into public.venues as inserted (%1$s) select %1$s from jsonb_populate_record(null::public.venues, $1) populated returning to_jsonb(inserted.*)',
+    v_columns
+  ) using p_values into v_created;
+  perform set_config('muuzee.venue_eligibility_insert', '', true);
+  v_venue_id := (v_created ->> 'id')::uuid;
+
+  perform public.record_venue_eligibility_decision(
+    v_venue_id, p_source_key, p_external_id, 'keep', p_reason_code, p_evidence,
+    p_policy_version, p_manifest_checksum, p_decision_origin, p_event_key, now(), null
+  );
+  return v_created;
+exception when others then
+  perform set_config('muuzee.venue_eligibility_insert', '', true);
+  raise;
 end;
 $$;
 
@@ -235,9 +373,95 @@ begin
 end;
 $$;
 
+create or replace function public.preflight_venue_eligibility_manifest_v2(
+  p_policy_version text,
+  p_manifest_checksum text,
+  p_manifest_content text,
+  p_records jsonb,
+  p_relation_snapshot jsonb,
+  p_expected_target text
+)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_live_relation_snapshot jsonb;
+  v_live_total integer;
+  v_manual_overrides integer;
+begin
+  if p_expected_target <> 'lqinmolonctddovltujy' then raise exception 'Wrong Venue eligibility target'; end if;
+  if p_policy_version <> '2026-12-01.2'
+    or p_manifest_checksum <> '8703a05c6fe768ff343191fa78bf401f2386838a256b969ec0650414fda64416'
+  then raise exception 'Venue eligibility manifest contract mismatch'; end if;
+  if encode(digest(convert_to(p_manifest_content, 'UTF8'), 'sha256'), 'hex') <> p_manifest_checksum then
+    raise exception 'Venue eligibility manifest content checksum mismatch';
+  end if;
+  if p_manifest_content::jsonb is distinct from jsonb_build_object('policyVersion', p_policy_version, 'records', p_records) then
+    raise exception 'Venue eligibility manifest payload mismatch';
+  end if;
+  if jsonb_typeof(p_records) <> 'array' or jsonb_array_length(p_records) <> 4946 then raise exception 'Venue eligibility manifest count mismatch'; end if;
+  if jsonb_typeof(p_relation_snapshot) <> 'object'
+    or (select count(*) from jsonb_object_keys(p_relation_snapshot)) <> 23
+  then raise exception 'Venue relation snapshot is incomplete'; end if;
+  v_live_relation_snapshot := public.venue_eligibility_foreign_key_snapshot();
+  if (select count(*) from jsonb_object_keys(v_live_relation_snapshot)) <> 23 then raise exception 'Live Venue relation metadata is incomplete'; end if;
+  if p_relation_snapshot is distinct from v_live_relation_snapshot then raise exception 'Venue relation state changed after audit'; end if;
+  if (select count(*) from jsonb_array_elements(p_records)) <> (select count(distinct item ->> 'venueId') from jsonb_array_elements(p_records) item) then raise exception 'Duplicate Venue eligibility Canonical'; end if;
+  select count(*) into v_live_total from public.venues where merged_into_venue_id is null;
+  if v_live_total <> 4946 then raise exception 'Venue Canonical set changed after audit'; end if;
+  if exists (
+    (select id::text from public.venues where merged_into_venue_id is null except select item ->> 'venueId' from jsonb_array_elements(p_records) item)
+    union all
+    (select item ->> 'venueId' from jsonb_array_elements(p_records) item except select id::text from public.venues where merged_into_venue_id is null)
+  ) then raise exception 'Venue eligibility identity set mismatch'; end if;
+  if (select count(*) from jsonb_array_elements(p_records) item where item ->> 'decision' = 'keep') <> 1462
+    or (select count(*) from jsonb_array_elements(p_records) item where item ->> 'decision' = 'review') <> 2814
+    or (select count(*) from jsonb_array_elements(p_records) item where item ->> 'decision' = 'exclude') <> 670
+  then raise exception 'Venue eligibility partition mismatch'; end if;
+  if exists (
+    select 1
+    from jsonb_array_elements(p_records) item
+    cross join lateral jsonb_each_text(coalesce(item #> '{relationCounts,serviceProtection}', '{}'::jsonb)) relation_count
+    where item ->> 'decision' = 'exclude' and relation_count.value::integer > 0
+  ) then raise exception 'Excluded Venue has a service-protection relation'; end if;
+  if exists (
+    select 1 from jsonb_array_elements(p_records) item
+    join public.venues venue on venue.id = (item ->> 'venueId')::uuid
+    where coalesce(venue.publication_status, '') is distinct from coalesce(item ->> 'publicationStatus', '')
+  ) then raise exception 'Venue publication state changed after audit'; end if;
+  if exists (
+    select 1
+    from jsonb_array_elements(p_records) item
+    cross join lateral jsonb_array_elements_text(coalesce(item -> 'qids', '[]'::jsonb)) qid(value)
+    join public.data_sources source on source.key = 'wikidata'
+    left join public.source_records record on record.data_source_id = source.id and record.external_id = qid.value
+    where record.id is null or record.venue_id is distinct from (item ->> 'venueId')::uuid
+  ) then raise exception 'Venue source identity ownership changed after audit'; end if;
+  select count(*) into v_manual_overrides
+  from public.venue_eligibility_decisions
+  where is_current and decision_origin = 'human_override';
+  return jsonb_build_object(
+    'target', p_expected_target,
+    'policyVersion', p_policy_version,
+    'manifestChecksum', p_manifest_checksum,
+    'canonicalTotal', v_live_total,
+    'foreignKeyCount', 23,
+    'manualOverrides', v_manual_overrides,
+    'relationSnapshotMatches', true,
+    'publicationMatches', true,
+    'ownershipMatches', true,
+    'excludeWithServiceProtection', 0
+  );
+end;
+$$;
+
 create or replace function public.apply_venue_eligibility_manifest_v2(
   p_policy_version text,
   p_manifest_checksum text,
+  p_manifest_content text,
   p_records jsonb,
   p_relation_snapshot jsonb,
   p_expected_target text,
@@ -259,36 +483,31 @@ declare
   v_inserted integer := 0;
   v_overrides integer := 0;
   v_current_counts jsonb;
+  v_fk record;
+  v_preflight jsonb;
 begin
-  if p_expected_target <> 'lqinmolonctddovltujy' then raise exception 'Wrong Venue eligibility target'; end if;
-  if p_policy_version <> '2026-12-01.2' or p_manifest_checksum <> '8703a05c6fe768ff343191fa78bf401f2386838a256b969ec0650414fda64416' then raise exception 'Venue eligibility manifest contract mismatch'; end if;
-  if jsonb_typeof(p_records) <> 'array' or jsonb_array_length(p_records) <> 4946 then raise exception 'Venue eligibility manifest count mismatch'; end if;
-  if jsonb_typeof(p_relation_snapshot) <> 'object' then raise exception 'Venue relation snapshot is incomplete'; end if;
-  if p_relation_snapshot is distinct from public.venue_eligibility_foreign_key_snapshot() then raise exception 'Venue relation state changed after audit'; end if;
-  if (select count(*) from jsonb_array_elements(p_records)) <> (select count(distinct item ->> 'venueId') from jsonb_array_elements(p_records) item) then raise exception 'Duplicate Venue eligibility Canonical'; end if;
-  if (select count(*) from public.venues where merged_into_venue_id is null) <> 4946 then raise exception 'Venue Canonical set changed after audit'; end if;
-  if exists (
-    (select id::text from public.venues where merged_into_venue_id is null except select item ->> 'venueId' from jsonb_array_elements(p_records) item)
-    union all
-    (select item ->> 'venueId' from jsonb_array_elements(p_records) item except select id::text from public.venues where merged_into_venue_id is null)
-  ) then raise exception 'Venue eligibility identity set mismatch'; end if;
-  if (select count(*) from jsonb_array_elements(p_records) item where item ->> 'decision' = 'keep') <> 1462
-    or (select count(*) from jsonb_array_elements(p_records) item where item ->> 'decision' = 'review') <> 2814
-    or (select count(*) from jsonb_array_elements(p_records) item where item ->> 'decision' = 'exclude') <> 670
-  then raise exception 'Venue eligibility partition mismatch'; end if;
-  if exists (
-    select 1 from jsonb_array_elements(p_records) item
-    join public.venues venue on venue.id = (item ->> 'venueId')::uuid
-    where coalesce(venue.publication_status, '') is distinct from coalesce(item ->> 'publicationStatus', '')
-  ) then raise exception 'Venue publication state changed after audit'; end if;
-  if exists (
-    select 1
-    from jsonb_array_elements(p_records) item
-    cross join lateral jsonb_array_elements_text(coalesce(item -> 'qids', '[]'::jsonb)) qid(value)
-    join public.data_sources source on source.key = 'wikidata'
-    left join public.source_records record on record.data_source_id = source.id and record.external_id = qid.value
-    where record.id is null or record.venue_id is distinct from (item ->> 'venueId')::uuid
-  ) then raise exception 'Venue source identity ownership changed after audit'; end if;
+  lock table public.venues in share mode;
+  lock table public.data_sources, public.source_records in share mode;
+  lock table public.venue_eligibility_decisions, public.venue_eligibility_policy_activations in share row exclusive mode;
+  for v_fk in
+    select distinct child_ns.nspname schema_name, child.relname table_name
+    from pg_constraint constraint_row
+    join pg_class child on child.oid = constraint_row.conrelid
+    join pg_namespace child_ns on child_ns.oid = child.relnamespace
+    join pg_class parent on parent.oid = constraint_row.confrelid
+    where constraint_row.contype = 'f'
+      and child_ns.nspname = 'public'
+      and parent.relname = 'venues'
+      and child.relname <> 'venue_eligibility_decisions'
+    order by child.relname
+  loop
+    execute format('lock table %I.%I in share mode', v_fk.schema_name, v_fk.table_name);
+  end loop;
+
+  v_preflight := public.preflight_venue_eligibility_manifest_v2(
+    p_policy_version, p_manifest_checksum, p_manifest_content, p_records,
+    p_relation_snapshot, p_expected_target
+  );
 
   for v_record in select value from jsonb_array_elements(p_records)
   loop
@@ -321,6 +540,9 @@ begin
   from public.venue_eligibility_decisions where is_current and venue_id is not null;
 
   if (v_current_counts ->> 'total')::integer <> 4946 then raise exception 'Venue eligibility effective decision count mismatch'; end if;
+  if p_relation_snapshot is distinct from public.venue_eligibility_foreign_key_snapshot() then
+    raise exception 'Venue relation state changed during eligibility activation';
+  end if;
 
   update public.venue_eligibility_policy_activations set is_active = false, activated_at = null where is_active;
   insert into public.venue_eligibility_policy_activations (
@@ -335,7 +557,13 @@ begin
     is_active = true,
     activated_at = excluded.activated_at;
 
-  return jsonb_build_object('inserted', v_inserted, 'preservedHumanOverrides', v_overrides, 'effective', v_current_counts, 'active', true);
+  return jsonb_build_object(
+    'inserted', v_inserted,
+    'preservedHumanOverrides', v_overrides,
+    'effective', v_current_counts,
+    'active', true,
+    'preflight', v_preflight
+  );
 end;
 $$;
 
@@ -353,21 +581,57 @@ begin
 end;
 $$;
 
+create or replace function public.reactivate_venue_eligibility_policy(p_policy_version text, p_manifest_checksum text)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  lock table public.venues in share mode;
+  lock table public.venue_eligibility_decisions, public.venue_eligibility_policy_activations in share row exclusive mode;
+  if not exists (
+    select 1 from public.venue_eligibility_policy_activations
+    where policy_version = p_policy_version and manifest_checksum = p_manifest_checksum
+  ) then raise exception 'Venue eligibility policy is not registered'; end if;
+  if exists (
+    select 1 from public.venues venue
+    where venue.merged_into_venue_id is null
+      and not exists (
+        select 1 from public.venue_eligibility_decisions decision
+        where decision.venue_id = venue.id and decision.is_current
+      )
+  ) then raise exception 'Venue eligibility policy cannot reactivate with unclassified Venue'; end if;
+  update public.venue_eligibility_policy_activations set is_active = false, activated_at = null where is_active;
+  update public.venue_eligibility_policy_activations
+  set is_active = true, activated_at = now()
+  where policy_version = p_policy_version and manifest_checksum = p_manifest_checksum;
+  return found;
+end;
+$$;
+
 revoke all on function public.venue_eligibility_isolation_active() from public, anon, authenticated;
 revoke all on function public.record_venue_eligibility_decision(uuid, text, text, text, text, jsonb, text, text, text, text, timestamptz, uuid) from public, anon, authenticated;
+revoke all on function public.enforce_venue_eligibility_mutation() from public, anon, authenticated, service_role;
+revoke all on function public.create_venue_with_eligibility(jsonb, text, text, text, jsonb, text, text, text, text) from public, anon, authenticated;
 revoke all on function public.venue_eligibility_gate(uuid, text, text) from public, anon, authenticated;
 revoke all on function public.filter_venue_resolution_ids(uuid[]) from public, anon, authenticated;
 revoke all on function public.venue_eligibility_foreign_key_snapshot() from public, anon, authenticated;
-revoke all on function public.apply_venue_eligibility_manifest_v2(text, text, jsonb, jsonb, text, timestamptz) from public, anon, authenticated;
+revoke all on function public.preflight_venue_eligibility_manifest_v2(text, text, text, jsonb, jsonb, text) from public, anon, authenticated;
+revoke all on function public.apply_venue_eligibility_manifest_v2(text, text, text, jsonb, jsonb, text, timestamptz) from public, anon, authenticated;
 revoke all on function public.deactivate_venue_eligibility_policy(text, text) from public, anon, authenticated;
+revoke all on function public.reactivate_venue_eligibility_policy(text, text) from public, anon, authenticated;
 
 grant execute on function public.venue_eligibility_isolation_active() to service_role;
 grant execute on function public.record_venue_eligibility_decision(uuid, text, text, text, text, jsonb, text, text, text, text, timestamptz, uuid) to service_role;
+grant execute on function public.create_venue_with_eligibility(jsonb, text, text, text, jsonb, text, text, text, text) to service_role;
 grant execute on function public.venue_eligibility_gate(uuid, text, text) to service_role;
 grant execute on function public.filter_venue_resolution_ids(uuid[]) to service_role;
 grant execute on function public.venue_eligibility_foreign_key_snapshot() to service_role;
-grant execute on function public.apply_venue_eligibility_manifest_v2(text, text, jsonb, jsonb, text, timestamptz) to service_role;
+grant execute on function public.preflight_venue_eligibility_manifest_v2(text, text, text, jsonb, jsonb, text) to service_role;
+grant execute on function public.apply_venue_eligibility_manifest_v2(text, text, text, jsonb, jsonb, text, timestamptz) to service_role;
 grant execute on function public.deactivate_venue_eligibility_policy(text, text) to service_role;
+grant execute on function public.reactivate_venue_eligibility_policy(text, text) to service_role;
 
 create or replace function public.admin_list_venue_ids(
   p_options jsonb default '{}'::jsonb,

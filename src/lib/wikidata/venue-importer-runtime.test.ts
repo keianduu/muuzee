@@ -154,6 +154,11 @@ function inventoryCoreDb(
     async rpc(name: string, args: Record<string, unknown>) {
       rpcCalls.push({ name, args });
       if (name === "claim_venue_discovery_inventory") return { data: [candidate], error: null };
+      if (name === "create_venue_with_eligibility") {
+        const created = { id: "created-venue", ...(args.p_values as Record<string, unknown>) };
+        rows.push(created);
+        return { data: created, error: null };
+      }
       return { data: null, error: null };
     },
   } as unknown as SupabaseClient;
@@ -254,7 +259,6 @@ describe("Wikidata Venue importer hosted runtime finalization", () => {
     const { db, rpcCalls } = inventoryCoreDb();
 
     const result = await importWikidataVenues({ mode: "count", count: 5, runtime: "hosted" }, db);
-
     expect(result.newVenues).toBe(1);
     expect(result.inventoryProcessed).toBe(1);
     expect(rpcCalls).toContainEqual({

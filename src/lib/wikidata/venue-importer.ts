@@ -10,7 +10,8 @@ import { discoverWikidataVenuePage, discoverWikidataVenues, type DiscoveredWikid
 import { mapWikidataVenue } from "./venue-mapper";
 import { WIKIDATA_VENUE_CLASSES } from "./venue-type-mapper";
 import type { WikidataVenue, WikidataVenueImportSummary } from "./venue-import-types";
-import { evaluateVenueAcquisitionEligibility, recordAutomaticVenueEligibility } from "./venue-eligibility-ledger";
+import { assessVenueEligibility } from "./venue-eligibility";
+import { createVenueWithEligibility, evaluateVenueAcquisitionEligibility } from "./venue-eligibility-ledger";
 import {
   claimVenueDiscoveryInventory,
   HOSTED_VENUE_INVENTORY_BATCH_SIZE,
@@ -323,10 +324,10 @@ async function fillExistingVenue(
   return meaningful.length > 0;
 }
 
-async function createVenue(db: SupabaseClient, venue: WikidataVenue, sourceRecordId: string) {
+async function createVenue(db: SupabaseClient, venue: WikidataVenue, sourceRecordId: string, assessment: NonNullable<Awaited<ReturnType<typeof evaluateVenueAcquisitionEligibility>>["assessment"]>) {
   const values = normalizedFields(venue);
   const slug = `${slugify(venue.name)}-${venue.qid.toLowerCase()}`;
-  const { data, error } = await db.from("venues").insert({
+  const data = await createVenueWithEligibility(db, {
     ...values, slug, normalized_name: slugify(venue.name).replaceAll("-", ""),
     normalized_address: venue.address ? slugify(venue.address).replaceAll("-", "") : null,
     publication_status: "draft", is_active: true,
@@ -335,10 +336,22 @@ async function createVenue(db: SupabaseClient, venue: WikidataVenue, sourceRecor
     coordinate_status: venue.latitude != null && venue.longitude != null ? "approved" : "missing",
     wikidata_match_status: "matched", wikidata_match_confidence: 1,
     wikidata_match_reason: "Created from Wikidata Source A; QID is the stable external identifier",
-  }).select("id,*").single();
-  if (error || !data) throw error || new Error("Venue could not be created");
+  }, {
+    sourceKey: "wikidata",
+    externalId: venue.qid,
+    reasonCode: assessment.reasonCode,
+    evidence: {
+      confidence: assessment.confidence,
+      matchedClassIds: assessment.matchedClassIds,
+      evidenceUrls: assessment.evidenceUrls,
+      hasRelations: assessment.hasRelations,
+      relationStateComplete: assessment.relationStateComplete,
+    },
+    decisionOrigin: "automatic_gate",
+    eventKey: `automatic-canonical:${venue.qid}:${assessment.decision}:${assessment.reasonCode}`,
+  });
   for (const [field, value] of Object.entries(values)) if (value != null && (!Array.isArray(value) || value.length)) await insertProvenance(db, data.id, field, value, sourceRecordId, venue.qid, true);
-  return data as ExistingVenue;
+  return data as unknown as ExistingVenue;
 }
 
 function asWikidataCandidate(venue: WikidataVenue): WikidataVenueCandidate {
@@ -431,7 +444,7 @@ async function processWikidataVenueCore(input: {
     if (linkedCandidateError) throw linkedCandidateError;
     target = linkedCandidate?.venue_id ? existing.find((row) => row.id === linkedCandidate.venue_id) || null : null;
   }
-  const eligibility = await evaluateVenueAcquisitionEligibility(db, {
+  const eligibilityInput = {
     venueId: target?.id || null,
     sourceKey: "wikidata",
     externalId: venue.qid,
@@ -440,7 +453,8 @@ async function processWikidataVenueCore(input: {
     discoveryRootIds: venue.discoveryRootIds,
     relationCounts: {},
     relationCountsComplete: true,
-  });
+  };
+  const eligibility = await evaluateVenueAcquisitionEligibility(db, eligibilityInput);
   if (!eligibility.allowed) {
     if (eligibility.gate.decision === "review") result.sourceSelectionRequired += 1;
     return { linkedVenueId: target?.id || null, outcome: "review" };
@@ -471,17 +485,22 @@ async function processWikidataVenueCore(input: {
       matchMetadata = { confidence: match.scored.confidence, reasons: match.scored.reasons };
       await saveMatchCandidate(db, target.id, venue, match.scored.confidence, match.scored.reasons, "matched");
     } else {
-      target = await createVenue(db, venue, stored.id);
+      const creationAssessment = eligibility.assessment || (eligibility.gate.decision === "keep"
+        ? {
+            decision: "keep" as const,
+            reasonCode: eligibility.gate.reasonCode as ReturnType<typeof assessVenueEligibility>["reasonCode"],
+            confidence: "high" as const,
+            matchedClassIds: venue.rawTypeIds,
+            hasRelations: false,
+            relationStateComplete: true,
+            evidenceUrls: [],
+          }
+        : assessVenueEligibility(eligibilityInput));
+      target = await createVenue(db, venue, stored.id, creationAssessment);
       existing.push(target);
       created = true;
       result.newVenues += 1;
       await saveMatchCandidate(db, target.id, venue, 1, ["Created from Wikidata Source A"], "matched");
-      if (eligibility.assessment) await recordAutomaticVenueEligibility(db, {
-        venueId: target.id,
-        sourceKey: "wikidata",
-        externalId: venue.qid,
-        assessment: eligibility.assessment,
-      });
     }
   }
 

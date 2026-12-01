@@ -12,9 +12,9 @@ The approved manifest is policy `2026-12-01.2`, checksum `8703a05c6fe768ff343191
 
 ## Activation and rollback
 
-Migration `202612010003_venue_eligibility_ledger.sql` creates the append-oriented decision ledger and a separate policy activation record. Before complete backfill activation, all existing Venue behavior remains visible. Isolation activates only when the expected Canonical count has a current decision.
+Migration `202612010003_venue_eligibility_ledger.sql` creates the append-oriented decision ledger and a separate policy activation record. Before complete backfill activation, all existing Venue behavior remains visible. The initial activation requires the exact audited Canonical set and a current decision for all `4,946` records. After activation, isolation remains explicitly active until an approved deactivation; a later unclassified Venue cannot silently disable the global boundary and instead fails closed as `Review`.
 
-The Production apply function fails closed on exact project confirmation, policy/checksum/count/partition, Canonical identity set, publication state, Wikidata ownership, and a dynamic snapshot of every Venue foreign-key relation. It performs the ledger backfill and activation in one transaction and preserves existing Human overrides. A repeated event key is idempotent.
+The Production apply function fails closed on exact project confirmation, policy/checksum/count/partition, Canonical identity set, publication state, Wikidata ownership, and a dynamic snapshot of every Venue foreign-key relation. The runner derives the SHA-256 checksum from a single canonical serializer; the database independently hashes the same canonical payload and checks its semantic equality with the supplied records. Dry-run invokes the live database preflight rather than validating only a local file. Apply locks the audited Canonical, ownership, ledger, activation, and Venue-relation surfaces, then performs backfill and activation in one transaction while preserving Human overrides. A repeated event key is idempotent.
 
 Rollback deactivates the policy boundary without deleting Venue, ledger history, or relations:
 
@@ -26,15 +26,16 @@ This command is a rollout artifact only. Production execution requires a separat
 
 ## Rollout sequence
 
-1. Apply migration `202612010003` to the exact approved environment.
-2. Re-run the read-only eligibility audit and verify the manifest checksum and `23` Venue foreign keys.
-3. Run `npm run db:apply:venue-eligibility:prod` without `--apply` and review its metadata-only result.
-4. Under a separate Production approval, run with `--apply` using process-only credentials.
-5. Verify current ledger counts, policy activation, relation snapshot equality, publication state, and ownership mismatch `0`.
-6. Smoke the Admin default Keep list plus Review/Exclude evidence views. Do not publish or mutate Master content during verification.
+1. Deploy the compatibility-aware application. Before the migration exists, only exact missing-schema errors use the legacy list/create path; other eligibility errors fail closed.
+2. Apply migration `202612010003` to the exact approved environment. The migration adds a database trigger that prevents an older application from directly inserting a Venue while isolation is active or updating a non-Keep Venue.
+3. Re-run the read-only eligibility audit and verify the manifest checksum and `23` Venue foreign keys.
+4. Run `npm run db:apply:venue-eligibility:prod` without `--apply`; this executes the live database preflight and returns only non-secret verification metadata.
+5. Under the approved Production boundary, run with `--apply` using process-only credentials.
+6. Verify current ledger counts, policy activation, relation snapshot equality, publication state, and ownership mismatch `0`.
+7. Smoke the Admin default Keep list plus Review/Exclude evidence views. Do not publish or mutate Master content during verification.
 
 ## Security and operation
 
 Tables use RLS with no anon/authenticated policies. Mutation, gating, list, apply, snapshot, and deactivate functions are revoked from client roles and executable only by `service_role`. The Admin reevaluation route is LOCAL-only; Production decisions require an approved guarded operation.
 
-New automatic paths use the shared gate. Existing relation IDs remain protected, while new resolver candidates, importer updates/creation, periodic refresh, and Exhibition-created Venue reuse are limited to Keep or explicit Manual creation. Unknown candidates become Review evidence rather than invalid records, and one Review candidate does not stop later acquisition work.
+New automatic paths use the shared gate. Existing relation IDs remain protected, while new resolver candidates, importer updates/creation, periodic refresh, and Exhibition-created Venue reuse are limited to Keep or explicit Manual creation. New Canonical creation uses the service-role-only `create_venue_with_eligibility` RPC so the Venue and its Keep decision commit atomically. When isolation is active, the database trigger also blocks direct inserts from an older application and blocks updates to Review, Exclude, or unclassified Venue rows. Unknown candidates become Review evidence rather than invalid records, and one Review candidate does not stop later acquisition work.

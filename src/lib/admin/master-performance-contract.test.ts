@@ -115,6 +115,12 @@ describe("Admin master performance boundaries", () => {
     expect(eligibilityMigration).toContain("apply_venue_eligibility_manifest_v2");
     expect(eligibilityMigration).toContain("deactivate_venue_eligibility_policy");
     expect(eligibilityMigration).toContain("p_relation_snapshot is distinct from public.venue_eligibility_foreign_key_snapshot()");
+    expect(eligibilityMigration).toContain("digest(convert_to(p_manifest_content, 'UTF8'), 'sha256')");
+    expect(eligibilityMigration).toContain("create trigger enforce_venue_eligibility_mutation_trigger");
+    expect(eligibilityMigration).toContain("create or replace function public.create_venue_with_eligibility");
+    expect(repository).toContain("isVenueEligibilitySchemaMissing(pageError)");
+    expect(repository).toContain("MASTER_DETAIL_COMPATIBILITY_SELECTS");
+    expect(repository).toContain("isVenueEligibilitySchemaMissing(error)");
   });
 
   it("keeps special search characters literal instead of treating them as SQL wildcards", () => {
