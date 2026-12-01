@@ -473,13 +473,6 @@ security definer
 set search_path = public
 as $$
 declare
-  v_record jsonb;
-  v_venue_id uuid;
-  v_qids text[];
-  v_decision text;
-  v_source_key text;
-  v_external_id text;
-  v_current public.venue_eligibility_decisions%rowtype;
   v_inserted integer := 0;
   v_overrides integer := 0;
   v_current_counts jsonb;
@@ -509,27 +502,72 @@ begin
     p_relation_snapshot, p_expected_target
   );
 
-  for v_record in select value from jsonb_array_elements(p_records)
-  loop
-    v_venue_id := (v_record ->> 'venueId')::uuid;
-    v_decision := v_record ->> 'decision';
-    select coalesce(array_agg(value order by value), '{}'::text[]) into v_qids
-    from jsonb_array_elements_text(coalesce(v_record -> 'qids', '[]'::jsonb)) qid(value);
-    v_source_key := case when cardinality(v_qids) > 0 then 'wikidata' else 'canonical' end;
-    v_external_id := case when cardinality(v_qids) > 0 then v_qids[1] else v_venue_id::text end;
-    select * into v_current from public.venue_eligibility_decisions where venue_id = v_venue_id and is_current for update;
-    if v_current.id is not null and v_current.decision_origin = 'human_override' then
-      v_overrides := v_overrides + 1;
-      continue;
-    end if;
-    perform public.record_venue_eligibility_decision(
-      v_venue_id, v_source_key, v_external_id, v_decision, coalesce(v_record ->> 'reasonCode', 'manifest_v2'),
-      jsonb_build_object('qids', coalesce(v_record -> 'qids', '[]'::jsonb), 'evidenceUrls', coalesce(v_record -> 'evidenceUrls', '[]'::jsonb), 'confidence', v_record ->> 'confidence'),
-      p_policy_version, p_manifest_checksum, 'manifest_backfill', 'manifest:' || p_manifest_checksum || ':' || v_venue_id::text,
-      p_effective_at, null
-    );
-    v_inserted := v_inserted + 1;
-  end loop;
+  select count(*) into v_overrides
+  from public.venue_eligibility_decisions decision
+  join jsonb_array_elements(p_records) item
+    on decision.venue_id = (item ->> 'venueId')::uuid
+  where decision.is_current
+    and decision.decision_origin = 'human_override';
+
+  with manifest_rows as materialized (
+    select
+      (item ->> 'venueId')::uuid as venue_id,
+      item ->> 'decision' as decision,
+      coalesce(item ->> 'reasonCode', 'manifest_v2') as reason_code,
+      coalesce(item -> 'qids', '[]'::jsonb) as qids,
+      coalesce(item -> 'evidenceUrls', '[]'::jsonb) as evidence_urls,
+      item ->> 'confidence' as confidence,
+      (select min(qid.value) from jsonb_array_elements_text(coalesce(item -> 'qids', '[]'::jsonb)) qid(value)) as first_qid,
+      'manifest:' || p_manifest_checksum || ':' || (item ->> 'venueId') as event_key
+    from jsonb_array_elements(p_records) item
+  ),
+  eligible as materialized (
+    select manifest.*, current_decision.id as supersedes_decision_id
+    from manifest_rows manifest
+    left join public.venue_eligibility_decisions current_decision
+      on current_decision.venue_id = manifest.venue_id
+      and current_decision.is_current
+    where coalesce(current_decision.decision_origin, '') <> 'human_override'
+      and not exists (
+        select 1
+        from public.venue_eligibility_decisions prior_event
+        where prior_event.event_key = manifest.event_key
+      )
+  ),
+  retired as (
+    update public.venue_eligibility_decisions decision
+    set is_current = false
+    from eligible
+    where decision.id = eligible.supersedes_decision_id
+    returning decision.id
+  )
+  insert into public.venue_eligibility_decisions (
+    venue_id, source_key, external_id, identity_key, decision, reason_code, evidence,
+    policy_version, manifest_checksum, decision_origin, event_key,
+    supersedes_decision_id, effective_at, is_current, created_by
+  )
+  select
+    eligible.venue_id,
+    case when eligible.first_qid is null then 'canonical' else 'wikidata' end,
+    coalesce(eligible.first_qid, eligible.venue_id::text),
+    'venue:' || eligible.venue_id::text,
+    eligible.decision,
+    eligible.reason_code,
+    jsonb_build_object(
+      'qids', eligible.qids,
+      'evidenceUrls', eligible.evidence_urls,
+      'confidence', eligible.confidence
+    ),
+    p_policy_version,
+    p_manifest_checksum,
+    'manifest_backfill',
+    eligible.event_key,
+    eligible.supersedes_decision_id,
+    coalesce(p_effective_at, now()),
+    true,
+    null
+  from eligible;
+  get diagnostics v_inserted = row_count;
 
   select jsonb_build_object(
     'total', count(*),

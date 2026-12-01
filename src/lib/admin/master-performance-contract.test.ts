@@ -116,6 +116,9 @@ describe("Admin master performance boundaries", () => {
     expect(eligibilityMigration).toContain("deactivate_venue_eligibility_policy");
     expect(eligibilityMigration).toContain("p_relation_snapshot is distinct from public.venue_eligibility_foreign_key_snapshot()");
     expect(eligibilityMigration).toContain("extensions.digest(convert_to(p_manifest_content, 'UTF8'), 'sha256')");
+    expect(eligibilityMigration).toContain("with manifest_rows as materialized");
+    expect(eligibilityMigration).toContain("get diagnostics v_inserted = row_count");
+    expect(eligibilityMigration).not.toContain("for v_record in select value from jsonb_array_elements(p_records)");
     expect(eligibilityMigration).toContain("create trigger enforce_venue_eligibility_mutation_trigger");
     expect(eligibilityMigration).toContain("create or replace function public.create_venue_with_eligibility");
     expect(repository).toContain("isVenueEligibilitySchemaMissing(pageError)");
