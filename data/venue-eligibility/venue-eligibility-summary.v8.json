@@ -1,0 +1,142 @@
+{
+  "policyVersion": "2026-12-03.8-proposal",
+  "generatedAt": "2026-12-02T15:38:50.258Z",
+  "total": 4946,
+  "counts": {
+    "keep": 611,
+    "review": 3736,
+    "exclude": 599
+  },
+  "transitionFromV7": {
+    "keep": {
+      "keep": 606,
+      "review": 4,
+      "exclude": 0
+    },
+    "review": {
+      "keep": 5,
+      "review": 3732,
+      "exclude": 0
+    },
+    "exclude": {
+      "keep": 0,
+      "review": 0,
+      "exclude": 599
+    }
+  },
+  "transitionFromV2": {
+    "keep": {
+      "keep": 602,
+      "review": 859,
+      "exclude": 1
+    },
+    "review": {
+      "keep": 9,
+      "review": 2730,
+      "exclude": 75
+    },
+    "exclude": {
+      "keep": 0,
+      "review": 147,
+      "exclude": 523
+    }
+  },
+  "changedFromV7": 9,
+  "restoredByOfficialBenchmark": [
+    {
+      "qid": "Q4556499",
+      "name": "地中美術館",
+      "evidenceUrl": "https://benesse-artsite.jp/art/chichu.html"
+    },
+    {
+      "qid": "Q3242206",
+      "name": "金沢21世紀美術館",
+      "evidenceUrl": "https://www.kanazawa21.jp/"
+    },
+    {
+      "qid": "Q101001030",
+      "name": "国立工芸館",
+      "evidenceUrl": "https://www.momat.go.jp/craft/"
+    },
+    {
+      "qid": "Q4410434",
+      "name": "森美術館",
+      "evidenceUrl": "https://www.mori.art.museum/"
+    },
+    {
+      "qid": "Q1649688",
+      "name": "東京都現代美術館",
+      "evidenceUrl": "https://www.mot-art-museum.jp/"
+    }
+  ],
+  "isolatedBySemanticAdjudication": [
+    {
+      "qid": "Q141430116",
+      "name": "高尾山トリックアート美術館",
+      "outcome": "verified_false"
+    },
+    {
+      "qid": "Q17190581",
+      "name": "安曇野アートヒルズミュージアム",
+      "outcome": "verified_false"
+    },
+    {
+      "qid": "Q109364231",
+      "name": "蓑虫美術館",
+      "outcome": "uncertain"
+    },
+    {
+      "qid": "Q11464085",
+      "name": "小野忠重版画館",
+      "outcome": "uncertain"
+    }
+  ],
+  "relationImpact": {
+    "keep": 90,
+    "review": 30,
+    "exclude": 0
+  },
+  "foreignKeyCount": 24,
+  "foreignKeys": [
+    "collection_holdings.venue_id",
+    "exhibition_occurrences.venue_id",
+    "exhibition_venue_mentions.matched_venue_id",
+    "media_assets.venue_id",
+    "official_venue_crawl_results.venue_id",
+    "source_records.venue_id",
+    "user_favorite_items.venue_id",
+    "user_saved_items.venue_id",
+    "user_seen_items.venue_id",
+    "venue_canonical_merge_candidates.candidate_venue_id",
+    "venue_canonical_merge_candidates.canonical_venue_id",
+    "venue_canonical_merge_candidates.source_venue_id",
+    "venue_coordinate_candidates.venue_id",
+    "venue_discovery_inventory.linked_venue_id",
+    "venue_eligibility_decisions.venue_id",
+    "venue_external_match_candidates.venue_id",
+    "venue_field_sources.venue_id",
+    "venue_merge_audit.canonical_venue_id",
+    "venue_merge_audit.source_venue_id",
+    "venue_search_keys.venue_id",
+    "venue_tags.venue_id",
+    "venues.merged_into_venue_id",
+    "work_import_candidates.matched_venue_id",
+    "work_presentations.venue_id"
+  ],
+  "ledgerForeignKeys": [
+    "venue_eligibility_decisions.venue_id"
+  ],
+  "protectedRelationForeignKeyCount": 23,
+  "integrity": {
+    "duplicateVenueIds": 0,
+    "missingDecisions": 0,
+    "partitionMatchesTotal": true,
+    "excludedWithServiceProtection": 0
+  },
+  "checksum": "0e9533a2b1fe00a0802cfa0e29e51f23377dd35078ea9749e2c44c144ba4cca6",
+  "target": "Production read-only snapshot inherited from v4 generation",
+  "activeProductionPolicyUnchanged": "2026-12-01.2",
+  "activeProductionChecksumUnchanged": "8703a05c6fe768ff343191fa78bf401f2386838a256b969ec0650414fda64416",
+  "humanOverrideContract": "Current human_override decisions are preserved by the transition RPC and are not replaced by manifest_backfill decisions.",
+  "privateArtifact": "artifacts/order3442/venue-eligibility-manifest.v8.json (Git-ignored)"
+}

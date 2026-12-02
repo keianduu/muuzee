@@ -2,7 +2,7 @@
 
 Status: Order 344.2 Phase B.2 approved reversible-isolation contract. Physical cleanup is not authorized by this document.
 
-> Phase C.2 note: Production still runs Manifest v2. Semantic review and the final independent holdout produced non-active Manifest v7 (`2026-12-01.7-proposal`). Precision met the target, but the independent coverage benchmark found five known eligible facilities in Review, so rollout remains on HOLD. See [Venue Precision Audit — Phase C.2 Semantic Validation](./venue-precision-audit.md). Nothing in v3–v7 changes the active ledger without a later approval.
+> Phase C.3 note: Production still runs Manifest v2. Non-active Manifest v8 (`2026-12-03.8-proposal`) restores five exact-QID official benchmark facilities and isolates two confirmed false plus two operation-unconfirmed Keep records. Coverage is 56/56 for present benchmark facilities, but the corrected evaluator shows that independent precision ≥95% has not been proven. Rollout remains on HOLD. Nothing in v3–v8 changes the active ledger without a later approval.
 
 ## Purpose
 

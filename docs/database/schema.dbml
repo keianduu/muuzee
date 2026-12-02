@@ -1,6 +1,6 @@
 // GENERATED FILE — DO NOT EDIT DIRECTLY
 // Source of Truth: supabase/migrations/*.sql
-// Applied migrations: 202609040001_admin_v0.sql .. 202612010003_venue_eligibility_ledger.sql
+// Applied migrations: 202609040001_admin_v0.sql .. 202612030001_venue_eligibility_policy_transition.sql
 // Regenerate: npm run db:docs
 
 Table artist_discovery_inventory {

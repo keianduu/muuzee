@@ -1,24 +1,26 @@
-# Venue Precision Audit — Phase C.2 Semantic Validation
+# Venue Precision Audit — Phase C.3 Final Correction
 
-Status: Order 344.2 Phase C.2 final non-active proposal. Production active policy remains Manifest v2 (`2026-12-01.2`). No Production or STG mutation is authorized by this document.
+Status: Order 344.2 Phase C.3 non-active rollout proposal. Production active policy remains Manifest v2 (`2026-12-01.2`). Manifest v8 is on HOLD pending independent precision validation. No Production or STG mutation is authorized by this document.
 
 ## Outcome
 
-Production Supabase `lqinmolonctddovltujy` was audited read-only on 2026-12-01. Phase C.2 replaced keyword adjudication with facility-level identity, relevance, and activity review. The resulting evaluated proposal is Manifest v7; v3–v6 remain immutable policy-development history.
+Production Supabase `lqinmolonctddovltujy` was audited read-only on 2026-12-01. Phase C.3 corrects the v7 evaluator contract and produces Manifest v8 without changing Production. v3–v7 remain immutable policy-development history.
 
-| Decision | v7 proposal | Active v2 | v2 → v7 |
-| --- | ---: | ---: | ---: |
-| Keep | 610 | 1,462 | 601 Keep→Keep / 9 Review→Keep |
-| Review | 3,737 | 2,814 | 860 Keep→Review / 2,730 Review→Review / 147 Exclude→Review |
-| Exclude | 599 | 670 | 1 Keep→Exclude / 75 Review→Exclude / 523 Exclude→Exclude |
+| Decision | v8 proposal | Active v2 |
+| --- | ---: | ---: |
+| Keep | 611 | 1,462 |
+| Review | 3,736 | 2,814 |
+| Exclude | 599 | 670 |
 
-Proposal checksum: `553dab70a070a53c28c09a73e564bb8bdfa52bf76e51ad957e7c34dd46e210ab`.
+Proposal checksum: `0e9533a2b1fe00a0802cfa0e29e51f23377dd35078ea9749e2c44c144ba4cca6`.
 
-The complete UUID-bearing proposal is stored only in Git-ignored `artifacts/order3442/venue-eligibility-manifest.v7.json`. Public aggregate evidence is in:
+The complete UUID-bearing proposal is stored only in Git-ignored `artifacts/order3442/venue-eligibility-manifest.v8.json`. Public aggregate evidence is in:
 
 - `data/venue-eligibility/venue-eligibility-summary.v7.json`
 - `data/venue-eligibility/venue-precision-holdout-plan.v7.json`
 - `data/venue-eligibility/venue-precision-audit.v7.json`
+- `data/venue-eligibility/venue-eligibility-summary.v8.json`
+- `data/venue-eligibility/venue-precision-audit.v8.json`
 - `data/venue-eligibility/venue-precision-audit.v3.json`
 - `data/venue-eligibility/venue-quality-benchmark.v3.json`
 - `data/venue-eligibility/venue-coverage-gaps.v3.json`
@@ -93,20 +95,20 @@ The original 120-record keyword sample remains historical evidence, not the fina
 
 The prior 27 Uncertain records were therefore resolved to 19 verified correct, 6 verified false, 1 identity mismatch, and 1 genuinely uncertain case. Policy-development cases were used to refine v4–v7 and are explicitly excluded from the final holdout. Keyword presence is only triage; it is never the final label.
 
-## Final independent holdout
+## Corrected frozen v7 holdout
 
-After freezing Manifest v7, the audit selected 150 records from the remaining 276 unaudited v7 Keep records. The other 334 v7 Keep survivors had already been reviewed during existing-sample adjudication or v4/v5/v6 policy development and are excluded from random inference. Selection is deterministic, stratified without replacement by facility category, Japanese macro-region, and evidence strength. Seed: `order3442-phase-c2-final-independent-holdout-v7-2026-12-01`.
+After freezing Manifest v7, the audit selected 150 records from the remaining 276-record frame. Selection is deterministic and without replacement. The previous report incorrectly treated URL reachability as positive semantic adjudication and treated all 334 excluded policy-development records as known correct. In fact, only 40 records in `venue-semantic-review.v4.json` have explicit positive semantic adjudication. Prior sample selection or policy use is not a positive label.
 
-Every non-empty stratum is represented. Selection probability and sampling weight are retained per record. Evidence review uses exact facility identity, art relevance, and current institutional activity. Stored official URLs, replacement official facility pages, municipality pages, and official collection/exhibition evidence are allowed; keyword-only inference is not.
+The evaluator now requires the plan, evidence, and adjudication sample-ID sets to match exactly and rejects duplicates, missing IDs, QID mismatch, and stratum mismatch. A reachable URL or generic rationale cannot produce `verified_correct`. An unadjudicated record is explicitly `Uncertain`.
 
 | Evidence outcome | Unweighted count | Weighted population estimate |
 | --- | ---: | ---: |
-| Verified correct Keep | 146 | 97.25% |
+| Verified correct Keep | 3 | 2.06% |
 | Verified false Keep | 2 | 1.38% |
 | Identity mismatch | 0 | 0.00% |
-| Uncertain | 2 | 1.38% |
+| Uncertain | 145 | 96.56% |
 
-Evidence coverage is 100%; conclusive evidence coverage is 98.62%. Uncertain is counted as incorrect in the primary estimate. For the residual 276-record frame, conservative stratum-weighted precision is **97.25%**. Its design-based 95% interval, using stratified sampling variance and finite-population correction, is **95.41%–99.08%**. Combining that residual estimate with the 334 previously adjudicated v7 Keep survivors gives a conservative v7 projection of **98.76%**, with a propagated interval of **97.92%–99.59%**. Both the residual lower bound and combined lower bound meet 95%, but the audit does not guarantee every record.
+Only 7/150 records have explicit semantic adjudication; 143 remain unevaluated and are counted as incorrect. The resulting diagnostic weighted estimate is **2.06%** with a 95% interval of **0.47%–3.66%**. This is not an estimate of real-world precision; it is the fail-closed consequence of missing adjudication. The former 97.25% / 98.76% claims are withdrawn. Because the known outcomes also informed v8 corrections, this frozen sample is not an independent v8 holdout. Production precision ≥95% is therefore **not proven**.
 
 Confirmed false Keep cases were 高尾山トリックアート美術館 (official 2026-11-30 closure notice) and 安曇野アートヒルズミュージアム (operator notice records 2020-12-31 closure). 小野忠重版画館 and 蓑虫美術館 remain uncertain because current operation/reopening could not be confirmed. A bounded renovation closure with a stated reopening date, as for 上原美術館, is institutional continuity and is not treated as permanent closure.
 
@@ -121,7 +123,17 @@ Precision and coverage are evaluated separately. The v3 benchmark contains 63 of
 - Missing: 7
 - Missing set: SCAI THE BATHHOUSE, Taka Ishii Gallery, Ota Fine Arts, Gallery Koyanagi, ShugoArts, BankART KAIKO, Art Center Ongoing
 
-The five observed false exclusions are 国立工芸館, 東京都現代美術館, 森美術館, 金沢21世紀美術館, and 地中美術館. Their official evidence is already present, but the generic gallery/craft fail-closed rule moved them to Review. This benchmark is intentionally independent of Keep precision and prevents a high-precision result from hiding excessive exclusion.
+The five observed false exclusions were 国立工芸館, 東京都現代美術館, 森美術館, 金沢21世紀美術館, and 地中美術館. Manifest v8 restores all five through a general rule: an exact-QID match to the curated official-facility benchmark with a retained official Evidence URL is eligible for Keep unless a later explicit semantic correction requires Review. The rule is not a five-name allowlist and does not reopen gallery/craft classes generally.
+
+Manifest v8 coverage is 56/56 Keep for benchmark facilities already present in the Canonical set. The seven missing facilities remain separate acquisition scope.
+
+## Geographic evidence
+
+The original v7 classification left 143/150 sample records as `unknown` because P131 locality labels had intentionally not been split into prefecture/city. Phase C.3 maps only unambiguous municipality names and retains generic neighborhood/ward labels as unknown. The diagnostic distribution now has 54/150 unknown. Production addresses and coordinates were not changed. Nationwide representativeness is not claimed.
+
+## Production UUID handling
+
+The current-tree public v7/v8 audit and summary JSON contain no Production `venueId` UUID. UUID-bearing manifests remain Git-ignored. Commit `c461b73` previously introduced UUIDs in the public v7 audit, so Git history still contains those internal identifiers. They are database identifiers, not credentials or authorization tokens. History rewrite and force-push are explicitly out of scope; a separate repository-history decision is required if removal from historical objects is desired.
 
 Exact QID or a unique normalized institutional name is required to attach benchmark eligibility evidence. Domain-only matching is prohibited because government or museum-group domains can host multiple distinct facilities. A benchmark match confirms eligibility evidence for an existing record; it never authorizes identity linking or acquisition.
 
@@ -137,16 +149,15 @@ Review/Exclude is reversible isolation only. No physical delete, archive, unlink
 
 ## Rollout judgment and approval envelope proposal
 
-**Rollout judgment: HOLD.** Manifest v7 meets the precision target, but it is not eligible for activation because the independent coverage benchmark detects five known eligible facilities in Review and seven acquisition gaps remain. The active v2 policy must remain unchanged. Manifest v7 is the final evaluated Phase C.2 proposal, not an approved Production policy.
+**Rollout judgment: HOLD.** Manifest v8 fixes the five benchmark misses and isolates the two confirmed false Keep plus two operation-unconfirmed facilities. Its exact contract is rollout-ready, but the corrected evaluation does not prove ≥95% independent precision. The active v2 policy must remain unchanged until an independently adjudicated sample passes the gate.
 
 A later approval must be explicit and should include, in one guarded envelope:
 
-1. A versioned refinement that restores the five official-evidence benchmark facilities without reopening generic gallery/craft eligibility, and documents treatment of the two false and two uncertain holdout cases.
-2. Exact final policy version, checksum, `4,946` identity set, counts, and transition matrix; v7 must not be silently edited.
-3. A forward-only ledger activation artifact; no edit of past migrations or v1/v2 decisions.
-4. Dynamic snapshot equality for all current Venue FKs, including the eligibility ledger FK.
-5. Preservation of explicit Human overrides, historical/closed holds, publication, source/provenance, Inventory, media, and all service relations.
-6. Dry-run, transaction guards, postconditions, idempotency, and rollback by policy deactivation.
-7. Separate approval for acquiring any of the seven Japanese coverage gaps or any overseas seed; those gaps are not a reason to weaken identity controls.
+1. Independently adjudicate a frozen sample that was not used to tune v8 and require its conservative 95% lower bound to meet the approved gate.
+2. Reconfirm exact v8 version, checksum, `4,946` identity set, counts, transition matrix, and current 24+ FK inventory.
+3. Apply migration `202612030001` and run the v8 live preflight before any activation.
+4. Preserve explicit Human overrides, historical/closed holds, publication, source/provenance, Inventory, media, and all service relations.
+5. Use `rollback_venue_eligibility_policy_transition` to restore v2 decisions and activation. Global deactivation is a distinct emergency action, not normal rollback.
+6. Separately approve acquisition of the seven Japanese coverage gaps or overseas seed.
 
 Until that approval, Production remains on v2 and future automatic acquisition must not be switched to v3–v7.

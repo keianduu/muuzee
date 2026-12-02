@@ -41,3 +41,9 @@ The public gap list is [venue-coverage-gaps.v2.json](../../data/venue-eligibilit
 v3 benchmarkは日本63施設へ拡張し、地域、主要公立/私立美術館、現代美術、工芸、写真、デザイン、Commercial Gallery、Nonprofit / independent Art Spaceを含む。現存CanonicalとのEvidence照合はexact QIDまたは一意のnormalized institutional nameだけを使う。domain-only matchは、自治体・グループdomain内の別施設を誤認するため禁止する。
 
 独立holdoutの公式ページ本文は保存・転載しない。HTTP状態と限定された判定signalだけを公開artifactへ保存する。到達不能や曖昧なEvidenceはUncertainとし、precision計算から除外しない。
+
+## Phase C.3 evaluator boundary
+
+HTTP成功、URL存在、page title、またはgeneric rationaleだけではIdentity / Art relevance / Current activityの意味判定にならない。Holdoutのconclusive outcomeはsample ID、QID、stratum、施設固有rationale、Evidence URLを持つ明示adjudicationだけから生成する。未評価はUncertainであり、精度計算では不正解側に数える。
+
+国内coverage benchmarkはexact QIDまたは一意のnormalized institutional nameで既存Canonicalへ照合する。公式Evidenceを持つexact-QID benchmark recordは汎用 eligibility evidenceとして利用できるが、identity linkや新規取得は許可しない。Manifest v8ではこの境界により国立工芸館、東京都現代美術館、森美術館、金沢21世紀美術館、地中美術館をKeepへ復帰した。

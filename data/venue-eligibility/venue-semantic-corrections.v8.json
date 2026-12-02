@@ -1,0 +1,41 @@
+{
+  "policyVersion": "2026-12-03.8-proposal",
+  "records": [
+    {
+      "qid": "Q141430116",
+      "name": "高尾山トリックアート美術館",
+      "outcome": "verified_false",
+      "decision": "review",
+      "category": "historical_closed",
+      "rationale": "The facility official site announced permanent closure effective 2026-11-30; current operation is not established after that date.",
+      "evidenceUrls": ["https://www.trickart.jp/"]
+    },
+    {
+      "qid": "Q17190581",
+      "name": "安曇野アートヒルズミュージアム",
+      "outcome": "verified_false",
+      "decision": "review",
+      "category": "historical_closed",
+      "rationale": "The operator official notice records permanent closure on 2020-12-31.",
+      "evidenceUrls": ["https://tokyoart.co.jp/company/overview/pdf/information_1001.pdf"]
+    },
+    {
+      "qid": "Q109364231",
+      "name": "蓑虫美術館",
+      "outcome": "uncertain",
+      "decision": "review",
+      "category": "operation_unconfirmed",
+      "rationale": "Closure and relocation preparation are documented, but no confirmed reopening date or current operating evidence is available.",
+      "evidenceUrls": ["https://mnmsm.wordpress.com/"]
+    },
+    {
+      "qid": "Q11464085",
+      "name": "小野忠重版画館",
+      "outcome": "uncertain",
+      "decision": "review",
+      "category": "operation_unconfirmed",
+      "rationale": "The original site is unavailable and an official public record refers to closure or suspension; current operation cannot be confirmed.",
+      "evidenceUrls": ["https://www.seikatubunka.metro.tokyo.lg.jp/documents/d/seikatubunka/r5_2syusyugijiroku#page=7"]
+    }
+  ]
+}

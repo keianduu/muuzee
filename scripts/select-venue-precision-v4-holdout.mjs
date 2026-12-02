@@ -23,6 +23,20 @@ const REGIONS = {
   kyushu_okinawa: ["福岡", "佐賀", "長崎", "熊本", "大分", "宮崎", "鹿児島", "沖縄"],
 };
 
+// P131 was intentionally stored as an unsplit locality label. Only map locality
+// names whose prefectural location is unambiguous; generic ward/neighborhood
+// labels remain unknown rather than being guessed.
+const MUNICIPALITY_REGIONS = {
+  hokkaido: ["小樽市", "岩見沢市", "置戸町"],
+  tohoku: ["いわき市", "五所川原市", "北塩原村", "大崎市", "奥州市", "岩手県雫石町", "栗原市", "由利本荘市", "登米市", "酒田市", "雫石町", "須賀川市"],
+  kanto: ["みなかみ町", "佐倉市", "宇都宮市", "川口市", "渋川市", "湯河原町", "町田市", "筑西市", "蓮田市", "高尾町"],
+  chubu: ["下田市", "十日町市", "南魚沼市", "佐久市", "安曇野市", "富士吉田市", "富士河口湖町", "富山市", "岐阜市", "清須市", "熱海市", "立科町", "西尾市", "諏訪市", "越前市", "軽井沢町", "郡上市", "長久手市", "須坂市", "高岡市"],
+  kansai: ["三木市", "丹波市", "伊勢市", "向日市", "宝塚市", "桑名市", "津市", "淡路市", "長浜市"],
+  chugoku: ["安来市", "安芸高田市", "岩国市", "廿日市市", "日南町", "松江市", "浜田市", "鳥取市"],
+  shikoku: ["今治市", "善通寺市", "土庄町", "坂出市", "新居浜市", "松山市", "直島町", "西予市", "那賀町", "高松市"],
+  kyushu_okinawa: ["五島市", "佐世保市", "別府市", "唐津市", "大分市", "南阿蘇村", "宇城市", "奄美市", "枕崎市", "津奈木町", "那覇市", "鹿児島市"],
+};
+
 function normalize(value) {
   return String(value || "").normalize("NFKC");
 }
@@ -31,6 +45,10 @@ export function macroRegion(metadata = {}) {
   const text = [metadata.prefecture, metadata.region, metadata.city].map(normalize).join(" ");
   for (const [region, tokens] of Object.entries(REGIONS)) {
     if (tokens.some((token) => text.includes(token))) return region;
+  }
+  const locality = normalize(metadata.region || metadata.city);
+  for (const [region, tokens] of Object.entries(MUNICIPALITY_REGIONS)) {
+    if (tokens.includes(locality)) return region;
   }
   return "unknown";
 }

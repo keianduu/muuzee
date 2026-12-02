@@ -1,10 +1,12 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const summary = JSON.parse(readFileSync("data/venue-eligibility/venue-eligibility-summary.v3.json", "utf8"));
 const precision = JSON.parse(readFileSync("data/venue-eligibility/venue-precision-audit.v3.json", "utf8"));
 const benchmark = JSON.parse(readFileSync("data/venue-eligibility/venue-quality-benchmark.v3.json", "utf8"));
 const coverage = JSON.parse(readFileSync("data/venue-eligibility/venue-coverage-gaps.v3.json", "utf8"));
+const v8Summary = JSON.parse(readFileSync("data/venue-eligibility/venue-eligibility-summary.v8.json", "utf8"));
+const v8Precision = JSON.parse(readFileSync("data/venue-eligibility/venue-precision-audit.v8.json", "utf8"));
 
 describe("Venue precision v3 public artifacts", () => {
   it("partitions all Canonicals without activating Production v3", () => {
@@ -37,5 +39,27 @@ describe("Venue precision v3 public artifacts", () => {
     expect(coverage.japan.total).toBe(benchmark.japan.length);
     expect(coverage.japan.records.every((record) => record.matchBasis !== "official_domain")).toBe(true);
     expect(coverage.japan.missing).toBe(7);
+  });
+});
+
+describe("Venue precision v8 public artifacts", () => {
+  it("restores every present benchmark facility while preserving the full partition", () => {
+    expect(v8Summary.counts).toEqual({ keep: 611, review: 3_736, exclude: 599 });
+    expect(Object.values(v8Summary.counts).reduce((sum, value) => sum + value, 0)).toBe(4_946);
+    expect(v8Summary.restoredByOfficialBenchmark).toHaveLength(5);
+    expect(v8Precision.coverageBenchmark).toMatchObject({ total: 63, present: 56, keep: 56, missingAcquisitionGap: 7, falseExclusionObserved: 0 });
+  });
+
+  it("keeps rollout on hold when independent precision is not proven", () => {
+    expect(v8Precision.productionApplicability).toBe("hold");
+    expect(v8Precision.precision).toMatchObject({ explicitlyAdjudicated: 7, unevaluatedAsUncertain: 143, targetProven: false });
+    expect(v8Precision.geography.unknown).toBeGreaterThan(0);
+    expect(v8Precision.geography.nationwideRepresentativenessProven).toBe(false);
+  });
+
+  it("does not publish Production UUIDs in tracked eligibility JSON", () => {
+    const uuid = /[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/i;
+    const files = readdirSync("data/venue-eligibility").filter((name) => name.endsWith(".json"));
+    for (const file of files) expect(readFileSync(`data/venue-eligibility/${file}`, "utf8"), file).not.toMatch(uuid);
   });
 });

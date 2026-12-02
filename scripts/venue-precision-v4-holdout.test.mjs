@@ -43,6 +43,8 @@ describe("Venue v4 final holdout", () => {
 
   it("maps Japanese regions without treating unknown as absent", () => {
     expect(macroRegion({ prefecture: "北海道" })).toBe("hokkaido");
+    expect(macroRegion({ region: "佐倉市" })).toBe("kanto");
+    expect(macroRegion({ region: "北区" })).toBe("unknown");
     expect(macroRegion({ region: "東京都" })).toBe("kanto");
     expect(macroRegion({})).toBe("unknown");
   });

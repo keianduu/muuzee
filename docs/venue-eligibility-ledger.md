@@ -10,7 +10,7 @@ Venue Eligibility is an independent, reversible operating decision. It does not 
 
 The approved manifest is policy `2026-12-01.2`, checksum `8703a05c6fe768ff343191fa78bf401f2386838a256b969ec0650414fda64416`, with `4,946 = 1,462 Keep + 2,814 Review + 670 Exclude`.
 
-Order 344.2 Phase C.2 produced a final evaluated, non-active v7 proposal (`2026-12-01.7-proposal`, checksum `553dab70a070a53c28c09a73e564bb8bdfa52bf76e51ad957e7c34dd46e210ab`, `610 Keep + 3,737 Review + 599 Exclude`). The residual unaudited Keep frame has conservative weighted precision 97.25% with a design-based 95% interval of 95.41%–99.08%; combined with 334 previously adjudicated v7 Keep survivors, the v7 projection is 98.76% (97.92%–99.59%). The independent coverage benchmark nevertheless found five known eligible facilities in Review. Rollout is therefore on HOLD. v3–v6 remain immutable development history. No proposal ledger backfill or activation is authorized, and the runtime v2 gate/checksum remains unchanged until a later guarded rollout approval.
+Order 344.2 Phase C.3 produced non-active v8 proposal `2026-12-03.8-proposal`, checksum `0e9533a2b1fe00a0802cfa0e29e51f23377dd35078ea9749e2c44c144ba4cca6`, with `611 Keep + 3,736 Review + 599 Exclude`. Coverage is 56/56 Keep for benchmark facilities present in the Canonical set. The corrected evaluator withdraws the former v7 97.25% / 98.76% precision claims because URL reachability was incorrectly treated as semantic adjudication and only 40 of the claimed 334 prior records were explicitly verified correct. Independent v8 precision ≥95% remains unproven, so rollout is on HOLD. v3–v7 remain immutable development history. No proposal ledger backfill or activation is authorized.
 
 ## Activation and rollback
 
@@ -18,7 +18,7 @@ Migration `202612010003_venue_eligibility_ledger.sql` creates the append-oriente
 
 The Production apply function fails closed on exact project confirmation, policy/checksum/count/partition, Canonical identity set, publication state, Wikidata ownership, and a dynamic snapshot of every Venue foreign-key relation. The runner derives the SHA-256 checksum from a single canonical serializer; the database independently hashes the same canonical payload and checks its semantic equality with the supplied records. Dry-run invokes the live database preflight rather than validating only a local file. Apply locks the audited Canonical, ownership, ledger, activation, and Venue-relation surfaces, then performs backfill and activation in one transaction while preserving Human overrides. A repeated event key is idempotent.
 
-Rollback deactivates the policy boundary without deleting Venue, ledger history, or relations:
+The original v2 emergency artifact can globally deactivate eligibility isolation without deleting Venue, ledger history, or relations:
 
 ```bash
 npm run db:apply:venue-eligibility:prod -- --deactivate --apply
@@ -26,7 +26,9 @@ npm run db:apply:venue-eligibility:prod -- --deactivate --apply
 
 This command is a rollout artifact only. Production execution requires a separate Human approval.
 
-For a future policy transition, rollback should normally reactivate the immediately previous approved v2 activation rather than globally disabling eligibility isolation. Global deactivation remains an emergency artifact, not the default rollback for a version upgrade.
+Migration `202612030001_venue_eligibility_policy_transition.sql` prepares a generic atomic policy transition. It compares the protected relation snapshot dynamically, preserves current Human overrides, and records the new manifest decisions before switching the active policy. The runner identifies the ledger's own FK separately from protected application/data relations.
+
+Normal v8 rollback uses `rollback_venue_eligibility_policy_transition` to restore the previously registered v2 decision set and v2 activation while retaining later current Human overrides. Global deactivation remains an emergency artifact and is not the default rollback for a version upgrade.
 
 ## Rollout sequence
 

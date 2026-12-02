@@ -1,0 +1,1370 @@
+{
+  "policyVersion": "2026-12-01.7-proposal",
+  "purpose": "Explicit semantic outcomes for the frozen v7 holdout; unadjudicated records remain uncertain.",
+  "records": [
+    {
+      "sampleId": "012ae32576f6c377",
+      "qid": "Q141430116",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": true,
+      "outcome": "verified_false",
+      "rationale": "The facility official site announced permanent closure effective 2026-11-30; current operating activity is not established after that date.",
+      "evidenceUrls": [
+        "https://www.trickart.jp/"
+      ]
+    },
+    {
+      "sampleId": "023ae7bb2e5f6781",
+      "qid": "Q123366330",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "036f197ca28d2350",
+      "qid": "Q11391573",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "04518cf669a81295",
+      "qid": "Q11645680",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "0500e55ddc2e20bf",
+      "qid": "Q11382975",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "06a2e906b9a4f543",
+      "qid": "Q123508306",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "09e094ec15441a8e",
+      "qid": "Q3073273",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "0a229194c9559ea4",
+      "qid": "Q24963709",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "0b21cec5ea2eb8de",
+      "qid": "Q11355634",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "0c9b3927fa6371e1",
+      "qid": "Q17209769",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "0d5fa9dfc83b96d1",
+      "qid": "Q131329187",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "0d6669d012210afe",
+      "qid": "Q24807748",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "0e3cbe3b57192fcb",
+      "qid": "Q11462169",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "10720a6d81ee630b",
+      "qid": "Q63828",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": true,
+      "outcome": "verified_correct",
+      "rationale": "The official museum site confirms current exhibitions and a future bounded renovation period with reopening plans, not permanent closure.",
+      "evidenceUrls": [
+        "https://www.hiroshima-museum.jp/"
+      ]
+    },
+    {
+      "sampleId": "114ffc2a6570b701",
+      "qid": "Q3330163",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "1217622a1c14f31c",
+      "qid": "Q137773264",
+      "stratum": "contemporary_art|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "14c5577dd87f616d",
+      "qid": "Q109364231",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": true,
+      "outcome": "uncertain",
+      "rationale": "The facility site describes closure and relocation/reopening preparation but gives no confirmed reopening date or current operating evidence.",
+      "evidenceUrls": [
+        "https://mnmsm.wordpress.com/"
+      ]
+    },
+    {
+      "sampleId": "150aa212ee625275",
+      "qid": "Q132452201",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": true,
+      "outcome": "verified_correct",
+      "rationale": "The municipal official page identifies the same museum and current exhibition operation.",
+      "evidenceUrls": [
+        "https://www.town.nichinan.lg.jp/soshikikarasagasu/kyoikuka/bunkashinko/1/"
+      ]
+    },
+    {
+      "sampleId": "151a824bab5d4c71",
+      "qid": "Q18700337",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "1595eae38f469457",
+      "qid": "Q11415659",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "181357cee304f78b",
+      "qid": "Q3329598",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "18267e12c5d1dc44",
+      "qid": "Q140159189",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "18c757b45d74daff",
+      "qid": "Q11561458",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "19525311c3863acf",
+      "qid": "Q11408411",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "19e86737f84f9554",
+      "qid": "Q11644400",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "1b5add2ea6bda080",
+      "qid": "Q11532663",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "1c23f24f2f3abd0e",
+      "qid": "Q28692054",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "1c27e1b37b8a49a9",
+      "qid": "Q11368569",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "1d3204aa0b529e53",
+      "qid": "Q11260168",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "1dd30e959d55c848",
+      "qid": "Q139899924",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "1ffa336b97154691",
+      "qid": "Q11635883",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "2109868264d065cf",
+      "qid": "Q11337013",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "21a0dbb73dc133cb",
+      "qid": "Q139498029",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "22d6f88508f123db",
+      "qid": "Q3077236",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "2340127f3007da86",
+      "qid": "Q11582282",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "2467850ceeacfaf3",
+      "qid": "Q11627169",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "249110cfbbdd02a9",
+      "qid": "Q11260799",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "250fd8c48e6186bd",
+      "qid": "Q109324144",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "25433ba32899a878",
+      "qid": "Q11598754",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "278377cef08bd124",
+      "qid": "Q11190936",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "280738680ba2373c",
+      "qid": "Q121536247",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "28ea7b0237d11ab8",
+      "qid": "Q11377193",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "2a1147e304612ff6",
+      "qid": "Q947907",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "2ac2182fecba50e2",
+      "qid": "Q11464085",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": true,
+      "outcome": "uncertain",
+      "rationale": "The original facility site is unavailable and an official public record refers to closure or suspension; current operation cannot be confirmed.",
+      "evidenceUrls": [
+        "https://www.seikatubunka.metro.tokyo.lg.jp/documents/d/seikatubunka/r5_2syusyugijiroku#page=7"
+      ]
+    },
+    {
+      "sampleId": "2b288519ec1763a1",
+      "qid": "Q11578302",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "2b854bbd5d2e6131",
+      "qid": "Q11645271",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "2cd573d4a94875e3",
+      "qid": "Q11589817",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "2d0414e6c5114c77",
+      "qid": "Q28465480",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "2ef4fd6d479378fe",
+      "qid": "Q1053582",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "2f3b1ca591fbeebd",
+      "qid": "Q11411184",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "2fb184ced3ee809e",
+      "qid": "Q121367781",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "3168e19bfce73da7",
+      "qid": "Q140267992",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "3256a43a1753bb98",
+      "qid": "Q139783736",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "32731baba8565b71",
+      "qid": "Q123532547",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "341e323baf66b26d",
+      "qid": "Q137775892",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "36e427f7160733fe",
+      "qid": "Q78314906",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "387167dbc737e593",
+      "qid": "Q11384443",
+      "stratum": "art_museum|chubu|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "38df9c20cd77830c",
+      "qid": "Q11357837",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "3992f21102a8385f",
+      "qid": "Q20043654",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "3b06757f890ed6e1",
+      "qid": "Q5421529",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "3c618b5ae60ab26d",
+      "qid": "Q139860760",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "3cc7d8aff4097891",
+      "qid": "Q28683263",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "3cf7a0249bb354dc",
+      "qid": "Q11289011",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "3e40a9d75bbfd18c",
+      "qid": "Q17991646",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "3ecbab01c65ee287",
+      "qid": "Q17211689",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "3faf6f2827a1de70",
+      "qid": "Q653433",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "40249a1c8e3170f3",
+      "qid": "Q132529053",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "4077617cad16523d",
+      "qid": "Q11566635",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "411d030d86624cb1",
+      "qid": "Q11577460",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "4214327e3e595622",
+      "qid": "Q135971982",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "42d50e19cb03d64e",
+      "qid": "Q124099900",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "441cdaacea0233fa",
+      "qid": "Q113614023",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "44c1f9dba9dc48c7",
+      "qid": "Q11562497",
+      "stratum": "art_museum|chugoku|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "45f24aa6a3da4619",
+      "qid": "Q3330657",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "474d446702c28040",
+      "qid": "Q11631824",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "47667060ea666c9e",
+      "qid": "Q5359197",
+      "stratum": "art_museum|chubu|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "478478c907937ae9",
+      "qid": "Q115515100",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "48c42882bc87ac6f",
+      "qid": "Q17217541",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "4983f14c3212c897",
+      "qid": "Q61058198",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "4bbec3c315cbd711",
+      "qid": "Q123367650",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "4cd3f3c5ca2f20c9",
+      "qid": "Q11294808",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "4d0e37691fe24b85",
+      "qid": "Q109370453",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": true,
+      "outcome": "verified_correct",
+      "rationale": "The official museum site confirms the same institution and a bounded renovation closure with a stated reopening, not permanent closure.",
+      "evidenceUrls": [
+        "https://uehara-museum.or.jp/"
+      ]
+    },
+    {
+      "sampleId": "4d7437fcc6c54949",
+      "qid": "Q28691367",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "4e19e9d1a999ee1c",
+      "qid": "Q21653680",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "4e22ab58e95c8f77",
+      "qid": "Q11377196",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "4e72a7677b264c2d",
+      "qid": "Q3329572",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "4e8c85710bd762ce",
+      "qid": "Q30922602",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "4ec09abe789163a4",
+      "qid": "Q11551651",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "4fcd0f6669588abc",
+      "qid": "Q861588",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "5221919f0c1f806e",
+      "qid": "Q17219850",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "539331dfa8b4abd8",
+      "qid": "Q127603896",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "557b103563e5a4ae",
+      "qid": "Q132197302",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "55b7672e94e211a5",
+      "qid": "Q11228060",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "57223ede39011a7d",
+      "qid": "Q11621785",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "579e74e8973f1a06",
+      "qid": "Q123484301",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "57b01fa85088a3f8",
+      "qid": "Q11553670",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "57ce48ec35fe80bd",
+      "qid": "Q66685041",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "58e54d966e7be033",
+      "qid": "Q11678066",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "5a42c5b71bef8ad1",
+      "qid": "Q11449808",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "5ab27be7028c0c9a",
+      "qid": "Q139885425",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "5bda84bc1b4733d1",
+      "qid": "Q4617100",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "5cdb5534d41a8bfb",
+      "qid": "Q17216016",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "5d5e60b29dda0a09",
+      "qid": "Q123472463",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "5ea122ff48968d87",
+      "qid": "Q11597769",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "5f8a13cd9b7f7d0a",
+      "qid": "Q140088586",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "622f1bb9d87e8fa9",
+      "qid": "Q11404260",
+      "stratum": "art_museum|chubu|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "6430dbe5791c0c2c",
+      "qid": "Q50375431",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "65753b8f07dc5d6b",
+      "qid": "Q11608069",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "671e83e99e30db8f",
+      "qid": "Q121268815",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "6785e548676edbfb",
+      "qid": "Q139760538",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "67b2dcfc6180e84f",
+      "qid": "Q111836641",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "68734a2a4553ba2b",
+      "qid": "Q11652770",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "688ef0ff35631d38",
+      "qid": "Q28682451",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "689614bfc6db5e98",
+      "qid": "Q11377199",
+      "stratum": "contemporary_art|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "698e1ab6d8da6e86",
+      "qid": "Q11342307",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "6d437a79ca7247db",
+      "qid": "Q24874639",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "6f320e33ca2562f4",
+      "qid": "Q139498137",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "7011715f14a993a4",
+      "qid": "Q11403773",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "708ac4b675cd0500",
+      "qid": "Q120767881",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "70c65f948086839b",
+      "qid": "Q17228812",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "713950a70bb7bc49",
+      "qid": "Q24868410",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "73906392be032ee7",
+      "qid": "Q127420126",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "73e689898d7aeaa7",
+      "qid": "Q109362761",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "752dd220613176c9",
+      "qid": "Q122285338",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "7559f50e8fdffe25",
+      "qid": "Q11531052",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "75caa5a42a41b084",
+      "qid": "Q11561571",
+      "stratum": "sculpture|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "76e1dd6514da54a6",
+      "qid": "Q11398790",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "79e8de3197a0fc56",
+      "qid": "Q11475619",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "7a3abc9130b96f8f",
+      "qid": "Q3329659",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "7c25d88534c19948",
+      "qid": "Q17227774",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "7cf7964e2f1cd5ff",
+      "qid": "Q11497319",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "7ea8162e6b4962ef",
+      "qid": "Q11530056",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "8045d84f1faef7cf",
+      "qid": "Q127433606",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "805ea4496922d5b4",
+      "qid": "Q55538467",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "807f669a92b3dade",
+      "qid": "Q22117727",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "80ca7e826cde35ce",
+      "qid": "Q11306065",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "80ccf29c6d1a82b6",
+      "qid": "Q11669515",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "82e5bee1b8d3d143",
+      "qid": "Q123520142",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "83213d1694f5b65e",
+      "qid": "Q28686074",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "84deaeb83de6cdc9",
+      "qid": "Q11406050",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "87410b47c27ce241",
+      "qid": "Q109339483",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "876430d5379a6ff2",
+      "qid": "Q11356210",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "87bb3e36d0531e7f",
+      "qid": "Q17190581",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": true,
+      "outcome": "verified_false",
+      "rationale": "The operator official notice records permanent closure on 2020-12-31.",
+      "evidenceUrls": [
+        "https://tokyoart.co.jp/company/overview/pdf/information_1001.pdf"
+      ]
+    },
+    {
+      "sampleId": "87e8b6a4cc350f58",
+      "qid": "Q21653719",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "887a376e93ab3edc",
+      "qid": "Q127433337",
+      "stratum": "art_museum|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "9bee216981e774fd",
+      "qid": "Q3248015",
+      "stratum": "contemporary_art|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "ae67041adc694975",
+      "qid": "Q3329561",
+      "stratum": "contemporary_art|unknown|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "af1288ba7bf4cd2c",
+      "qid": "Q127433142",
+      "stratum": "art_museum|kyushu_okinawa|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "efa61586dd31d527",
+      "qid": "Q11285663",
+      "stratum": "art_museum|kyushu_okinawa|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    },
+    {
+      "sampleId": "fd5105c4853c746d",
+      "qid": "Q11432755",
+      "stratum": "art_museum|kyushu_okinawa|official_available",
+      "adjudicated": false,
+      "outcome": "uncertain",
+      "rationale": "No explicit facility-level semantic adjudication of identity, art relevance, and current activity is recorded; URL reachability alone is insufficient.",
+      "evidenceUrls": []
+    }
+  ]
+}
