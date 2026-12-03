@@ -216,8 +216,7 @@ async function ensureSourceAndProvenance(db, manifest, record, venueId, sourceId
   const checksum = sha256(JSON.stringify(payload));
   const existing = await sourceForRecord(db, sourceId, record.acquisitionSource.externalId);
   if (existing && existing.venue_id !== venueId) fail(`Source identity ownership mismatch for ${record.candidateId}`);
-  if (existing && (existing.checksum !== checksum || existing.source_url !== record.canonical.officialUrl
-    || JSON.stringify(existing.raw_payload) !== JSON.stringify(payload))) {
+  if (existing && (existing.checksum !== checksum || existing.source_url !== record.canonical.officialUrl)) {
     fail(`Source replay checksum mismatch for ${record.candidateId}`);
   }
   const source = existing || (await must(db.from("source_records").insert({
