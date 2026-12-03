@@ -1,0 +1,46 @@
+{
+  "scope": "order34425-venue-coverage-expansion",
+  "version": "2026-12-03.1-proposal",
+  "reviewedAt": "2026-12-03T12:00:00.000Z",
+  "manifestChecksum": "c10441fdafcc343f75a5e7b72c757fe9a7e3006037138530824d09756a2981f3",
+  "candidateCount": 37,
+  "byScope": {
+    "domestic": 17,
+    "overseas": 20
+  },
+  "byCurrentDecision": {
+    "absent": 31,
+    "ambiguous": 1,
+    "keep": 3,
+    "review": 2
+  },
+  "byProposedAction": {
+    "acquire_draft": 23,
+    "no_acquisition_ambiguous_source": 1,
+    "no_acquisition_historical": 1,
+    "no_change_existing_keep": 3,
+    "review_before_acquisition": 7,
+    "review_existing_decision": 2
+  },
+  "byRegion": {
+    "Asia": 4,
+    "Chubu": 3,
+    "Europe": 10,
+    "Kanto": 12,
+    "Kanto/Kinki": 1,
+    "Kinki": 1,
+    "North America": 6
+  },
+  "proposedDraftAcquisitions": 23,
+  "reviewBeforeAcquisition": 7,
+  "potentialWorkCandidatesCovered": 98,
+  "potentialWorkCandidateReferences": 103,
+  "safeguards": {
+    "productionMutation": 0,
+    "policyActivation": 0,
+    "canonicalVenueMutation": 0,
+    "worksMutation": 0,
+    "productionVenueUuidsTracked": false,
+    "note": "Production UUID reconciliation is written only under git-ignored artifacts/order34425."
+  }
+}

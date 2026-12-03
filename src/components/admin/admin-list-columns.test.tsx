@@ -24,11 +24,11 @@ describe("Admin simplified list columns", () => {
   });
 
   it("renders compact accessible relation counts", () => {
-    const html = renderToStaticMarkup(<AdminRelationCount items={[{ kind: "exhibitions", count: 2 }, { kind: "works", count: 0 }]}/>);
+    const html = renderToStaticMarkup(<AdminRelationCount items={[{ kind: "exhibitions", count: 2 }, { kind: "works", count: 7 }]}/>);
     expect(html).toContain('aria-label="展覧会 2件"');
-    expect(html).toContain('aria-label="作品 0件"');
-    expect(html).toContain("is-zero");
-    expect(html).not.toContain("2 exhibitions / 0 works");
+    expect(html).toContain('aria-label="作品 7件"');
+    expect(html).toContain('data-icon="artwork"');
+    expect(html).not.toContain("2 exhibitions / 7 works");
   });
 
   it("builds Google Maps links from exact coordinates while presenting four decimals", () => {
