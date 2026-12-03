@@ -1,0 +1,1107 @@
+{
+  "scope": "order34425-basic-venue-acquisition",
+  "version": "2026-12-03.2-execution",
+  "proposalVersion": "2026-12-03.1-proposal",
+  "proposalChecksum": "c10441fdafcc343f75a5e7b72c757fe9a7e3006037138530824d09756a2981f3",
+  "manifestChecksum": "d70ad36e62f8ecabfac852ddd70b96fbe0637b5c7ef8a5104887a2dba78bac78",
+  "activeEligibilityPolicy": {
+    "version": "2026-12-03.10",
+    "checksum": "a2ccf2b315504a0ca392ea142eebb2124f8ced100aa835eae49ab3b6bd31083a"
+  },
+  "target": {
+    "productionProjectRef": "lqinmolonctddovltujy",
+    "stgProjectRef": "steibqgeoqcsfsafaqcv"
+  },
+  "baseline": {
+    "productionProject": "lqinmolonctddovltujy",
+    "eligibilityPolicy": "2026-12-03.10",
+    "eligibilityChecksum": "a2ccf2b315504a0ca392ea142eebb2124f8ced100aa835eae49ab3b6bd31083a",
+    "physicalVenues": 4946,
+    "keep": 569,
+    "review": 3778,
+    "exclude": 599
+  },
+  "expectedProduction": {
+    "physicalVenues": 4974,
+    "keep": 599,
+    "review": 3776,
+    "exclude": 599
+  },
+  "records": [
+    {
+      "candidateId": "es-prado",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q160112"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:es-prado"
+      },
+      "canonical": {
+        "slug": "order34425-es-prado",
+        "name": "Museo del Prado",
+        "nameEn": "Museo del Prado",
+        "venueType": "museum",
+        "countryCode": "ES",
+        "region": "Madrid",
+        "city": "Madrid",
+        "postalCode": "28014",
+        "address": "Paseo del Prado, s/n, 28014 Madrid",
+        "officialUrl": "https://www.museodelprado.es/en"
+      },
+      "wikidataQid": "Q160112",
+      "evidenceUrls": [
+        "https://www.museodelprado.es/en/visit-the-museum"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "fr-centre-pompidou",
+      "classification": "deferred_ambiguous",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q178065"
+      },
+      "reason": "The Beaubourg building closed on 2025-09-22 for renovation through 2030; distributed partner programming does not establish this building as a currently visitable museum facility.",
+      "evidenceUrls": [
+        "https://www.centrepompidou.fr/en/le-centre-pompidou/adherents/faq-adhesion",
+        "https://www.centrepompidou.fr/en/centre-pompidou-is-transforming-itself"
+      ]
+    },
+    {
+      "candidateId": "fr-louvre",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q19675"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:fr-louvre"
+      },
+      "canonical": {
+        "slug": "order34425-fr-louvre",
+        "name": "Musée du Louvre",
+        "nameEn": "Louvre Museum",
+        "venueType": "museum",
+        "countryCode": "FR",
+        "region": "Île-de-France",
+        "city": "Paris",
+        "postalCode": "75001",
+        "address": "Rue de Rivoli, 75001 Paris",
+        "officialUrl": "https://www.louvre.fr/en"
+      },
+      "wikidataQid": "Q19675",
+      "evidenceUrls": [
+        "https://www.louvre.fr/en/visit/hours-admission"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "fr-orsay",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q23402"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:fr-orsay"
+      },
+      "canonical": {
+        "slug": "order34425-fr-orsay",
+        "name": "Musée d'Orsay",
+        "nameEn": "Musée d'Orsay",
+        "venueType": "museum",
+        "countryCode": "FR",
+        "region": "Île-de-France",
+        "city": "Paris",
+        "postalCode": "75007",
+        "address": "Esplanade Valéry Giscard d'Estaing, 75007 Paris",
+        "officialUrl": "https://www.musee-orsay.fr/en"
+      },
+      "wikidataQid": "Q23402",
+      "evidenceUrls": [
+        "https://www.musee-orsay.fr/en/visit"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "gb-british-museum",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q6373"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:gb-british-museum"
+      },
+      "canonical": {
+        "slug": "order34425-gb-british-museum",
+        "name": "British Museum",
+        "nameEn": "British Museum",
+        "venueType": "museum",
+        "countryCode": "GB",
+        "region": "England",
+        "city": "London",
+        "postalCode": "WC1B 3DG",
+        "address": "Great Russell Street, London WC1B 3DG",
+        "officialUrl": "https://www.britishmuseum.org/"
+      },
+      "wikidataQid": "Q6373",
+      "evidenceUrls": [
+        "https://www.britishmuseum.org/visit"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "gb-national-gallery",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q180788"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:gb-national-gallery"
+      },
+      "canonical": {
+        "slug": "order34425-gb-national-gallery",
+        "name": "National Gallery",
+        "nameEn": "National Gallery",
+        "venueType": "museum",
+        "countryCode": "GB",
+        "region": "England",
+        "city": "London",
+        "postalCode": "WC2N 5DN",
+        "address": "Trafalgar Square, London WC2N 5DN",
+        "officialUrl": "https://www.nationalgallery.org.uk/"
+      },
+      "wikidataQid": "Q180788",
+      "evidenceUrls": [
+        "https://www.nationalgallery.org.uk/visiting"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "gb-tate-modern",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q193375"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:gb-tate-modern"
+      },
+      "canonical": {
+        "slug": "order34425-gb-tate-modern",
+        "name": "Tate Modern",
+        "nameEn": "Tate Modern",
+        "venueType": "museum",
+        "countryCode": "GB",
+        "region": "England",
+        "city": "London",
+        "postalCode": "SE1 9TG",
+        "address": "Bankside, London SE1 9TG",
+        "officialUrl": "https://www.tate.org.uk/visit/tate-modern"
+      },
+      "wikidataQid": "Q193375",
+      "evidenceUrls": [
+        "https://www.tate.org.uk/visit/tate-modern"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "hk-m-plus",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "official_domain",
+        "value": "mplus.org.hk"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:hk-m-plus"
+      },
+      "canonical": {
+        "slug": "order34425-hk-m-plus",
+        "name": "M+",
+        "nameEn": "M+",
+        "venueType": "museum",
+        "countryCode": "HK",
+        "region": "Hong Kong",
+        "city": "Kowloon",
+        "postalCode": null,
+        "address": "West Kowloon Cultural District, 38 Museum Drive, Kowloon, Hong Kong",
+        "officialUrl": "https://www.mplus.org.hk/en/"
+      },
+      "wikidataQid": null,
+      "evidenceUrls": [
+        "https://www.mplus.org.hk/en/plan-your-visit/visiting-information/"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "it-uffizi",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q51252"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:it-uffizi"
+      },
+      "canonical": {
+        "slug": "order34425-it-uffizi",
+        "name": "Galleria degli Uffizi",
+        "nameEn": "Uffizi Gallery",
+        "venueType": "museum",
+        "countryCode": "IT",
+        "region": "Toscana",
+        "city": "Firenze",
+        "postalCode": "50122",
+        "address": "Piazzale degli Uffizi 6, 50122 Firenze",
+        "officialUrl": "https://www.uffizi.it/en/the-uffizi"
+      },
+      "wikidataQid": "Q51252",
+      "evidenceUrls": [
+        "https://www.uffizi.it/en/the-uffizi",
+        "https://www.uffizi.it/en/contacts"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "jp-artspace-bankart-kaiko",
+      "classification": "no_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "official_facility_slug",
+        "value": "bankart-kaiko"
+      },
+      "reason": "The KAIKO facility ended operations in March 2025; historical facility is not acquired as a current basic Venue."
+    },
+    {
+      "candidateId": "jp-artspace-ongoing",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "official_domain",
+        "value": "ongoing.jp"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:jp-artspace-ongoing"
+      },
+      "canonical": {
+        "slug": "order34425-jp-artspace-ongoing",
+        "name": "Art Center Ongoing",
+        "nameEn": "Art Center Ongoing",
+        "venueType": "art_space",
+        "countryCode": "JP",
+        "region": "東京都",
+        "city": "武蔵野市",
+        "postalCode": "180-0002",
+        "address": "東京都武蔵野市吉祥寺東町1-8-7",
+        "officialUrl": "https://www.ongoing.jp/en/contact/"
+      },
+      "wikidataQid": null,
+      "evidenceUrls": [
+        "https://www.ongoing.jp/en/contact/"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "jp-gallery-koyanagi",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "apj_gallery_id",
+        "value": "G109189"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:jp-gallery-koyanagi"
+      },
+      "canonical": {
+        "slug": "order34425-jp-gallery-koyanagi",
+        "name": "ギャラリー小柳",
+        "nameEn": "Gallery Koyanagi",
+        "venueType": "gallery",
+        "countryCode": "JP",
+        "region": "東京都",
+        "city": "中央区",
+        "postalCode": "104-0061",
+        "address": "東京都中央区銀座1-7-5 小柳ビル9F",
+        "officialUrl": "https://gallerykoyanagi.com/en/contact/"
+      },
+      "wikidataQid": null,
+      "evidenceUrls": [
+        "https://gallerykoyanagi.com/en/contact/"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "jp-gallery-mitaka-city",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "apj_museum_id",
+        "value": "M100659"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:jp-gallery-mitaka-city"
+      },
+      "canonical": {
+        "slug": "order34425-jp-gallery-mitaka-city",
+        "name": "三鷹市美術ギャラリー",
+        "nameEn": "Mitaka City Gallery of Art",
+        "venueType": "gallery",
+        "countryCode": "JP",
+        "region": "東京都",
+        "city": "三鷹市",
+        "postalCode": "181-0013",
+        "address": "東京都三鷹市下連雀3-35-1 CORAL 5階",
+        "officialUrl": "https://mitaka-sportsandculture.or.jp/gallery/"
+      },
+      "wikidataQid": null,
+      "evidenceUrls": [
+        "https://mitaka-sportsandculture.or.jp/gallery/access/"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "jp-gallery-ota-fine-arts",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "apj_gallery_id",
+        "value": "G100928"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:jp-gallery-ota-fine-arts"
+      },
+      "canonical": {
+        "slug": "order34425-jp-gallery-ota-fine-arts",
+        "name": "オオタファインアーツ 東京",
+        "nameEn": "Ota Fine Arts Tokyo",
+        "venueType": "gallery",
+        "countryCode": "JP",
+        "region": "東京都",
+        "city": "港区",
+        "postalCode": "106-0032",
+        "address": "東京都港区六本木6-6-9 ピラミデビル3F",
+        "officialUrl": "https://www.otafinearts.com/ja/contact/"
+      },
+      "wikidataQid": null,
+      "evidenceUrls": [
+        "https://www.otafinearts.com/ja/contact/",
+        "https://www.otafinearts.com/ja/news/"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "jp-gallery-scai-the-bathhouse",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "apj_gallery_id",
+        "value": "G102599"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:jp-gallery-scai-the-bathhouse"
+      },
+      "canonical": {
+        "slug": "order34425-jp-gallery-scai-the-bathhouse",
+        "name": "SCAI THE BATHHOUSE",
+        "nameEn": "SCAI THE BATHHOUSE",
+        "venueType": "gallery",
+        "countryCode": "JP",
+        "region": "東京都",
+        "city": "台東区",
+        "postalCode": "110-0001",
+        "address": "東京都台東区谷中6-1-23 柏湯跡",
+        "officialUrl": "https://www.scaithebathhouse.com/en/access/"
+      },
+      "wikidataQid": null,
+      "evidenceUrls": [
+        "https://www.scaithebathhouse.com/en/access/"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "jp-gallery-shugoarts",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "apj_gallery_id",
+        "value": "G102474"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:jp-gallery-shugoarts"
+      },
+      "canonical": {
+        "slug": "order34425-jp-gallery-shugoarts",
+        "name": "シュウゴアーツ",
+        "nameEn": "ShugoArts",
+        "venueType": "gallery",
+        "countryCode": "JP",
+        "region": "東京都",
+        "city": "港区",
+        "postalCode": "106-0032",
+        "address": "東京都港区六本木6-5-24 complex665 2F",
+        "officialUrl": "https://shugoarts.com/contact/"
+      },
+      "wikidataQid": null,
+      "evidenceUrls": [
+        "https://shugoarts.com/contact/"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "jp-gallery-taka-ishii",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "apj_gallery_id",
+        "value": "G102805"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:jp-gallery-taka-ishii"
+      },
+      "canonical": {
+        "slug": "order34425-jp-gallery-taka-ishii",
+        "name": "タカ・イシイギャラリー 六本木",
+        "nameEn": "Taka Ishii Gallery Roppongi",
+        "venueType": "gallery",
+        "countryCode": "JP",
+        "region": "東京都",
+        "city": "港区",
+        "postalCode": "106-0032",
+        "address": "東京都港区六本木6-5-24 complex665 3F",
+        "officialUrl": "https://www.takaishiigallery.com/jp/info/"
+      },
+      "wikidataQid": null,
+      "evidenceUrls": [
+        "https://www.takaishiigallery.com/jp/info/",
+        "https://www.takaishiigallery.com/jp/exhibitions/tokyo/"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "jp-museum-contemporary-sculpture",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "apj_museum_id",
+        "value": "M100133"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:jp-museum-contemporary-sculpture"
+      },
+      "canonical": {
+        "slug": "order34425-jp-museum-contemporary-sculpture",
+        "name": "長泉院附属現代彫刻美術館",
+        "nameEn": "Museum of Contemporary Sculpture",
+        "venueType": "museum",
+        "countryCode": "JP",
+        "region": "東京都",
+        "city": "目黒区",
+        "postalCode": "153-0061",
+        "address": "東京都目黒区中目黒4-12-18",
+        "officialUrl": "http://www.museum-of-sculpture.org/"
+      },
+      "wikidataQid": null,
+      "evidenceUrls": [
+        "https://artplatform.go.jp/ja/museums/M100133",
+        "https://www.syougai.metro.tokyo.lg.jp/bunkazai/list_touroku_museum.pdf"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "jp-museum-kodaira-hirakushi",
+      "classification": "existing_review_to_keep",
+      "venueId": "93c73b3e-f4c8-411d-a9db-6ce569346984",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q11460717"
+      },
+      "acquisitionSource": {
+        "key": "wikidata",
+        "externalId": "Q11460717"
+      },
+      "reasonCode": "human_verified_active_art_museum",
+      "evidenceUrls": [
+        "https://www.city.kodaira.tokyo.jp/kurashi/002/002557.html"
+      ],
+      "protectedRelations": {
+        "collection_holdings.venue_id": 0,
+        "exhibition_occurrences.venue_id": 0,
+        "exhibition_venue_mentions.matched_venue_id": 0,
+        "media_assets.venue_id": 0,
+        "official_venue_crawl_results.venue_id": 0,
+        "source_records.venue_id": 1,
+        "user_favorite_items.venue_id": 0,
+        "user_saved_items.venue_id": 0,
+        "user_seen_items.venue_id": 0,
+        "venue_canonical_merge_candidates.candidate_venue_id": 0,
+        "venue_canonical_merge_candidates.canonical_venue_id": 0,
+        "venue_canonical_merge_candidates.source_venue_id": 0,
+        "venue_coordinate_candidates.venue_id": 0,
+        "venue_discovery_inventory.linked_venue_id": 1,
+        "venue_eligibility_decisions.venue_id": 1,
+        "venue_external_match_candidates.venue_id": 1,
+        "venue_field_sources.venue_id": 11,
+        "venue_merge_audit.canonical_venue_id": 0,
+        "venue_merge_audit.source_venue_id": 0,
+        "venue_search_keys.venue_id": 5,
+        "venue_tags.venue_id": 0,
+        "venues.merged_into_venue_id": 0,
+        "work_import_candidates.matched_venue_id": 0,
+        "work_presentations.venue_id": 0
+      }
+    },
+    {
+      "candidateId": "jp-museum-kyoto-city-kyocera",
+      "classification": "existing_keep_reuse",
+      "venueId": "3a619518-12a2-4cd5-8bcd-26946717cb16",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q3330657"
+      },
+      "protectedRelations": {
+        "collection_holdings.venue_id": 0,
+        "exhibition_occurrences.venue_id": 0,
+        "exhibition_venue_mentions.matched_venue_id": 0,
+        "media_assets.venue_id": 0,
+        "official_venue_crawl_results.venue_id": 0,
+        "source_records.venue_id": 1,
+        "user_favorite_items.venue_id": 0,
+        "user_saved_items.venue_id": 0,
+        "user_seen_items.venue_id": 0,
+        "venue_canonical_merge_candidates.candidate_venue_id": 0,
+        "venue_canonical_merge_candidates.canonical_venue_id": 0,
+        "venue_canonical_merge_candidates.source_venue_id": 0,
+        "venue_coordinate_candidates.venue_id": 0,
+        "venue_discovery_inventory.linked_venue_id": 1,
+        "venue_eligibility_decisions.venue_id": 1,
+        "venue_external_match_candidates.venue_id": 1,
+        "venue_field_sources.venue_id": 12,
+        "venue_merge_audit.canonical_venue_id": 0,
+        "venue_merge_audit.source_venue_id": 0,
+        "venue_search_keys.venue_id": 8,
+        "venue_tags.venue_id": 0,
+        "venues.merged_into_venue_id": 0,
+        "work_import_candidates.matched_venue_id": 0,
+        "work_presentations.venue_id": 0
+      }
+    },
+    {
+      "candidateId": "jp-museum-niigata-bandaijima",
+      "classification": "existing_review_to_keep",
+      "venueId": "716d81a3-edcb-430b-85b0-c648b9d72b02",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q11503023"
+      },
+      "acquisitionSource": {
+        "key": "wikidata",
+        "externalId": "Q11503023"
+      },
+      "reasonCode": "human_verified_active_art_museum",
+      "evidenceUrls": [
+        "https://banbi.pref.niigata.lg.jp/"
+      ],
+      "protectedRelations": {
+        "collection_holdings.venue_id": 0,
+        "exhibition_occurrences.venue_id": 0,
+        "exhibition_venue_mentions.matched_venue_id": 0,
+        "media_assets.venue_id": 0,
+        "official_venue_crawl_results.venue_id": 0,
+        "source_records.venue_id": 1,
+        "user_favorite_items.venue_id": 0,
+        "user_saved_items.venue_id": 0,
+        "user_seen_items.venue_id": 0,
+        "venue_canonical_merge_candidates.candidate_venue_id": 0,
+        "venue_canonical_merge_candidates.canonical_venue_id": 0,
+        "venue_canonical_merge_candidates.source_venue_id": 0,
+        "venue_coordinate_candidates.venue_id": 0,
+        "venue_discovery_inventory.linked_venue_id": 1,
+        "venue_eligibility_decisions.venue_id": 1,
+        "venue_external_match_candidates.venue_id": 1,
+        "venue_field_sources.venue_id": 12,
+        "venue_merge_audit.canonical_venue_id": 0,
+        "venue_merge_audit.source_venue_id": 0,
+        "venue_search_keys.venue_id": 7,
+        "venue_tags.venue_id": 0,
+        "venues.merged_into_venue_id": 0,
+        "work_import_candidates.matched_venue_id": 0,
+        "work_presentations.venue_id": 0
+      }
+    },
+    {
+      "candidateId": "jp-museum-niigata-modern",
+      "classification": "existing_keep_reuse",
+      "venueId": "b83ec23f-8bbd-4afe-b8d9-c96317b65a04",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q11503129"
+      },
+      "protectedRelations": {
+        "collection_holdings.venue_id": 0,
+        "exhibition_occurrences.venue_id": 0,
+        "exhibition_venue_mentions.matched_venue_id": 0,
+        "media_assets.venue_id": 0,
+        "official_venue_crawl_results.venue_id": 0,
+        "source_records.venue_id": 1,
+        "user_favorite_items.venue_id": 0,
+        "user_saved_items.venue_id": 0,
+        "user_seen_items.venue_id": 0,
+        "venue_canonical_merge_candidates.candidate_venue_id": 0,
+        "venue_canonical_merge_candidates.canonical_venue_id": 0,
+        "venue_canonical_merge_candidates.source_venue_id": 0,
+        "venue_coordinate_candidates.venue_id": 0,
+        "venue_discovery_inventory.linked_venue_id": 1,
+        "venue_eligibility_decisions.venue_id": 1,
+        "venue_external_match_candidates.venue_id": 1,
+        "venue_field_sources.venue_id": 11,
+        "venue_merge_audit.canonical_venue_id": 0,
+        "venue_merge_audit.source_venue_id": 0,
+        "venue_search_keys.venue_id": 4,
+        "venue_tags.venue_id": 0,
+        "venues.merged_into_venue_id": 0,
+        "work_import_candidates.matched_venue_id": 0,
+        "work_presentations.venue_id": 0
+      }
+    },
+    {
+      "candidateId": "jp-museum-saku-modern",
+      "classification": "existing_keep_reuse",
+      "venueId": "9b1a7918-09cb-412b-94f5-f38f96b22d6f",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q78314906"
+      },
+      "protectedRelations": {
+        "collection_holdings.venue_id": 0,
+        "exhibition_occurrences.venue_id": 0,
+        "exhibition_venue_mentions.matched_venue_id": 0,
+        "media_assets.venue_id": 0,
+        "official_venue_crawl_results.venue_id": 0,
+        "source_records.venue_id": 1,
+        "user_favorite_items.venue_id": 0,
+        "user_saved_items.venue_id": 0,
+        "user_seen_items.venue_id": 0,
+        "venue_canonical_merge_candidates.candidate_venue_id": 0,
+        "venue_canonical_merge_candidates.canonical_venue_id": 0,
+        "venue_canonical_merge_candidates.source_venue_id": 0,
+        "venue_coordinate_candidates.venue_id": 0,
+        "venue_discovery_inventory.linked_venue_id": 1,
+        "venue_eligibility_decisions.venue_id": 1,
+        "venue_external_match_candidates.venue_id": 1,
+        "venue_field_sources.venue_id": 10,
+        "venue_merge_audit.canonical_venue_id": 0,
+        "venue_merge_audit.source_venue_id": 0,
+        "venue_search_keys.venue_id": 4,
+        "venue_tags.venue_id": 0,
+        "venues.merged_into_venue_id": 0,
+        "work_import_candidates.matched_venue_id": 0,
+        "work_presentations.venue_id": 0
+      }
+    },
+    {
+      "candidateId": "jp-museum-sekido",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "apj_museum_id",
+        "value": "M100700"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:jp-museum-sekido"
+      },
+      "canonical": {
+        "slug": "order34425-jp-museum-sekido",
+        "name": "石洞美術館",
+        "nameEn": "Sekido Museum of Art",
+        "venueType": "museum",
+        "countryCode": "JP",
+        "region": "東京都",
+        "city": "足立区",
+        "postalCode": "120-0038",
+        "address": "東京都足立区千住橋戸町23",
+        "officialUrl": "https://www.sekido-museum.jp/"
+      },
+      "wikidataQid": null,
+      "evidenceUrls": [
+        "https://www.sekido-museum.jp/access/"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "jp-museum-tamashin",
+      "classification": "existing_keep_reuse",
+      "venueId": "56949a16-59ac-47ff-8316-138d1710b93b",
+      "sourceCandidateIdentity": {
+        "type": "apj_museum_id",
+        "value": "M100620"
+      },
+      "protectedRelations": {
+        "collection_holdings.venue_id": 0,
+        "exhibition_occurrences.venue_id": 0,
+        "exhibition_venue_mentions.matched_venue_id": 0,
+        "media_assets.venue_id": 0,
+        "official_venue_crawl_results.venue_id": 0,
+        "source_records.venue_id": 1,
+        "user_favorite_items.venue_id": 0,
+        "user_saved_items.venue_id": 0,
+        "user_seen_items.venue_id": 0,
+        "venue_canonical_merge_candidates.candidate_venue_id": 0,
+        "venue_canonical_merge_candidates.canonical_venue_id": 0,
+        "venue_canonical_merge_candidates.source_venue_id": 0,
+        "venue_coordinate_candidates.venue_id": 0,
+        "venue_discovery_inventory.linked_venue_id": 1,
+        "venue_eligibility_decisions.venue_id": 1,
+        "venue_external_match_candidates.venue_id": 1,
+        "venue_field_sources.venue_id": 6,
+        "venue_merge_audit.canonical_venue_id": 0,
+        "venue_merge_audit.source_venue_id": 0,
+        "venue_search_keys.venue_id": 3,
+        "venue_tags.venue_id": 0,
+        "venues.merged_into_venue_id": 0,
+        "work_import_candidates.matched_venue_id": 0,
+        "work_presentations.venue_id": 0
+      }
+    },
+    {
+      "candidateId": "jp-source-matsudo-board",
+      "classification": "no_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "official_domain",
+        "value": "city.matsudo.chiba.jp"
+      },
+      "reason": "The education board is an organization/source rather than one visitable art facility."
+    },
+    {
+      "candidateId": "kr-leeum",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "official_domain",
+        "value": "leeumhoam.org/leeum"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:kr-leeum"
+      },
+      "canonical": {
+        "slug": "order34425-kr-leeum",
+        "name": "Leeum Museum of Art",
+        "nameEn": "Leeum Museum of Art",
+        "venueType": "museum",
+        "countryCode": "KR",
+        "region": "Seoul",
+        "city": "Yongsan-gu",
+        "postalCode": "04348",
+        "address": "60-16 Itaewon-ro 55-gil, Yongsan-gu, Seoul",
+        "officialUrl": "https://www.leeumhoam.org/leeum"
+      },
+      "wikidataQid": null,
+      "evidenceUrls": [
+        "https://www.leeumhoam.org/leeum/info/visit"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "kr-mmca-seoul",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "official_facility_slug",
+        "value": "mmca-seoul"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:kr-mmca-seoul"
+      },
+      "canonical": {
+        "slug": "order34425-kr-mmca-seoul",
+        "name": "MMCA Seoul",
+        "nameEn": "National Museum of Modern and Contemporary Art, Seoul",
+        "venueType": "museum",
+        "countryCode": "KR",
+        "region": "Seoul",
+        "city": "Jongno-gu",
+        "postalCode": "03062",
+        "address": "30 Samcheong-ro, Jongno-gu, Seoul",
+        "officialUrl": "https://www.mmca.go.kr/eng/"
+      },
+      "wikidataQid": null,
+      "evidenceUrls": [
+        "https://www.mmca.go.kr/eng/visitingInfo/seoulInfo.do"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "nl-rijksmuseum",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q190804"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:nl-rijksmuseum"
+      },
+      "canonical": {
+        "slug": "order34425-nl-rijksmuseum",
+        "name": "Rijksmuseum",
+        "nameEn": "Rijksmuseum",
+        "venueType": "museum",
+        "countryCode": "NL",
+        "region": "Noord-Holland",
+        "city": "Amsterdam",
+        "postalCode": "1071 XX",
+        "address": "Museumstraat 1, 1071 XX Amsterdam",
+        "officialUrl": "https://www.rijksmuseum.nl/en"
+      },
+      "wikidataQid": "Q190804",
+      "evidenceUrls": [
+        "https://www.rijksmuseum.nl/en/visit"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "nl-van-gogh-museum",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q224124"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:nl-van-gogh-museum"
+      },
+      "canonical": {
+        "slug": "order34425-nl-van-gogh-museum",
+        "name": "Van Gogh Museum",
+        "nameEn": "Van Gogh Museum",
+        "venueType": "museum",
+        "countryCode": "NL",
+        "region": "Noord-Holland",
+        "city": "Amsterdam",
+        "postalCode": "1071 DJ",
+        "address": "Museumplein 6, 1071 DJ Amsterdam",
+        "officialUrl": "https://www.vangoghmuseum.nl/en"
+      },
+      "wikidataQid": "Q224124",
+      "evidenceUrls": [
+        "https://www.vangoghmuseum.nl/en/visit"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "tw-national-palace-museum",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q540668"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:tw-national-palace-museum"
+      },
+      "canonical": {
+        "slug": "order34425-tw-national-palace-museum",
+        "name": "國立故宮博物院 北部院區",
+        "nameEn": "National Palace Museum Northern Branch",
+        "venueType": "museum",
+        "countryCode": "TW",
+        "region": "Taipei City",
+        "city": "Shilin District",
+        "postalCode": "111001",
+        "address": "No. 221, Sec. 2, Zhishan Rd., Shilin Dist., Taipei City",
+        "officialUrl": "https://www.npm.gov.tw/?l=2"
+      },
+      "wikidataQid": "Q540668",
+      "evidenceUrls": [
+        "https://www.npm.gov.tw/?l=2",
+        "https://www.npm.gov.tw/Articles.aspx?l=2&sno=02007001"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "us-art-institute-chicago",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q239303"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:us-art-institute-chicago"
+      },
+      "canonical": {
+        "slug": "order34425-us-art-institute-chicago",
+        "name": "Art Institute of Chicago",
+        "nameEn": "Art Institute of Chicago",
+        "venueType": "museum",
+        "countryCode": "US",
+        "region": "Illinois",
+        "city": "Chicago",
+        "postalCode": "60603",
+        "address": "111 South Michigan Avenue, Chicago, IL 60603",
+        "officialUrl": "https://www.artic.edu/"
+      },
+      "wikidataQid": "Q239303",
+      "evidenceUrls": [
+        "https://www.artic.edu/visit"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "us-guggenheim-new-york",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q201469"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:us-guggenheim-new-york"
+      },
+      "canonical": {
+        "slug": "order34425-us-guggenheim-new-york",
+        "name": "Solomon R. Guggenheim Museum",
+        "nameEn": "Solomon R. Guggenheim Museum",
+        "venueType": "museum",
+        "countryCode": "US",
+        "region": "New York",
+        "city": "New York",
+        "postalCode": "10128",
+        "address": "1071 Fifth Avenue, New York, NY 10128",
+        "officialUrl": "https://www.guggenheim.org/"
+      },
+      "wikidataQid": "Q201469",
+      "evidenceUrls": [
+        "https://www.guggenheim.org/plan-your-visit"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "us-met",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q160236"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:us-met"
+      },
+      "canonical": {
+        "slug": "order34425-us-met",
+        "name": "The Met Fifth Avenue",
+        "nameEn": "The Metropolitan Museum of Art, Fifth Avenue",
+        "venueType": "museum",
+        "countryCode": "US",
+        "region": "New York",
+        "city": "New York",
+        "postalCode": "10028",
+        "address": "1000 Fifth Avenue, New York, NY 10028",
+        "officialUrl": "https://www.metmuseum.org/plan-your-visit"
+      },
+      "wikidataQid": "Q160236",
+      "evidenceUrls": [
+        "https://www.metmuseum.org/plan-your-visit",
+        "https://www.metmuseum.org/about-the-met/contact-us"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "us-moma",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q188740"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:us-moma"
+      },
+      "canonical": {
+        "slug": "order34425-us-moma",
+        "name": "The Museum of Modern Art",
+        "nameEn": "The Museum of Modern Art",
+        "venueType": "museum",
+        "countryCode": "US",
+        "region": "New York",
+        "city": "New York",
+        "postalCode": "10019",
+        "address": "11 West 53 Street, New York, NY 10019",
+        "officialUrl": "https://www.moma.org/"
+      },
+      "wikidataQid": "Q188740",
+      "evidenceUrls": [
+        "https://www.moma.org/visit/"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "us-national-gallery-art",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q214867"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:us-national-gallery-art"
+      },
+      "canonical": {
+        "slug": "order34425-us-national-gallery-art",
+        "name": "National Gallery of Art",
+        "nameEn": "National Gallery of Art",
+        "venueType": "museum",
+        "countryCode": "US",
+        "region": "District of Columbia",
+        "city": "Washington",
+        "postalCode": "20565",
+        "address": "6th Street and Constitution Avenue NW, Washington, DC 20565",
+        "officialUrl": "https://www.nga.gov/"
+      },
+      "wikidataQid": "Q214867",
+      "evidenceUrls": [
+        "https://www.nga.gov/visit"
+      ],
+      "expectedPublicationStatus": "draft"
+    },
+    {
+      "candidateId": "us-whitney",
+      "classification": "new_draft_acquisition",
+      "sourceCandidateIdentity": {
+        "type": "wikidata_qid",
+        "value": "Q1065207"
+      },
+      "acquisitionSource": {
+        "key": "official_website",
+        "externalId": "order34425:us-whitney"
+      },
+      "canonical": {
+        "slug": "order34425-us-whitney",
+        "name": "Whitney Museum of American Art",
+        "nameEn": "Whitney Museum of American Art",
+        "venueType": "museum",
+        "countryCode": "US",
+        "region": "New York",
+        "city": "New York",
+        "postalCode": "10014",
+        "address": "99 Gansevoort Street, New York, NY 10014",
+        "officialUrl": "https://whitney.org/"
+      },
+      "wikidataQid": "Q1065207",
+      "evidenceUrls": [
+        "https://whitney.org/visit"
+      ],
+      "expectedPublicationStatus": "draft"
+    }
+  ]
+}

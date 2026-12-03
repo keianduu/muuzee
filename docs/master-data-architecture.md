@@ -4,7 +4,7 @@ Status: Draft. This document is the technical Source of Truth for the current ma
 
 ## Venue Source A
 
-Venue Master Source AはWikidata。Japanのmuseum / art gallery系QIDをDiscoveryし、QIDをstable external IDとして差分同期する。新規QIDを既存Venueへ自動linkするにはprimary label exactを含む高い照合根拠が必要で、既に別QIDがmatchedなCanonicalは明示的なsame-entity確認までSource Candidate Selectionへ送る。新規VenueはDraftから開始する。詳細は[`docs/integrations/wikidata-venue-import.md`](./integrations/wikidata-venue-import.md)と[`docs/master-data/source-application-policy.md`](./master-data/source-application-policy.md)を参照。
+Venue Master Source AはWikidata。Japanのmuseum / art gallery系QIDをDiscoveryし、QIDをstable external IDとして差分同期する。新規QIDを既存Venueへ自動linkするにはprimary label exactを含む高い照合根拠が必要で、既に別QIDがmatchedなCanonicalは明示的なsame-entity確認までSource Candidate Selectionへ送る。新規VenueはDraftから開始する。初期Master構築後のcoverage追加は、広範囲Discoveryの常時運転ではなく、具体的なProduct/Operator需要で判明したgapをcurrent official evidenceとimmutable successor manifestで追加する。Source membershipや名称一致だけでは作成・linkしない。Order 344.25のbounded acquisition contractは[`docs/venue-coverage-expansion.md`](./venue-coverage-expansion.md)を参照。詳細は[`docs/integrations/wikidata-venue-import.md`](./integrations/wikidata-venue-import.md)と[`docs/master-data/source-application-policy.md`](./master-data/source-application-policy.md)を参照。
 
 ## Artist Source A
 

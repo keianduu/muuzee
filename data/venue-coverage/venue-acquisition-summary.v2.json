@@ -1,0 +1,30 @@
+{
+  "scope": "order34425-basic-venue-acquisition",
+  "version": "2026-12-03.2-execution",
+  "proposalChecksum": "c10441fdafcc343f75a5e7b72c757fe9a7e3006037138530824d09756a2981f3",
+  "manifestChecksum": "d70ad36e62f8ecabfac852ddd70b96fbe0637b5c7ef8a5104887a2dba78bac78",
+  "candidateCount": 37,
+  "counts": {
+    "new_draft_acquisition": 28,
+    "existing_review_to_keep": 2,
+    "existing_keep_reuse": 4,
+    "deferred_ambiguous": 1,
+    "no_acquisition": 2
+  },
+  "expectedProduction": {
+    "physicalVenues": 4974,
+    "keep": 599,
+    "review": 3776,
+    "exclude": 599
+  },
+  "safeguards": {
+    "scopeExpansion": 0,
+    "migration": 0,
+    "venueDeletion": 0,
+    "excludeRestoration": 0,
+    "policyReplacement": 0,
+    "worksMutation": 0,
+    "imageAcquisition": 0,
+    "publication": 0
+  }
+}
