@@ -1,0 +1,76 @@
+{
+  "policyVersion": "2026-12-03.10",
+  "generatedAt": "2026-12-03T08:10:09.027Z",
+  "total": 4946,
+  "counts": {
+    "keep": 569,
+    "review": 3778,
+    "exclude": 599
+  },
+  "transitionFromV9": {
+    "keep": {
+      "keep": 569,
+      "review": 1,
+      "exclude": 0
+    },
+    "review": {
+      "keep": 0,
+      "review": 3777,
+      "exclude": 0
+    },
+    "exclude": {
+      "keep": 0,
+      "review": 0,
+      "exclude": 599
+    }
+  },
+  "changedFromV9": 1,
+  "exactIdentityDelta": [
+    {
+      "qids": [
+        "Q48750098"
+      ],
+      "name": "FAN美術館",
+      "from": "keep",
+      "to": "review",
+      "reasonCode": "current_operation_unconfirmed"
+    }
+  ],
+  "censusOutcomeCounts": {
+    "verified_correct": 569,
+    "verified_false": 20,
+    "identity_mismatch": 0,
+    "uncertain": 22
+  },
+  "evidenceCoverage": {
+    "completed": 611,
+    "missing": 0,
+    "rate": 1
+  },
+  "coverageBenchmark": {
+    "total": 63,
+    "present": 56,
+    "keep": 56,
+    "review": 0,
+    "exclude": 0,
+    "missingAcquisitionGap": 7,
+    "falseExclusionObserved": 0
+  },
+  "relationImpact": {
+    "keep": 89,
+    "review": 31,
+    "exclude": 0
+  },
+  "foreignKeyCount": 24,
+  "protectedRelationForeignKeyCount": 23,
+  "integrity": {
+    "duplicateVenueIds": 0,
+    "missingDecisions": 0,
+    "partitionMatchesTotal": true,
+    "excludedWithServiceProtection": 0
+  },
+  "checksum": "a2ccf2b315504a0ca392ea142eebb2124f8ced100aa835eae49ab3b6bd31083a",
+  "previousPolicy": "2026-12-01.2",
+  "previousChecksum": "8703a05c6fe768ff343191fa78bf401f2386838a256b969ec0650414fda64416",
+  "privateArtifact": "artifacts/order3442/venue-eligibility-manifest.v10.json (Git-ignored)"
+}

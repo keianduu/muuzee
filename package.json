@@ -32,6 +32,7 @@
     "db:apply:venue-eligibility:prod": "node scripts/apply-venue-eligibility-manifest.mjs --prod",
     "db:apply:venue-eligibility-v8:prod": "node scripts/apply-venue-eligibility-manifest-v8.mjs --prod",
     "db:apply:venue-eligibility-v9:prod": "node scripts/apply-venue-eligibility-manifest-v9.mjs --prod",
+    "db:apply:venue-eligibility-v10:prod": "node scripts/apply-venue-eligibility-manifest-v10.mjs --prod",
     "db:generate:artist-discovery:local": "node --env-file=.env.local scripts/generate-artist-discovery-inventory.mjs",
     "db:manifest:artist:build": "node scripts/build-artist-seed-manifest-v3.mjs",
     "db:manifest:artist:audit": "node scripts/audit-artist-seed-manifest-eligibility.mjs",

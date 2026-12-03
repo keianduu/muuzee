@@ -1,0 +1,267 @@
+{
+  "policyVersion": "2026-12-03.10",
+  "generatedAt": "2026-12-03T08:10:09.027Z",
+  "method": "same_deterministic_phase_d_sample",
+  "seed": "order3442-phase-d-spot-check-v9",
+  "sampleSize": 20,
+  "statisticalClaim": "none",
+  "results": [
+    {
+      "censusId": "ba21a402adfc5bce",
+      "qids": [
+        "Q11502938"
+      ],
+      "name": "新潟市美術館",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "http://www.ncam.jp/"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "7847ac6c42ee6b07",
+      "qids": [
+        "Q132612251"
+      ],
+      "name": "妖精の森ガラス美術館",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "https://fairywood.jp"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "c52143bdf64b4c3a",
+      "qids": [
+        "Q11338923"
+      ],
+      "name": "ボーダレス・アートミュージアム NO-MA",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "https://www.no-ma.jp/"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "03bb675379563342",
+      "qids": [
+        "Q132398230"
+      ],
+      "name": "今岡美術館",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "https://www.imaoka-museum.jp"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "ca03c328f182309d",
+      "qids": [
+        "Q28519675"
+      ],
+      "name": "わたくし美術館",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "http://watakushi-art-museum.com/"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "0b6fa0a3af40dbdb",
+      "qids": [
+        "Q84468012"
+      ],
+      "name": "康耀堂美術館",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "https://www.kyoto-art.ac.jp/news/press/1702"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "061c01ac4a242000",
+      "qids": [
+        "Q11663204"
+      ],
+      "name": "静岡県立美術館",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "https://spmoa.shizuoka.shizuoka.jp/"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "d10c78155f8fcbdd",
+      "qids": [
+        "Q127433337"
+      ],
+      "name": "児玉美術館",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "https://www.kodama-art-museum.or.jp"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "4aade9e035220387",
+      "qids": [
+        "Q11652770"
+      ],
+      "name": "長崎県美術館",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "http://www.nagasaki-museum.jp/english/",
+        "https://www.nagasaki-museum.jp/"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "744a806b1f000306",
+      "qids": [
+        "Q1047097"
+      ],
+      "name": "根津美術館",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "http://www.nezu-muse.or.jp/"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "ac0a5c1a7991acd2",
+      "qids": [
+        "Q11669765"
+      ],
+      "name": "高崎市美術館",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "https://www.city.takasaki.gunma.jp/docs/2014011000353/"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "3d27ef4298a43030",
+      "qids": [
+        "Q30923413"
+      ],
+      "name": "人間国宝美術館",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "http://www.nikobi.com/"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "12421c838b81c00b",
+      "qids": [
+        "Q11568021"
+      ],
+      "name": "熊本市現代美術館",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "https://www.camk.jp/"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "b1f897759844f914",
+      "qids": [
+        "Q11609528"
+      ],
+      "name": "群馬ガラス工芸美術館",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "http://www.ggart.co.jp/"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "c5f5081ff197363e",
+      "qids": [
+        "Q11277001"
+      ],
+      "name": "ふくやま美術館",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "https://www.city.fukuyama.hiroshima.jp/site/fukuyama-museum/"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "7253d17f00ec4ffa",
+      "qids": [
+        "Q3077236"
+      ],
+      "name": "徳川美術館",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "https://www.tokugawa-art-museum.jp/"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "86974ef9dd83ea98",
+      "qids": [
+        "Q139955660"
+      ],
+      "name": "アートギャラリーミヤウチ",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "https://miyauchiaf.or.jp/"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "879448060a63957b",
+      "qids": [
+        "Q48750098"
+      ],
+      "name": "FAN美術館",
+      "result": "corrected_keep_to_review",
+      "evidenceUrls": [
+        "https://fanmuseum.jp/",
+        "https://museums.yamato-kenkou.com/okayama/fan-museum/",
+        "https://note.com/mzypzy189/n/nccf07f204090",
+        "https://artscape.jp/museum/3291/"
+      ],
+      "reason": "Current operation remains unconfirmed after an unbounded closure; the former official domain is repurposed."
+    },
+    {
+      "censusId": "efa9ac39ec20629c",
+      "qids": [
+        "Q11666522"
+      ],
+      "name": "飯田市川本喜八郎人形美術館",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "https://kawamoto-iida.com/"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    },
+    {
+      "censusId": "462e935aa2a607b5",
+      "qids": [
+        "Q28684004"
+      ],
+      "name": "SGT美術館",
+      "result": "verified_keep_reused",
+      "evidenceUrls": [
+        "https://maruchiba.jp/spot/detail_10389.html"
+      ],
+      "reason": "Phase D facility-level Evidence recheck found no identity, relevance, or current-operation defect."
+    }
+  ],
+  "corrections": {
+    "approvedMaximum": 10,
+    "actual": 1,
+    "keepToReview": [
+      {
+        "qids": [
+          "Q48750098"
+        ],
+        "name": "FAN美術館",
+        "reasonCode": "current_operation_unconfirmed"
+      }
+    ]
+  }
+}

@@ -19,12 +19,15 @@ security definer
 set search_path = public
 as $$
 declare
+  v_request_host text;
   v_live_relation_snapshot jsonb;
   v_live_total integer;
   v_manual_overrides integer;
   v_active public.venue_eligibility_policy_activations%rowtype;
 begin
-  if p_expected_target <> 'lqinmolonctddovltujy' then raise exception 'Wrong Venue eligibility target'; end if;
+  if p_expected_target not in ('steibqgeoqcsfsafaqcv', 'lqinmolonctddovltujy') then raise exception 'Wrong Venue eligibility target'; end if;
+  v_request_host := split_part(coalesce(current_setting('request.headers', true)::jsonb ->> 'host', ''), ':', 1);
+  if v_request_host <> p_expected_target || '.supabase.co' then raise exception 'Venue eligibility request host does not match target'; end if;
   if coalesce(p_policy_version, '') = '' or p_policy_version = p_previous_policy_version then raise exception 'Venue eligibility transition policy is invalid'; end if;
   if p_manifest_checksum !~ '^[0-9a-f]{64}$' or p_previous_manifest_checksum !~ '^[0-9a-f]{64}$' then raise exception 'Invalid Venue eligibility checksum'; end if;
   if encode(extensions.digest(convert_to(p_manifest_content, 'UTF8'), 'sha256'), 'hex') <> p_manifest_checksum then raise exception 'Venue eligibility manifest content checksum mismatch'; end if;
@@ -135,6 +138,21 @@ begin
 
   with manifest_rows as materialized (
     select (item ->> 'venueId')::uuid venue_id, item ->> 'decision' decision,
+      'manifest:' || p_manifest_checksum || ':' || (item ->> 'venueId') event_key
+    from jsonb_array_elements(p_records) item
+  )
+  update public.venue_eligibility_decisions decision set is_current = false
+  from manifest_rows manifest
+  where decision.venue_id = manifest.venue_id
+    and decision.is_current
+    and decision.decision_origin <> 'human_override'
+    and not exists (
+      select 1 from public.venue_eligibility_decisions prior_event
+      where prior_event.event_key = manifest.event_key
+    );
+
+  with manifest_rows as materialized (
+    select (item ->> 'venueId')::uuid venue_id, item ->> 'decision' decision,
       coalesce(item ->> 'reasonCode', 'manifest_transition') reason_code,
       coalesce(item -> 'qids', '[]'::jsonb) qids,
       coalesce(item -> 'evidenceUrls', '[]'::jsonb) evidence_urls,
@@ -143,14 +161,26 @@ begin
       'manifest:' || p_manifest_checksum || ':' || (item ->> 'venueId') event_key
     from jsonb_array_elements(p_records) item
   ), eligible as materialized (
-    select manifest.*, current_decision.id supersedes_decision_id
+    select manifest.*, (
+      select prior.id
+      from public.venue_eligibility_decisions prior
+      where prior.venue_id = manifest.venue_id
+        and not prior.is_current
+        and prior.decision_origin <> 'human_override'
+      order by prior.effective_at desc, prior.created_at desc, prior.id desc
+      limit 1
+    ) supersedes_decision_id
     from manifest_rows manifest
-    left join public.venue_eligibility_decisions current_decision on current_decision.venue_id = manifest.venue_id and current_decision.is_current
-    where coalesce(current_decision.decision_origin, '') <> 'human_override'
-      and not exists (select 1 from public.venue_eligibility_decisions prior_event where prior_event.event_key = manifest.event_key)
-  ), retired as (
-    update public.venue_eligibility_decisions decision set is_current = false
-    from eligible where decision.id = eligible.supersedes_decision_id returning decision.id
+    where not exists (
+        select 1 from public.venue_eligibility_decisions current_override
+        where current_override.venue_id = manifest.venue_id
+          and current_override.is_current
+          and current_override.decision_origin = 'human_override'
+      )
+      and not exists (
+        select 1 from public.venue_eligibility_decisions prior_event
+        where prior_event.event_key = manifest.event_key
+      )
   )
   insert into public.venue_eligibility_decisions (
     venue_id, source_key, external_id, identity_key, decision, reason_code, evidence,
@@ -196,11 +226,14 @@ security definer
 set search_path = public
 as $$
 declare
+  v_request_host text;
   v_restored integer := 0;
   v_overrides integer := 0;
   v_counts jsonb;
 begin
-  if p_expected_target <> 'lqinmolonctddovltujy' then raise exception 'Wrong Venue eligibility target'; end if;
+  if p_expected_target not in ('steibqgeoqcsfsafaqcv', 'lqinmolonctddovltujy') then raise exception 'Wrong Venue eligibility target'; end if;
+  v_request_host := split_part(coalesce(current_setting('request.headers', true)::jsonb ->> 'host', ''), ':', 1);
+  if v_request_host <> p_expected_target || '.supabase.co' then raise exception 'Venue eligibility rollback host does not match target'; end if;
   lock table public.venues in share mode;
   lock table public.venue_eligibility_decisions, public.venue_eligibility_policy_activations in share row exclusive mode;
   if not exists (select 1 from public.venue_eligibility_policy_activations where policy_version = p_policy_version and manifest_checksum = p_manifest_checksum) then raise exception 'Rollback policy is not registered'; end if;

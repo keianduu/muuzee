@@ -11,7 +11,7 @@ describe("Venue eligibility ledger boundary", () => {
   it("keeps the legacy surface visible before activation", async () => {
     const { db, rpc } = dbWithRpc(() => ({ data: { active: false, decision: null, reasonCode: "activation_pending" } }));
     await expect(evaluateVenueAcquisitionEligibility(db, {
-      sourceKey: "wikidata", externalId: "Q1", qids: ["Q1"], directTypeIds: [], discoveryRootIds: ["Q33506"], relationCounts: {}, relationCountsComplete: true,
+      sourceKey: "wikidata", externalId: "Q1", qids: ["Q1"], directTypeIds: [], discoveryRootIds: ["Q33506"], countryCode: "JP", relationCounts: {}, relationCountsComplete: true,
     })).resolves.toMatchObject({ allowed: true, gate: { active: false } });
     expect(rpc).toHaveBeenCalledTimes(1);
   });
@@ -19,7 +19,7 @@ describe("Venue eligibility ledger boundary", () => {
   it.each(["review", "exclude"] as const)("blocks an effective %s decision without rewriting it", async (decision) => {
     const { db, rpc } = dbWithRpc(() => ({ data: { active: true, decision, reasonCode: "manifest_v2" } }));
     await expect(evaluateVenueAcquisitionEligibility(db, {
-      sourceKey: "wikidata", externalId: "Q2", qids: ["Q2"], directTypeIds: ["Q207694"], discoveryRootIds: [], relationCounts: {}, relationCountsComplete: true,
+      sourceKey: "wikidata", externalId: "Q2", qids: ["Q2"], directTypeIds: ["Q207694"], discoveryRootIds: [], countryCode: "JP", relationCounts: {}, relationCountsComplete: true,
     })).resolves.toMatchObject({ allowed: false, gate: { decision } });
     expect(rpc).toHaveBeenCalledTimes(1);
   });
@@ -29,8 +29,8 @@ describe("Venue eligibility ledger boundary", () => {
       ? { data: { active: true, decision: "review", reasonCode: "unclassified" } }
       : { data: {} });
     await expect(evaluateVenueAcquisitionEligibility(db, {
-      sourceKey: "wikidata", externalId: "Q3", qids: ["Q3"], directTypeIds: ["Q207694"], discoveryRootIds: ["Q33506"], relationCounts: {}, relationCountsComplete: true,
-    })).resolves.toMatchObject({ allowed: true, assessment: { decision: "keep", reasonCode: "art_class" } });
+      sourceKey: "wikidata", externalId: "Q3", qids: ["Q3"], directTypeIds: ["Q207694"], discoveryRootIds: ["Q33506"], countryCode: "JP", relationCounts: {}, relationCountsComplete: true,
+    })).resolves.toMatchObject({ allowed: true, assessment: { decision: "keep", reasonCode: "core_art_class" } });
     expect(rpc).toHaveBeenNthCalledWith(2, "record_venue_eligibility_decision", expect.objectContaining({ p_decision: "keep", p_decision_origin: "automatic_gate" }));
   });
 
@@ -39,8 +39,18 @@ describe("Venue eligibility ledger boundary", () => {
       ? { data: { active: true, decision: "review", reasonCode: "unclassified" } }
       : { data: {} });
     await expect(evaluateVenueAcquisitionEligibility(db, {
-      sourceKey: "wikidata", externalId: "Q4", qids: ["Q4"], directTypeIds: ["Q33506"], discoveryRootIds: ["Q33506"], relationCounts: {}, relationCountsComplete: true,
-    })).resolves.toMatchObject({ allowed: false, assessment: { decision: "review", reasonCode: "broad_discovery_only" } });
+      sourceKey: "wikidata", externalId: "Q4", qids: ["Q4"], directTypeIds: ["Q33506"], discoveryRootIds: ["Q33506"], countryCode: "JP", relationCounts: {}, relationCountsComplete: true,
+    })).resolves.toMatchObject({ allowed: false, assessment: { decision: "review", reasonCode: "boundary_category_requires_evidence" } });
+  });
+
+  it.each(["Q3329412", "Q133269026"])("keeps boundary class %s out of automatic Keep", async (classId) => {
+    const { db } = dbWithRpc((name) => name === "venue_eligibility_gate"
+      ? { data: { active: true, decision: "review", reasonCode: "unclassified" } }
+      : { data: {} });
+    await expect(evaluateVenueAcquisitionEligibility(db, {
+      sourceKey: "wikidata", externalId: "Q-boundary", qids: ["Q999"], directTypeIds: [classId],
+      discoveryRootIds: ["Q33506"], countryCode: "JP", relationCounts: {}, relationCountsComplete: true,
+    })).resolves.toMatchObject({ allowed: false, assessment: { decision: "review", reasonCode: "boundary_category_requires_evidence" } });
   });
 
   it("uses the DB eligibility filter for resolver candidates", async () => {

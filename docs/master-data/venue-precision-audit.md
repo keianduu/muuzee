@@ -221,3 +221,19 @@ A later approval must be explicit and should include, in one guarded envelope:
 7. Separately approve acquisition of the seven Japanese coverage gaps or overseas seed.
 
 Until that approval, Production remains on v2 and future automatic acquisition must not be switched to v3–v7.
+
+## Phase D.2 bounded correction and final acceptance
+
+Phase D's deterministic 20-record spot check is retained; no replacement sample was drawn. Nineteen records reused their completed facility-level recheck without a newly discovered defect. `Q48750098` / FAN美術館 failed current-operation verification: the former official domain serves unrelated content, independent current museum references report an indefinite hiatus since 2023-09-10, and no reliable reopening evidence was found. The facility remains a legitimate art-museum identity, so the correction is Keep to reversible Review with reason `current_operation_unconfirmed`, not Exclude or deletion.
+
+Manifest v9 is not edited. Immutable successor `2026-12-03.10` contains the same 4,946 Canonical identities and changes exactly one decision:
+
+| Decision | v10 | v9 | Delta |
+| --- | ---: | ---: | ---: |
+| Keep | 569 | 570 | -1 |
+| Review | 3,778 | 3,777 | +1 |
+| Exclude | 599 | 599 | 0 |
+
+Checksum: `a2ccf2b315504a0ca392ea142eebb2124f8ced100aa835eae49ab3b6bd31083a`.
+
+The complete 611-record evidence census remains the practical initial-selection acceptance method. Every retained Keep has dated facility-level Evidence, the present benchmark remains 56/56 Keep, Exclude with service-protection relations remains zero, and the correction is within the approved 1-of-10 Keep-to-Review envelope. This is not a statistical claim that real-world precision is 100% or that a 95% confidence lower bound was achieved. Current operation and source ownership can change and remain continuous quality risks.

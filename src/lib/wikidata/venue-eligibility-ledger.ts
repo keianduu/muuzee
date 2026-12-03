@@ -1,17 +1,17 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
-  assessVenueEligibility,
-  VENUE_ELIGIBILITY_POLICY_VERSION,
-  type VenueEligibilityAssessment,
-  type VenueEligibilityDecision,
-  type VenueEligibilityInput,
-} from "./venue-eligibility";
+  assessVenueEligibilityV3,
+  VENUE_ELIGIBILITY_V3_POLICY_VERSION,
+  type VenueEligibilityV3Assessment,
+  type VenueEligibilityV3Decision,
+  type VenueEligibilityV3Input,
+} from "./venue-eligibility-v3";
 
-export const VENUE_ELIGIBILITY_MANIFEST_V2_CHECKSUM = "8703a05c6fe768ff343191fa78bf401f2386838a256b969ec0650414fda64416";
+export const VENUE_ELIGIBILITY_MANIFEST_V10_CHECKSUM = "a2ccf2b315504a0ca392ea142eebb2124f8ced100aa835eae49ab3b6bd31083a";
 
 export type VenueEligibilityGate = {
   active: boolean;
-  decision: VenueEligibilityDecision | null;
+  decision: VenueEligibilityV3Decision | null;
   reasonCode: string;
   decisionId?: string;
   policyVersion?: string;
@@ -71,13 +71,13 @@ export async function filterEligibleVenueIds(db: SupabaseClient, venueIds: strin
   return Array.isArray(data) ? data.filter((id): id is string => typeof id === "string") : [];
 }
 
-export function acquisitionEligibilityEventKey(sourceKey: string, externalId: string, assessment: VenueEligibilityAssessment, venueId?: string | null) {
-  return `automatic:${VENUE_ELIGIBILITY_POLICY_VERSION}:${venueId ? `venue:${venueId}` : `source:${sourceKey}:${externalId}`}:${assessment.decision}:${assessment.reasonCode}`;
+export function acquisitionEligibilityEventKey(sourceKey: string, externalId: string, assessment: VenueEligibilityV3Assessment, venueId?: string | null) {
+  return `automatic:${VENUE_ELIGIBILITY_V3_POLICY_VERSION}:${venueId ? `venue:${venueId}` : `source:${sourceKey}:${externalId}`}:${assessment.decision}:${assessment.reasonCode}`;
 }
 
 export async function recordAutomaticVenueEligibility(
   db: SupabaseClient,
-  input: { venueId?: string | null; sourceKey: string; externalId: string; assessment: VenueEligibilityAssessment },
+  input: { venueId?: string | null; sourceKey: string; externalId: string; assessment: VenueEligibilityV3Assessment },
 ) {
   const { error } = await db.rpc("record_venue_eligibility_decision", {
     p_venue_id: input.venueId || null,
@@ -90,9 +90,13 @@ export async function recordAutomaticVenueEligibility(
       matchedClassIds: input.assessment.matchedClassIds,
       evidenceUrls: input.assessment.evidenceUrls,
       relationStateComplete: input.assessment.relationStateComplete,
+      identityEvidence: input.assessment.identityEvidence,
+      relevanceEvidence: input.assessment.relevanceEvidence,
+      activityEvidence: input.assessment.activityEvidence,
+      geographicScope: input.assessment.geographicScope,
     },
-    p_policy_version: VENUE_ELIGIBILITY_POLICY_VERSION,
-    p_manifest_checksum: VENUE_ELIGIBILITY_MANIFEST_V2_CHECKSUM,
+    p_policy_version: VENUE_ELIGIBILITY_V3_POLICY_VERSION,
+    p_manifest_checksum: VENUE_ELIGIBILITY_MANIFEST_V10_CHECKSUM,
     p_decision_origin: "automatic_gate",
     p_event_key: acquisitionEligibilityEventKey(input.sourceKey, input.externalId, input.assessment, input.venueId),
   });
@@ -108,8 +112,8 @@ export async function recordManualVenueEligibility(db: SupabaseClient, venueId: 
     p_decision: "keep",
     p_reason_code: "explicit_manual_creation",
     p_evidence: { operatorBoundary: "admin_manual_creation" },
-    p_policy_version: VENUE_ELIGIBILITY_POLICY_VERSION,
-    p_manifest_checksum: VENUE_ELIGIBILITY_MANIFEST_V2_CHECKSUM,
+    p_policy_version: VENUE_ELIGIBILITY_V3_POLICY_VERSION,
+    p_manifest_checksum: VENUE_ELIGIBILITY_MANIFEST_V10_CHECKSUM,
     p_decision_origin: "manual_admin_creation",
     p_event_key: `manual:${venueId}`,
   });
@@ -135,8 +139,8 @@ export async function createVenueWithEligibility<T extends Record<string, unknow
     p_external_id: input.externalId,
     p_reason_code: input.reasonCode,
     p_evidence: input.evidence,
-    p_policy_version: VENUE_ELIGIBILITY_POLICY_VERSION,
-    p_manifest_checksum: VENUE_ELIGIBILITY_MANIFEST_V2_CHECKSUM,
+    p_policy_version: VENUE_ELIGIBILITY_V3_POLICY_VERSION,
+    p_manifest_checksum: VENUE_ELIGIBILITY_MANIFEST_V10_CHECKSUM,
     p_decision_origin: input.decisionOrigin,
     p_event_key: input.eventKey,
   });
@@ -157,12 +161,17 @@ export async function createVenueWithEligibility<T extends Record<string, unknow
       externalId: input.externalId,
       assessment: {
         decision: "keep",
-        reasonCode: input.reasonCode as VenueEligibilityAssessment["reasonCode"],
-        confidence: typeof input.evidence.confidence === "string" ? input.evidence.confidence as VenueEligibilityAssessment["confidence"] : "high",
+        reasonCode: input.reasonCode as VenueEligibilityV3Assessment["reasonCode"],
+        confidence: typeof input.evidence.confidence === "string" ? input.evidence.confidence as VenueEligibilityV3Assessment["confidence"] : "high",
+        facilityCategory: typeof input.evidence.facilityCategory === "string" ? input.evidence.facilityCategory as VenueEligibilityV3Assessment["facilityCategory"] : "other",
         matchedClassIds: Array.isArray(input.evidence.matchedClassIds) ? input.evidence.matchedClassIds.filter((value): value is string => typeof value === "string") : [],
         evidenceUrls: Array.isArray(input.evidence.evidenceUrls) ? input.evidence.evidenceUrls.filter((value): value is string => typeof value === "string") : [],
         hasRelations: input.evidence.hasRelations === true,
         relationStateComplete: input.evidence.relationStateComplete === true,
+        identityEvidence: "missing",
+        relevanceEvidence: "missing",
+        activityEvidence: "missing",
+        geographicScope: "unknown",
       },
     });
   }
@@ -171,15 +180,15 @@ export async function createVenueWithEligibility<T extends Record<string, unknow
 
 export async function evaluateVenueAcquisitionEligibility(
   db: SupabaseClient,
-  input: VenueEligibilityInput & { venueId?: string | null; sourceKey: string; externalId: string },
+  input: VenueEligibilityV3Input & { venueId?: string | null; sourceKey: string; externalId: string },
 ) {
   const existing = await getVenueEligibilityGate(db, input);
-  if (!existing.active) return { allowed: true, gate: existing, assessment: null as VenueEligibilityAssessment | null };
+  if (!existing.active) return { allowed: true, gate: existing, assessment: null as VenueEligibilityV3Assessment | null };
   if (existing.decision && existing.reasonCode !== "unclassified") {
-    return { allowed: existing.decision === "keep", gate: existing, assessment: null as VenueEligibilityAssessment | null };
+    return { allowed: existing.decision === "keep", gate: existing, assessment: null as VenueEligibilityV3Assessment | null };
   }
 
-  const assessment = assessVenueEligibility(input);
+  const assessment = assessVenueEligibilityV3(input);
   await recordAutomaticVenueEligibility(db, { venueId: input.venueId, sourceKey: input.sourceKey, externalId: input.externalId, assessment });
   return {
     allowed: assessment.decision === "keep",

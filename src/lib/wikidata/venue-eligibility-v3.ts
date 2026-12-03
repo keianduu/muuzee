@@ -1,4 +1,4 @@
-export const VENUE_ELIGIBILITY_V3_POLICY_VERSION = "2026-12-01.3-proposal";
+export const VENUE_ELIGIBILITY_V3_POLICY_VERSION = "2026-12-03.10";
 
 export type VenueEligibilityV3Decision = "keep" | "exclude" | "review";
 export type VenueEligibilityV3Confidence = "high" | "medium" | "low";

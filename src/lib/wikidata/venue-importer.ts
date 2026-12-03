@@ -10,7 +10,7 @@ import { discoverWikidataVenuePage, discoverWikidataVenues, type DiscoveredWikid
 import { mapWikidataVenue } from "./venue-mapper";
 import { WIKIDATA_VENUE_CLASSES } from "./venue-type-mapper";
 import type { WikidataVenue, WikidataVenueImportSummary } from "./venue-import-types";
-import { assessVenueEligibility } from "./venue-eligibility";
+import { assessVenueEligibilityV3 } from "./venue-eligibility-v3";
 import { createVenueWithEligibility, evaluateVenueAcquisitionEligibility } from "./venue-eligibility-ledger";
 import {
   claimVenueDiscoveryInventory,
@@ -451,6 +451,7 @@ async function processWikidataVenueCore(input: {
     qids: [venue.qid],
     directTypeIds: venue.rawTypeIds,
     discoveryRootIds: venue.discoveryRootIds,
+    countryCode: venue.countryCode,
     relationCounts: {},
     relationCountsComplete: true,
   };
@@ -488,14 +489,19 @@ async function processWikidataVenueCore(input: {
       const creationAssessment = eligibility.assessment || (eligibility.gate.decision === "keep"
         ? {
             decision: "keep" as const,
-            reasonCode: eligibility.gate.reasonCode as ReturnType<typeof assessVenueEligibility>["reasonCode"],
+            reasonCode: eligibility.gate.reasonCode as ReturnType<typeof assessVenueEligibilityV3>["reasonCode"],
             confidence: "high" as const,
+            facilityCategory: "art_museum" as const,
             matchedClassIds: venue.rawTypeIds,
             hasRelations: false,
             relationStateComplete: true,
             evidenceUrls: [],
+            identityEvidence: "wikidata_saved_payload" as const,
+            relevanceEvidence: "wikidata_saved_payload" as const,
+            activityEvidence: "wikidata_saved_payload" as const,
+            geographicScope: "japan" as const,
           }
-        : assessVenueEligibility(eligibilityInput));
+        : assessVenueEligibilityV3(eligibilityInput));
       target = await createVenue(db, venue, stored.id, creationAssessment);
       existing.push(target);
       created = true;
