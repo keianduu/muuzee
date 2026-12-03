@@ -86,4 +86,45 @@ describe("Venue eligibility v3 proposal", () => {
       qids: ["Q8"], directTypeIds: ["Q133269026"], discoveryRootIds: ["Q33506"], countryCode: "JP", ...noRelations,
     }).allowed).toBe(false);
   });
+
+  it("routes facility-level identity, relevance, and current-operation defects to Review without QID allowlists", () => {
+    const base = {
+      qids: ["Q900"], directTypeIds: ["Q207694"], discoveryRootIds: ["Q33506"], countryCode: "JP", ...noRelations,
+    };
+    const evidenceUrls = ["https://operator.example.test/facility"];
+    expect(assessVenueEligibilityV3({
+      ...base,
+      facilityEvidence: { identityResult: "umbrella_or_non_facility", relevanceResult: "eligible", activityResult: "active", evidenceUrls },
+    })).toMatchObject({ decision: "review", reasonCode: "non_facility_or_umbrella" });
+    expect(assessVenueEligibilityV3({
+      ...base,
+      facilityEvidence: { identityResult: "confirmed", relevanceResult: "tourism_attraction", activityResult: "active", evidenceUrls },
+    })).toMatchObject({ decision: "review", reasonCode: "tourism_attraction_or_ineligible" });
+    expect(assessVenueEligibilityV3({
+      ...base,
+      facilityEvidence: { identityResult: "confirmed", relevanceResult: "eligible", activityResult: "closed", evidenceUrls },
+    })).toMatchObject({ decision: "review", reasonCode: "permanent_closure" });
+    expect(assessVenueEligibilityV3({
+      ...base,
+      facilityEvidence: { identityResult: "confirmed", relevanceResult: "eligible", activityResult: "ended", evidenceUrls },
+    })).toMatchObject({ decision: "review", reasonCode: "activity_ended" });
+    expect(assessVenueEligibilityV3({
+      ...base,
+      facilityEvidence: { identityResult: "confirmed", relevanceResult: "eligible", activityResult: "unknown", evidenceUrls },
+    })).toMatchObject({ decision: "review", reasonCode: "current_operation_unconfirmed" });
+  });
+
+  it("accepts current or explicitly bounded temporary operation only with complete facility-level evidence", () => {
+    for (const activityResult of ["active", "temporary_closed"] as const) {
+      expect(assessVenueEligibilityV3({
+        qids: ["Q901"], directTypeIds: ["Q207694"], discoveryRootIds: ["Q33506"], countryCode: "JP", ...noRelations,
+        facilityEvidence: {
+          identityResult: "confirmed",
+          relevanceResult: "eligible",
+          activityResult,
+          evidenceUrls: ["https://operator.example.test/current-operation"],
+        },
+      })).toMatchObject({ decision: "keep", reasonCode: "official_art_evidence" });
+    }
+  });
 });

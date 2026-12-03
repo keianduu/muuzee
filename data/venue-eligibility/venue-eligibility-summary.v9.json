@@ -1,0 +1,65 @@
+{
+  "policyVersion": "2026-12-03.9-proposal",
+  "generatedAt": "2026-12-03T06:27:34.993Z",
+  "total": 4946,
+  "counts": {
+    "keep": 570,
+    "review": 3777,
+    "exclude": 599
+  },
+  "transitionFromV8": {
+    "keep": {
+      "keep": 570,
+      "review": 41,
+      "exclude": 0
+    },
+    "review": {
+      "keep": 0,
+      "review": 3736,
+      "exclude": 0
+    },
+    "exclude": {
+      "keep": 0,
+      "review": 0,
+      "exclude": 599
+    }
+  },
+  "changedFromV8": 41,
+  "censusOutcomeCounts": {
+    "verified_correct": 570,
+    "verified_false": 20,
+    "identity_mismatch": 0,
+    "uncertain": 21
+  },
+  "evidenceCoverage": {
+    "completed": 611,
+    "missing": 0,
+    "rate": 1
+  },
+  "coverageBenchmark": {
+    "total": 63,
+    "present": 56,
+    "keep": 56,
+    "review": 0,
+    "exclude": 0,
+    "missingAcquisitionGap": 7,
+    "falseExclusionObserved": 0
+  },
+  "relationImpact": {
+    "keep": 89,
+    "review": 31,
+    "exclude": 0
+  },
+  "foreignKeyCount": 24,
+  "protectedRelationForeignKeyCount": 23,
+  "integrity": {
+    "duplicateVenueIds": 0,
+    "missingDecisions": 0,
+    "partitionMatchesTotal": true,
+    "excludedWithServiceProtection": 0
+  },
+  "checksum": "e3d3f2da37e93288e9e335eddae0d51bcd63b0a84c81a813e3656a312ad501f5",
+  "activeProductionPolicyUnchanged": "2026-12-01.2",
+  "activeProductionChecksumUnchanged": "8703a05c6fe768ff343191fa78bf401f2386838a256b969ec0650414fda64416",
+  "privateArtifact": "artifacts/order3442/venue-eligibility-manifest.v9.json (Git-ignored)"
+}

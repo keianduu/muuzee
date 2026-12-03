@@ -1,0 +1,630 @@
+{
+  "policyVersion": "2026-12-03.9-proposal",
+  "manifestChecksum": "e3d3f2da37e93288e9e335eddae0d51bcd63b0a84c81a813e3656a312ad501f5",
+  "sourcePolicyVersion": "2026-12-03.8-proposal",
+  "population": 611,
+  "completed": 611,
+  "outcomes": {
+    "verified_correct": 570,
+    "verified_false": 20,
+    "identity_mismatch": 0,
+    "uncertain": 21
+  },
+  "retainedKeep": 570,
+  "isolatedToReview": 41,
+  "finalKeepEvidenceCoverage": {
+    "numerator": 570,
+    "denominator": 570,
+    "rate": 1
+  },
+  "evaluationMethod": "complete_facility_level_census",
+  "historicalPhaseC4IndependentEstimate": {
+    "point": 0.94,
+    "confidenceInterval95": [
+      0.8899,
+      0.9681
+    ]
+  },
+  "coverageBenchmark": {
+    "benchmarkVersion": "2026-12-01.3-proposal",
+    "total": 63,
+    "present": 56,
+    "keep": 56,
+    "review": 0,
+    "exclude": 0,
+    "missingAcquisitionGap": 7,
+    "falseExclusionObserved": 0,
+    "records": [
+      {
+        "qid": "Q653433",
+        "name": "東京国立博物館",
+        "region": "Kanto",
+        "category": "national_collection",
+        "evidenceUrl": "https://www.tnm.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q1359908",
+        "name": "東京国立近代美術館",
+        "region": "Kanto",
+        "category": "national_art",
+        "evidenceUrl": "https://www.momat.go.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q1362638",
+        "name": "国立新美術館",
+        "region": "Kanto",
+        "category": "national_art",
+        "evidenceUrl": "https://www.nact.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q1362629",
+        "name": "国立西洋美術館",
+        "region": "Kanto",
+        "category": "national_art",
+        "evidenceUrl": "https://www.nmwa.go.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q101001030",
+        "name": "国立工芸館",
+        "region": "Hokuriku",
+        "category": "craft",
+        "evidenceUrl": "https://www.momat.go.jp/craft/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q1649688",
+        "name": "東京都現代美術館",
+        "region": "Kanto",
+        "category": "contemporary",
+        "evidenceUrl": "https://www.mot-art-museum.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q862884",
+        "name": "東京都写真美術館",
+        "region": "Kanto",
+        "category": "photography",
+        "evidenceUrl": "https://topmuseum.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q4410434",
+        "name": "森美術館",
+        "region": "Kanto",
+        "category": "contemporary_private",
+        "evidenceUrl": "https://www.mori.art.museum/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q1268542",
+        "name": "MIHO MUSEUM",
+        "region": "Kinki",
+        "category": "private_collection",
+        "evidenceUrl": "https://www.miho.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q1574475",
+        "name": "ポーラ美術館",
+        "region": "Kanto",
+        "category": "private_collection",
+        "evidenceUrl": "https://www.polamuseum.or.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q3242206",
+        "name": "金沢21世紀美術館",
+        "region": "Hokuriku",
+        "category": "contemporary",
+        "evidenceUrl": "https://www.kanazawa21.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q4461630",
+        "name": "豊田市美術館",
+        "region": "Chubu",
+        "category": "municipal_art",
+        "evidenceUrl": "https://www.museum.toyota.aichi.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q11404944",
+        "name": "十和田市現代美術館",
+        "region": "Tohoku",
+        "category": "contemporary",
+        "evidenceUrl": "https://towadaartcenter.com/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q11662266",
+        "name": "青森県立美術館",
+        "region": "Tohoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.aomori-museum.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q2977589",
+        "name": "大原美術館",
+        "region": "Chugoku",
+        "category": "private_collection",
+        "evidenceUrl": "https://www.ohara.or.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q4556499",
+        "name": "地中美術館",
+        "region": "Shikoku",
+        "category": "contemporary_private",
+        "evidenceUrl": "https://benesse-artsite.jp/art/chichu.html",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q863044",
+        "name": "21_21 DESIGN SIGHT",
+        "region": "Kanto",
+        "category": "design",
+        "evidenceUrl": "https://www.2121designsight.jp/designsight/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q11525123",
+        "name": "東京藝術大学大学美術館",
+        "region": "Kanto",
+        "category": "university_art",
+        "evidenceUrl": "https://museum.geidai.ac.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q11564683",
+        "name": "滋賀県立美術館",
+        "region": "Kinki",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.shigamuseum.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "qid": "Q93425",
+        "name": "広島市現代美術館",
+        "region": "Chugoku",
+        "category": "contemporary",
+        "evidenceUrl": "https://www.hiroshima-moca.jp/",
+        "present": true,
+        "matchBasis": "qid",
+        "decision": "keep"
+      },
+      {
+        "name": "北海道立近代美術館",
+        "region": "Hokkaido",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://artmuseum.pref.hokkaido.lg.jp/knb/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "岩手県立美術館",
+        "region": "Tohoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.ima.or.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "宮城県美術館",
+        "region": "Tohoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.pref.miyagi.jp/site/mmoa/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "福島県立美術館",
+        "region": "Tohoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://art-museum.fcs.ed.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "茨城県近代美術館",
+        "region": "Kanto",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.modernart.museum.ibk.ed.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "群馬県立近代美術館",
+        "region": "Kanto",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://mmag.pref.gunma.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "埼玉県立近代美術館",
+        "region": "Kanto",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://pref.spec.ed.jp/momas/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "千葉県立美術館",
+        "region": "Kanto",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.chiba-muse.or.jp/ART/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "横浜美術館",
+        "region": "Kanto",
+        "category": "municipal_art",
+        "evidenceUrl": "https://yokohama.art.museum/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "新潟県立近代美術館",
+        "region": "Chubu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://kinbi.pref.niigata.lg.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "富山県美術館",
+        "region": "Hokuriku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://tad-toyama.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "石川県立美術館",
+        "region": "Hokuriku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.ishibi.pref.ishikawa.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "福井県立美術館",
+        "region": "Hokuriku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://info.pref.fukui.lg.jp/bunka/bijutukan/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "山梨県立美術館",
+        "region": "Chubu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.art-museum.pref.yamanashi.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "長野県立美術館",
+        "region": "Chubu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://nagano.art.museum/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "岐阜県美術館",
+        "region": "Chubu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://kenbi.pref.gifu.lg.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "静岡県立美術館",
+        "region": "Chubu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://spmoa.shizuoka.shizuoka.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "愛知県美術館",
+        "region": "Chubu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www-art.aac.pref.aichi.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "三重県立美術館",
+        "region": "Kinki",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.bunka.pref.mie.lg.jp/art-museum/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "京都国立近代美術館",
+        "region": "Kinki",
+        "category": "national_art",
+        "evidenceUrl": "https://www.momak.go.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "大阪中之島美術館",
+        "region": "Kinki",
+        "category": "municipal_art",
+        "evidenceUrl": "https://nakka-art.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "国立国際美術館",
+        "region": "Kinki",
+        "category": "national_art",
+        "evidenceUrl": "https://www.nmao.go.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "兵庫県立美術館",
+        "region": "Kinki",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.artm.pref.hyogo.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "奈良県立美術館",
+        "region": "Kinki",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.pref.nara.jp/11842.htm",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "和歌山県立近代美術館",
+        "region": "Kinki",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.momaw.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "島根県立美術館",
+        "region": "Chugoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.shimane-art-museum.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "山口県立美術館",
+        "region": "Chugoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.yma-web.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "徳島県立近代美術館",
+        "region": "Shikoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://art.bunmori.tokushima.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "愛媛県美術館",
+        "region": "Shikoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.ehime-art.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "高知県立美術館",
+        "region": "Shikoku",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://moak.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "福岡県立美術館",
+        "region": "Kyushu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://fukuoka-kenbi.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "北九州市立美術館",
+        "region": "Kyushu",
+        "category": "municipal_art",
+        "evidenceUrl": "https://kmma.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "長崎県美術館",
+        "region": "Kyushu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.nagasaki-museum.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "大分県立美術館",
+        "region": "Kyushu",
+        "category": "prefectural_art",
+        "evidenceUrl": "https://www.opam.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "鹿児島市立美術館",
+        "region": "Kyushu",
+        "category": "municipal_art",
+        "evidenceUrl": "https://www.city.kagoshima.lg.jp/artmuseum/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "沖縄県立博物館・美術館",
+        "region": "Okinawa",
+        "category": "mixed_art_museum",
+        "evidenceUrl": "https://okimu.jp/",
+        "present": true,
+        "matchBasis": "normalized_name",
+        "decision": "keep"
+      },
+      {
+        "name": "SCAI THE BATHHOUSE",
+        "region": "Kanto",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://www.scaithebathhouse.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing"
+      },
+      {
+        "name": "Taka Ishii Gallery",
+        "region": "Kanto",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://www.takaishiigallery.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing"
+      },
+      {
+        "name": "Ota Fine Arts",
+        "region": "Kanto",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://www.otafinearts.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing"
+      },
+      {
+        "name": "Gallery Koyanagi",
+        "region": "Kanto",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://www.gallerykoyanagi.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing"
+      },
+      {
+        "name": "ShugoArts",
+        "region": "Kanto",
+        "category": "commercial_gallery",
+        "evidenceUrl": "https://shugoarts.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing"
+      },
+      {
+        "name": "BankART KAIKO",
+        "region": "Kanto",
+        "category": "nonprofit_art_space",
+        "evidenceUrl": "https://bankart1929.com/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing"
+      },
+      {
+        "name": "Art Center Ongoing",
+        "region": "Kanto",
+        "category": "independent_art_space",
+        "evidenceUrl": "https://www.ongoing.jp/",
+        "present": false,
+        "matchBasis": "none",
+        "decision": "missing"
+      }
+    ]
+  },
+  "residualRisk": "The census establishes dated facility-level evidence for every retained Keep record; it does not guarantee future operation, source correctness, or permanent absence of identity drift.",
+  "rolloutJudgment": "human_review_required",
+  "productionMutation": 0
+}

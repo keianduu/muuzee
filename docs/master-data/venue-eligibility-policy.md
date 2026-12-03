@@ -2,7 +2,7 @@
 
 Status: Order 344.2 Phase B.2 approved reversible-isolation contract. Physical cleanup is not authorized by this document.
 
-> Phase C.3 note: Production still runs Manifest v2. Non-active Manifest v8 (`2026-12-03.8-proposal`) restores five exact-QID official benchmark facilities and isolates two confirmed false plus two operation-unconfirmed Keep records. Coverage is 56/56 for present benchmark facilities, but the corrected evaluator shows that independent precision ≥95% has not been proven. Rollout remains on HOLD. Nothing in v3–v8 changes the active ledger without a later approval.
+> Phase C.5 note: Production still runs Manifest v2. Immutable successor Manifest v9 (`2026-12-03.9-proposal`, checksum `e3d3f2da37e93288e9e335eddae0d51bcd63b0a84c81a813e3656a312ad501f5`) completes facility-level identity/relevance/activity evidence for all 611 v8 Keep records. It retains 570 verified Keep and moves 41 false or uncertain records to reversible Review, resulting in `570 Keep + 3,777 Review + 599 Exclude`. Present-facility benchmark coverage remains 56/56 Keep. Rollout requires separate Human approval; nothing in v3–v9 changes the active ledger by itself.
 
 ## Purpose
 
@@ -89,8 +89,14 @@ Phase AのManifestはcleanup proposalであり、Productionからの削除・Arc
 - 保存済みQID/class evidenceがない。
 - 非美術classでもdependent relationを持つ。
 - official sourceとWikidata classificationが衝突する。
+- umbrella brand / multi-facility complexで、単一Canonical Venue施設を一意に示さない。
+- tourism attraction、retail、industrial-tourism等で、美術施設としての独立した収蔵・企画展示主体を確認できない。
+- permanent closureまたは当該施設名での活動終了が確認された。
+- 施設Identity、現在の運営、または期限付き再開を一次情報で確定できない。
 
 Reviewは安全な隔離であり、取得全体のsystem failureではない。
+
+Manifest v9では、上記のgeneric guardを`src/lib/wikidata/venue-eligibility-v3.ts`へ追加した。完全なIdentity / relevance / activity evidenceを伴うactiveまたはbounded temporary closureだけがofficial evidence経路を通れる。既存Human overrideの優先順位は変更しない。
 
 ## Independent benchmark
 

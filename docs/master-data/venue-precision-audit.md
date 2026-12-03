@@ -1,6 +1,6 @@
-# Venue Precision Audit — Phase C.4 Independent Verification
+# Venue Precision Audit — Phase C.5 Complete Census
 
-Status: Order 344.2 Phase C.4 completed the independent facility-level verification. Production active policy remains Manifest v2 (`2026-12-01.2`). Manifest v8 remains on HOLD because its conservative independent 95% lower bound is below 95% and four false Keep records were confirmed. No Production or STG mutation is authorized by this document.
+Status: Order 344.2 Phase C.5 completed a facility-level evidence census of every Manifest v8 Keep record and produced immutable Manifest v9. Production active policy remains Manifest v2 (`2026-12-01.2`). Manifest v9 requires Human review before any rollout. No Production or STG mutation is authorized by this document.
 
 ## Outcome
 
@@ -29,6 +29,32 @@ The complete UUID-bearing proposal is stored only in Git-ignored `artifacts/orde
 - `data/venue-eligibility/venue-coverage-gaps.v3.json`
 
 Manifest v1 and v2 files are immutable history. The Production activation row, ledger decisions, Canonical records, relations, media, publication, and inventory were not changed.
+
+## Phase C.5 complete facility census
+
+Manifest v8 was kept immutable. Phase C.5 evaluated all `611` v8 Keep records using explicit facility identity, art-facility relevance, and current-operation evidence. It reused the valid `150`-record independent review, revalidated the `58` policy-development/coverage records, and researched the remaining `403` records. A reachable URL, matching name, Wikidata class, or generic institution description alone was never accepted as positive evidence.
+
+| Facility-level outcome | Count |
+| --- | ---: |
+| Verified correct | 570 |
+| Verified false | 20 |
+| Identity mismatch | 0 |
+| Uncertain | 21 |
+| Total | 611 |
+
+Manifest v9 is policy `2026-12-03.9-proposal`, checksum `e3d3f2da37e93288e9e335eddae0d51bcd63b0a84c81a813e3656a312ad501f5`, with `570 Keep + 3,777 Review + 599 Exclude = 4,946`. The `41` false or uncertain v8 Keep records move only to reversible Review; this proposal introduces no new Exclude decision. The full UUID-bearing manifest remains Git-ignored. The public census and aggregate evidence are:
+
+- `data/venue-eligibility/venue-complete-census.v9.json`
+- `data/venue-eligibility/venue-eligibility-summary.v9.json`
+- `data/venue-eligibility/venue-precision-audit.v9.json`
+
+The final Keep evidence coverage is `570 / 570 = 100%` under the complete-census method. This is not a statistical guarantee of permanent real-world correctness: operations can change, first-party evidence can become stale or incorrect, and identity can drift. The Phase C.4 independent result of `94.00%` with conservative 95% Wilson interval `88.99%–96.81%` remains historical evidence of the pre-correction v8 proposal and is not rewritten as a v9 holdout.
+
+The generic successor guard sends umbrella/non-facility identities, tourism attractions or other ineligible facilities, permanent closures, ended activities, unresolved identities, and unconfirmed current operation to Review. A bounded temporary closure can remain Keep only with confirmed identity/relevance and explicit continuity evidence. Existing Human overrides remain higher priority.
+
+Coverage and safety remain separate gates: all `56` benchmark facilities present in Canonical remain Keep, the `7` missing facilities remain acquisition gaps, and the `11` overseas institutions remain a separate seed proposal. The manifest preserves the dynamic `24` Venue foreign keys (`23` protected application/data relations plus the eligibility-ledger FK), excludes no protected relation, and makes no Canonical, relation, source, provenance, media, publication, or Inventory mutation.
+
+Migration `202612030001_venue_eligibility_policy_transition.sql` and the v9 runner were reviewed as rollout/rollback artifacts only. The runner guards the exact Production target, policy, checksum, partition, identity set, dynamic FK inventory, previous v2 policy, and explicit `--apply`; normal rollback uses `rollback_venue_eligibility_policy_transition` to restore v2. Neither migration nor runner was executed remotely in Phase C.5.
 
 ## Root cause
 

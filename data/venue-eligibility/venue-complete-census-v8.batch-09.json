@@ -1,0 +1,622 @@
+{
+  "policyVersion": "2026-12-03.8-proposal",
+  "manifestChecksum": "0e9533a2b1fe00a0802cfa0e29e51f23377dd35078ea9749e2c44c144ba4cca6",
+  "batch": 9,
+  "checkedAt": "2026-12-03",
+  "productionUuidIncluded": false,
+  "records": [
+    {
+      "censusId": "abff930639540050",
+      "qids": [
+        "Q11495725"
+      ],
+      "name": "成田美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://cache.biwako-visitors.jp/spot/detail/1007/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「成田美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "ac0a5c1a7991acd2",
+      "qids": [
+        "Q11669765"
+      ],
+      "name": "高崎市美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.takasaki.gunma.jp/docs/2014011000353/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「高崎市美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "ac9c502c7117f09f",
+      "qids": [
+        "Q11430784"
+      ],
+      "name": "多摩美術大学美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://www.tamabi.ac.jp/museum/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「多摩美術大学美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "ad45405a680b3fc6",
+      "qids": [
+        "Q132529351"
+      ],
+      "name": "いけばな資料館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "unknown",
+      "evidenceUrls": [
+        "https://www.ikenobo.jp/rokkakudo/highlight/ikebana.html",
+        "https://ja.kyoto.travel/tourism/single01.php?category_id=11&tourism_id=745"
+      ],
+      "rationale": "池坊・京都市観光の一次案内で華道史料の展示施設と同一性は確認できるが、通常公開ではなく特別開館・行事時公開で、2026年12月時点の次回公開期間を確定できない。",
+      "outcome": "uncertain",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "adcc27a07983cc06",
+      "qids": [
+        "Q139973836"
+      ],
+      "name": "きび美ミュージアム",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://kibibi.or.jp/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「きび美ミュージアム」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "add62932b9f24c21",
+      "qids": [
+        "Q11278841"
+      ],
+      "name": "三朝バイオリン美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://misasavm.com/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「三朝バイオリン美術館」の施設固有の所在地・利用案内と、2026年の楽器文化資料と関連美術の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "addb4a5d47620363",
+      "qids": [
+        "Q11291442"
+      ],
+      "name": "エンバ中国近代美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://embamuseum.ec-net.jp/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「エンバ中国近代美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "ae1344e83e0836ca",
+      "qids": [
+        "Q30931573"
+      ],
+      "name": "とりっくあーとぴあ日光",
+      "identityResult": "confirmed",
+      "relevanceResult": "ineligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://trickart-pia.com/",
+        "https://www.nikko-kankou.org/public/spot/46"
+      ],
+      "rationale": "施設公式と日光市観光公式は、同施設を触って撮影して遊ぶトリックアートの屋内テーマパークとして案内しており、独立した収蔵・研究型の美術展示施設ではない。",
+      "outcome": "verified_false",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "ae60e5bce5a9c734",
+      "qids": [
+        "Q123368034"
+      ],
+      "name": "高崎市タワー美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://www.city.takasaki.gunma.jp/docs/2014021900025/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「高崎市タワー美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "ae987498d0cb64ae",
+      "qids": [
+        "Q11260799"
+      ],
+      "name": "うらわ美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://www.uam.urawa.saitama.jp/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「うらわ美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "af5c3bd4ba21e939",
+      "qids": [
+        "Q17226489"
+      ],
+      "name": "かみや美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "unknown",
+      "evidenceUrls": [
+        "https://online.bunka.go.jp/museums/detail/413"
+      ],
+      "rationale": "文化遺産オンラインで半田市の本館と近代洋画コレクションは確認できるが、施設公式から2026年の開館日・展覧会を確認できず現行運営を確定できない。",
+      "outcome": "uncertain",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "af69e700d435245c",
+      "qids": [
+        "Q3248015"
+      ],
+      "name": "諸橋近代美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://dali.jp/english/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「諸橋近代美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "b15a734cba487822",
+      "qids": [
+        "Q135971982"
+      ],
+      "name": "善通寺市美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.zentsuji.kagawa.jp/soshiki/56/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「善通寺市美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "b1f897759844f914",
+      "qids": [
+        "Q11609528"
+      ],
+      "name": "群馬ガラス工芸美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://www.ggart.co.jp/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「群馬ガラス工芸美術館」の施設固有の所在地・利用案内と、2026年のガラス工芸の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "b204e2d07bd6a614",
+      "qids": [
+        "Q28669360"
+      ],
+      "name": "木村茶道美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://sadoukan.jp/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「木村茶道美術館」の施設固有の所在地・利用案内と、2026年の絵画・工芸等の古美術の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "b245826b02d75ba9",
+      "qids": [
+        "Q11458738"
+      ],
+      "name": "小さな美術館軽井沢草花館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "temporary_closed",
+      "evidenceUrls": [
+        "https://kusabana.net/museum/main.htm",
+        "https://kusabana.net/museum/indoor.htm"
+      ],
+      "rationale": "館公式は石川功一の草花画を展示する同館を確認できるが、2026年営業は11月8日で終了し冬季休館中で、次回再開日が明示されていない。",
+      "outcome": "uncertain",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "b2de347e01029c15",
+      "qids": [
+        "Q132452201"
+      ],
+      "name": "日南町美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://culture.town.nichinan.tottori.jp/nichinan-museum/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「日南町美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "b3717efcbc46f036",
+      "qids": [
+        "Q124943865"
+      ],
+      "name": "武蔵野市立吉祥寺美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.musashino.or.jp/museum/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「武蔵野市立吉祥寺美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "b48dadbe1e80104f",
+      "qids": [
+        "Q2977589"
+      ],
+      "name": "大原美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.ohara.or.jp/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「大原美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "b4bd591396972c0e",
+      "qids": [
+        "Q127603896"
+      ],
+      "name": "登米市高倉勝子美術館桜小路",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://takakura-art.com"
+      ],
+      "rationale": "施設・運営主体の公式ページが「登米市高倉勝子美術館桜小路」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "b4f50d982cc63495",
+      "qids": [
+        "Q11561571"
+      ],
+      "name": "渋川市美術館・桑原巨守彫刻美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.shibukawa.lg.jp/shisetsu/shougaigakusyuu/p010271.html"
+      ],
+      "rationale": "施設・運営主体の公式ページが「渋川市美術館・桑原巨守彫刻美術館」の施設固有の所在地・利用案内と、2026年の彫刻作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "b52587f57b438680",
+      "qids": [
+        "Q135962992"
+      ],
+      "name": "藁工ミュージアム",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://warakoh-museum.com"
+      ],
+      "rationale": "施設・運営主体の公式ページが「藁工ミュージアム」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "b534c8535d36d4fc",
+      "qids": [
+        "Q11553670"
+      ],
+      "name": "河口湖音楽と森の美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "ineligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.kawaguchikomusicforest.jp/",
+        "https://www.town.fujikawaguchiko.lg.jp/upload/file/Coco_/COCO_2026.pdf"
+      ],
+      "rationale": "施設公式と町公式は、歴史的オルゴール、噴水ショー、コンサート、飲食・宿泊体験を中心とする音楽テーマパークとして現行運営しており、通常の美術展示施設とは判定できない。",
+      "outcome": "verified_false",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "b5aac7e0552a6010",
+      "qids": [
+        "Q3329639"
+      ],
+      "name": "大和文華館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.kintetsu-g-hd.co.jp/culture/yamato/exhibition/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「大和文華館」の施設固有の所在地・利用案内と、2026年の絵画・工芸等の古美術の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "b7ddfd064260e3e5",
+      "qids": [
+        "Q11579606"
+      ],
+      "name": "金城学園白山美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "unknown",
+      "evidenceUrls": [
+        "https://www.kinjo.ac.jp/kjc/museum/"
+      ],
+      "rationale": "学校法人公式URLから美術学科の展示施設としての同一性は確認できるが、2026年の施設固有の開館日・館内展覧会を確認できず現行公開を確定できない。",
+      "outcome": "uncertain",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "b81f3ff9e5280046",
+      "qids": [
+        "Q17213009"
+      ],
+      "name": "島田美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.shimada-museum.net/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「島田美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "b88e683ad13318f8",
+      "qids": [
+        "Q111836641"
+      ],
+      "name": "心の森ミュージアム 遊童館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.yudokan.jp/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「心の森ミュージアム 遊童館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "b9e26cb79b62e908",
+      "qids": [
+        "Q105988555"
+      ],
+      "name": "ARTS ISOZAKI",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "unknown",
+      "evidenceUrls": [
+        "http://artsisozaki.main.jp/",
+        "https://www.tokyoartbeat.com/venues/-/52719DCD"
+      ],
+      "rationale": "水戸の現代美術ギャラリーとして名称・所在地・過去展示は一致するが、施設公式から2026年12月時点の開催展または開廊予定を確認できない。",
+      "outcome": "uncertain",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "ba21a402adfc5bce",
+      "qids": [
+        "Q11502938"
+      ],
+      "name": "新潟市美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://www.ncam.jp/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「新潟市美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "bb9b6d76f7b09550",
+      "qids": [
+        "Q125150607"
+      ],
+      "name": "中村晋也美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.ne.jp/asahi/musee/nakamura/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「中村晋也美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "bd88ee198b7cd1b0",
+      "qids": [
+        "Q11249478"
+      ],
+      "name": "札幌芸術の森美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://artpark.or.jp/shisetsu/sapporo-art-museum/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「札幌芸術の森美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "bd8dd3d196ae9413",
+      "qids": [
+        "Q114873993"
+      ],
+      "name": "丸沼芸術の森",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://marunuma-artpark.co.jp/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「丸沼芸術の森」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "be62194f5fd8509b",
+      "qids": [
+        "Q11597769"
+      ],
+      "name": "立佞武多の館",
+      "identityResult": "confirmed",
+      "relevanceResult": "ineligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.tachineputa.jp/"
+      ],
+      "rationale": "施設公式は五所川原立佞武多の大型山車展示と祭り体験を主目的とする観光施設として案内しており、独立した美術館・ギャラリーの運営実態ではない。",
+      "outcome": "verified_false",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "bed63901c8ad5438",
+      "qids": [
+        "Q123483274"
+      ],
+      "name": "三宅美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.miyake-art.com"
+      ],
+      "rationale": "施設・運営主体の公式ページが「三宅美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "c0277f149f215f48",
+      "qids": [
+        "Q3815458"
+      ],
+      "name": "三菱一号館美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://mimt.jp/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「三菱一号館美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "c067fc95d78ba244",
+      "qids": [
+        "Q110191756"
+      ],
+      "name": "栃木市立美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.tochigi.lg.jp/site/museum-tcam/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「栃木市立美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "c1423bcf60f6b767",
+      "qids": [
+        "Q137775892"
+      ],
+      "name": "神宮美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://museum.isejingu.or.jp/artmuseum/index.html"
+      ],
+      "rationale": "施設・運営主体の公式ページが「神宮美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "c149e27880ccdc10",
+      "qids": [
+        "Q3330657"
+      ],
+      "name": "京都市美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://kyotocity-kyocera.museum/"
+      ],
+      "rationale": "施設・運営主体の公式ページが「京都市美術館」の施設固有の所在地・利用案内と、2026年の絵画・彫刻・工芸等の美術作品の展示または開館情報を掲載しており、同一施設の美術展示機能と現行運営を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    }
+  ]
+}

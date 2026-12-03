@@ -10,7 +10,7 @@ Venue Eligibility is an independent, reversible operating decision. It does not 
 
 The approved manifest is policy `2026-12-01.2`, checksum `8703a05c6fe768ff343191fa78bf401f2386838a256b969ec0650414fda64416`, with `4,946 = 1,462 Keep + 2,814 Review + 670 Exclude`.
 
-Order 344.2 Phase C.3 produced non-active v8 proposal `2026-12-03.8-proposal`, checksum `0e9533a2b1fe00a0802cfa0e29e51f23377dd35078ea9749e2c44c144ba4cca6`, with `611 Keep + 3,736 Review + 599 Exclude`. Coverage is 56/56 Keep for benchmark facilities present in the Canonical set. The corrected evaluator withdraws the former v7 97.25% / 98.76% precision claims because URL reachability was incorrectly treated as semantic adjudication and only 40 of the claimed 334 prior records were explicitly verified correct. Independent v8 precision ≥95% remains unproven, so rollout is on HOLD. v3–v7 remain immutable development history. No proposal ledger backfill or activation is authorized.
+Order 344.2 Phase C.5 produced non-active v9 proposal `2026-12-03.9-proposal`, checksum `e3d3f2da37e93288e9e335eddae0d51bcd63b0a84c81a813e3656a312ad501f5`, with `570 Keep + 3,777 Review + 599 Exclude`. It is an immutable successor to v8 and completes facility-level evidence for every prior v8 Keep: 570 verified correct, 20 verified false, 21 uncertain, and zero identity mismatch. All 41 non-positive results move to reversible Review rather than new Exclude. Coverage remains 56/56 Keep for benchmark facilities present in Canonical. v3–v8 remain immutable development history. No proposal ledger backfill or activation is authorized without separate Human approval.
 
 ## Activation and rollback
 
@@ -29,6 +29,8 @@ This command is a rollout artifact only. Production execution requires a separat
 Migration `202612030001_venue_eligibility_policy_transition.sql` prepares a generic atomic policy transition. It compares the protected relation snapshot dynamically, preserves current Human overrides, and records the new manifest decisions before switching the active policy. The runner identifies the ledger's own FK separately from protected application/data relations.
 
 Normal v8 rollback uses `rollback_venue_eligibility_policy_transition` to restore the previously registered v2 decision set and v2 activation while retaining later current Human overrides. Global deactivation remains an emergency artifact and is not the default rollback for a version upgrade.
+
+The v9 runner applies the same transition contract with exact v9 policy/checksum/count guards and a dynamic 24-or-more-FK inventory check. Its default mode is live preflight; mutation and rollback both require explicit `--apply`. Normal v9 rollback also restores the registered v2 policy/checksum through `rollback_venue_eligibility_policy_transition`. Phase C.5 created and validated this artifact locally but did not invoke any remote migration, preflight, apply, or rollback.
 
 ## Rollout sequence
 

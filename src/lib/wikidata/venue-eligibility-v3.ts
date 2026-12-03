@@ -35,6 +35,12 @@ export type VenueEligibilityV3Input = {
     evidenceUrls: string[];
     matchBasis: "qid" | "normalized_name" | "official_domain";
   } | null;
+  facilityEvidence?: {
+    identityResult: "confirmed" | "umbrella_or_non_facility" | "mismatch" | "uncertain";
+    relevanceResult: "eligible" | "tourism_attraction" | "ineligible" | "uncertain";
+    activityResult: "active" | "temporary_closed" | "closed" | "ended" | "unknown";
+    evidenceUrls: string[];
+  } | null;
 };
 
 export type VenueEligibilityV3ReasonCode =
@@ -52,7 +58,13 @@ export type VenueEligibilityV3ReasonCode =
   | "overseas_outside_curated_scope"
   | "unknown_geographic_scope"
   | "broad_discovery_only"
-  | "missing_wikidata_evidence";
+  | "missing_wikidata_evidence"
+  | "facility_identity_unresolved"
+  | "non_facility_or_umbrella"
+  | "tourism_attraction_or_ineligible"
+  | "permanent_closure"
+  | "activity_ended"
+  | "current_operation_unconfirmed";
 
 export type VenueEligibilityV3Assessment = {
   decision: VenueEligibilityV3Decision;
@@ -248,6 +260,40 @@ export function assessVenueEligibilityV3(input: VenueEligibilityV3Input): VenueE
     });
   }
 
+  const facilityEvidence = input.facilityEvidence;
+  if (facilityEvidence) {
+    const common = {
+      decision: "review" as const,
+      confidence: "high" as const,
+      facilityCategory: categoryFor(directTypeIds),
+      matchedClassIds: directTypeIds,
+      evidenceUrls: facilityEvidence.evidenceUrls,
+      geographicScope: scope,
+    };
+    if (facilityEvidence.identityResult === "umbrella_or_non_facility") {
+      return assessment(input, { ...common, reasonCode: "non_facility_or_umbrella" });
+    }
+    if (facilityEvidence.identityResult !== "confirmed") {
+      return assessment(input, { ...common, confidence: "low", reasonCode: "facility_identity_unresolved" });
+    }
+    if (facilityEvidence.relevanceResult !== "eligible") {
+      return assessment(input, {
+        ...common,
+        confidence: facilityEvidence.relevanceResult === "uncertain" ? "low" : "high",
+        reasonCode: "tourism_attraction_or_ineligible",
+      });
+    }
+    if (facilityEvidence.activityResult === "closed") {
+      return assessment(input, { ...common, reasonCode: "permanent_closure" });
+    }
+    if (facilityEvidence.activityResult === "ended") {
+      return assessment(input, { ...common, reasonCode: "activity_ended" });
+    }
+    if (facilityEvidence.activityResult === "unknown") {
+      return assessment(input, { ...common, confidence: "low", reasonCode: "current_operation_unconfirmed" });
+    }
+  }
+
   const officialOverrides = sourceQids.map((id) => OFFICIAL_OVERRIDES.get(id)).filter((value): value is OfficialOverride => Boolean(value));
   if (officialOverrides.length) {
     const override = officialOverrides[0];
@@ -277,11 +323,18 @@ export function assessVenueEligibilityV3(input: VenueEligibilityV3Input): VenueE
     });
   }
 
-  if (scope === "japan" && input.officialArtEvidence?.evidenceUrls.length) {
+  const currentFacilityEvidence = facilityEvidence
+    && facilityEvidence.identityResult === "confirmed"
+    && facilityEvidence.relevanceResult === "eligible"
+    && new Set(["active", "temporary_closed"]).has(facilityEvidence.activityResult)
+    && facilityEvidence.evidenceUrls.length
+    ? facilityEvidence.evidenceUrls
+    : null;
+  if (scope === "japan" && (currentFacilityEvidence || input.officialArtEvidence?.evidenceUrls.length)) {
     return assessment(input, {
       decision: "keep", confidence: "high", reasonCode: "official_art_evidence",
       facilityCategory: categoryFor(directTypeIds, "art_museum"), matchedClassIds: directTypeIds,
-      evidenceUrls: input.officialArtEvidence.evidenceUrls, geographicScope: scope,
+      evidenceUrls: currentFacilityEvidence || input.officialArtEvidence?.evidenceUrls || [], geographicScope: scope,
     });
   }
 

@@ -1,0 +1,636 @@
+{
+  "policyVersion": "2026-12-03.8-proposal",
+  "manifestChecksum": "0e9533a2b1fe00a0802cfa0e29e51f23377dd35078ea9749e2c44c144ba4cca6",
+  "batch": 3,
+  "checkedAt": "2026-12-03",
+  "productionUuidIncluded": false,
+  "records": [
+    {
+      "censusId": "28bc6e7b73e75c91",
+      "qids": [
+        "Q11266599"
+      ],
+      "name": "こども陶器博物館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://museum.kanesho.co.jp/",
+        "https://museum.kanesho.co.jp/"
+      ],
+      "rationale": "公式施設・運営者ページで「こども陶器博物館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "2a27018b22054bd0",
+      "qids": [
+        "Q109370433"
+      ],
+      "name": "諏訪市美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.suwa.lg.jp/site/museum/"
+      ],
+      "rationale": "公式施設・運営者ページで「諏訪市美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "2a29957794ad4737",
+      "qids": [
+        "Q11349249"
+      ],
+      "name": "ルーブル彫刻美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.louvre-m.com/"
+      ],
+      "rationale": "公式施設・運営者ページで「ルーブル彫刻美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "2c48542561613d37",
+      "qids": [
+        "Q11649561"
+      ],
+      "name": "鉄斎美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://www.kiyoshikojin.or.jp/tessai_museum/"
+      ],
+      "rationale": "公式施設・運営者ページで「鉄斎美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "2d7e6214289509be",
+      "qids": [
+        "Q11368866"
+      ],
+      "name": "久万高原町立久万美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.kumakogen.jp/site/muse/"
+      ],
+      "rationale": "公式施設・運営者ページで「久万高原町立久万美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "2dec6a2bc3142862",
+      "qids": [
+        "Q28682337"
+      ],
+      "name": "ハーモ美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://www.harmo-museum.jp/"
+      ],
+      "rationale": "公式施設・運営者ページで「ハーモ美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "2f4cf76d717d0b48",
+      "qids": [
+        "Q22032382"
+      ],
+      "name": "鷹山宇一記念美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://www.takayamamuseum.jp"
+      ],
+      "rationale": "公式施設・運営者ページで「鷹山宇一記念美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "308c9de06d1e1c37",
+      "qids": [
+        "Q132197302"
+      ],
+      "name": "めんこい美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://menkoi.jimdofree.com/令和８年度展示予定/"
+      ],
+      "rationale": "施設の2026年度展示予定で、めんこい美術館の所在地と継続的な美術展示活動を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "310d89bf19a866fa",
+      "qids": [
+        "Q728781"
+      ],
+      "name": "永青文庫",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://www.eiseibunko.com/"
+      ],
+      "rationale": "公式施設・運営者ページで「永青文庫」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "31fee80446e529cc",
+      "qids": [
+        "Q121536247"
+      ],
+      "name": "淡路市立陶芸館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.awajishitougeikan.com/index.html"
+      ],
+      "rationale": "施設公式サイトで淡路市立陶芸館の所在地、陶芸作品展示と制作体験を含む現在の開館案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "33309f0c7e6a9f28",
+      "qids": [
+        "Q135973129"
+      ],
+      "name": "川島美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.town.kaminokawa.lg.jp/statics/chouseiyouran.pdf#page=34",
+        "https://www.asoview.com/spot/09301cc3300145899/"
+      ],
+      "rationale": "上三川町公式資料で町内の川島美術館と収蔵絵画を確認し、現行施設案内で同所在地の公開継続を確認した。島川美術館とは別施設である。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "339a9a57673a12de",
+      "qids": [
+        "Q11260168"
+      ],
+      "name": "いわき市立美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://www.city.iwaki.lg.jp/artmuseum.html"
+      ],
+      "rationale": "公式施設・運営者ページで「いわき市立美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "3484c2457361be5c",
+      "qids": [
+        "Q104575629"
+      ],
+      "name": "資生堂アートハウス",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "closed",
+      "evidenceUrls": [
+        "https://corp.shiseido.com/art-house/jp/"
+      ],
+      "rationale": "資生堂公式サイトで資生堂アートハウスが美術収蔵展示施設であったことと、2026年7月4日をもって閉館したことを確認した。",
+      "outcome": "verified_false",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "348ac76781f621ec",
+      "qids": [
+        "Q11561458"
+      ],
+      "name": "清須市はるひ美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.museum-kiyosu.jp"
+      ],
+      "rationale": "公式施設・運営者ページで「清須市はるひ美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "34dc8624aad87698",
+      "qids": [
+        "Q24861784"
+      ],
+      "name": "広重美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.hiroshige-tendo.jp/"
+      ],
+      "rationale": "公式施設・運営者ページで「広重美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "34fc8dec1995c8a4",
+      "qids": [
+        "Q11566635"
+      ],
+      "name": "瀬戸市美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://www.seto-cul.jp/seto-museum/"
+      ],
+      "rationale": "公式施設・運営者ページで「瀬戸市美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "36d557545fe41bf1",
+      "qids": [
+        "Q11586698"
+      ],
+      "name": "久留米市美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://www.ishibashi-museum.gr.jp/ol/"
+      ],
+      "rationale": "公式施設・運営者ページで「久留米市美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "376a0756abb2e30b",
+      "qids": [
+        "Q4856192"
+      ],
+      "name": "貨幣・浮世絵ミュージアム",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.bk.mufg.jp/currency_museum/index.html"
+      ],
+      "rationale": "公式施設・運営者ページで「貨幣・浮世絵ミュージアム」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "383e9a9ef68fc7fe",
+      "qids": [
+        "Q11531052"
+      ],
+      "name": "松本市美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://matsumoto-artmuse.jp/"
+      ],
+      "rationale": "公式施設・運営者ページで「松本市美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "38444e58d240def0",
+      "qids": [
+        "Q21653680"
+      ],
+      "name": "天一美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://tenichi-museum.com/"
+      ],
+      "rationale": "公式施設・運営者ページで「天一美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "3896b1a9e73520a0",
+      "qids": [
+        "Q11598754"
+      ],
+      "name": "竹久夢二美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.yayoi-yumeji-museum.jp/yumeji/outline.html"
+      ],
+      "rationale": "公式施設・運営者ページで「竹久夢二美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "38a931ba24e51738",
+      "qids": [
+        "Q11592587"
+      ],
+      "name": "福岡県立美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://fukuoka-kenbi.jp/"
+      ],
+      "rationale": "公式施設・運営者ページで「福岡県立美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "38bd0905ad5bf9b0",
+      "qids": [
+        "Q11285663"
+      ],
+      "name": "アートプラザ",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://www.art-plaza.jp/"
+      ],
+      "rationale": "公式施設・運営者ページで「アートプラザ」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "39349626d129c6d3",
+      "qids": [
+        "Q11648286"
+      ],
+      "name": "釧路市立美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://k-bijutsukan.net/"
+      ],
+      "rationale": "公式施設・運営者ページで「釧路市立美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "394bafcad8e77e08",
+      "qids": [
+        "Q11396288"
+      ],
+      "name": "刈谷市美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.kariya.lg.jp/museum/"
+      ],
+      "rationale": "公式施設・運営者ページで「刈谷市美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "39c23b2592a38b05",
+      "qids": [
+        "Q120767881"
+      ],
+      "name": "静嘉堂文庫美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.seikado.or.jp/"
+      ],
+      "rationale": "公式施設・運営者ページで「静嘉堂文庫美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "3a124e10760a3d97",
+      "qids": [
+        "Q11522528"
+      ],
+      "name": "李禹煥美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://benesse-artsite.jp/en/art/lee-ufan.html"
+      ],
+      "rationale": "公式施設・運営者ページで「李禹煥美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "3a6623491e3e868d",
+      "qids": [
+        "Q3329598"
+      ],
+      "name": "大倉集古館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://shukokan.org/english/index.html"
+      ],
+      "rationale": "公式施設・運営者ページで「大倉集古館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "3cbd66c4e3926c0b",
+      "qids": [
+        "Q11465485"
+      ],
+      "name": "尾道市立美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.onomichi-museum.jp/"
+      ],
+      "rationale": "公式施設・運営者ページで「尾道市立美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "3d210a3f2b2745c3",
+      "qids": [
+        "Q22120437"
+      ],
+      "name": "三木美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://www.miki-m.jp/",
+        "https://www.miki-m.jp/"
+      ],
+      "rationale": "公式施設・運営者ページで「三木美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "3d27ef4298a43030",
+      "qids": [
+        "Q30923413"
+      ],
+      "name": "人間国宝美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://www.nikobi.com/"
+      ],
+      "rationale": "公式施設・運営者ページで「人間国宝美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "3e3b9b56de9d2eb9",
+      "qids": [
+        "Q11367892"
+      ],
+      "name": "串本応挙芦雪館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://muryoji.jp/museum/about/"
+      ],
+      "rationale": "公式施設・運営者ページで「串本応挙芦雪館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "3ea87baec91ef95e",
+      "qids": [
+        "Q11190936"
+      ],
+      "name": "BBプラザ美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://bbpmuseum.jp/"
+      ],
+      "rationale": "公式施設・運営者ページで「BBプラザ美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "3eb08b9a6a294b3f",
+      "qids": [
+        "Q121367781"
+      ],
+      "name": "蘭島閣美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://www.shimokamagari.jp/facility/bijutsukan.html"
+      ],
+      "rationale": "公式施設・運営者ページで「蘭島閣美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "3eccaebfc76ed279",
+      "qids": [
+        "Q137773108"
+      ],
+      "name": "チームラボ バイオヴォルテックス 京都",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.teamlab.art/jp/e/kyoto/"
+      ],
+      "rationale": "主催者公式サイトでチームラボ バイオヴォルテックス 京都の所在地、常設的なデジタルアート展示と現在の入場案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "3f3b6da236cd27a8",
+      "qids": [
+        "Q113538324"
+      ],
+      "name": "手錢美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.tezenmuseum.com"
+      ],
+      "rationale": "公式施設・運営者ページで「手錢美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "3fdc28edbbaa4ce7",
+      "qids": [
+        "Q99551687"
+      ],
+      "name": "京都市立芸術大学ギャラリー",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://gallery.kcua.ac.jp/about/#ja"
+      ],
+      "rationale": "公式施設・運営者ページで「京都市立芸術大学ギャラリー」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "3fe99829530726dc",
+      "qids": [
+        "Q11557851"
+      ],
+      "name": "浜松市美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.hamamatsu.shizuoka.jp/artmuse/"
+      ],
+      "rationale": "公式施設・運営者ページで「浜松市美術館」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "censusId": "405528583eed49ef",
+      "qids": [
+        "Q1268542"
+      ],
+      "name": "MIHO MUSEUM",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.miho.jp/"
+      ],
+      "rationale": "公式施設・運営者ページで「MIHO MUSEUM」の施設名称・所在地、美術作品の収蔵または展示機能と現行の開館・利用案内を確認した。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    }
+  ]
+}
