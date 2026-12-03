@@ -1,45 +1,113 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { evaluateCoverageBenchmark } from "./evaluate-venue-precision-v7.mjs";
-import { macroRegion } from "./select-venue-precision-v4-holdout.mjs";
+import { evaluateV8IndependentVerification } from "./lib/venue-precision-v8-independent.mjs";
 
-function run() {
-  const manifest = JSON.parse(readFileSync("artifacts/order3442/venue-eligibility-manifest.v8.json", "utf8"));
-  const benchmark = JSON.parse(readFileSync("data/venue-eligibility/venue-quality-benchmark.v3.json", "utf8"));
-  const v7Audit = JSON.parse(readFileSync("data/venue-eligibility/venue-precision-audit.v7.json", "utf8"));
-  const v7Sample = JSON.parse(readFileSync("artifacts/order3442/venue-precision-holdout.v7.json", "utf8"));
-  const coverageBenchmark = evaluateCoverageBenchmark(manifest, benchmark);
-  const geography = v7Sample.selected.map((record) => macroRegion(record.regionSource));
-  const geographyCounts = Object.fromEntries([...new Set(geography)].sort().map((region) => [region, geography.filter((value) => value === region).length]));
-  const knownDefectQids = ["Q141430116", "Q17190581", "Q109364231", "Q11464085"];
-  const recordsByQid = new Map(manifest.records.flatMap((record) => record.qids.map((qid) => [qid, record])));
-  const output = {
+function readJson(path) {
+  return JSON.parse(readFileSync(path, "utf8"));
+}
+
+function writeJson(path, value) {
+  writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`, { encoding: "utf8", mode: 0o600 });
+}
+
+function buildDevelopmentCensus(manifest, semanticReview, benchmark) {
+  const keepByQid = new Map(manifest.records
+    .filter((record) => record.decision === "keep")
+    .flatMap((record) => record.qids.map((qid) => [qid, record])));
+  const records = new Map();
+  for (const record of semanticReview.records.filter((record) => record.outcome === "verified_correct" && keepByQid.has(record.qid))) {
+    records.set(record.qid, {
+      qid: record.qid,
+      name: keepByQid.get(record.qid).name,
+      evidenceUrls: record.evidenceUrls,
+      rationale: record.rationale,
+      evidenceCheckedDate: "2026-12-01",
+      outcome: "verified_correct",
+      sourceDomain: "explicit_semantic_policy_development",
+    });
+  }
+  for (const record of benchmark.japan.filter((record) => record.qid && record.evidenceUrl && keepByQid.has(record.qid))) {
+    if (records.has(record.qid)) continue;
+    records.set(record.qid, {
+      qid: record.qid,
+      name: keepByQid.get(record.qid).name,
+      evidenceUrls: [record.evidenceUrl],
+      rationale: `${record.name} was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.`,
+      evidenceCheckedDate: "2026-12-01",
+      outcome: "verified_correct",
+      sourceDomain: "official_coverage_policy_development",
+    });
+  }
+  return {
     policyVersion: manifest.policyVersion,
     manifestChecksum: manifest.checksum,
-    evaluatedAt: "2026-12-03",
-    productionApplicability: "hold",
-    holdReason: "The corrected frozen v7 holdout has only seven explicit semantic adjudications. Unevaluated records count as uncertain, and the policy-development sample cannot independently validate v8 after its outcomes informed v8 corrections.",
-    precision: {
-      source: "Corrected frozen v7 holdout; diagnostic only for v8, not an independent v8 holdout.",
-      explicitlyAdjudicated: v7Audit.explicitlyAdjudicated,
-      unevaluatedAsUncertain: v7Audit.unevaluatedAsUncertain,
-      conservativeWeightedPrecision: v7Audit.conservativeWeightedPrecision,
-      confidenceInterval95: v7Audit.confidenceInterval95,
-      target: 0.95,
-      targetProven: false,
-    },
-    coverageBenchmark,
-    geography: {
-      sampleSize: geography.length,
-      counts: geographyCounts,
-      unknown: geographyCounts.unknown || 0,
-      nationwideRepresentativenessProven: false,
-      note: "Only unambiguous municipality or prefecture evidence was mapped; generic locality labels remain unknown.",
-    },
-    knownDefects: knownDefectQids.map((qid) => ({ qid, decision: recordsByQid.get(qid)?.decision || "missing" })),
-    independentValidationRequired: true,
+    independentHoldoutObservation: false,
+    rationale: "These facility identities informed policy development or coverage correction. They are retained as a separately evidenced census domain and are not reused as independent holdout observations.",
+    records: [...records.values()].sort((left, right) => left.qid.localeCompare(right.qid)),
   };
-  writeFileSync("data/venue-eligibility/venue-precision-audit.v8.json", `${JSON.stringify(output, null, 2)}\n`, { encoding: "utf8", mode: 0o600 });
-  process.stdout.write(`${JSON.stringify({ productionApplicability: output.productionApplicability, precision: output.precision, coverage: { total: coverageBenchmark.total, present: coverageBenchmark.present, keep: coverageBenchmark.keep, missingAcquisitionGap: coverageBenchmark.missingAcquisitionGap, falseExclusionObserved: coverageBenchmark.falseExclusionObserved }, geography: output.geography, knownDefects: output.knownDefects }, null, 2)}\n`);
+}
+
+function run() {
+  const manifest = readJson("artifacts/order3442/venue-eligibility-manifest.v8.json");
+  const summary = readJson("data/venue-eligibility/venue-eligibility-summary.v8.json");
+  const plan = readJson("data/venue-eligibility/venue-precision-holdout-plan.v8.json");
+  const packet = readJson("artifacts/order3442/venue-precision-holdout.v8.json");
+  const benchmark = readJson("data/venue-eligibility/venue-quality-benchmark.v3.json");
+  const semanticReview = readJson("data/venue-eligibility/venue-semantic-review.v4.json");
+  const batches = [1, 2, 3].map((batch) => readJson(`data/venue-eligibility/venue-independent-verification-v8.batch-${batch}.json`));
+  const developmentCensus = buildDevelopmentCensus(manifest, semanticReview, benchmark);
+  const coverageBenchmark = evaluateCoverageBenchmark(manifest, benchmark);
+  const audit = evaluateV8IndependentVerification({ packet, plan, batches, developmentCensus, coverageBenchmark, manifestSummary: summary });
+  const evidence = {
+    policyVersion: manifest.policyVersion,
+    manifestChecksum: manifest.checksum,
+    checkedAt: "2026-12-03",
+    sourcePriority: ["official facility", "municipality or operator", "official collection or exhibition", "trusted art institution", "independent corroboration"],
+    genericRationaleAllowed: false,
+    productionUuidIncluded: false,
+    records: audit.records,
+  };
+  const output = {
+    ...audit,
+    productionApplicability: audit.targetAssessment.productionRolloutGatePass ? "pass" : "hold",
+    coverageBenchmark,
+    knownDefects: {
+      chikuyoteiKept: manifest.records.some((record) => record.decision === "keep" && record.qids.includes("Q18337304")),
+      unconditionalTreasureHallKeep: manifest.records.some((record) => record.decision === "keep" && record.reasonCode === "treasure_hall"),
+      unconditionalArchaeologyKeep: manifest.records.some((record) => record.decision === "keep" && record.reasonCode === "archaeology_history"),
+      correctedQids: ["Q141430116", "Q17190581", "Q109364231", "Q11464085"].map((qid) => ({
+        qid,
+        decision: manifest.records.find((record) => record.qids.includes(qid))?.decision || "missing",
+      })),
+    },
+    relationSafety: {
+      venueForeignKeys: summary.foreignKeyCount,
+      protectedRelationForeignKeys: summary.protectedRelationForeignKeyCount,
+      excludedWithServiceProtection: summary.integrity.excludedWithServiceProtection,
+    },
+    developmentCensusSummary: {
+      count: developmentCensus.records.length,
+      independentHoldoutObservation: false,
+    },
+  };
+  writeJson("data/venue-eligibility/venue-development-census.v8.json", developmentCensus);
+  writeJson("data/venue-eligibility/venue-independent-verification.v8.json", evidence);
+  writeJson("data/venue-eligibility/venue-precision-audit.v8.json", output);
+  process.stdout.write(`${JSON.stringify({
+    productionApplicability: output.productionApplicability,
+    population: output.population,
+    counts: output.counts,
+    conservativeIndependentPrecision: output.conservativeIndependentPrecision,
+    independentConfidenceInterval95: output.independentConfidenceInterval95,
+    fullPopulationProjection: output.fullPopulationProjection,
+    targetAssessment: output.targetAssessment,
+    coverage: {
+      present: coverageBenchmark.present,
+      keep: coverageBenchmark.keep,
+      missingAcquisitionGap: coverageBenchmark.missingAcquisitionGap,
+      falseExclusionObserved: coverageBenchmark.falseExclusionObserved,
+    },
+  }, null, 2)}\n`);
 }
 
 run();

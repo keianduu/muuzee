@@ -1,0 +1,850 @@
+{
+  "batch": 1,
+  "indexRange": [
+    0,
+    49
+  ],
+  "checkedAt": "2026-12-03",
+  "records": [
+    {
+      "sampleId": "0165daa9c49fbaba",
+      "qids": [
+        "Q121362810"
+      ],
+      "name": "新見美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://niimi-museum.or.jp/",
+        "https://niimi-museum.or.jp/exhibition/"
+      ],
+      "rationale": "公式サイトは岡山県新見市西方の新見美術館として、近現代日本画等の収蔵と2026年度の企画展・名品展を案内している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "0187a7b6d164dcb2",
+      "qids": [
+        "Q11589762"
+      ],
+      "name": "神戸ファッション美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.fashionmuseum.jp/",
+        "https://www.fashionmuseum.jp/collection/"
+      ],
+      "rationale": "公式サイトは神戸市東灘区向洋町中2-9-1の施設として、服飾・美術の特別展示とコレクション展示、現在および今後の展覧会を案内している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "01a6ffe34c27799c",
+      "qids": [
+        "Q17216016"
+      ],
+      "name": "つなぎ美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.tsunagi-art.jp/information/guide.php",
+        "https://www.tsunagi-art.jp/project/"
+      ],
+      "rationale": "公式サイトは熊本県津奈木町岩城494の美術館として開館案内を掲載し、コレクション展やアーティスト・イン・レジデンス成果展を継続開催している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "01bc1b2e7c54c301",
+      "qids": [
+        "Q130808021"
+      ],
+      "name": "山陰伯耆国米子アジア博物館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://asia-museum.jp/"
+      ],
+      "rationale": "施設公式サイトは鳥取県米子市大篠津町57の博物館として、アジア染織・工芸に加えガレ、ドーム兄弟のガラス工芸作品を展示し、現行の開館案内を掲載している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "01d3c95ae928ebe5",
+      "qids": [
+        "Q11416750"
+      ],
+      "name": "呉市立美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.kure.lg.jp/uploaded/attachment/113203.pdf",
+        "https://www.city.kure.lg.jp/uploaded/life/181517_486774_misc.pdf"
+      ],
+      "rationale": "呉市の資料は幸町4-9の呉市立美術館を近現代美術の収集展示施設として記載し、2026年12月の美術公募展も同館で開催している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "02250ff2ac577916",
+      "qids": [
+        "Q11606115"
+      ],
+      "name": "細見美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.emuseum.or.jp/",
+        "https://www.emuseum.or.jp/about/facility.html"
+      ],
+      "rationale": "公式サイトは京都市左京区岡崎最勝寺町6-3の美術館として、日本美術コレクションを基盤とする企画展と現行開館時間を案内している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "02af54e7265f7fb5",
+      "qids": [
+        "Q28682451"
+      ],
+      "name": "軽井沢ニューアートミュージアム",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://knam.jp/guide/",
+        "https://knam.jp/about/facility/"
+      ],
+      "rationale": "公式サイトは長野県軽井沢の有料展示室を備えた現代美術館として、通常開館時間、冬季の限定休館、企画展を案内している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "02cdf7e1a6369d01",
+      "qids": [
+        "Q132472767"
+      ],
+      "name": "萩陶芸美術館「吉賀大眉記念館」",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.taibi-hagi.jp/",
+        "https://www.hagishi.com/search/detail.php?d=100064"
+      ],
+      "rationale": "施設公式および萩市観光協会は萩市椿東10426-1の陶芸美術館として、吉賀大眉作品、萩焼古陶磁資料等の展示と金・土・日・祝日の開館を案内している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "032ee239cbcc7e18",
+      "qids": [
+        "Q11595323"
+      ],
+      "name": "秋田市立千秋美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.akita.lg.jp/shisetsu/hakubutukan-tpsyokan/1011113/1006670.html",
+        "https://www.city.akita.lg.jp/kanko/kanrenshisetsu/1003643/"
+      ],
+      "rationale": "秋田市公式は中通二丁目3-8の市立美術館として、秋田蘭画等の常設展示と国内外美術の企画展、2026年度の展覧会を案内している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "03d09117fab660c6",
+      "qids": [
+        "Q11563573"
+      ],
+      "name": "湯木美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "http://www.yuki-museum.or.jp/",
+        "https://osaka-chushin.jp/event/65088"
+      ],
+      "rationale": "美術館公式への案内と大阪市中央区の公式地域情報は、大阪市中央区平野町3-3-9で茶道具を中心とする2026年秋季展を開催し現行開館時間を示している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "0532c0d3a7514f44",
+      "qids": [
+        "Q11462169"
+      ],
+      "name": "市立小樽美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.otaru.lg.jp/docs/infomation2/",
+        "https://www.city.otaru.lg.jp/docs/2024071100016/file_contents/dadaisuto.pdf"
+      ],
+      "rationale": "小樽市公式は色内1丁目9番5号の市立美術館として利用案内を公開し、北海道美術や地域作家を扱う展覧会を継続している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "05e14163dd85cf79",
+      "qids": [
+        "Q11469731"
+      ],
+      "name": "山梨県立美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.art-museum.pref.yamanashi.jp/info/",
+        "https://www.art-museum.pref.yamanashi.jp/exhibition/"
+      ],
+      "rationale": "県立美術館公式は甲府市の施設について現行利用案内を掲載し、コレクション展と2026年から2027年にかけた特別展を開催している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "05ff2954be94b1b5",
+      "qids": [
+        "Q112693403"
+      ],
+      "name": "齋藤美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.saito-museum.com/",
+        "https://www.saito-museum.com/access/"
+      ],
+      "rationale": "施設公式は岐阜県郡上市八幡町新町927の齋藤美術館として、茶道具・書画・美術工芸品を展示する館と現行の交通・連絡案内を掲載している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "063c304563a3f691",
+      "qids": [
+        "Q5878014"
+      ],
+      "name": "ホキ美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "temporary_closed",
+      "evidenceUrls": [
+        "https://www.hoki-museum.jp/",
+        "https://www.hoki-museum.jp/news/"
+      ],
+      "rationale": "公式サイトは千葉市緑区あすみが丘東3-15の写実絵画専門美術館であることを確認できるが、2026年11月時点で長期休館中とし、再開日を明示していない。",
+      "outcome": "uncertain",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "065e81c16ceb9667",
+      "qids": [
+        "Q5421529"
+      ],
+      "name": "清里フォトアートミュージアム",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "temporary_closed",
+      "evidenceUrls": [
+        "https://www.kmopa.com/visit/",
+        "https://www.moeginomura.co.jp/news/others/15907/"
+      ],
+      "rationale": "公式サイトは写真美術館の清里館を移転のため2025年10月13日に閉館したと明記する。移転先事務所は示されるが、移転後の美術館再開日が確定していない。",
+      "outcome": "uncertain",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "06aced0380c84f90",
+      "qids": [
+        "Q141554920"
+      ],
+      "name": "茂原市立美術館・郷土資料館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "temporary_closed",
+      "evidenceUrls": [
+        "https://www.city.mobara.chiba.jp/promotion/0000000410.html"
+      ],
+      "rationale": "茂原市公式は茂原公園内の美術館・郷土資料館として美術作品を収集展示する施設と確認できるが、台風被害後の安全確保まで当面臨時休館とし再開日を示していない。",
+      "outcome": "uncertain",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "06bc35665d4fe22e",
+      "qids": [
+        "Q11360245"
+      ],
+      "name": "上野の森美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.ueno-mori.org/about/",
+        "https://www.ueno-mori.org/about/museum"
+      ],
+      "rationale": "公式サイトは東京都台東区上野公園1-2の美術館として、現代美術展、公募展、国内外の美術展と通常の利用案内を掲載している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "06db1eb183c30884",
+      "qids": [
+        "Q2374140"
+      ],
+      "name": "五島美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.gotoh-museum.or.jp/event/schedule/",
+        "https://www.gotoh-museum.or.jp/activity/"
+      ],
+      "rationale": "公式サイトは東京都世田谷区の五島美術館として、日本・東洋古美術コレクションによる2026年度の展覧会と継続的な展示活動を案内している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "071b713565e6be85",
+      "qids": [
+        "Q77806445"
+      ],
+      "name": "かんなみ仏の里美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.town.kannami.shizuoka.jp/shisetsu/kanko_bunka/2907.html",
+        "https://www.town.kannami.shizuoka.jp/faq/kanko_bunka_sports/1496.html"
+      ],
+      "rationale": "函南町公式は町内の文化財仏像群を保存展示する美術館として、所在地、開館時間、休館日、観覧料を現行案内している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "075172f5bcf2bca3",
+      "qids": [
+        "Q11521018"
+      ],
+      "name": "本間美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.homma-museum.or.jp/"
+      ],
+      "rationale": "公式サイトは山形県酒田市の美術館として、本間家伝来の浮世絵等を含む古美術から現代美術の展覧会と2026年の展覧会予定、現行開館案内を掲載している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "0780c62283623d71",
+      "qids": [
+        "Q11524090"
+      ],
+      "name": "東京オペラシティアートギャラリー",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.operacity.jp/ag/about/index.php",
+        "https://www.operacity.jp/ag/press/pdf/251205_2026sch.pdf"
+      ],
+      "rationale": "公式サイトは東京都新宿区のアートギャラリーとして年約4回の国内外現代美術展、寺田コレクション展、若手作家展を行い、2026年度日程も公開している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "08596bd2de9dcad3",
+      "qids": [
+        "Q124982254"
+      ],
+      "name": "北のアルプ美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.alp-museum.org/pages/syozaichi.html",
+        "https://www.shiretoko.asia/detail/tourist/alp"
+      ],
+      "rationale": "施設公式と斜里町観光協会は北海道斜里町朝日町11-2の館として、山岳文芸資料に加えて原画・版画・地域作家作品を展示し、季節別開館時間を案内している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "08e9784cf02f6dcb",
+      "qids": [
+        "Q7399081"
+      ],
+      "name": "佐川美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.sagawa-artmuseum.or.jp/",
+        "https://www.sagawa-artmuseum.or.jp/plan/2026/04/post-176.html"
+      ],
+      "rationale": "公式サイトは滋賀県守山市の美術館として、平山郁夫・佐藤忠良・樂直入等のコレクション展と企画展を案内し、2026年7月の改修後再開も確認できる。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "091e3ba1a023d1de",
+      "qids": [
+        "Q17228812"
+      ],
+      "name": "不知火美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.museum-library-uki.jp/museum/project/schedule/"
+      ],
+      "rationale": "宇城市の美術館・図書館公式は不知火美術館の年間展覧会予定と開館案内を掲載し、美術展・企画展の会場として現在運営している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "094788c4537d277b",
+      "qids": [
+        "Q469573"
+      ],
+      "name": "名古屋市美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.nagoya.jp/kankou/bunka/1034457/1016040/1016042/1016043.html",
+        "https://art-museum.city.nagoya.jp/guide/calendar/"
+      ],
+      "rationale": "名古屋市公式は中区栄二丁目17-25の市立美術館として、エコール・ド・パリ等の収集展示、特別展、2026年度の開館日程を掲載している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "0997104889311c98",
+      "qids": [
+        "Q3329561"
+      ],
+      "name": "足立美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.adachi-museum.or.jp/hours-admission",
+        "https://www.adachi-museum.or.jp/faq"
+      ],
+      "rationale": "公式サイトは島根県安来市の美術館として、近代日本画等のコレクションと本館・新館の展覧会を案内し、本館等は年中無休で開館している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "0a87d231e237d721",
+      "qids": [
+        "Q48749687"
+      ],
+      "name": "広瀬川美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://artsmaebashi.jp/guide/spot/",
+        "https://www.maebashi-cvb.com/spot/1014"
+      ],
+      "rationale": "アーツ前橋と前橋観光コンベンション協会は前橋市千代田町3-3-10の広瀬川美術館として、郷土画家近藤嘉男の作品等を企画展示し、限定曜日ながら現行開館していると案内する。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "0afaff372795baee",
+      "qids": [
+        "Q11445231"
+      ],
+      "name": "奈良県立美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.pref.nara.lg.jp/n002/37223.html",
+        "https://www.pref.nara.lg.jp/n044/63124.html"
+      ],
+      "rationale": "奈良県公式は奈良市登大路町10-6の県立美術館として現行開館案内を掲載し、日本画・県ゆかり作家等の2026年特別展を開催している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "0b5aab58c139e6d4",
+      "qids": [
+        "Q11386746"
+      ],
+      "name": "倉敷市立美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.kurashiki.okayama.jp/kcam/index.html",
+        "https://www.city.kurashiki.okayama.jp/kcam/museum-guide/1008853.html"
+      ],
+      "rationale": "倉敷市公式は中央2丁目6番1号の市立美術館として、池田遙邨をはじめ岡山ゆかりの美術作品を収蔵し、2026年のコレクション展を開催中と案内している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "0c8aac15a115631b",
+      "qids": [
+        "Q11647436"
+      ],
+      "name": "金沢市立中村記念美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.kanazawa-museum.jp/nakamura/exhibit/index.html",
+        "https://www.kanazawa-museum.jp/nakamura/guide/index.html"
+      ],
+      "rationale": "公式サイトは金沢市の市立美術館として茶道具・絵画・工芸品を展示し、開館60周年を含む2026年度の年間展覧会と利用案内を掲載している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "0d0b63511359a0e1",
+      "qids": [
+        "Q123561299"
+      ],
+      "name": "ＮＦＴ鳴門美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://nftjp.org/business-hours",
+        "https://museum.bunmori.tokushima.jp/tokuhakukyo/map/map2024.pdf"
+      ],
+      "rationale": "施設公式と徳島県内博物館案内は鳴門市のNFTアート特化型美術館として、所在地、開館時間、休館日、展示案内を掲載している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "0d4c312e475b0e7b",
+      "qids": [
+        "Q17192195"
+      ],
+      "name": "安田侃彫刻美術館 アルテピアッツァ美唄",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.artepiazza.jp/",
+        "https://www.city.bibai.hokkaido.jp/site/shougaikanrishisetsu/1175.html"
+      ],
+      "rationale": "施設公式と美唄市公式は美唄市落合町栄町の彫刻美術館・芸術広場として、安田侃作品、ギャラリー活動、現行開館時間を案内している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "0dc8441fc9caa324",
+      "qids": [
+        "Q25045409"
+      ],
+      "name": "長島美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://ngp.jp/nagashima-museum/entry80.html"
+      ],
+      "rationale": "施設公式は鹿児島市の長島美術館として、所蔵品案内、2026年の企画展、館内ガイドツアーを含む現行開館スケジュールを掲載している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "0e040d435f0f2297",
+      "qids": [
+        "Q11531611"
+      ],
+      "name": "松永記念館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.odawara.kanagawa.jp/public-i/facilities/matsunaga/"
+      ],
+      "rationale": "小田原市公式は板橋941-1の郷土文化館分館として、松永安左ヱ門旧蔵古美術と市所蔵美術品を展示し、現在の開館時間と休館日を案内している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "0e6ea8fb70035029",
+      "qids": [
+        "Q11480891"
+      ],
+      "name": "帆風美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.vanfu.co.jp/vf/csr/museum.html"
+      ],
+      "rationale": "運営会社公式は青森県八戸市北インター工業団地1-5-2の複製画専門美術館として、日本画等のデジタル光筆画展示、現行開館時間・休館日を明記している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "0eefd2eafc942085",
+      "qids": [
+        "Q3330210"
+      ],
+      "name": "荏原 畠山美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.hatakeyama-museum.org/exhibition/finished.html",
+        "https://www.hatakeyama-museum.org/news/2026/000322.html"
+      ],
+      "rationale": "公式サイトは旧畠山記念館が東京都港区白金台で2024年に荏原 畠山美術館として再開したことを示し、茶道具・古美術・近現代美術の2026年度展覧会を継続している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "0f92750b9adc0c44",
+      "qids": [
+        "Q127433606"
+      ],
+      "name": "枕崎市文化資料センター南溟館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://nanmeikan.jp.net/",
+        "https://nanmeikan.jp.net/exhibition"
+      ],
+      "rationale": "施設公式は鹿児島県枕崎市の文化資料センターとして、現代美術・工芸・所蔵作品の企画展を年間開催し、2026年度の展覧会と現行開館案内を掲載している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "105746001100ab38",
+      "qids": [
+        "Q28683263"
+      ],
+      "name": "脇田美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.wakita-museum.com/event/exhibit/wakitakaz2026/"
+      ],
+      "rationale": "公式サイトは長野県軽井沢の脇田和作品を核とする美術館として、2026年6月から11月の特別展を開催し、会期中の開館を案内している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "11911f0b59815d57",
+      "qids": [
+        "Q11514132"
+      ],
+      "name": "昭和美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.shouwa-museum.com/",
+        "https://shouwa-museum.com/info.html"
+      ],
+      "rationale": "公式サイトは名古屋市昭和区汐見町4-1の私設美術館として、茶道具・美術品の年3回の企画展示と2026年展覧会、会期中の開館案内を掲載している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "12883211da526d0d",
+      "qids": [
+        "Q11551651"
+      ],
+      "name": "池田20世紀美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://ikeda20.or.jp/",
+        "https://ikeda20.or.jp/visit/guide/"
+      ],
+      "rationale": "公式サイトは静岡県伊東市の美術館として、ピカソ、ミロ、ダリ等の20世紀美術を常設展示し、現在の企画展と利用案内を掲載している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "13b3e6996c8eb17e",
+      "qids": [
+        "Q11402992"
+      ],
+      "name": "北海道立近代美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://artmuseum.pref.hokkaido.lg.jp/knb/exhibition/program",
+        "https://artmuseum.pref.hokkaido.lg.jp/knb/chinese_t/guide/about/"
+      ],
+      "rationale": "北海道立美術館公式は札幌市の近代美術館としてコレクション展と特別展を開催し、2026年から2027年の展覧会日程・開館情報を掲載している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "142b60acefba39e3",
+      "qids": [
+        "Q17224006"
+      ],
+      "name": "岡田美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.okada-museum.com/facilities/museum/",
+        "https://www.okada-museum.com/exhibition/past/2026/"
+      ],
+      "rationale": "公式サイトは神奈川県箱根町小涌谷の美術館として、日本・東洋の絵画や陶磁器等を常設・企画展示し、現行開館案内と2026年展覧会を掲載している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "156b5197d0c1ee64",
+      "qids": [
+        "Q11673182"
+      ],
+      "name": "高鍋町美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.town.takanabe.lg.jp/museum/939.html"
+      ],
+      "rationale": "高鍋町公式は町立美術館として、常設室の改修中も企画展示室で2026年度展覧会を開催し、休館日・展示予定を案内している。施設全体の閉館ではない。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "157ca8fbb2d642ee",
+      "qids": [
+        "Q843638"
+      ],
+      "name": "MOA美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.moaart.or.jp/wp-content/uploads/2026/09/6d0604521d9e7a64489cec0268e55619.pdf",
+        "https://www.moaart.or.jp/wp-content/uploads/2026/11/izurist.pdf"
+      ],
+      "rationale": "美術館公式資料は静岡県熱海市桃山町26-2のMOA美術館として、日本・東洋美術の展覧会、2026年の会期、開館時間を案内している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "15987ebe74710899",
+      "qids": [
+        "Q122285338"
+      ],
+      "name": "越前和紙の里美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.echizen.lg.jp/office/060/100/index.html",
+        "https://renew-fukui.com/exhibitor/echizenwashinosato-artmuseum/"
+      ],
+      "rationale": "越前市公式は新在家町の施設一覧に美術館を掲載し、2026年の公式地域イベント案内は同館で越前和紙による版画・現代作家作品の展覧会を開催している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "15ade2f58820f805",
+      "qids": [
+        "Q28686074"
+      ],
+      "name": "まつだい「農舞台」",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://matsudai-nohbutai-fieldmuseum.jp/",
+        "https://matsudai-nohbutai-fieldmuseum.jp/news/%E3%80%90%E6%9C%80%E6%96%B0%E3%80%917-18%EF%BD%9E%E5%96%B6%E6%A5%AD%E6%83%85%E5%A0%B1%EF%BC%882026-07-20%E6%9B%B4%E6%96%B0%EF%BC%89-latest-news/"
+      ],
+      "rationale": "公式サイトは新潟県十日町市松代の農舞台を中核とするフィールドミュージアムとして、館内・周辺の常設現代美術作品と2026年の営業情報を案内している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "16337321fe33c4ec",
+      "qids": [
+        "Q17213428"
+      ],
+      "name": "清水三年坂美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://sannenzaka-museum.co.jp/exhibition/",
+        "https://sannenzaka-museum.co.jp/guide/"
+      ],
+      "rationale": "公式サイトは京都市東山区清水3丁目337-1の美術館として、幕末・明治の金工・七宝・漆工等を常設し企画展も行い、現行開館案内を掲載している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "1674b32d99dd69fc",
+      "qids": [
+        "Q139783736"
+      ],
+      "name": "川口市立美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://kawaguchi-moa.jp/",
+        "https://www.city.kawaguchi.lg.jp/soshiki/01060/035/7/index.html"
+      ],
+      "rationale": "川口市と施設公式は川口3-1-2の市立美術館として2026年に開館し、市コレクション・現代美術等の開館記念展と今後の展覧会、現行開館時間を案内している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "16cd57fc82ed2f31",
+      "qids": [
+        "Q109339483"
+      ],
+      "name": "刀剣ワールド桑名・多度",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.touken-collection-kuwana.jp/facility/",
+        "https://www.touken-world.jp/event/"
+      ],
+      "rationale": "運営公式は三重県桑名市多度町古野2692のホテル内別館として、刀剣・甲冑・浮世絵等の美術品を常設展示し、2026年も複数の刀剣特別展を開催している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "180fbf3c677cdb77",
+      "qids": [
+        "Q11470074"
+      ],
+      "name": "高崎市山田かまち美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.takasaki.gunma.jp/site/yamadakamachi/"
+      ],
+      "rationale": "高崎市公式は片岡町3-23-5の市立美術館として山田かまちの水彩画・クレヨン画等約120点を展示し、2026年の展示替えと現行開館案内を掲載している。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    }
+  ]
+}

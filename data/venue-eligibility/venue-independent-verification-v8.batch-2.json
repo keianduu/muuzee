@@ -1,0 +1,852 @@
+{
+  "batch": 2,
+  "indexRange": [
+    50,
+    99
+  ],
+  "checkedAt": "2026-12-03",
+  "records": [
+    {
+      "sampleId": "1858db7063869b74",
+      "qids": [
+        "Q11576742"
+      ],
+      "name": "田川市美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://tagawa-art.jp/",
+        "https://tagawa-art.jp/schedule/"
+      ],
+      "rationale": "田川市新町の市立美術館として公式案内が一致し、2026年度の常設展示・企画展を開催中。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "1872a09a9097aefc",
+      "qids": [
+        "Q114569247"
+      ],
+      "name": "茨城県つくば美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.tsukuba.museum.ibk.ed.jp/index.html",
+        "https://www.tsukuba.museum.ibk.ed.jp/schedule.html"
+      ],
+      "rationale": "つくば市の県立美術館として公式案内が一致し、2026年度も絵画・彫刻等の展覧会予定を継続。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "188631bb5a213915",
+      "qids": [
+        "Q1614504"
+      ],
+      "name": "SOMPO美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.sompo-museum.org/",
+        "https://www.sompo-museum.org/exhibitions/schedule/"
+      ],
+      "rationale": "新宿のSOMPO美術館として公式情報が一致し、2026年の近現代絵画展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "18d651168153c3e0",
+      "qids": [
+        "Q123367650"
+      ],
+      "name": "須坂版画美術館・平塚運一版画美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.culture-suzaka.or.jp/hanga/",
+        "https://www.city.suzaka.nagano.jp/soshiki/1020/4/eventinfo/6078.html"
+      ],
+      "rationale": "須坂アートパーク内の版画専門館として所在地が一致し、2026年12月にも版画展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "1a7fb9f8fa346d27",
+      "qids": [
+        "Q11431794"
+      ],
+      "name": "大一美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.daiichi-museum.co.jp/"
+      ],
+      "rationale": "名古屋の現代ガラス美術館として公式サイトが施設と収蔵展を案内し、2026年も所蔵展を公開。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "1bfe53e516bbfa42",
+      "qids": [
+        "Q11426772"
+      ],
+      "name": "埼玉県立近代美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://pref.spec.ed.jp/momas/",
+        "https://pref.spec.ed.jp/momas/%E5%B9%B4%E9%96%93%E3%82%B9%E3%82%B1%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB"
+      ],
+      "rationale": "北浦和の県立近代美術館として公式情報が一致し、2026–27年の企画展・収蔵品展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "1c27b120956d7c02",
+      "qids": [
+        "Q17193257"
+      ],
+      "name": "市原湖畔美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://lsm-ichihara.jp/",
+        "https://lsm-ichihara.jp/exhibition/tatsuokawaguchi/"
+      ],
+      "rationale": "市原市高滝湖畔の美術館として一致し、2026年も現代美術の企画展と常設展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "1c93edab18f042ad",
+      "qids": [
+        "Q11533890"
+      ],
+      "name": "染・清流館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://someseiryu.net/",
+        "https://someseiryu.net/exhibition"
+      ],
+      "rationale": "京都市中京区の染色専門美術館として一致し、2026年も現代染色作品展を継続開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "1d068a4fe698fce0",
+      "qids": [
+        "Q124963564"
+      ],
+      "name": "妖怪美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://meipam.net/",
+        "https://shodoshima.or.jp/sightseeing/spot/yokai-art-museum/"
+      ],
+      "rationale": "小豆島土庄町の複数棟からなる妖怪造形作品の美術館として一致し、900点超の作品展示と2026年開館案内を確認。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "1da9985d1785963d",
+      "qids": [
+        "Q110245475"
+      ],
+      "name": "長野県立美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://nagano.art.museum/",
+        "https://nagano.art.museum/exhibition"
+      ],
+      "rationale": "善光寺東隣の県立美術館として一致し、2026年の企画展・NAMコレクション展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "1debb82d2898c11d",
+      "qids": [
+        "Q11586039"
+      ],
+      "name": "石川県能登島ガラス美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://nanao-af.jp/glass/",
+        "https://nanao-af.jp/glass/exhibition2026-2/"
+      ],
+      "rationale": "七尾市能登島のガラス美術館として一致し、地震休館後に再開して2026年のガラス展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "1ee1d54e9eeea3df",
+      "qids": [
+        "Q11617518"
+      ],
+      "name": "茨城県近代美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.modernart.museum.ibk.ed.jp/",
+        "https://www.modernart.museum.ibk.ed.jp/viewer/info.html?id=533"
+      ],
+      "rationale": "水戸市の県立近代美術館として一致し、2026年度も近代美術の企画展・所蔵作品展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "1f118296dd0c7f0b",
+      "qids": [
+        "Q21653817"
+      ],
+      "name": "富山市ガラス美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://toyama-glass-art-museum.jp/",
+        "https://toyama-glass-art-museum.jp/event/status/2026/"
+      ],
+      "rationale": "富山市西町のガラス美術館として一致し、2026年度も企画展・コレクション展・常設展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2078c612c4930aca",
+      "qids": [
+        "Q22117727"
+      ],
+      "name": "八千代の丘美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.akitakata.jp/ja/yachiyonooka/",
+        "https://www.akitakata.jp/ja/yachiyonooka/info/"
+      ],
+      "rationale": "安芸高田市の美術館として公式所在地・利用案内が一致し、展示ギャラリーを通常運営。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "21ae25b0721f2ce6",
+      "qids": [
+        "Q11337011"
+      ],
+      "name": "ベネッセアートサイト直島",
+      "identityResult": "confirmed",
+      "relevanceResult": "ineligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://benesse-artsite.jp/",
+        "https://benesse-artsite.jp/calendar/index.html"
+      ],
+      "rationale": "公式情報では直島・豊島・犬島の複数美術館・ギャラリーを束ねるアートサイト名称であり、単一のCanonical Venue施設ではない。",
+      "outcome": "verified_false",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2319a760115d3257",
+      "qids": [
+        "Q11493678"
+      ],
+      "name": "愛媛県美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.ehime-art.jp/",
+        "https://www.ehime-art.jp/exhibition"
+      ],
+      "rationale": "松山市の県立美術館として一致し、2026年もコレクション展・企画展を開催中。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "23a7ed0966dd2653",
+      "qids": [
+        "Q121356866"
+      ],
+      "name": "淡路市立中浜稔猫美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.nekobijyutsukan.com/",
+        "https://www.nekobijyutsukan.com/info.html"
+      ],
+      "rationale": "淡路市浦の市立美術館として一致し、中浜稔の墨絵作品を常設展示し2026年も通常開館。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "23eb084089cae5ac",
+      "qids": [
+        "Q11370311"
+      ],
+      "name": "九州産業大学美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.kyusan-u.ac.jp/ksumuseum/",
+        "https://www.ip.kyusan-u.ac.jp/ksumuseum/about/"
+      ],
+      "rationale": "福岡市の九州産業大学内美術館として一致し、所蔵品展・教員作品展等を一般公開。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "248ca05091febf54",
+      "qids": [
+        "Q11187929"
+      ],
+      "name": "500m美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.500m.jp/"
+      ],
+      "rationale": "札幌大通地下コンコースの常設アートギャラリーとして一致し、2026年も現代美術展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "24c23f4458a43c0b",
+      "qids": [
+        "Q11368010"
+      ],
+      "name": "丸亀平井美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.marugame.lg.jp/page/3062.html",
+        "https://www.rnc.co.jp/moto/"
+      ],
+      "rationale": "丸亀市土器町のスペイン現代美術コレクション館として市公式案内と所在地が一致し、現行の開館時間を掲載。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "24cadb3c56e1601a",
+      "qids": [
+        "Q11377196"
+      ],
+      "name": "今治市河野美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.imabari.ehime.jp/museum/kono/"
+      ],
+      "rationale": "今治市の市立美術館として公式施設案内が一致し、地域美術・文学資料の展示施設として運営。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "24ccf810516261d3",
+      "qids": [
+        "Q11453791"
+      ],
+      "name": "宮城県美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.pref.miyagi.jp/site/mmoa/",
+        "https://www.pref.miyagi.jp/soshiki/kyou-kikaku/happyou26061701.html"
+      ],
+      "rationale": "仙台市川内の県立美術館として一致し、改修後の2026年6月20日に再開館して展覧会を開催中。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "25849df01bb93ad4",
+      "qids": [
+        "Q104967760"
+      ],
+      "name": "茅ヶ崎市美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.chigasaki-museum.jp/",
+        "https://www.chigasaki-museum.jp/exhibition/"
+      ],
+      "rationale": "茅ヶ崎市東海岸北の市立美術館として一致し、2026年も写真・絵画等の企画展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "25d2d82783a39ebb",
+      "qids": [
+        "Q109339471"
+      ],
+      "name": "刀剣ワールド名古屋・丸の内",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.meihaku.jp/faq/",
+        "https://www.aichinow.pref.aichi.jp/spots/detail/2973/"
+      ],
+      "rationale": "名古屋市丸の内の刀剣・甲冑等の美術品展示施設として所在地と名称が一致し、現行の別館展示案内を確認。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "26219d51f120f8fd",
+      "qids": [
+        "Q11249110"
+      ],
+      "name": "サントリー美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.suntory.co.jp/sma/",
+        "https://www.suntory.co.jp/sma/exhibition/future.html"
+      ],
+      "rationale": "東京ミッドタウン内の美術館として一致し、2026–27年の日本美術・工芸展を継続開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "26735bfbb98171b4",
+      "qids": [
+        "Q1055037"
+      ],
+      "name": "国立国際美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.nmao.go.jp/",
+        "https://www.nmao.go.jp/visit/admission/"
+      ],
+      "rationale": "大阪中之島の国立美術館として一致し、2026年12月以降も現代美術の特別展・コレクション展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "26a0514b4fbe4ed6",
+      "qids": [
+        "Q11436065"
+      ],
+      "name": "大村美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.museomura.com/",
+        "https://www.museomura.com/exhibitions"
+      ],
+      "rationale": "秋田県角館のアール・デコ美術館として一致し、2026–27年のガラス・陶磁器展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "26fec80e11488be9",
+      "qids": [
+        "Q21653719"
+      ],
+      "name": "遠山記念館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.e-kinenkan.com/",
+        "https://www.e-kinenkan.com/exhibit/index.html"
+      ],
+      "rationale": "埼玉県川島町の美術工芸コレクション館として一致し、2026年も絵画・工芸の収蔵展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "278d3e4d76f3316e",
+      "qids": [
+        "Q11497319"
+      ],
+      "name": "承天閣美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.shokoku-ji.jp/museum/",
+        "https://www.shokoku-ji.jp/museum/exhibition/okyo-jakuchu2026/"
+      ],
+      "rationale": "京都相国寺内の美術館として一致し、国宝・重要文化財を収蔵して2026年も応挙・若冲展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "27a9d1ccae9b050e",
+      "qids": [
+        "Q24868410"
+      ],
+      "name": "熱海トリックアート迷宮館",
+      "identityResult": "confirmed",
+      "relevanceResult": "ineligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://atami-trickart.com/guide/",
+        "https://www.ataminews.gr.jp/spot/13"
+      ],
+      "rationale": "熱海城別館の錯視絵を用いた体験・撮影型レジャー施設として公式に案内され、通常の美術館Discovery対象ではない。",
+      "outcome": "verified_false",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "27e83af4d7fa3ca7",
+      "qids": [
+        "Q115265693"
+      ],
+      "name": "東京ステーションギャラリー",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.ejrcf.or.jp/gallery/",
+        "https://www.ejrcf.or.jp/Gallery/exhibition.html"
+      ],
+      "rationale": "東京駅丸の内北口の美術館として一致し、2026年も国内外の絵画・版画展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "29546bc9cde81ce5",
+      "qids": [
+        "Q6355904"
+      ],
+      "name": "米子市美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://yonagobunka.net/y-moa/",
+        "https://www.yonagobunka.net/y-moa/archive/exhibition/"
+      ],
+      "rationale": "米子市の市立美術館として一致し、2026年度もコレクション展と現代アート事業を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "29a31b96eade9860",
+      "qids": [
+        "Q17229236"
+      ],
+      "name": "篆刻美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.ibaraki-koga.lg.jp/soshiki/tenkoku/top.html"
+      ],
+      "rationale": "古河市の篆刻専門美術館として所在地・収蔵内容が一致し、2026年も企画展を開催（短期工事休館後に再開予定）。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2a21e2235e181946",
+      "qids": [
+        "Q11340324"
+      ],
+      "name": "マスプロ美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.maspro.co.jp/museum/"
+      ],
+      "rationale": "愛知県日進市のマスプロ電工運営美術館として一致し、浮世絵・陶磁器コレクションと現行開館日を公式案内。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2a278c6df1af5462",
+      "qids": [
+        "Q122878638"
+      ],
+      "name": "朝日町立ふるさと美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.town.asahi.toyama.jp/section/buntai/museum.html",
+        "https://www.town.asahi.toyama.jp/section/buntai/bijyutukanannai.html"
+      ],
+      "rationale": "富山県朝日町横水の町立美術館として一致し、2026年も館蔵品・郷土作家・企画展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2a99da626ac213f4",
+      "qids": [
+        "Q11464999"
+      ],
+      "name": "尼崎市総合文化センター",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "temporary_closed",
+      "evidenceUrls": [
+        "https://www.archaic.or.jp/event/gallery/",
+        "https://www.archaic.or.jp/test/system/ckfinder/userfiles/files/taishin202410.pdf"
+      ],
+      "rationale": "尼崎市の美術ホールを含む文化センターとして一致。耐震改修で2026年4月から最長2031年1月までという明示的な期間を伴う一時休館。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2ad9dd80786fc239",
+      "qids": [
+        "Q11624739"
+      ],
+      "name": "藤田喬平ガラス美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://ichinobo.com/museum/",
+        "https://ichinobo.com/museum/news/7522/"
+      ],
+      "rationale": "宮城県松島町の藤田喬平作品を中心とするガラス美術館として一致し、2026年も企画展と通常開館を案内。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2aff8fe9e7db4500",
+      "qids": [
+        "Q11228060"
+      ],
+      "name": "KOBEとんぼ玉ミュージアム",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.lampwork-museum.com/",
+        "https://www.lampwork-museum.com/wp/info/"
+      ],
+      "rationale": "神戸市のランプワーク・とんぼ玉専門美術館として一致し、2026年の企画展と展示・制作体験を実施。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2b03dd16bc845760",
+      "qids": [
+        "Q61058198"
+      ],
+      "name": "町立湯河原美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.town.yugawara.kanagawa.jp/site/museum/",
+        "https://www.town.yugawara.kanagawa.jp/site/museum/18898.html"
+      ],
+      "rationale": "湯河原町宮上の町立美術館として一致し、近代日本画・洋画コレクションと2026年度展覧会を公開。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2b2055d1104a4ea2",
+      "qids": [
+        "Q11367709"
+      ],
+      "name": "中野美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://nakano-museum.jp/",
+        "https://nakano-museum.jp/guide/index.html"
+      ],
+      "rationale": "奈良市の公益財団運営美術館として一致し、近代日本の洋画・日本画・版画コレクションを現行開館案内とともに公開。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2bb5ee634b9f4857",
+      "qids": [
+        "Q11249476"
+      ],
+      "name": "札幌芸術の森",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://artpark.or.jp/about/",
+        "https://artpark.or.jp/tenrankai-events/?event-type=shusaijigyo&tenrankai-event-category=sapporo-art-museum&tenrankai-events-kaisaijiki=all"
+      ],
+      "rationale": "札幌市の美術館・野外美術館・工芸館を有する公的アート施設として一致し、2026年も美術展を継続開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2bc1e32a1f6ae865",
+      "qids": [
+        "Q127568860"
+      ],
+      "name": "井村美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://kyotobisho.com/",
+        "https://kyotobisho.com/imura-art-museum/schedule/"
+      ],
+      "rationale": "京都下鴨の井村コレクション展示施設として一致し、古美術と現代美術の企画展を2026年も開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2bff8761ae1a03c9",
+      "qids": [
+        "Q139860760"
+      ],
+      "name": "ハウステンボス美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.huistenbosch.co.jp/enjoy/162"
+      ],
+      "rationale": "パレス ハウステンボス内の美術館として一致し、レンブラント版画等を収蔵し2026–27年の企画展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2c13fdceac7a745f",
+      "qids": [
+        "Q11489972"
+      ],
+      "name": "徳島県立近代美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://art.bunmori.tokushima.jp/"
+      ],
+      "rationale": "徳島県文化の森の県立近代美術館として一致し、近現代美術の収蔵・展示を継続する公立美術館。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2cd1e78ca650374d",
+      "qids": [
+        "Q11225522"
+      ],
+      "name": "JCIIフォトサロン",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.jcii-cameramuseum.jp/photosalon/",
+        "https://www.jcii-cameramuseum.jp/photosalon/photo-exhibition/"
+      ],
+      "rationale": "東京都千代田区の写真専門展示施設として一致し、2026年も月次の写真作品展を継続開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2cf909ab7652326c",
+      "qids": [
+        "Q11263124"
+      ],
+      "name": "うろこの家・うろこ美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://kobe-ijinkan.net/uroko/"
+      ],
+      "rationale": "神戸北野の「うろこの家&展望ギャラリー」に一致し、西洋工芸・近現代絵画を常設展示して現行営業案内を掲載。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2de65d9f20ca7dea",
+      "qids": [
+        "Q17216274"
+      ],
+      "name": "女子美術大学美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.joshibi.net/museum/",
+        "https://www.joshibi.net/museum/jam/"
+      ],
+      "rationale": "女子美術大学相模原キャンパスの美術館として一致し、2026年度も収蔵品・現代美術展を一般公開。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2e38061118442bf4",
+      "qids": [
+        "Q11294808"
+      ],
+      "name": "カメイ美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://kameimuseum.or.jp/",
+        "https://kameimuseum.or.jp/schedule/"
+      ],
+      "rationale": "仙台市のカメイ美術館として一致し、絵画・こけし等のコレクション展を2026–27年も開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2e597d6573fc9d00",
+      "qids": [
+        "Q121268815"
+      ],
+      "name": "北一ヴェネツィア美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://venezia-museum.or.jp/",
+        "https://venezia-museum.or.jp/navi/information/"
+      ],
+      "rationale": "小樽市のヴェネツィア美術工芸専門館として一致し、現行の常設展示・開館時間を公式案内。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    },
+    {
+      "sampleId": "2e744632fbc66ab9",
+      "qids": [
+        "Q97342261"
+      ],
+      "name": "下関市立美術館",
+      "identityResult": "confirmed",
+      "relevanceResult": "eligible",
+      "activityResult": "active",
+      "evidenceUrls": [
+        "https://www.city.shimonoseki.lg.jp/site/art/",
+        "https://www.city.shimonoseki.lg.jp/site/art/6615.html"
+      ],
+      "rationale": "下関市長府の市立美術館として一致し、2026年度も日本近現代美術の所蔵品展・特別展を開催。",
+      "outcome": "verified_correct",
+      "evidenceCheckedDate": "2026-12-03"
+    }
+  ]
+}

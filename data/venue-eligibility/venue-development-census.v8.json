@@ -1,0 +1,646 @@
+{
+  "policyVersion": "2026-12-03.8-proposal",
+  "manifestChecksum": "0e9533a2b1fe00a0802cfa0e29e51f23377dd35078ea9749e2c44c144ba4cca6",
+  "independentHoldoutObservation": false,
+  "rationale": "These facility identities informed policy development or coverage correction. They are retained as a separately evidenced census domain and are not reused as independent holdout observations.",
+  "records": [
+    {
+      "qid": "Q101001030",
+      "name": "国立工芸館",
+      "evidenceUrls": [
+        "https://www.momat.go.jp/craft/"
+      ],
+      "rationale": "国立工芸館 was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    },
+    {
+      "qid": "Q105988555",
+      "name": "ARTS ISOZAKI",
+      "evidenceUrls": [
+        "https://www.tokyoartbeat.com/venues/-/52719DCD"
+      ],
+      "rationale": "Current venue evidence identifies an operating contemporary art gallery with recurring exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q111015098",
+      "name": "S-HOUSEミュージアム",
+      "evidenceUrls": [
+        "https://www.bunka.go.jp/kindai/kenzoubutsu/research/okayama/031/index.html"
+      ],
+      "rationale": "The Agency for Cultural Affairs identifies the building's conversion into a contemporary-art experimental public space.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q111803091",
+      "name": "日本国際ポスター美術館",
+      "evidenceUrls": [
+        "https://www.ogaki-postermuseum-japan.com/"
+      ],
+      "rationale": "The official museum site documents its poster collection and exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q11266599",
+      "name": "こども陶器博物館",
+      "evidenceUrls": [
+        "https://museum.kanesho.co.jp/"
+      ],
+      "rationale": "The official museum site confirms ceramic collections and exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q11278841",
+      "name": "三朝バイオリン美術館",
+      "evidenceUrls": [
+        "http://misasavm.com/"
+      ],
+      "rationale": "The official facility site confirms a continuing museum centered on violin craft and display.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q11284659",
+      "name": "箱根美術館",
+      "evidenceUrls": [
+        "https://moaart.or.jp/hakone/"
+      ],
+      "rationale": "The official museum site confirms its art and ceramic collection.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q11285654",
+      "name": "アートスペースエリコーナ",
+      "evidenceUrls": [
+        "https://elicona.com/"
+      ],
+      "rationale": "The official venue site confirms an active art space and exhibition program.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q11391188",
+      "name": "八戸市美術館",
+      "evidenceUrls": [
+        "https://hachinohe-art-museum.jp/"
+      ],
+      "rationale": "The official museum site confirms identity and active exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q11404944",
+      "name": "十和田市現代美術館",
+      "evidenceUrls": [
+        "https://towadaartcenter.com/"
+      ],
+      "rationale": "十和田市現代美術館 was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    },
+    {
+      "qid": "Q11459958",
+      "name": "小山登美夫ギャラリー",
+      "evidenceUrls": [
+        "https://www.tomiokoyamagallery.com/exhibitions/"
+      ],
+      "rationale": "The official gallery site confirms current exhibitions and institutional identity.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q11462647",
+      "name": "小海町高原美術館",
+      "evidenceUrls": [
+        "https://www.koumi-museum.com/"
+      ],
+      "rationale": "The official museum site confirms current art exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q11471469",
+      "name": "岐阜県現代陶芸美術館",
+      "evidenceUrls": [
+        "https://www.cpm-gifu.jp/museum/"
+      ],
+      "rationale": "The official museum site confirms contemporary ceramic art exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q11495725",
+      "name": "成田美術館",
+      "evidenceUrls": [
+        "https://cache.biwako-visitors.jp/spot/detail/1007/"
+      ],
+      "rationale": "Official prefectural tourism evidence identifies the same active facility and its Lalique collection.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q11498377",
+      "name": "掬粋巧芸館",
+      "evidenceUrls": [
+        "https://yamagatakanko.com/attractions/detail_2578.html"
+      ],
+      "rationale": "Official prefectural tourism evidence confirms an art/craft collection facility.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q11525123",
+      "name": "東京芸術大学大学美術館",
+      "evidenceUrls": [
+        "https://museum.geidai.ac.jp/"
+      ],
+      "rationale": "東京藝術大学大学美術館 was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    },
+    {
+      "qid": "Q11564683",
+      "name": "滋賀県立美術館",
+      "evidenceUrls": [
+        "https://www.shigamuseum.jp/"
+      ],
+      "rationale": "滋賀県立美術館 was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    },
+    {
+      "qid": "Q11584665",
+      "name": "知足美術館",
+      "evidenceUrls": [
+        "https://chisoku.jp/"
+      ],
+      "rationale": "The official museum site confirms its art collection and exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q11592587",
+      "name": "福岡県立美術館",
+      "evidenceUrls": [
+        "https://fukuoka-kenbi.jp/"
+      ],
+      "rationale": "The official museum site confirms identity and current exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q11599987",
+      "name": "笠間日動美術館",
+      "evidenceUrls": [
+        "https://www.nichido-museum.or.jp/"
+      ],
+      "rationale": "The official museum site confirms current collection and exhibition activity.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q11662266",
+      "name": "青森県立美術館",
+      "evidenceUrls": [
+        "https://www.aomori-museum.jp/"
+      ],
+      "rationale": "青森県立美術館 was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    },
+    {
+      "qid": "Q116972269",
+      "name": "ミュゼふくおかカメラ館",
+      "evidenceUrls": [
+        "https://www.camerakan.com/"
+      ],
+      "rationale": "The official museum site confirms current photography/camera exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q120735757",
+      "name": "とうしん美濃陶芸美術館",
+      "evidenceUrls": [
+        "https://www.shinkin.co.jp/tono/toshin/manabi/"
+      ],
+      "rationale": "The operator site confirms an active ceramic art museum and exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q123124756",
+      "name": "小原道城書道美術館",
+      "evidenceUrls": [
+        "https://www.dokyoi.pref.hokkaido.lg.jp/hk/bnh/agh/renkeikan.html"
+      ],
+      "rationale": "Official prefectural museum-network evidence confirms a continuing calligraphy museum and exhibition program.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q123190139",
+      "name": "白馬三枝美術館",
+      "evidenceUrls": [
+        "https://www.hakuba-saegusa-artmuseum.info/pages/3259158/page_201909291509"
+      ],
+      "rationale": "The official museum site confirms seasonal operation and art displays.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q124943865",
+      "name": "武蔵野市立吉祥寺美術館",
+      "evidenceUrls": [
+        "https://www.musashino.or.jp/museum/"
+      ],
+      "rationale": "The municipal museum site confirms current collection and exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q1268542",
+      "name": "MIHO MUSEUM",
+      "evidenceUrls": [
+        "https://www.miho.jp/"
+      ],
+      "rationale": "MIHO MUSEUM was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    },
+    {
+      "qid": "Q127601370",
+      "name": "松本明慶佛像彫刻美術館",
+      "evidenceUrls": [
+        "https://m-myoukei.com/"
+      ],
+      "rationale": "The official museum site confirms a continuing sculpture museum and collection.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q131630258",
+      "name": "ベネッセハウス ミュージアム",
+      "evidenceUrls": [
+        "https://benesse-artsite.jp/art/benessehouse-museum.html"
+      ],
+      "rationale": "The official museum page confirms current collection, permanent installations, and visitor operation.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q131910775",
+      "name": "青森市民美術展示館",
+      "evidenceUrls": [
+        "https://www.city.aomori.aomori.jp/shisetsu/1005639/1005641.html"
+      ],
+      "rationale": "The municipal facility continues at a relocated address and explicitly provides galleries for painting, photography, calligraphy, and craft exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q132529516",
+      "name": "遠藤剛熈美術館",
+      "evidenceUrls": [
+        "https://www.gohki.com/about/%E7%BE%8E%E8%A1%93%E9%A4%A8-2/"
+      ],
+      "rationale": "The official site identifies the museum, its large painting/drawing collection, and active exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q1359908",
+      "name": "東京国立近代美術館",
+      "evidenceUrls": [
+        "https://www.momat.go.jp/"
+      ],
+      "rationale": "東京国立近代美術館 was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    },
+    {
+      "qid": "Q1362629",
+      "name": "国立西洋美術館",
+      "evidenceUrls": [
+        "https://www.nmwa.go.jp/jp/exhibitions/current.html"
+      ],
+      "rationale": "The official museum site confirms collection and current exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q1362638",
+      "name": "国立新美術館",
+      "evidenceUrls": [
+        "https://www.nact.jp/"
+      ],
+      "rationale": "国立新美術館 was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    },
+    {
+      "qid": "Q138261683",
+      "name": "池本喜巳小さな写真美術館",
+      "evidenceUrls": [
+        "https://ikephoto.co.jp/museum/"
+      ],
+      "rationale": "The official site confirms a continuing photography museum and display activity.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q138834269",
+      "name": "八女伝統工芸館",
+      "evidenceUrls": [
+        "https://yamedentoukougeikan.jimdoweb.com/"
+      ],
+      "rationale": "The official facility site documents continuing traditional-craft displays.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q139969746",
+      "name": "狸庵文庫美術館",
+      "evidenceUrls": [
+        "https://www.okayama-kanko.jp/spot/detail_15848.html"
+      ],
+      "rationale": "Official prefectural tourism evidence confirms a continuing museum with permanent Japanese/Western art and tea-ware displays plus special exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q139973836",
+      "name": "きび美ミュージアム",
+      "evidenceUrls": [
+        "https://kibibi.or.jp/"
+      ],
+      "rationale": "The official museum site confirms current exhibitions, admission, and art-viewing purpose.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q140070678",
+      "name": "西陣織会館",
+      "evidenceUrls": [
+        "https://nishijin.or.jp/room/"
+      ],
+      "rationale": "The official organization documents permanent textile display and recurring craft exhibitions, satisfying the approved craft/design scope.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q1574475",
+      "name": "ポーラ美術館",
+      "evidenceUrls": [
+        "https://www.polamuseum.or.jp/"
+      ],
+      "rationale": "ポーラ美術館 was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    },
+    {
+      "qid": "Q1649688",
+      "name": "東京都現代美術館",
+      "evidenceUrls": [
+        "https://www.mot-art-museum.jp/"
+      ],
+      "rationale": "東京都現代美術館 was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    },
+    {
+      "qid": "Q17226489",
+      "name": "かみや美術館",
+      "evidenceUrls": [
+        "https://online.bunka.go.jp/museums/detail/413"
+      ],
+      "rationale": "The national cultural registry describes the same facility and its modern Japanese painting display.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q22120437",
+      "name": "三木美術館",
+      "evidenceUrls": [
+        "https://www.miki-m.jp/"
+      ],
+      "rationale": "The official facility site documents the museum, collection, and current exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q2977589",
+      "name": "大原美術館",
+      "evidenceUrls": [
+        "https://www.ohara.or.jp/"
+      ],
+      "rationale": "大原美術館 was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    },
+    {
+      "qid": "Q3242206",
+      "name": "金沢21世紀美術館",
+      "evidenceUrls": [
+        "https://www.kanazawa21.jp/"
+      ],
+      "rationale": "金沢21世紀美術館 was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    },
+    {
+      "qid": "Q3329563",
+      "name": "藤田美術館",
+      "evidenceUrls": [
+        "https://fujita-museum.or.jp/"
+      ],
+      "rationale": "The official museum site confirms current collection and exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q3329639",
+      "name": "大和文華館",
+      "evidenceUrls": [
+        "https://www.kintetsu-g-hd.co.jp/culture/yamato/exhibition/"
+      ],
+      "rationale": "The official museum site confirms current collection exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q4410434",
+      "name": "森美術館",
+      "evidenceUrls": [
+        "https://www.mori.art.museum/"
+      ],
+      "rationale": "森美術館 was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    },
+    {
+      "qid": "Q4461630",
+      "name": "豊田市美術館",
+      "evidenceUrls": [
+        "https://www.museum.toyota.aichi.jp/"
+      ],
+      "rationale": "豊田市美術館 was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    },
+    {
+      "qid": "Q4556499",
+      "name": "地中美術館",
+      "evidenceUrls": [
+        "https://benesse-artsite.jp/art/chichu.html"
+      ],
+      "rationale": "地中美術館 was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    },
+    {
+      "qid": "Q4707582",
+      "name": "岡山市立オリエント美術館",
+      "evidenceUrls": [
+        "https://www.city.okayama.jp/orientmuseum/"
+      ],
+      "rationale": "The municipal museum site confirms art and archaeological collections and current exhibitions.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q59536065",
+      "name": "あべのハルカス美術館",
+      "evidenceUrls": [
+        "https://www.aham.jp/"
+      ],
+      "rationale": "The official museum site confirms current exhibitions and visitor access.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q653433",
+      "name": "東京国立博物館",
+      "evidenceUrls": [
+        "https://www.tnm.jp/"
+      ],
+      "rationale": "東京国立博物館 was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    },
+    {
+      "qid": "Q85876422",
+      "name": "佐久市立天来記念館",
+      "evidenceUrls": [
+        "https://www.city.saku.nagano.jp/bunka/sakubun/tenraikinenkan/index.html"
+      ],
+      "rationale": "The municipal site identifies an active registered calligraphy art museum.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q862884",
+      "name": "東京都写真美術館",
+      "evidenceUrls": [
+        "https://topmuseum.jp/"
+      ],
+      "rationale": "東京都写真美術館 was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    },
+    {
+      "qid": "Q863044",
+      "name": "21_21 DESIGN SIGHT",
+      "evidenceUrls": [
+        "https://www.2121designsight.jp/en/"
+      ],
+      "rationale": "The official institution site confirms continuing design exhibitions and programs.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q86743755",
+      "name": "信州新町美術館",
+      "evidenceUrls": [
+        "http://www.ngn.janis.or.jp/~shinmachi-museum/art_museum/art-mus.html"
+      ],
+      "rationale": "The facility page identifies the art museum and its continuing collection/exhibition activity.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "explicit_semantic_policy_development"
+    },
+    {
+      "qid": "Q93425",
+      "name": "広島市現代美術館",
+      "evidenceUrls": [
+        "https://www.hiroshima-moca.jp/"
+      ],
+      "rationale": "広島市現代美術館 was individually retained from the official coverage benchmark; the linked facility source confirms the institution used for the eligibility decision.",
+      "evidenceCheckedDate": "2026-12-01",
+      "outcome": "verified_correct",
+      "sourceDomain": "official_coverage_policy_development"
+    }
+  ]
+}

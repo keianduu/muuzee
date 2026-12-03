@@ -1,10 +1,10 @@
-# Venue Precision Audit — Phase C.3 Final Correction
+# Venue Precision Audit — Phase C.4 Independent Verification
 
-Status: Order 344.2 Phase C.3 non-active rollout proposal. Production active policy remains Manifest v2 (`2026-12-01.2`). Manifest v8 is on HOLD pending independent precision validation. No Production or STG mutation is authorized by this document.
+Status: Order 344.2 Phase C.4 completed the independent facility-level verification. Production active policy remains Manifest v2 (`2026-12-01.2`). Manifest v8 remains on HOLD because its conservative independent 95% lower bound is below 95% and four false Keep records were confirmed. No Production or STG mutation is authorized by this document.
 
 ## Outcome
 
-Production Supabase `lqinmolonctddovltujy` was audited read-only on 2026-12-01. Phase C.3 corrects the v7 evaluator contract and produces Manifest v8 without changing Production. v3–v7 remain immutable policy-development history.
+Production Supabase `lqinmolonctddovltujy` was audited read-only on 2026-12-01. Phase C.3 corrected the v7 evaluator contract and produced Manifest v8 without changing Production. Phase C.4 froze that exact v8 proposal and completed a new independent verification without changing the proposal or any remote data. v3–v7 remain immutable policy-development history.
 
 | Decision | v8 proposal | Active v2 |
 | --- | ---: | ---: |
@@ -20,6 +20,9 @@ The complete UUID-bearing proposal is stored only in Git-ignored `artifacts/orde
 - `data/venue-eligibility/venue-precision-holdout-plan.v7.json`
 - `data/venue-eligibility/venue-precision-audit.v7.json`
 - `data/venue-eligibility/venue-eligibility-summary.v8.json`
+- `data/venue-eligibility/venue-precision-holdout-plan.v8.json`
+- `data/venue-eligibility/venue-development-census.v8.json`
+- `data/venue-eligibility/venue-independent-verification.v8.json`
 - `data/venue-eligibility/venue-precision-audit.v8.json`
 - `data/venue-eligibility/venue-precision-audit.v3.json`
 - `data/venue-eligibility/venue-quality-benchmark.v3.json`
@@ -147,17 +150,48 @@ The v3 audit dynamically found 24 current Venue foreign keys. The 24th FK, added
 
 Review/Exclude is reversible isolation only. No physical delete, archive, unlink, Works rematch, relation rewrite, media operation, publication change, or historical/closed decision is authorized. Historical/closed facility policy remains owned by Order 344.7.
 
+## Phase C.4 independent verification
+
+Manifest v8 was frozen at policy version `2026-12-03.8-proposal`, checksum `0e9533a2b1fe00a0802cfa0e29e51f23377dd35078ea9749e2c44c144ba4cca6`, and 611 Keep decisions before sampling. The 58 Keep cases that had informed policy development or the official coverage correction were removed from the independent sampling frame and retained as a separately evidenced census domain. A deterministic simple random sample without replacement selected 150 of the remaining 553 Keep records with equal inclusion probability `150 / 553`. The random seed and complete sample-ID contract are recorded in the public holdout plan; UUID-bearing source records remain in the ignored private packet.
+
+A final read-only Production check on 2026-12-03 confirmed 4,946 Canonical Venue records, 4,946 current eligibility decisions, zero current Human overrides, active policy v2 with its unchanged checksum and 1,462 / 2,814 / 670 expected Keep / Review / Exclude counts, and 24 Venue foreign keys (23 protected application/data relations plus the eligibility ledger FK).
+
+Every selected facility received facility-level identity, relevance, and current-activity review. A reachable URL or generic description was not accepted as positive evidence. Uncertain results count as incorrect for the gate.
+
+| Outcome | Count |
+| --- | ---: |
+| Verified correct | 141 |
+| Verified false Keep | 4 |
+| Identity mismatch | 0 |
+| Uncertain | 5 |
+
+The independent point estimate is **94.00%**. The conservative two-sided 95% Wilson interval is **88.99%–96.81%**. It intentionally omits the finite-population correction, making it conservative for this fixed-size sample without replacement. Projecting the separately evidenced 58-record development census and the independent frame produces a full-v8 point estimate of **94.57%** with a conservative **90.04%–97.11%** interval. Development cases are not counted as independent holdout observations.
+
+Confirmed false Keep records:
+
+- `Q11337011` ベネッセアートサイト直島 — an umbrella brand spanning multiple facilities rather than one Canonical Venue.
+- `Q24868410` 熱海トリックアート迷宮館 — an interactive tourism attraction outside the normal museum scope.
+- `Q11273192` とちぎ蔵の街美術館 — officially closed on 2021-03-31.
+- `Q1053582` CCGA現代グラフィックアートセンター — exhibition and education activity officially ended on 2022-12-18.
+
+Five facilities remain uncertain because current operation or a bounded reopening could not be established from sufficient first-party evidence: ホキ美術館, 清里フォトアートミュージアム, 茂原市立美術館・郷土資料館, 風の沢ミュージアム, and 俵美術館. They are not treated as correct.
+
+The common failure modes are therefore broader than a single QID exception: umbrella/non-facility identity, attraction-like edge cases, permanent closure/activity termination, and an unbounded or unverified current-operation state. A minimal future proposal should route those generic conditions to Review. Because this sample disclosed those conditions, it cannot be reused as an independent validation sample after any v9 adjustment.
+
+The independent lower bound does not meet 95%, the projected full-population lower bound does not meet 95%, and four clear false Keep records remain. The 56/56 present-facility coverage benchmark and relation-safety checks pass, but they do not override the precision failure.
+
 ## Rollout judgment and approval envelope proposal
 
-**Rollout judgment: HOLD.** Manifest v8 fixes the five benchmark misses and isolates the two confirmed false Keep plus two operation-unconfirmed facilities. Its exact contract is rollout-ready, but the corrected evaluation does not prove ≥95% independent precision. The active v2 policy must remain unchanged until an independently adjudicated sample passes the gate.
+**Rollout judgment: HOLD.** Manifest v8 does not satisfy the approved independent precision gate and is not a final rollout candidate. The active v2 policy must remain unchanged. Phase C.4 made no STG or Production mutation, did not apply the rollout migration, did not activate the eligibility ledger, and did not alter the frozen v8 proposal.
 
 A later approval must be explicit and should include, in one guarded envelope:
 
-1. Independently adjudicate a frozen sample that was not used to tune v8 and require its conservative 95% lower bound to meet the approved gate.
-2. Reconfirm exact v8 version, checksum, `4,946` identity set, counts, transition matrix, and current 24+ FK inventory.
-3. Apply migration `202612030001` and run the v8 live preflight before any activation.
-4. Preserve explicit Human overrides, historical/closed holds, publication, source/provenance, Inventory, media, and all service relations.
-5. Use `rollback_venue_eligibility_policy_transition` to restore v2 decisions and activation. Global deactivation is a distinct emergency action, not normal rollback.
-6. Separately approve acquisition of the seven Japanese coverage gaps or overseas seed.
+1. Create a minimal immutable successor proposal that routes the observed generic false/uncertain conditions to Review without editing v8 or retroactively relabeling this sample.
+2. Freeze that successor and validate it with a newly selected independent sample; require its conservative 95% lower bound to meet the approved gate.
+3. Reconfirm the exact proposal version, checksum, `4,946` identity set, counts, transition matrix, and current 24+ FK inventory.
+4. Apply migration `202612030001` and run the corresponding live preflight only after a proposal passes the gate.
+5. Preserve explicit Human overrides, historical/closed holds, publication, source/provenance, Inventory, media, and all service relations.
+6. Use `rollback_venue_eligibility_policy_transition` to restore v2 decisions and activation. Global deactivation is a distinct emergency action, not normal rollback.
+7. Separately approve acquisition of the seven Japanese coverage gaps or overseas seed.
 
 Until that approval, Production remains on v2 and future automatic acquisition must not be switched to v3–v7.

@@ -50,11 +50,20 @@ describe("Venue precision v8 public artifacts", () => {
     expect(v8Precision.coverageBenchmark).toMatchObject({ total: 63, present: 56, keep: 56, missingAcquisitionGap: 7, falseExclusionObserved: 0 });
   });
 
-  it("keeps rollout on hold when independent precision is not proven", () => {
+  it("keeps rollout on hold when the independent verification misses the precision gate", () => {
     expect(v8Precision.productionApplicability).toBe("hold");
-    expect(v8Precision.precision).toMatchObject({ explicitlyAdjudicated: 7, unevaluatedAsUncertain: 143, targetProven: false });
-    expect(v8Precision.geography.unknown).toBeGreaterThan(0);
-    expect(v8Precision.geography.nationwideRepresentativenessProven).toBe(false);
+    expect(v8Precision.population).toMatchObject({ keep: 611, developmentCensus: 58, independentSamplingFrame: 553, sample: 150 });
+    expect(v8Precision.counts).toEqual({ verified_correct: 141, verified_false: 4, identity_mismatch: 0, uncertain: 5 });
+    expect(v8Precision.independentConfidenceInterval95.lower).toBeLessThan(0.95);
+    expect(v8Precision.targetAssessment).toMatchObject({
+      semanticCoverageComplete: true,
+      independentLowerBoundMeetsTarget: false,
+      fullPopulationLowerBoundMeetsTarget: false,
+      clearFalseKeepCount: 4,
+      coverageBenchmarkPass: true,
+      relationSafetyPass: true,
+      productionRolloutGatePass: false,
+    });
   });
 
   it("does not publish Production UUIDs in tracked eligibility JSON", () => {
