@@ -10,6 +10,7 @@ export async function POST(request: Request) {
       dryRun: body.dryRun !== false,
       batchSize: Number(body.batchSize || 10),
       entityType: ["venue", "artist"].includes(body.entityType) ? body.entityType : "all",
+      mentionIds: Array.isArray(body.mentionIds) ? body.mentionIds.filter((value: unknown): value is string => typeof value === "string") : undefined,
     });
     return NextResponse.json(result);
   } catch (error) {

@@ -12,7 +12,8 @@ Japan Search / Art Commons scan
   → external ID + checksum diff
   → changed fields only apply
   → canonical Venue / Artist resolution
-  → unresolved targeted-enrichment handoff
+  → scoped unresolved mention handoff
+  → bounded targeted Master resolution
   → Venue / Artist Tier refresh
 ```
 
@@ -30,17 +31,17 @@ Japan Search / Art Commons scan
 
 Venueは既存Occurrenceを最優先で保護し、その次にShared Venue ResolverでDB側のindexed exact searchを行う。Daily Syncのscan batch内で入力名をdeduplicateし、Venue Master全件をApplicationへ読み込まない。文字列だけからVenueを作らない。0件または複数候補は`exhibition_venue_mentions`へ候補ID・method・reasonと`pending / ambiguous`を保存し、Targeted Venue workerへ渡す。
 
-Artistは構造化Artist field、または既存Artistの完全なname / name_en / aliasがTitleに明示された場合だけを扱う。Description推測、fuzzy/partial nameによるRelation作成、Global Artist Syncは行わない。`exhibition_artist_mentions`が監査とTargeted Artist handoffを保持する。既存`exhibition_artists`はdelete/recreateせず、追加またはlast-seen更新のみ行う。
+Artistは構造化Artist fieldだけをTargeted Resolution対象として扱う。Title / Description推測、fuzzy/partial nameによるRelation作成、Global Artist Syncは行わない。`exhibition_artist_mentions`が監査とTargeted Artist handoffを保持する。既存`exhibition_artists`はdelete/recreateせず、追加またはlast-seen更新のみ行う。
 
 SourceからMentionが一時的に消えてもRelationを即削除しない。`last_seen_at`と`relation_status`を使い、stale化は完全で成功したsource snapshotに対する別の明示Jobでのみ行う。
 
 ## Operation and failure isolation
 
-AdminのDry RunはDB変更なしでNew / Changed / UnchangedとRelation予定を返す。Applyは`operation_type=exhibition_daily_sync`の`import_runs.metrics`へ集計を残す。1 recordの失敗は他recordを止めない。Japan Searchのtimeout、429、5xxはbounded exponential backoffで最大3回試行する。
+AdminのDry RunはDB変更なしでNew / Changed / UnchangedとRelation予定を返す。Applyは`operation_type=exhibition_daily_sync`の`import_runs.metrics`へ集計を残し、今回upsertした未解決mention IDだけを別のTargeted Resolution jobへ渡す。1 recordまたは1 mentionの失敗は他recordを止めない。Japan Searchのtimeout、429、5xxはbounded exponential backoffで最大3回試行する。
 
-Productionでは長時間HTTP requestにしない。Scan snapshot ID、checkpoint、batch size、worker retry / dead-letter、排他制御、observabilityを追加し、ScanとApplyを別Jobに分離する。Targeted Venue / Artist enrichmentも別queue consumerにする。
+Workerはexisting mention ledger上のlease、bounded batch、claim owner検証、atomic settlementを利用する。Scheduler / alert / notificationの実運用設定はOrders 120 / 130が所有する。
 
-Targeted resolutionのLOCAL v1は[`targeted-master-resolution.md`](./targeted-master-resolution.md)を参照する。Daily Sync本体とは分離し、既存mention ledgerをhandoffとして直接消費する。
+Targeted resolutionは[`targeted-master-resolution.md`](./targeted-master-resolution.md)を参照する。Operatorには同じExhibition更新フローとして見せるが、Daily Sync本体とは別Jobであり、既存mention ledgerをhandoffとして直接消費する。
 
 ## Publish rule
 

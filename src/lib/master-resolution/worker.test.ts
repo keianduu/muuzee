@@ -33,6 +33,14 @@ describe("targeted master resolution policy", () => {
     expect(matchArtistMention("草間", artists).status).toBe("unmatched");
   });
 
+  it("does not infer an Artist from a partial name", () => {
+    const artists = [
+      { id: "a1", name: "田中一光", name_en: "Ikko Tanaka", aliases: [] },
+      { id: "a2", name: "田中敦子", name_en: "Atsuko Tanaka", aliases: [] },
+    ];
+    expect(matchArtistMention("田中", artists).status).toBe("unmatched");
+  });
+
   it("counts the full active overview before bounding diagnostic items", () => {
     const rows = Array.from({ length: 101 }, (_, index) => ({ entity_type: "venue" as const, resolution_status: "failed", id: `failed-${index}` }));
     rows.push({ entity_type: "venue", resolution_status: "ambiguous", id: "human-gate" });

@@ -403,6 +403,13 @@ async function allExistingVenues(db: SupabaseClient) {
   return rows;
 }
 
+async function loadExistingVenue(db: SupabaseClient, venueId: string | null | undefined) {
+  if (!venueId) return null;
+  const { data, error } = await db.from("venues").select("*").eq("id", venueId).maybeSingle();
+  if (error) throw error;
+  return data as ExistingVenue | null;
+}
+
 function bestExistingMatch(existing: ExistingVenue[], venue: WikidataVenue) {
   const candidate = asWikidataCandidate(venue);
   return existing.map((row) => ({ row, scored: scoreWikidataCandidate(row, candidate) })).sort((a, b) => b.scored.confidence - a.scored.confidence)[0] || null;
@@ -421,15 +428,17 @@ async function processWikidataVenueCore(input: {
   runtime: WikidataRuntime;
   mode: "count" | "full";
   result: WikidataVenueImportSummary;
+  targetedResolution?: boolean;
+  skipImageDiscovery?: boolean;
 }): Promise<VenueCoreResult> {
-  const { db, dataSourceId, existing, venue, runtime, mode, result } = input;
+  const { db, dataSourceId, existing, venue, runtime, mode, result, targetedResolution = false, skipImageDiscovery = false } = input;
   const { before: existingSource, stored, checksum } = await upsertSourceRecord(db, dataSourceId, venue, null);
   if (shouldSkipWikidataVenue(existingSource, checksum)) {
     result.unchanged += 1;
     return { linkedVenueId: existingSource?.venue_id || null, outcome: "unchanged" };
   }
 
-  let target = existingSource?.venue_id ? existing.find((row) => row.id === existingSource.venue_id) || null : null;
+  let target = existingSource?.venue_id ? existing.find((row) => row.id === existingSource.venue_id) || await loadExistingVenue(db, existingSource.venue_id) : null;
   let created = false;
   let matchMetadata: { confidence: number; reasons: string[] } | undefined;
   if (!target) {
@@ -442,7 +451,7 @@ async function processWikidataVenueCore(input: {
       .limit(1)
       .maybeSingle();
     if (linkedCandidateError) throw linkedCandidateError;
-    target = linkedCandidate?.venue_id ? existing.find((row) => row.id === linkedCandidate.venue_id) || null : null;
+    target = linkedCandidate?.venue_id ? existing.find((row) => row.id === linkedCandidate.venue_id) || await loadExistingVenue(db, linkedCandidate.venue_id) : null;
   }
   const eligibilityInput = {
     venueId: target?.id || null,
@@ -461,7 +470,7 @@ async function processWikidataVenueCore(input: {
     return { linkedVenueId: target?.id || null, outcome: "review" };
   }
   if (!target) {
-    const match = bestExistingMatch(existing, venue);
+    const match = targetedResolution ? null : bestExistingMatch(existing, venue);
     const classification = classifyWikidataVenueMatch(match?.scored.confidence || 0);
     const baseAutomaticMatchEligible = classification === "high"
       && match?.scored.nameMatchKind === "primary_label_exact";
@@ -515,7 +524,8 @@ async function processWikidataVenueCore(input: {
   const updated = !created && await fillExistingVenue(db, target, venue, stored.id, matchMetadata);
   if (updated) result.updated += 1;
 
-  await handleVenueImageDiscovery(runtime, mode, db, result, {
+  if (skipImageDiscovery) result.imageDiscoveryDeferred += 1;
+  else await handleVenueImageDiscovery(runtime, mode, db, result, {
     venueId: target.id,
     qid: venue.qid,
     venueName: venue.name,
@@ -536,6 +546,8 @@ export async function importWikidataVenues(input: {
   runtime?: WikidataRuntime;
   runtimeBudgetMs?: number;
   now?: () => number;
+  targetedResolution?: boolean;
+  skipImageDiscovery?: boolean;
 }, db: SupabaseClient = createSupabaseAdminClient()): Promise<WikidataVenueImportSummary> {
   const runtime = input.runtime || "local";
   const now = input.now || Date.now;
@@ -586,7 +598,7 @@ export async function importWikidataVenues(input: {
     const { error } = await db.from("import_runs").update(update).eq("id", result.runId);
     if (error) throw error;
   };
-  const existing = await allExistingVenues(db);
+  const existing = input.targetedResolution ? [] : await allExistingVenues(db);
   const processPage = async (discovered: DiscoveredWikidataVenue[]) => {
     result.discovered += discovered.length;
     const fetched = await fetchNormalizedVenues(discovered, runtimeBudget);
@@ -604,6 +616,8 @@ export async function importWikidataVenues(input: {
           runtime,
           mode: input.mode,
           result,
+          targetedResolution: input.targetedResolution,
+          skipImageDiscovery: input.skipImageDiscovery,
         });
       } catch (error) {
         result.errors.push({ qid: venue.qid, message: error instanceof Error ? error.message : "Venue import failed" });

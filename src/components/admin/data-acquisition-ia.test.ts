@@ -49,8 +49,9 @@ describe("Data Acquisition unified IA", () => {
     expect(daily).toContain("変更内容を確認");
     expect(daily).toContain("展示会データを更新する");
     expect(resolution).toContain('fetch("/api/admin/imports/targeted-resolution"');
-    expect(resolution).toContain("dryRun, batchSize: 10");
-    expect(resolution).toContain("解決内容を確認");
+    expect(resolution).toContain("dryRun: false, batchSize: 10");
+    expect(resolution).toContain("未処理を再試行");
+    expect(resolution).not.toContain("解決内容を確認");
     expect(refresh).toContain('fetch("/api/admin/imports/master-refresh/venue"');
     expect(refresh).toContain("変更内容を確認");
     expect(refresh).toContain("情報を更新する");

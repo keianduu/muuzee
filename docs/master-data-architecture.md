@@ -137,7 +137,7 @@ Daily Sync v1は`source_records.last_seen_at / last_changed_at`、`exhibition_ve
 
 Venue exact matchはDaily Sync、Work Candidate、Targeted Resolution、Work CSV relation importで同じDB-side Shared Resolverを利用する。これによりMaster件数が1,000件を超えてもApplicationの返却上限で候補を取りこぼさない。
 
-Targeted Master Resolution Worker v1はこのhandoffを別Jobとしてbounded batchで消費する。既存Masterを先に再検索し、安全な単一Wikidata候補だけをTargeted Importした後、DB functionでRelationとresolution statusをatomicに確定する。詳細は[`docs/integrations/targeted-master-resolution.md`](./integrations/targeted-master-resolution.md)。
+Exhibition-driven Targeted Master Resolutionはこのhandoffを別Jobとしてbounded batchで消費する。Daily Syncが渡したmention IDだけをexisting ledger上でlease claimし、既存Masterを先にindexed exact searchする。Venueはactive EligibilityのKeepだけを自動接続し、Review / Excludeを復活させない。Artistは構造化mentionとexact authority identityだけを使う。安全な単一候補だけをDraft MasterへTargeted Importし、画像探索は後続へ分離したうえで、claim ownerを検証するDB functionがRelationとresolution statusをatomicに確定する。詳細は[`docs/integrations/targeted-master-resolution.md`](./integrations/targeted-master-resolution.md)。
 
 ## 10. Current and future scope
 

@@ -1,6 +1,6 @@
 // GENERATED FILE — DO NOT EDIT DIRECTLY
 // Source of Truth: supabase/migrations/*.sql
-// Applied migrations: 202609040001_admin_v0.sql .. 202612030001_venue_eligibility_policy_transition.sql
+// Applied migrations: 202609040001_admin_v0.sql .. 202612040001_exhibition_resolution_leases.sql
 // Regenerate: npm run db:docs
 
 Table artist_discovery_inventory {
@@ -257,6 +257,8 @@ Table exhibition_artist_mentions {
   resolution_attempts integer [not null, default: 0]
   last_attempted_at timestamptz
   resolved_at timestamptz
+  resolution_claimed_by text
+  resolution_claim_expires_at timestamptz
 
   indexes {
     (exhibition_id, normalized_name) [unique]
@@ -350,6 +352,8 @@ Table exhibition_venue_mentions {
   resolution_attempts integer [not null, default: 0]
   last_attempted_at timestamptz
   resolved_at timestamptz
+  resolution_claimed_by text
+  resolution_claim_expires_at timestamptz
 
   indexes {
     (exhibition_id, normalized_name) [unique]

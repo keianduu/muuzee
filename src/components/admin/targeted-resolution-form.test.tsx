@@ -25,8 +25,7 @@ describe("TargetedResolutionForm operator queues", () => {
   ])("keeps retry actions visible for %s work", (_label, counts) => {
     const html = render(counts);
     expect(html).toContain("自動処理待ち <strong>1</strong>件");
-    expect(html).toContain("解決内容を確認");
-    expect(html).toContain("自動で解決する");
+    expect(html).toContain("未処理を再試行");
     expect(html).not.toContain("要確認の内容を見る");
   });
 
@@ -37,8 +36,7 @@ describe("TargetedResolutionForm operator queues", () => {
     const html = render(counts, [item]);
     expect(html).toContain("要確認 <strong>1</strong>件");
     expect(html).toContain("要確認の内容を見る");
-    expect(html).not.toContain("解決内容を確認");
-    expect(html).not.toContain("自動で解決する");
+    expect(html).not.toContain("未処理を再試行");
   });
 
   it("shows no exception work for resolved-only state", () => {
@@ -55,7 +53,7 @@ describe("TargetedResolutionForm operator queues", () => {
     );
     expect(html).toContain("自動処理待ち <strong>3</strong>件");
     expect(html).toContain("要確認 <strong>7</strong>件");
-    expect(html).toContain("解決内容を確認");
+    expect(html).toContain("未処理を再試行");
     expect(html).toContain("要確認の内容を見る");
   });
 });

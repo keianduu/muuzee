@@ -76,8 +76,8 @@ describe("Data Acquisition availability", () => {
   it("disables Exhibition update and automatic resolution actions when the environment is unavailable", () => {
     const html = renderToStaticMarkup(<ExhibitionDataOperationCard overview={automaticOverview} metricOverview={exhibitionMetrics} metricError={null} actionsEnabled={false}/>);
     expect(html).toContain("展示会データを更新する");
-    expect(html).toContain("自動で解決する");
-    expect(html.match(/disabled=""/g)).toHaveLength(4);
+    expect(html).toContain("未処理を再試行");
+    expect(html.match(/disabled=""/g)).toHaveLength(3);
   });
 
   it("does not invent an empty resolution state when the overview is unavailable", () => {

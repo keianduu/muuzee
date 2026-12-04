@@ -5,7 +5,7 @@ import { checksumPayload, hasMinimumImportFields, matchesImportDateRange, syncSo
 import { mapArtCommonsItem } from "@/lib/art-commons/mapper";
 import type { ArtCommonsItem, NormalizedArtCommonsItem } from "@/lib/art-commons/types";
 import { importedSlug } from "@/lib/admin/slug";
-import { extractKnownArtistsFromTitle, extractStructuredArtistMentions, matchArtistMention, normalizeArtistName, type MatchableArtist } from "@/lib/artist-matching/mention";
+import { extractStructuredArtistMentions, matchArtistMention, normalizeArtistName, type MatchableArtist } from "@/lib/artist-matching/mention";
 import { dailySyncWindow, deriveEventStatus, mayApplySourceField, tokyoDate } from "./policy";
 import { resolveVenue, resolveVenues, venueResolutionKey, type VenueResolution } from "@/lib/venue-resolution/shared";
 import { normalizeVenueIdentity } from "@/lib/venue-canonicalization/matcher";
@@ -25,6 +25,7 @@ export type DailySyncResult = {
   venueResolved: number; venueUnresolved: number; venueAmbiguous: number; venueTargetedHandoffs: number; newVenues: number;
   artistMentions: number; artistResolved: number; artistUnresolved: number; artistAmbiguous: number; artistTargetedHandoffs: number; newArtists: number;
   occurrenceCreated: number; artistRelationsCreated: number; relationDuplicates: number; backfilled: number; venueTierChanges: number; artistTierChanges: number;
+  resolutionMentionIds: { venue: string[]; artist: string[] };
 };
 
 async function dataSourceId(db: SupabaseClient) {
@@ -137,8 +138,9 @@ async function resolveRelations(db: SupabaseClient, exhibitionId: string, source
     const normalizedVenueName = normalizeVenueIdentity(item.venue.name);
     const { data: priorMention } = await db.from("exhibition_venue_mentions").select("resolution_status").eq("exhibition_id", exhibitionId).eq("normalized_name", normalizedVenueName).maybeSingle();
     const unresolvedStatus = priorMention && ["ambiguous", "no_candidate", "failed"].includes(priorMention.resolution_status) ? priorMention.resolution_status : "pending";
-    const { error } = await db.from("exhibition_venue_mentions").upsert({ exhibition_id: exhibitionId, source_record_id: sourceRecordId, source_venue_name: item.venue.name, normalized_name: normalizedVenueName, matched_venue_id: matchedVenueId, candidate_venue_ids: venueMatch.candidateIds, match_method: venueMatch.matchMethod, match_confidence: venueMatch.status === "resolved" ? 1 : null, match_status: venueMatch.status, resolution_status: venueMatch.status === "resolved" ? "resolved" : venueMatch.status === "ambiguous" ? "ambiguous" : unresolvedStatus, match_reason: venueMatch.reason, is_active: true, last_seen_at: now }, { onConflict: "exhibition_id,normalized_name" });
+    const { data: storedMention, error } = await db.from("exhibition_venue_mentions").upsert({ exhibition_id: exhibitionId, source_record_id: sourceRecordId, source_venue_name: item.venue.name, normalized_name: normalizedVenueName, matched_venue_id: matchedVenueId, candidate_venue_ids: venueMatch.candidateIds, match_method: venueMatch.matchMethod, match_confidence: venueMatch.status === "resolved" ? 1 : null, match_status: venueMatch.status, resolution_status: venueMatch.status === "resolved" ? "resolved" : venueMatch.status === "ambiguous" ? "ambiguous" : unresolvedStatus, match_reason: venueMatch.reason, is_active: true, last_seen_at: now }, { onConflict: "exhibition_id,normalized_name" }).select("id,resolution_status").single();
     if (error) throw error;
+    if (storedMention && ["pending", "failed"].includes(storedMention.resolution_status)) result.resolutionMentionIds.venue.push(storedMention.id as string);
     if (matchedVenueId) {
       const values = { source_record_id: sourceRecordId, source_venue_name: item.venue.name, start_date: item.occurrence.startDate, end_date: item.occurrence.endDate, opening_hours_text: item.occurrence.openingHoursText, closed_days_text: item.occurrence.closedDaysText, ticket_url: item.occurrence.ticketUrl, match_method: venueMatch.matchMethod, match_confidence: 1, relation_status: "active", last_seen_at: now };
       if (occurrence) {
@@ -153,7 +155,7 @@ async function resolveRelations(db: SupabaseClient, exhibitionId: string, source
   }
 
   const structured = extractStructuredArtistMentions(raw);
-  const mentions = structured.length ? structured : extractKnownArtistsFromTitle(item.title, artists);
+  const mentions = structured;
   result.artistMentions += mentions.length;
   for (const mention of mentions) {
     const match = matchArtistMention(mention.name, artists);
@@ -163,8 +165,11 @@ async function resolveRelations(db: SupabaseClient, exhibitionId: string, source
     if (dryRun) continue;
     const matched = match.status === "matched" ? match.candidates[0] : null;
     const normalizedName = normalizeArtistName(mention.name);
-    const { error: mentionError } = await db.from("exhibition_artist_mentions").upsert({ exhibition_id: exhibitionId, source_record_id: structured.length ? sourceRecordId : null, source_artist_name: mention.name, normalized_name: normalizedName, role: mention.role, extraction_method: mention.method, match_status: matched ? "matched" : match.status === "ambiguous" ? "candidate" : "unmatched", resolution_status: matched ? "resolved" : match.status === "ambiguous" ? "ambiguous" : "pending", matched_artist_id: matched?.id || null, candidate_artist_ids: match.candidates.map((candidate) => candidate.id), match_reason: matched ? "Exact canonical name/name_en/alias" : match.status === "ambiguous" ? "Multiple exact canonical candidates" : "No exact canonical candidate; targeted import pending", is_active: true, last_seen_at: now }, { onConflict: "exhibition_id,normalized_name" });
+    const { data: priorMention } = await db.from("exhibition_artist_mentions").select("resolution_status").eq("exhibition_id", exhibitionId).eq("normalized_name", normalizedName).maybeSingle();
+    const unresolvedStatus = priorMention && ["ambiguous", "no_candidate"].includes(priorMention.resolution_status) ? priorMention.resolution_status : "pending";
+    const { data: storedMention, error: mentionError } = await db.from("exhibition_artist_mentions").upsert({ exhibition_id: exhibitionId, source_record_id: sourceRecordId, source_artist_name: mention.name, normalized_name: normalizedName, role: mention.role, extraction_method: mention.method, match_status: matched ? "matched" : match.status === "ambiguous" ? "candidate" : "unmatched", resolution_status: matched ? "resolved" : match.status === "ambiguous" ? "ambiguous" : unresolvedStatus, matched_artist_id: matched?.id || null, candidate_artist_ids: match.candidates.map((candidate) => candidate.id), match_reason: matched ? "Exact canonical name/name_en/alias" : match.status === "ambiguous" ? "Multiple exact canonical candidates" : "No exact canonical candidate; targeted import pending", is_active: true, last_seen_at: now }, { onConflict: "exhibition_id,normalized_name" }).select("id,resolution_status").single();
     if (mentionError) throw mentionError;
+    if (storedMention && ["pending", "failed"].includes(storedMention.resolution_status)) result.resolutionMentionIds.artist.push(storedMention.id as string);
     if (!matched) continue;
     const { data: prior, error: priorError } = await db.from("exhibition_artists").select("id").eq("exhibition_id", exhibitionId).eq("artist_id", matched.id).maybeSingle();
     if (priorError) throw priorError;
@@ -215,7 +220,7 @@ async function applyRecord(db: SupabaseClient, sourceId: string, scanned: Scanne
 export async function runExhibitionDailySync(options: DailySyncOptions = {}, db: SupabaseClient = createSupabaseAdminClient()): Promise<DailySyncResult> {
   const sourceId = await dataSourceId(db);
   const scanned = await scan(options, db, sourceId);
-  const result: DailySyncResult = { dryRun: Boolean(options.dryRun), runId: null, dateFrom: scanned.dateFrom, dateTo: scanned.dateTo, sourceHitCount: scanned.sourceHitCount, scanned: scanned.scanned, discovered: scanned.records.length, newExhibitions: 0, changedExhibitions: 0, unchangedExhibitions: 0, ended: 0, stale: 0, errors: [], venueResolved: 0, venueUnresolved: 0, venueAmbiguous: 0, venueTargetedHandoffs: 0, newVenues: 0, artistMentions: 0, artistResolved: 0, artistUnresolved: 0, artistAmbiguous: 0, artistTargetedHandoffs: 0, newArtists: 0, occurrenceCreated: 0, artistRelationsCreated: 0, relationDuplicates: 0, backfilled: 0, venueTierChanges: 0, artistTierChanges: 0 };
+  const result: DailySyncResult = { dryRun: Boolean(options.dryRun), runId: null, dateFrom: scanned.dateFrom, dateTo: scanned.dateTo, sourceHitCount: scanned.sourceHitCount, scanned: scanned.scanned, discovered: scanned.records.length, newExhibitions: 0, changedExhibitions: 0, unchangedExhibitions: 0, ended: 0, stale: 0, errors: [], venueResolved: 0, venueUnresolved: 0, venueAmbiguous: 0, venueTargetedHandoffs: 0, newVenues: 0, artistMentions: 0, artistResolved: 0, artistUnresolved: 0, artistAmbiguous: 0, artistTargetedHandoffs: 0, newArtists: 0, occurrenceCreated: 0, artistRelationsCreated: 0, relationDuplicates: 0, backfilled: 0, venueTierChanges: 0, artistTierChanges: 0, resolutionMentionIds: { venue: [], artist: [] } };
   for (const record of scanned.records) {
     if (record.classification === "new") result.newExhibitions += 1;
     else if (record.classification === "changed") result.changedExhibitions += 1;
@@ -231,8 +236,7 @@ export async function runExhibitionDailySync(options: DailySyncOptions = {}, db:
       if (!exhibitionId) {
         const match = venueResolutions.get(venueResolutionKey({ sourceName: record.normalized.venue.name }))!;
         if (match.status === "resolved") { result.venueResolved += 1; result.venueTierChanges += 1; } else if (match.status === "ambiguous") { result.venueAmbiguous += 1; result.venueTargetedHandoffs += 1; } else { result.venueUnresolved += 1; result.venueTargetedHandoffs += 1; }
-        const structured = extractStructuredArtistMentions(record.raw);
-        const mentions = structured.length ? structured : extractKnownArtistsFromTitle(record.normalized.title, artists);
+        const mentions = extractStructuredArtistMentions(record.raw);
         result.artistMentions += mentions.length;
         for (const mention of mentions) { const matchArtist = matchArtistMention(mention.name, artists); if (matchArtist.status === "matched") { result.artistResolved += 1; result.artistTierChanges += 1; } else if (matchArtist.status === "ambiguous") { result.artistAmbiguous += 1; result.artistTargetedHandoffs += 1; } else { result.artistUnresolved += 1; result.artistTargetedHandoffs += 1; } }
       } else await resolveRelations(db, exhibitionId, record.existing!.id, record.normalized, record.raw, artists, result, true, venueResolutions.get(venueResolutionKey({ sourceName: record.normalized.venue.name })));
@@ -270,6 +274,8 @@ export async function runExhibitionDailySync(options: DailySyncOptions = {}, db:
   if (artistRefresh.error) result.errors.push({ message: artistRefresh.error.message });
   result.venueTierChanges = countTierChanges(venueBefore, await tierSnapshot(db, "venues"));
   result.artistTierChanges = countTierChanges(artistBefore, await tierSnapshot(db, "artists"));
+  result.resolutionMentionIds.venue = [...new Set(result.resolutionMentionIds.venue)];
+  result.resolutionMentionIds.artist = [...new Set(result.resolutionMentionIds.artist)];
   const status = result.errors.length ? "partial" : "completed";
   await db.from("import_runs").update({ status, fetched_count: result.discovered, created_count: result.newExhibitions, updated_count: result.changedExhibitions, skipped_count: result.unchangedExhibitions, error_count: result.errors.length, errors: result.errors.length ? result.errors : null, source_hit_count: result.sourceHitCount, scanned_count: result.scanned, metrics: result, finished_at: new Date().toISOString() }).eq("id", result.runId);
   return result;
