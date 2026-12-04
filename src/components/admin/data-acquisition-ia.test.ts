@@ -85,8 +85,8 @@ describe("Data Acquisition unified IA", () => {
     expect(worker).toContain('artistFailed: entityCount("artist", "failed")');
     expect(worker).toContain('venueAmbiguous: entityCount("venue", "ambiguous")');
     expect(worker).toContain('artistNoCandidate: entityCount("artist", "no_candidate")');
-    expect(worker).toContain("return buildResolutionOverview(rows)");
-    expect(worker).toContain('row.resolution_status === "ambiguous" || row.resolution_status === "no_candidate"');
+    expect(worker).toContain('select("id", { count: "exact", head: true })');
+    expect(worker).toContain('.in("resolution_status", ["ambiguous", "no_candidate"])');
     expect(worker).toContain('.slice(0, 100)');
     expect(presentation).toContain('count("venuePending") + count("artistPending") + count("venueFailed") + count("artistFailed")');
   });

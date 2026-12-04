@@ -4,13 +4,16 @@ import { describe, expect, it } from "vitest";
 const migration = readFileSync("supabase/migrations/202612040001_exhibition_resolution_leases.sql", "utf8");
 const worker = readFileSync("src/lib/master-resolution/worker.ts", "utf8");
 const dailySyncRoute = readFileSync("src/app/api/admin/imports/daily-sync/route.ts", "utf8");
+const dailySyncForm = readFileSync("src/components/admin/daily-sync-form.tsx", "utf8");
 
 describe("exhibition-driven Master resolution safety contract", () => {
   it("claims the existing mention ledgers with bounded leases and SKIP LOCKED", () => {
     expect(migration).toContain("claim_exhibition_resolution_mentions");
     expect(migration).toContain("for update skip locked");
     expect(migration).toContain("resolution_claim_expires_at");
+    expect(migration).toContain("resolution_claimed_at");
     expect(migration).toContain("least(coalesce(p_limit, 10), 50)");
+    expect(migration).toContain("resolution_attempts < 3");
   });
 
   it("requires the lease owner for all settlement paths", () => {
@@ -19,6 +22,9 @@ describe("exhibition-driven Master resolution safety contract", () => {
     expect(migration).toContain("Existing canonical Artist relation conflict");
     expect(migration).toContain("to service_role");
     expect(migration).toContain("from public, anon, authenticated");
+    expect(migration).toContain("Venue is not Keep under the active eligibility policy");
+    expect(migration).toContain("source identity ownership conflict");
+    expect(migration).toContain("release_exhibition_resolution_claims");
   });
 
   it("keeps Review or Exclude Venues out of automatic Exhibition relations", () => {
@@ -31,6 +37,12 @@ describe("exhibition-driven Master resolution safety contract", () => {
     expect(worker).toContain("skipImageDiscovery: true");
     expect(dailySyncRoute).toContain("resolutionMentionIds");
     expect(dailySyncRoute).toContain("mentionIds");
-    expect(dailySyncRoute).toContain("runTargetedMasterResolution");
+    expect(dailySyncRoute).not.toContain("runTargetedMasterResolution");
+    expect(dailySyncRoute).toContain("resolutionHandoff");
+    expect(dailySyncForm).toContain("targetedResolutionPending");
+    expect(dailySyncForm).toContain("未処理");
+    expect(dailySyncForm).toContain('/api/admin/imports/targeted-resolution');
+    expect(worker).toContain("normalizeResolutionScope");
+    expect(worker).not.toContain("slice(0, MAX_RESOLUTION_BATCH_SIZE)");
   });
 });

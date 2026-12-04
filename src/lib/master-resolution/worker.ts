@@ -10,10 +10,13 @@ import { resolveWikidataArtistNames } from "@/lib/wikidata/artist-discovery";
 import { importWikidataVenues } from "@/lib/wikidata/venue-importer";
 import { importWikidataArtists } from "@/lib/wikidata/artist-importer";
 import { getVenueEligibilityGate } from "@/lib/wikidata/venue-eligibility-ledger";
+import type { VenueEligibilityV3Input } from "@/lib/wikidata/venue-eligibility-v3";
 import { randomUUID } from "node:crypto";
 
 export const DEFAULT_RESOLUTION_BATCH_SIZE = 10;
 export const MAX_RESOLUTION_BATCH_SIZE = 50;
+export const DEFAULT_RESOLUTION_RUNTIME_BUDGET_MS = 240_000;
+export const MAX_RESOLUTION_ATTEMPTS = 3;
 const SAFE_VENUE_CONFIDENCE = 0.85;
 const PLAUSIBLE_VENUE_CONFIDENCE = 0.6;
 
@@ -23,11 +26,28 @@ export type ResolutionItem = {
   entityType: ResolutionEntity; mentionId: string; sourceValue: string; sourceExhibition: string;
   outcome: ResolutionOutcome; candidateCount: number; candidate?: string | null; externalId?: string | null;
   resolvedMasterId?: string | null; matchMethod?: string | null; reason: string; relationCreated?: boolean;
+  identityStatus?: "confirmed" | "candidate"; candidateExternalIds?: string[];
 };
 export type ResolutionResult = {
   dryRun: boolean; runId: string | null; scanned: number; items: ResolutionItem[];
   venue: Record<ResolutionOutcome, number>; artist: Record<ResolutionOutcome, number>;
   tierChanges: { venue: number; artist: number }; durationMs: number;
+  continuation: { explicitScope: boolean; remaining: number; hasMore: boolean; runtimeBudgetReached: boolean };
+  fatalError?: string | null;
+};
+
+export type ResolutionDependencies = {
+  searchVenues: typeof searchWikidataVenues;
+  resolveArtistNames: typeof resolveWikidataArtistNames;
+  importVenues: typeof importWikidataVenues;
+  importArtists: typeof importWikidataArtists;
+};
+
+const defaultResolutionDependencies: ResolutionDependencies = {
+  searchVenues: searchWikidataVenues,
+  resolveArtistNames: resolveWikidataArtistNames,
+  importVenues: importWikidataVenues,
+  importArtists: importWikidataArtists,
 };
 
 type ResolutionOverviewRow = Record<string, unknown> & {
@@ -59,6 +79,7 @@ export function buildResolutionOverview(rows: ResolutionOverviewRow[]) {
 type Mention = Record<string, unknown> & {
   id: string; exhibition_id: string; source_record_id: string | null; resolution_status: string;
   source_venue_name?: string; source_artist_name?: string; role?: string | null;
+  extraction_method?: string | null;
   targeted_import_qid?: string | null; resolution_diagnostics?: unknown; resolution_attempts?: number;
   exhibitions?: { title?: string } | null; source_records?: { raw_payload?: unknown } | null;
 };
@@ -71,12 +92,55 @@ export function isClearVenueCandidate(candidates: Array<{ confidence: number }>)
   return Boolean(candidates[0] && candidates[0].confidence >= SAFE_VENUE_CONFIDENCE && (!candidates[1] || candidates[0].confidence - candidates[1].confidence >= 0.15));
 }
 
-async function tierSnapshot(db: SupabaseClient, table: "venues" | "artists") {
-  const result = new Map<string, string | null>();
-  for (let from = 0;; from += 1000) { const { data, error } = await db.from(table).select("id,effective_priority_tier").order("id").range(from, from + 999); if (error) throw error; for (const row of data || []) result.set(row.id as string, row.effective_priority_tier as string | null); if ((data || []).length < 1000) break; }
-  return result;
+function isClearVenueCandidateWithFacilityEvidence(
+  candidates: Array<{ confidence: number; nameMatchKind?: string }>,
+  evidence: NonNullable<VenueEligibilityV3Input["facilityEvidence"]>,
+) {
+  const first = candidates[0];
+  return Boolean(
+    first
+    && first.confidence >= 0.8
+    && first.nameMatchKind === "primary_label_exact"
+    && (!candidates[1] || first.confidence - candidates[1].confidence >= 0.15)
+    && evidence.identityResult === "confirmed"
+    && evidence.relevanceResult === "eligible"
+    && evidence.activityResult === "active"
+    && evidence.evidenceUrls.length >= 2,
+  );
 }
-function changedTiers(before: Map<string, string | null>, after: Map<string, string | null>) { let count = 0; for (const [id, tier] of after) if (before.get(id) !== tier) count += 1; return count; }
+
+function isSinglePlausibleVenueIdentity(candidates: Array<{ confidence: number; nameMatchKind?: string }>) {
+  const first = candidates[0];
+  return Boolean(
+    first
+    && first.confidence >= 0.8
+    && first.nameMatchKind === "primary_label_exact"
+    && (!candidates[1] || first.confidence - candidates[1].confidence >= 0.15),
+  );
+}
+
+export function normalizeResolutionScope(mentionIds: string[] | undefined) {
+  return {
+    explicit: mentionIds !== undefined,
+    ids: [...new Set((mentionIds || []).filter((value) => /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value)))],
+  };
+}
+
+function updatedCount(data: unknown) {
+  if (!Array.isArray(data)) return 0;
+  const value = (data[0] as { updated_count?: unknown } | undefined)?.updated_count;
+  return typeof value === "number" ? value : Number(value || 0);
+}
+
+function resolutionErrorMessage(error: unknown, fallback = "Targeted resolution failed") {
+  if (error instanceof Error && error.message) return error.message;
+  if (error && typeof error === "object") {
+    const row = error as Record<string, unknown>;
+    const message = [row.message, row.details, row.hint].find((value) => typeof value === "string" && value.trim());
+    if (typeof message === "string") return message;
+  }
+  return fallback;
+}
 
 async function pendingMentions(db: SupabaseClient, entity: ResolutionEntity, limit: number, mentionIds?: string[], workerId?: string) {
   const table = entity === "venue" ? "exhibition_venue_mentions" : "exhibition_artist_mentions";
@@ -85,11 +149,43 @@ async function pendingMentions(db: SupabaseClient, entity: ResolutionEntity, lim
     .select(`*,exhibitions(title),source_records(raw_payload)`)
     .eq("is_active", true).in("resolution_status", ["pending", "failed"])
     .order("created_at", { ascending: true }).order("id", { ascending: true }).limit(limit);
-  if (mentionIds?.length) query = query.in("id", mentionIds);
+  if (mentionIds !== undefined) {
+    if (!mentionIds.length) return [];
+    query = query.in("id", mentionIds);
+  }
   if (workerId) query = query.eq("resolution_claimed_by", workerId);
   const { data, error } = await query;
   if (error) throw error;
   return ((data || []) as Mention[]).filter((row) => Boolean(row[sourceField]));
+}
+
+function safeHttpUrls(values: Array<string | null | undefined>) {
+  return [...new Set(values.flatMap((value) => {
+    if (!value) return [];
+    try { const url = new URL(value); return ["http:", "https:"].includes(url.protocol) ? [url.toString()] : []; }
+    catch { return []; }
+  }))];
+}
+
+export function venueFacilityEvidence(
+  mention: Pick<Mention, "source_venue_name" | "source_records">,
+  candidate: { labelJa: string | null; labelEn: string | null; aliases: string[]; officialUrl: string | null },
+): NonNullable<VenueEligibilityV3Input["facilityEvidence"]> {
+  const raw = mention.source_records?.raw_payload as ArtCommonsItem | undefined;
+  const normalized = raw?.id ? mapArtCommonsItem(raw) : null;
+  const sourceName = normalizeArtistName(String(mention.source_venue_name || ""));
+  const exactIdentity = [candidate.labelJa, candidate.labelEn, ...candidate.aliases]
+    .filter((value): value is string => Boolean(value))
+    .some((value) => normalizeArtistName(value) === sourceName);
+  const evidenceUrls = safeHttpUrls([normalized?.sourceUrl, normalized?.officialUrl, candidate.officialUrl]);
+  const today = new Date().toISOString().slice(0, 10);
+  const currentExhibition = Boolean(normalized?.occurrence.endDate && normalized.occurrence.endDate >= today);
+  return {
+    identityResult: exactIdentity ? "confirmed" : "uncertain",
+    relevanceResult: currentExhibition ? "eligible" : "uncertain",
+    activityResult: currentExhibition && evidenceUrls.length ? "active" : "unknown",
+    evidenceUrls,
+  };
 }
 
 async function updateOutcome(db: SupabaseClient, entity: ResolutionEntity, mention: Mention, item: ResolutionItem, workerId: string) {
@@ -141,22 +237,30 @@ async function applyVenueRelation(db: SupabaseClient, mention: Mention, venueId:
   return data as { status: string; relationCreated: boolean };
 }
 
-async function resolveVenue(db: SupabaseClient, mention: Mention, dryRun: boolean, workerId: string): Promise<ResolutionItem> {
+async function resolveVenue(db: SupabaseClient, mention: Mention, dryRun: boolean, workerId: string, dependencies: ResolutionDependencies): Promise<ResolutionItem> {
   const source = String(mention.source_venue_name);
   const base = { entityType: "venue" as const, mentionId: mention.id, sourceValue: source, sourceExhibition: mention.exhibitions?.title || mention.exhibition_id };
   const priorExternalId = String((mention.resolution_diagnostics as Record<string, unknown> | undefined)?.externalId || "");
   const existing = await resolveCanonicalVenue(db, { sourceName: source, sourceKey: /^Q\d+$/.test(priorExternalId) ? "wikidata" : null, externalId: priorExternalId || null });
   if (existing.status === "ambiguous") return { ...base, outcome: "ambiguous", candidateCount: existing.candidateIds.length, candidate: existing.candidates.map((row) => row.name).join(" / "), matchMethod: existing.matchMethod, reason: existing.reason };
   if (existing.status === "resolved" && existing.venueId) {
+    const eligibility = await getVenueEligibilityGate(db, { venueId: existing.venueId, sourceKey: "wikidata", externalId: priorExternalId || source });
+    if (eligibility.active && eligibility.decision !== "keep") {
+      return { ...base, outcome: "eligibility_review", candidateCount: 1, candidate: existing.candidates[0]?.name || null, externalId: priorExternalId || null, resolvedMasterId: existing.venueId, matchMethod: "venue_eligibility_gate", reason: `Existing Venue is ${eligibility.decision || "unclassified"} under the active eligibility policy; automatic relation is blocked` };
+    }
     const item: ResolutionItem = { ...base, outcome: "resolved_existing", candidateCount: 1, candidate: existing.candidates[0]?.name || null, externalId: priorExternalId || null, resolvedMasterId: existing.venueId, matchMethod: existing.matchMethod, reason: existing.reason };
     if (!dryRun) item.relationCreated = (await applyVenueRelation(db, mention, existing.venueId, item.matchMethod!, 1, item, workerId)).relationCreated;
     return item;
   }
-  const ranked = rankWikidataCandidates({ name: source }, await searchWikidataVenues(source, 10));
+  const ranked = rankWikidataCandidates({ name: source }, await dependencies.searchVenues(source, 10));
   const plausible = ranked.filter((candidate) => candidate.confidence >= PLAUSIBLE_VENUE_CONFIDENCE);
   if (!plausible.length) return { ...base, outcome: "no_candidate", candidateCount: 0, matchMethod: "wikidata_targeted_search", reason: "No plausible Wikidata Venue candidate" };
-  if (!isClearVenueCandidate(plausible)) return { ...base, outcome: "ambiguous", candidateCount: plausible.length, candidate: plausible.map((row) => `${row.labelJa || row.labelEn || row.id} (${row.confidence})`).join(" / "), externalId: plausible[0].id, matchMethod: "wikidata_targeted_search", reason: "Wikidata candidates did not meet the single clear candidate safety gate" };
   const selected = plausible[0];
+  const evidence = venueFacilityEvidence(mention, selected);
+  if (!isClearVenueCandidate(plausible) && !isClearVenueCandidateWithFacilityEvidence(plausible, evidence)) {
+    if (isSinglePlausibleVenueIdentity(plausible)) return { ...base, outcome: "eligibility_review", candidateCount: plausible.length, candidate: selected.labelJa || selected.labelEn || selected.id, candidateExternalIds: [selected.id], identityStatus: "candidate", matchMethod: "exhibition_facility_evidence", reason: "One plausible Venue identity was found, but exact facility relevance or current-operation evidence is insufficient" };
+    return { ...base, outcome: "ambiguous", candidateCount: plausible.length, candidate: plausible.map((row) => `${row.labelJa || row.labelEn || row.id} (${row.confidence})`).join(" / "), candidateExternalIds: plausible.map((row) => row.id), identityStatus: "candidate", matchMethod: "wikidata_targeted_search", reason: "Wikidata candidates did not meet the single clear candidate safety gate" };
+  }
   const priorId = await wikidataVenueMasterId(db, selected.id);
   if (priorId) {
     const eligibility = await getVenueEligibilityGate(db, { venueId: priorId, sourceKey: "wikidata", externalId: selected.id });
@@ -164,10 +268,13 @@ async function resolveVenue(db: SupabaseClient, mention: Mention, dryRun: boolea
       return { ...base, outcome: "eligibility_review", candidateCount: plausible.length, candidate: selected.labelJa || selected.labelEn || selected.id, externalId: selected.id, resolvedMasterId: priorId, matchMethod: "venue_eligibility_gate", reason: `Existing Venue is ${eligibility.decision || "unclassified"} under the active eligibility policy; automatic relation is blocked` };
     }
   }
-  const item: ResolutionItem = { ...base, outcome: priorId ? "resolved_existing" : "resolved_new_master", candidateCount: plausible.length, candidate: selected.labelJa || selected.labelEn || selected.id, externalId: selected.id, resolvedMasterId: priorId, matchMethod: "wikidata_targeted_single_clear", reason: `Single clear Wikidata Venue candidate (${selected.confidence}): ${selected.reasons.join("; ")}` };
+  if (!priorId && (evidence.identityResult !== "confirmed" || evidence.relevanceResult !== "eligible" || evidence.activityResult === "unknown")) {
+    return { ...base, outcome: "eligibility_review", candidateCount: plausible.length, candidate: selected.labelJa || selected.labelEn || selected.id, candidateExternalIds: [selected.id], identityStatus: "candidate", matchMethod: "exhibition_facility_evidence", reason: "Exhibition source does not establish exact facility identity, art relevance, and current operation strongly enough for automatic Venue creation" };
+  }
+  const item: ResolutionItem = { ...base, outcome: priorId ? "resolved_existing" : "resolved_new_master", candidateCount: plausible.length, candidate: selected.labelJa || selected.labelEn || selected.id, externalId: selected.id, identityStatus: "confirmed", resolvedMasterId: priorId, matchMethod: "wikidata_targeted_single_clear", reason: `Single clear Wikidata Venue candidate with Exhibition facility evidence (${selected.confidence}): ${selected.reasons.join("; ")}` };
   if (dryRun) return item;
   if (!priorId) {
-    const imported = await importWikidataVenues({ mode: "count", qids: [selected.id], targetedResolution: true, skipImageDiscovery: true }, db);
+    const imported = await dependencies.importVenues({ mode: "count", qids: [selected.id], targetedResolution: true, targetedFacilityEvidence: { [selected.id]: evidence }, skipImageDiscovery: true }, db);
     if (imported.errors.length) throw new Error(imported.errors.map((error) => error.message).join("; "));
   }
   const venueId = priorId || await wikidataVenueMasterId(db, selected.id);
@@ -177,14 +284,18 @@ async function resolveVenue(db: SupabaseClient, mention: Mention, dryRun: boolea
   return item;
 }
 
-async function resolveArtist(db: SupabaseClient, mention: Mention, dryRun: boolean, workerId: string): Promise<ResolutionItem> {
+async function resolveArtist(db: SupabaseClient, mention: Mention, dryRun: boolean, workerId: string, dependencies: ResolutionDependencies): Promise<ResolutionItem> {
   const source = String(mention.source_artist_name);
   const base = { entityType: "artist" as const, mentionId: mention.id, sourceValue: source, sourceExhibition: mention.exhibitions?.title || mention.exhibition_id };
-  const priorExternalId = String((mention.resolution_diagnostics as Record<string, unknown> | undefined)?.externalId || mention.targeted_import_qid || "");
+  if (mention.extraction_method !== "structured_source") {
+    return { ...base, outcome: "ambiguous", candidateCount: 0, identityStatus: "candidate", matchMethod: "structured_mention_required", reason: "Artist targeted resolution requires an explicit structured source mention" };
+  }
+  const priorDiagnostics = mention.resolution_diagnostics as Record<string, unknown> | undefined;
+  const priorExternalId = priorDiagnostics?.identityStatus === "confirmed" ? String(priorDiagnostics.externalId || "") : "";
   if (/^Q\d+$/.test(priorExternalId)) {
     const externalArtistId = await wikidataArtistMasterId(db, priorExternalId);
     if (externalArtistId) {
-      const item: ResolutionItem = { ...base, outcome: "resolved_existing", candidateCount: 1, externalId: priorExternalId, resolvedMasterId: externalArtistId, matchMethod: "source_external_id", reason: "Previously audited Wikidata external ID resolves to one Artist Master" };
+      const item: ResolutionItem = { ...base, outcome: "resolved_existing", candidateCount: 1, externalId: priorExternalId, identityStatus: "confirmed", resolvedMasterId: externalArtistId, matchMethod: "source_external_id", reason: "Previously confirmed Wikidata external ID resolves to one Artist Master" };
       if (!dryRun) { const { data, error } = await db.rpc("settle_exhibition_artist_mention", { p_mention_id: mention.id, p_worker_id: workerId, p_artist_id: externalArtistId, p_method: item.matchMethod, p_reason: item.reason, p_diagnostics: item }); if (error) throw error; item.relationCreated = Boolean((data as { relationCreated?: boolean })?.relationCreated); }
       return item;
     }
@@ -196,13 +307,13 @@ async function resolveArtist(db: SupabaseClient, mention: Mention, dryRun: boole
     if (!dryRun) { const { data, error } = await db.rpc("settle_exhibition_artist_mention", { p_mention_id: mention.id, p_worker_id: workerId, p_artist_id: existing.candidates[0].id, p_method: item.matchMethod, p_reason: item.reason, p_diagnostics: item }); if (error) throw error; item.relationCreated = Boolean((data as { relationCreated?: boolean })?.relationCreated); }
     return item;
   }
-  const [resolution] = await resolveWikidataArtistNames([source]);
+  const [resolution] = await dependencies.resolveArtistNames([source]);
   if (!resolution || resolution.status === "not_found") return { ...base, outcome: "no_candidate", candidateCount: 0, matchMethod: "wikidata_targeted_search", reason: "No exact Wikidata Artist label/alias candidate" };
-  if (resolution.status === "ambiguous" || !resolution.qid) return { ...base, outcome: "ambiguous", candidateCount: resolution.candidateQids.length, externalId: resolution.candidateQids[0] || null, matchMethod: "wikidata_targeted_search", reason: "Multiple exact Wikidata Artist candidates; human selection required" };
+  if (resolution.status === "ambiguous" || !resolution.qid) return { ...base, outcome: "ambiguous", candidateCount: resolution.candidateQids.length, candidateExternalIds: resolution.candidateQids, identityStatus: "candidate", matchMethod: "wikidata_targeted_search", reason: "Multiple exact Wikidata Artist candidates; human selection required" };
   const priorId = await wikidataArtistMasterId(db, resolution.qid);
-  const item: ResolutionItem = { ...base, outcome: priorId ? "resolved_existing" : "resolved_new_master", candidateCount: 1, externalId: resolution.qid, resolvedMasterId: priorId, matchMethod: "wikidata_targeted_exact", reason: "Single exact Wikidata Artist label/alias candidate" };
+  const item: ResolutionItem = { ...base, outcome: priorId ? "resolved_existing" : "resolved_new_master", candidateCount: 1, externalId: resolution.qid, identityStatus: "confirmed", resolvedMasterId: priorId, matchMethod: "wikidata_targeted_exact", reason: "Single exact Wikidata Artist label/alias candidate from an explicit structured Exhibition mention" };
   if (dryRun) return item;
-  if (!priorId) { const imported = await importWikidataArtists({ mode: "count", qids: [resolution.qid], skipImageDiscovery: true }, db); if (imported.errors.length) throw new Error(imported.errors.map((error) => error.message).join("; ")); }
+  if (!priorId) { const imported = await dependencies.importArtists({ mode: "count", qids: [resolution.qid], skipImageDiscovery: true }, db); if (imported.errors.length) throw new Error(imported.errors.map((error) => error.message).join("; ")); }
   const artistId = priorId || await wikidataArtistMasterId(db, resolution.qid);
   if (!artistId) return { ...item, outcome: "ambiguous", resolvedMasterId: null, reason: "Targeted importer retained the Wikidata identity as a candidate instead of applying it" };
   item.resolvedMasterId = artistId;
@@ -213,51 +324,112 @@ async function resolveArtist(db: SupabaseClient, mention: Mention, dryRun: boole
 }
 
 export async function getResolutionOverview(db: SupabaseClient = createSupabaseAdminClient()) {
-  const [venue, artist] = await Promise.all([
-    db.from("exhibition_venue_mentions").select("id,resolution_status,source_venue_name,match_method,match_reason,resolution_diagnostics,matched_venue_id,exhibitions(title)").eq("is_active", true).order("updated_at", { ascending: false }),
-    db.from("exhibition_artist_mentions").select("id,resolution_status,source_artist_name,match_method:extraction_method,match_reason,resolution_diagnostics,matched_artist_id,exhibitions(title)").eq("is_active", true).order("updated_at", { ascending: false }),
+  const entities = ["venue", "artist"] as const;
+  const statusCounts = await Promise.all(entities.flatMap((entity) => RESOLUTION_OVERVIEW_STATUSES.map(async (status) => {
+    const table = entity === "venue" ? "exhibition_venue_mentions" : "exhibition_artist_mentions";
+    const { count, error } = await db.from(table).select("id", { count: "exact", head: true }).eq("is_active", true).eq("resolution_status", status);
+    if (error) throw error;
+    return { entity, status, count: count || 0 };
+  })));
+  const [venueItems, artistItems] = await Promise.all([
+    db.from("exhibition_venue_mentions").select("id,resolution_status,source_venue_name,match_method,match_reason,resolution_diagnostics,matched_venue_id,exhibitions(title)").eq("is_active", true).in("resolution_status", ["ambiguous", "no_candidate"]).order("updated_at", { ascending: false }).limit(100),
+    db.from("exhibition_artist_mentions").select("id,resolution_status,source_artist_name,match_method:extraction_method,match_reason,resolution_diagnostics,matched_artist_id,exhibitions(title)").eq("is_active", true).in("resolution_status", ["ambiguous", "no_candidate"]).order("updated_at", { ascending: false }).limit(100),
   ]);
-  if (venue.error) throw venue.error; if (artist.error) throw artist.error;
-  const rows: ResolutionOverviewRow[] = [...(venue.data || []).map((row) => ({ ...row, entity_type: "venue" as const, source_value: row.source_venue_name, resolved_master_id: row.matched_venue_id })), ...(artist.data || []).map((row) => ({ ...row, entity_type: "artist" as const, source_value: row.source_artist_name, resolved_master_id: row.matched_artist_id }))];
-  return buildResolutionOverview(rows);
+  if (venueItems.error) throw venueItems.error;
+  if (artistItems.error) throw artistItems.error;
+  const count = (entity: ResolutionEntity, status: typeof RESOLUTION_OVERVIEW_STATUSES[number]) => statusCounts.find((row) => row.entity === entity && row.status === status)?.count || 0;
+  const items = [
+    ...(venueItems.data || []).map((row) => ({ ...row, entity_type: "venue" as const, source_value: row.source_venue_name, resolved_master_id: row.matched_venue_id })),
+    ...(artistItems.data || []).map((row) => ({ ...row, entity_type: "artist" as const, source_value: row.source_artist_name, resolved_master_id: row.matched_artist_id })),
+  ].slice(0, 100);
+  return {
+    counts: {
+      pending: count("venue", "pending") + count("artist", "pending"), resolved: count("venue", "resolved") + count("artist", "resolved"),
+      ambiguous: count("venue", "ambiguous") + count("artist", "ambiguous"), no_candidate: count("venue", "no_candidate") + count("artist", "no_candidate"),
+      failed: count("venue", "failed") + count("artist", "failed"),
+      venuePending: count("venue", "pending"), artistPending: count("artist", "pending"), venueFailed: count("venue", "failed"), artistFailed: count("artist", "failed"),
+      venueAmbiguous: count("venue", "ambiguous"), artistAmbiguous: count("artist", "ambiguous"), venueNoCandidate: count("venue", "no_candidate"), artistNoCandidate: count("artist", "no_candidate"),
+    },
+    items,
+  };
 }
 
-export async function runTargetedMasterResolution(options: { dryRun?: boolean; batchSize?: number; entityType?: ResolutionEntity | "all"; mentionIds?: string[] } = {}, db: SupabaseClient = createSupabaseAdminClient()): Promise<ResolutionResult> {
-  const startedAt = Date.now();
+async function remainingMentions(db: SupabaseClient, entityType: ResolutionEntity | "all", mentionIds: string[] | undefined) {
+  const entities: ResolutionEntity[] = entityType === "all" ? ["venue", "artist"] : [entityType];
+  let total = 0;
+  for (const entity of entities) {
+    const table = entity === "venue" ? "exhibition_venue_mentions" : "exhibition_artist_mentions";
+    if (mentionIds !== undefined && !mentionIds.length) continue;
+    let query = db.from(table).select("id", { count: "exact", head: true }).eq("is_active", true).in("resolution_status", ["pending", "failed"]).lt("resolution_attempts", MAX_RESOLUTION_ATTEMPTS);
+    if (mentionIds !== undefined) query = query.in("id", mentionIds);
+    const { count, error } = await query;
+    if (error) throw error;
+    total += count || 0;
+  }
+  return total;
+}
+
+export async function runTargetedMasterResolution(options: { dryRun?: boolean; batchSize?: number; entityType?: ResolutionEntity | "all"; mentionIds?: string[]; runtimeBudgetMs?: number; now?: () => number } = {}, db: SupabaseClient = createSupabaseAdminClient(), dependencies: ResolutionDependencies = defaultResolutionDependencies): Promise<ResolutionResult> {
+  const now = options.now || Date.now;
+  const startedAt = now();
   const dryRun = options.dryRun !== false; const limit = clampResolutionBatchSize(options.batchSize); const entityType = options.entityType || "all";
-  const mentionIds = [...new Set((options.mentionIds || []).filter((value) => /^[0-9a-f-]{36}$/i.test(value)))].slice(0, MAX_RESOLUTION_BATCH_SIZE);
+  const scope = normalizeResolutionScope(options.mentionIds);
+  const mentionIds = scope.explicit ? scope.ids : undefined;
+  const runtimeBudgetMs = Math.max(1_000, Math.min(DEFAULT_RESOLUTION_RUNTIME_BUDGET_MS, Math.floor(options.runtimeBudgetMs || DEFAULT_RESOLUTION_RUNTIME_BUDGET_MS)));
   const workerId = randomUUID();
-  const result: ResolutionResult = { dryRun, runId: null, scanned: 0, items: [], venue: emptyCounts(), artist: emptyCounts(), tierChanges: { venue: 0, artist: 0 }, durationMs: 0 };
+  const result: ResolutionResult = { dryRun, runId: null, scanned: 0, items: [], venue: emptyCounts(), artist: emptyCounts(), tierChanges: { venue: 0, artist: 0 }, durationMs: 0, continuation: { explicitScope: scope.explicit, remaining: 0, hasMore: false, runtimeBudgetReached: false }, fatalError: null };
   let runId: string | null = null;
-  const venueTierBefore = dryRun ? null : await tierSnapshot(db, "venues");
-  const artistTierBefore = dryRun ? null : await tierSnapshot(db, "artists");
-  if (!dryRun) {
-    const { data: source } = await db.from("data_sources").select("id").eq("key", "art_commons_jpsearch").single();
-    const { data, error } = await db.from("import_runs").insert({ data_source_id: source?.id, operation_type: "targeted_master_resolution", status: "running", requested_count: limit, metrics: { entityType, batchSize: limit, scopedMentionCount: mentionIds.length } }).select("id").single();
-    if (error) throw error; runId = data.id as string; result.runId = runId;
-    const claim = await db.rpc("claim_exhibition_resolution_mentions", { p_worker_id: workerId, p_limit: limit, p_entity_type: entityType, p_mention_ids: mentionIds.length ? mentionIds : null, p_lease_seconds: 300 });
-    if (claim.error) throw claim.error;
+  try {
+    if (scope.explicit && scope.ids.length === 0) return result;
+    if (!dryRun) {
+      const { data: source, error: sourceError } = await db.from("data_sources").select("id").eq("key", "art_commons_jpsearch").single();
+      if (sourceError) throw sourceError;
+      const { data, error } = await db.from("import_runs").insert({ data_source_id: source?.id, operation_type: "targeted_master_resolution", status: "running", requested_count: limit, metrics: { entityType, batchSize: limit, scopedMentionCount: mentionIds?.length ?? null, explicitScope: scope.explicit } }).select("id").single();
+      if (error) throw error; runId = data.id as string; result.runId = runId;
+      const claim = await db.rpc("claim_exhibition_resolution_mentions", { p_worker_id: workerId, p_limit: limit, p_entity_type: entityType, p_mention_ids: mentionIds ?? null, p_lease_seconds: 300 });
+      if (claim.error) throw claim.error;
+    }
+    const venueRows = entityType === "artist" ? [] : await pendingMentions(db, "venue", limit, mentionIds, dryRun ? undefined : workerId);
+    const artistRows = entityType === "venue" ? [] : await pendingMentions(db, "artist", Math.max(0, limit - venueRows.length), mentionIds, dryRun ? undefined : workerId);
+    for (const [entity, rows] of [["venue", venueRows], ["artist", artistRows]] as const) for (const mention of rows) {
+      if (now() - startedAt >= runtimeBudgetMs) { result.continuation.runtimeBudgetReached = true; break; }
+      let item: ResolutionItem;
+      try { item = entity === "venue" ? await resolveVenue(db, mention, dryRun, workerId, dependencies) : await resolveArtist(db, mention, dryRun, workerId, dependencies); }
+      catch (error) { item = { entityType: entity, mentionId: mention.id, sourceValue: String(entity === "venue" ? mention.source_venue_name : mention.source_artist_name), sourceExhibition: mention.exhibitions?.title || mention.exhibition_id, outcome: "failed", candidateCount: 0, reason: resolutionErrorMessage(error) }; }
+      result.items.push(item); result[entity][item.outcome] += 1;
+      if (!dryRun && ["eligibility_review", "ambiguous", "no_candidate", "failed"].includes(item.outcome)) await updateOutcome(db, entity, mention, item, workerId);
+    }
+    result.scanned = result.items.length;
+    const resolved = result.venue.resolved_existing + result.venue.resolved_new_master + result.artist.resolved_existing + result.artist.resolved_new_master;
+    if (!dryRun && resolved) {
+      const venueRefresh = await db.rpc("refresh_venue_priority_tiers", { p_as_of: new Date().toISOString().slice(0, 10) });
+      const artistRefresh = await db.rpc("refresh_artist_priority_tiers", { p_as_of: new Date().toISOString().slice(0, 10) });
+      if (venueRefresh.error) throw venueRefresh.error;
+      if (artistRefresh.error) throw artistRefresh.error;
+      result.tierChanges.venue = updatedCount(venueRefresh.data);
+      result.tierChanges.artist = updatedCount(artistRefresh.data);
+    }
+  } catch (error) {
+    result.fatalError = resolutionErrorMessage(error);
+  } finally {
+    if (!dryRun && runId) {
+      const release = await db.rpc("release_exhibition_resolution_claims", { p_worker_id: workerId });
+      if (release.error && !result.fatalError) result.fatalError = release.error.message;
+    }
+    try {
+      result.continuation.remaining = await remainingMentions(db, entityType, mentionIds);
+      result.continuation.hasMore = result.continuation.remaining > 0;
+    } catch (error) {
+      if (!result.fatalError) result.fatalError = resolutionErrorMessage(error, "Resolution continuation count failed");
+    }
+    result.durationMs = now() - startedAt;
+    if (!dryRun && runId) {
+      const failed = result.venue.failed + result.artist.failed + (result.fatalError ? 1 : 0);
+      const resolved = result.venue.resolved_existing + result.venue.resolved_new_master + result.artist.resolved_existing + result.artist.resolved_new_master;
+      const status = result.fatalError ? (result.scanned ? "partial" : "failed") : result.continuation.hasMore || failed ? "partial" : "completed";
+      const { error } = await db.from("import_runs").update({ status, fetched_count: result.scanned, created_count: result.venue.resolved_new_master + result.artist.resolved_new_master, updated_count: resolved, skipped_count: result.venue.skipped + result.artist.skipped, error_count: failed, errors: result.fatalError ? [{ message: result.fatalError }] : null, metrics: result, finished_at: new Date().toISOString() }).eq("id", runId);
+      if (error && !result.fatalError) result.fatalError = error.message;
+    }
   }
-  const venueRows = entityType === "artist" ? [] : await pendingMentions(db, "venue", limit, mentionIds, dryRun ? undefined : workerId);
-  const artistRows = entityType === "venue" ? [] : await pendingMentions(db, "artist", Math.max(0, limit - venueRows.length), mentionIds, dryRun ? undefined : workerId);
-  for (const [entity, rows] of [["venue", venueRows], ["artist", artistRows]] as const) for (const mention of rows) {
-    let item: ResolutionItem;
-    try { item = entity === "venue" ? await resolveVenue(db, mention, dryRun, workerId) : await resolveArtist(db, mention, dryRun, workerId); }
-    catch (error) { item = { entityType: entity, mentionId: mention.id, sourceValue: String(entity === "venue" ? mention.source_venue_name : mention.source_artist_name), sourceExhibition: mention.exhibitions?.title || mention.exhibition_id, outcome: "failed", candidateCount: 0, reason: error instanceof Error ? error.message : "Targeted resolution failed" }; }
-    result.items.push(item); result[entity][item.outcome] += 1;
-    if (!dryRun && ["eligibility_review", "ambiguous", "no_candidate", "failed"].includes(item.outcome)) await updateOutcome(db, entity, mention, item, workerId);
-  }
-  result.scanned = result.items.length;
-  if (!dryRun) {
-    const venueRefresh = await db.rpc("refresh_venue_priority_tiers", { p_as_of: new Date().toISOString().slice(0, 10) });
-    const artistRefresh = await db.rpc("refresh_artist_priority_tiers", { p_as_of: new Date().toISOString().slice(0, 10) });
-    if (venueRefresh.error) throw venueRefresh.error; if (artistRefresh.error) throw artistRefresh.error;
-    result.tierChanges.venue = changedTiers(venueTierBefore!, await tierSnapshot(db, "venues"));
-    result.tierChanges.artist = changedTiers(artistTierBefore!, await tierSnapshot(db, "artists"));
-    const failed = result.venue.failed + result.artist.failed; const resolved = result.venue.resolved_existing + result.venue.resolved_new_master + result.artist.resolved_existing + result.artist.resolved_new_master;
-    result.durationMs = Date.now() - startedAt;
-    await db.from("import_runs").update({ status: failed ? "partial" : "completed", fetched_count: result.scanned, created_count: result.venue.resolved_new_master + result.artist.resolved_new_master, updated_count: resolved, skipped_count: result.venue.skipped + result.artist.skipped, error_count: failed, metrics: result, finished_at: new Date().toISOString() }).eq("id", runId);
-  }
-  result.durationMs = Date.now() - startedAt;
   return result;
 }

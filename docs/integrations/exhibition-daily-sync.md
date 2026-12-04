@@ -37,7 +37,7 @@ SourceからMentionが一時的に消えてもRelationを即削除しない。`l
 
 ## Operation and failure isolation
 
-AdminのDry RunはDB変更なしでNew / Changed / UnchangedとRelation予定を返す。Applyは`operation_type=exhibition_daily_sync`の`import_runs.metrics`へ集計を残し、今回upsertした未解決mention IDだけを別のTargeted Resolution jobへ渡す。1 recordまたは1 mentionの失敗は他recordを止めない。Japan Searchのtimeout、429、5xxはbounded exponential backoffで最大3回試行する。
+AdminのDry RunはDB変更なしでNew / Changed / UnchangedとRelation予定を返す。Applyは`operation_type=exhibition_daily_sync`の`import_runs.metrics`へ集計を残し、今回upsertした未解決mention IDだけをresponseのhandoffとして返す。Daily Sync HTTP request内ではTargeted Resolutionを実行しない。Admin clientはImport成功後にexact scopeを最大50件ずつ別requestで渡し、残余があれば継続する。したがってResolutionの失敗は成功済みImportを失敗へ戻さない。1 recordまたは1 mentionの失敗は他recordを止めない。Japan Searchのtimeout、429、5xxはbounded exponential backoffで最大3回試行する。
 
 Workerはexisting mention ledger上のlease、bounded batch、claim owner検証、atomic settlementを利用する。Scheduler / alert / notificationの実運用設定はOrders 120 / 130が所有する。
 

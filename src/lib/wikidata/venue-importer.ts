@@ -10,7 +10,7 @@ import { discoverWikidataVenuePage, discoverWikidataVenues, type DiscoveredWikid
 import { mapWikidataVenue } from "./venue-mapper";
 import { WIKIDATA_VENUE_CLASSES } from "./venue-type-mapper";
 import type { WikidataVenue, WikidataVenueImportSummary } from "./venue-import-types";
-import { assessVenueEligibilityV3 } from "./venue-eligibility-v3";
+import { assessVenueEligibilityV3, type VenueEligibilityV3Input } from "./venue-eligibility-v3";
 import { createVenueWithEligibility, evaluateVenueAcquisitionEligibility } from "./venue-eligibility-ledger";
 import {
   claimVenueDiscoveryInventory,
@@ -429,9 +429,10 @@ async function processWikidataVenueCore(input: {
   mode: "count" | "full";
   result: WikidataVenueImportSummary;
   targetedResolution?: boolean;
+  targetedFacilityEvidence?: Record<string, NonNullable<VenueEligibilityV3Input["facilityEvidence"]>>;
   skipImageDiscovery?: boolean;
 }): Promise<VenueCoreResult> {
-  const { db, dataSourceId, existing, venue, runtime, mode, result, targetedResolution = false, skipImageDiscovery = false } = input;
+  const { db, dataSourceId, existing, venue, runtime, mode, result, targetedResolution = false, targetedFacilityEvidence, skipImageDiscovery = false } = input;
   const { before: existingSource, stored, checksum } = await upsertSourceRecord(db, dataSourceId, venue, null);
   if (shouldSkipWikidataVenue(existingSource, checksum)) {
     result.unchanged += 1;
@@ -463,6 +464,7 @@ async function processWikidataVenueCore(input: {
     countryCode: venue.countryCode,
     relationCounts: {},
     relationCountsComplete: true,
+    facilityEvidence: targetedFacilityEvidence?.[venue.qid] || null,
   };
   const eligibility = await evaluateVenueAcquisitionEligibility(db, eligibilityInput);
   if (!eligibility.allowed) {
@@ -547,6 +549,7 @@ export async function importWikidataVenues(input: {
   runtimeBudgetMs?: number;
   now?: () => number;
   targetedResolution?: boolean;
+  targetedFacilityEvidence?: Record<string, NonNullable<VenueEligibilityV3Input["facilityEvidence"]>>;
   skipImageDiscovery?: boolean;
 }, db: SupabaseClient = createSupabaseAdminClient()): Promise<WikidataVenueImportSummary> {
   const runtime = input.runtime || "local";
@@ -617,6 +620,7 @@ export async function importWikidataVenues(input: {
           mode: input.mode,
           result,
           targetedResolution: input.targetedResolution,
+          targetedFacilityEvidence: input.targetedFacilityEvidence,
           skipImageDiscovery: input.skipImageDiscovery,
         });
       } catch (error) {

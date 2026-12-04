@@ -258,6 +258,7 @@ Table exhibition_artist_mentions {
   last_attempted_at timestamptz
   resolved_at timestamptz
   resolution_claimed_by text
+  resolution_claimed_at timestamptz
   resolution_claim_expires_at timestamptz
 
   indexes {
@@ -353,6 +354,7 @@ Table exhibition_venue_mentions {
   last_attempted_at timestamptz
   resolved_at timestamptz
   resolution_claimed_by text
+  resolution_claimed_at timestamptz
   resolution_claim_expires_at timestamptz
 
   indexes {

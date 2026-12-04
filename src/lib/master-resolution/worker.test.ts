@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { matchArtistMention } from "@/lib/artist-matching/mention";
 import { chooseVenueResolution } from "@/lib/venue-resolution/shared";
-import { buildResolutionOverview, clampResolutionBatchSize, isClearVenueCandidate } from "./worker";
+import { buildResolutionOverview, clampResolutionBatchSize, isClearVenueCandidate, normalizeResolutionScope, venueFacilityEvidence } from "./worker";
 
 describe("targeted master resolution policy", () => {
   it("uses a bounded production-friendly batch", () => {
@@ -50,5 +50,27 @@ describe("targeted master resolution policy", () => {
     expect(overview.counts.venueAmbiguous).toBe(1);
     expect(overview.items).toHaveLength(1);
     expect(overview.items[0].id).toBe("human-gate");
+  });
+
+  it("keeps an explicit invalid or empty scope empty instead of expanding to backlog", () => {
+    expect(normalizeResolutionScope(undefined)).toEqual({ explicit: false, ids: [] });
+    expect(normalizeResolutionScope([])).toEqual({ explicit: true, ids: [] });
+    expect(normalizeResolutionScope(["not-a-uuid", "00000000-0000-4000-8000-000000000001"]))
+      .toEqual({ explicit: true, ids: ["00000000-0000-4000-8000-000000000001"] });
+  });
+
+  it("does not truncate a scoped handoff above the worker batch size", () => {
+    const ids = Array.from({ length: 75 }, (_, index) => `00000000-0000-4000-8000-${String(index).padStart(12, "0")}`);
+    expect(normalizeResolutionScope(ids).ids).toHaveLength(75);
+  });
+
+  it("derives auditable current facility evidence from an exact Exhibition source identity", () => {
+    const future = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+    const evidence = venueFacilityEvidence({
+      source_venue_name: "テスト美術館 本館",
+      source_records: { raw_payload: { id: "fixture", common: { title: "展覧会", location: ["テスト美術館 本館"], temporal: [future, future], linkUrl: "https://source.example/exhibition" }, "exhib-ホームページ-u": "https://museum.example/exhibition" } },
+    }, { labelJa: "テスト美術館 本館", labelEn: null, aliases: [], officialUrl: "https://museum.example/" });
+    expect(evidence).toMatchObject({ identityResult: "confirmed", relevanceResult: "eligible", activityResult: "active" });
+    expect(evidence.evidenceUrls).toEqual(expect.arrayContaining(["https://source.example/exhibition", "https://museum.example/"]));
   });
 });
