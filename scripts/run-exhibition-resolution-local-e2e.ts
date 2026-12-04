@@ -7,10 +7,20 @@ import type { WikidataVenueCandidate } from "../src/lib/wikidata/types";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
 const serviceRole = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
-if (!/^http:\/\/(127\.0\.0\.1|localhost):54321\/?$/.test(url)) {
-  throw new Error("LOCAL Supabase target is required for the Exhibition resolution E2E fixture");
+const stg = process.argv.includes("--stg");
+const unknownArguments = process.argv.slice(2).filter((argument) => argument !== "--stg");
+if (unknownArguments.length) throw new Error(`Unexpected argument: ${unknownArguments[0]}`);
+if (stg) {
+  if (process.env.MUUZEE_STG_PROJECT_REF !== "steibqgeoqcsfsafaqcv") {
+    throw new Error("Exact Muuzee STG project confirmation is required");
+  }
+  if (url !== "https://steibqgeoqcsfsafaqcv.supabase.co") {
+    throw new Error("Approved Muuzee STG Supabase target is required");
+  }
+} else if (!/^http:\/\/(127\.0\.0\.1|localhost):54321\/?$/.test(url)) {
+  throw new Error("LOCAL Supabase target is required unless --stg is explicit");
 }
-if (!serviceRole) throw new Error("LOCAL SUPABASE_SERVICE_ROLE_KEY is required");
+if (!serviceRole) throw new Error("SUPABASE_SERVICE_ROLE_KEY is required");
 
 const db = createClient(url, serviceRole, { auth: { persistSession: false, autoRefreshToken: false } });
 const prefix = `order34426-${Date.now()}`;
@@ -287,7 +297,8 @@ async function main() {
   invariant(manualVenue.data?.source === "manual" && manualArtist.data?.source === "manual", "Manual provenance was overwritten");
 
   process.stdout.write(`${JSON.stringify({
-    fixture: "Order 344.26 LOCAL E2E",
+    fixture: "Order 344.26 Exhibition resolution E2E",
+    target: stg ? "STG" : "LOCAL",
     resolvedMatrix: { venueExisting: 2, venueNew: 2, artistExisting: 2, artistNew: 2 },
     ambiguity: "isolated",
     insufficientEvidence: "isolated",

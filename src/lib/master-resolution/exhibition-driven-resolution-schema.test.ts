@@ -5,6 +5,7 @@ const migration = readFileSync("supabase/migrations/202612040001_exhibition_reso
 const worker = readFileSync("src/lib/master-resolution/worker.ts", "utf8");
 const dailySyncRoute = readFileSync("src/app/api/admin/imports/daily-sync/route.ts", "utf8");
 const dailySyncForm = readFileSync("src/components/admin/daily-sync-form.tsx", "utf8");
+const e2eRunner = readFileSync("scripts/run-exhibition-resolution-local-e2e.ts", "utf8");
 
 describe("exhibition-driven Master resolution safety contract", () => {
   it("claims the existing mention ledgers with bounded leases and SKIP LOCKED", () => {
@@ -44,5 +45,12 @@ describe("exhibition-driven Master resolution safety contract", () => {
     expect(dailySyncForm).toContain('/api/admin/imports/targeted-resolution');
     expect(worker).toContain("normalizeResolutionScope");
     expect(worker).not.toContain("slice(0, MAX_RESOLUTION_BATCH_SIZE)");
+  });
+
+  it("hard-binds the remote E2E canary to the approved STG project", () => {
+    expect(e2eRunner).toContain('process.argv.includes("--stg")');
+    expect(e2eRunner).toContain('process.env.MUUZEE_STG_PROJECT_REF !== "steibqgeoqcsfsafaqcv"');
+    expect(e2eRunner).toContain('url !== "https://steibqgeoqcsfsafaqcv.supabase.co"');
+    expect(e2eRunner).not.toContain("lqinmolonctddovltujy");
   });
 });
