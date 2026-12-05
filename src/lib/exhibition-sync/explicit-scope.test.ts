@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { normalizeExplicitDailySyncScope, runExhibitionDailySync } from "./daily-sync";
+import { normalizeExplicitDailySyncScope, runExhibitionDailySync, safeRecordApplyFailure } from "./daily-sync";
 
 describe("Exhibition Daily Sync explicit execution scope", () => {
   it("deduplicates IDs while preserving their approved order", () => {
@@ -32,5 +32,17 @@ describe("Exhibition Daily Sync explicit execution scope", () => {
       sampleLimit: 1,
       externalIds: ["exhib-1", "exhib-2"],
     }, db as unknown as SupabaseClient)).rejects.toThrow("Explicit Exhibition scope exceeds sample limit");
+  });
+});
+
+describe("safeRecordApplyFailure", () => {
+  it("keeps only allowlisted stage and DB code without provider messages", () => {
+    const result = safeRecordApplyFailure("relations", { code: "23514", message: "synthetic-secret-value" });
+    expect(result).toEqual({ message: "Record apply failed safely", stage: "relations", code: "23514" });
+    expect(JSON.stringify(result)).not.toContain("synthetic-secret-value");
+  });
+
+  it("drops nonstandard provider codes", () => {
+    expect(safeRecordApplyFailure("provenance", { code: "token=synthetic-secret-value" })).toEqual({ message: "Record apply failed safely", stage: "provenance" });
   });
 });

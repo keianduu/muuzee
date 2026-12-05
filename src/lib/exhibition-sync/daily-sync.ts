@@ -23,12 +23,20 @@ const MAX_EXPLICIT_EXTERNAL_IDS = 30;
 export type DailySyncOptions = { dryRun?: boolean; keyword?: string; dateFrom?: string; dateTo?: string; sampleLimit?: number; backfillExisting?: boolean; externalIds?: string[] };
 export type DailySyncResult = {
   dryRun: boolean; runId: string | null; dateFrom: string; dateTo: string; sourceHitCount: number; scanned: number; discovered: number; externalIds: string[]; durationMs: number;
-  newExhibitions: number; changedExhibitions: number; unchangedExhibitions: number; ended: number; stale: number; errors: Array<{ externalId?: string; message: string }>;
+  newExhibitions: number; changedExhibitions: number; unchangedExhibitions: number; ended: number; stale: number; errors: Array<{ externalId?: string; message: string; stage?: string; code?: string }>;
   venueResolved: number; venueUnresolved: number; venueAmbiguous: number; venueTargetedHandoffs: number; newVenues: number;
   artistMentions: number; artistResolved: number; artistUnresolved: number; artistAmbiguous: number; artistTargetedHandoffs: number; newArtists: number;
   occurrenceCreated: number; artistRelationsCreated: number; relationDuplicates: number; backfilled: number; venueTierChanges: number; artistTierChanges: number;
   resolutionMentionIds: { venue: string[]; artist: string[] };
 };
+
+type RecordApplyStage = "source_record" | "source_images" | "exhibition" | "provenance" | "source_link" | "primary_image" | "relations";
+
+export function safeRecordApplyFailure(stage: RecordApplyStage, caught: unknown) {
+  const candidate = caught && typeof caught === "object" && "code" in caught ? String((caught as { code?: unknown }).code || "") : "";
+  const code = /^[A-Z0-9]{5}$/.test(candidate) ? candidate : undefined;
+  return { message: "Record apply failed safely", stage, ...(code ? { code } : {}) };
+}
 
 export function normalizeExplicitDailySyncScope(externalIds: unknown): string[] | undefined {
   if (externalIds == null) return undefined;
@@ -223,12 +231,16 @@ async function resolveRelations(db: SupabaseClient, exhibitionId: string, source
 }
 
 async function applyRecord(db: SupabaseClient, sourceId: string, scanned: Scanned, artists: MatchableArtist[], result: DailySyncResult, preResolvedVenue?: VenueResolution) {
+  let stage: RecordApplyStage = "source_record";
+  try {
   const now = new Date().toISOString();
   const sourceUrl = scanned.normalized.sourceUrl;
   const values = { data_source_id: sourceId, external_id: scanned.raw.id, source_url: sourceUrl, raw_payload: scanned.raw, checksum: scanned.checksum, source_updated_at: scanned.normalized.sourceUpdatedAt, fetched_at: now, last_seen_at: now, last_changed_at: scanned.classification === "unchanged" ? scanned.existing?.last_changed_at || now : now };
   const { data: stored, error: storeError } = await db.from("source_records").upsert(values, { onConflict: "data_source_id,external_id" }).select("id,exhibition_id").single();
   if (storeError || !stored) throw storeError || new Error("Source record could not be stored");
+  stage = "source_images";
   await syncSourceImageCandidates(db, stored.id as string, scanned.raw);
+  stage = "exhibition";
   let exhibitionId = (stored.exhibition_id || scanned.existing?.exhibition_id) as string | null;
   if (!exhibitionId) {
     const slug = importedSlug(scanned.normalized.title, scanned.normalized.externalId);
@@ -241,17 +253,25 @@ async function applyRecord(db: SupabaseClient, sourceId: string, scanned: Scanne
       exhibitionId = data.id as string;
     }
   } else if (scanned.classification === "changed") {
+    stage = "provenance";
     const applicable = await writeProvenance(db, exhibitionId, stored.id as string, sourceUrl, { title: scanned.normalized.title, title_en: scanned.normalized.titleEn, description: scanned.normalized.description, exhibition_type: scanned.normalized.exhibitionType, official_url: scanned.normalized.officialUrl });
     if (Object.keys(applicable).length) {
       const { error } = await db.from("exhibitions").update(applicable).eq("id", exhibitionId);
       if (error) throw error;
     }
   }
+  stage = "provenance";
   if (scanned.classification === "new") await writeProvenance(db, exhibitionId, stored.id as string, sourceUrl, { title: scanned.normalized.title, title_en: scanned.normalized.titleEn, description: scanned.normalized.description, exhibition_type: scanned.normalized.exhibitionType, official_url: scanned.normalized.officialUrl });
+  stage = "source_link";
   const { error: linkError } = await db.from("source_records").update({ exhibition_id: exhibitionId }).eq("id", stored.id);
   if (linkError) throw linkError;
+  stage = "primary_image";
   await autoSetPreferredMasterCandidatePrimary("exhibitions", exhibitionId, db);
+  stage = "relations";
   await resolveRelations(db, exhibitionId, stored.id as string, scanned.normalized, scanned.raw, artists, result, false, preResolvedVenue);
+  } catch (caught) {
+    throw safeRecordApplyFailure(stage, caught);
+  }
 }
 
 export async function runExhibitionDailySync(options: DailySyncOptions = {}, db: SupabaseClient = createSupabaseAdminClient()): Promise<DailySyncResult> {
@@ -293,7 +313,12 @@ export async function runExhibitionDailySync(options: DailySyncOptions = {}, db:
   const artistBefore = await tierSnapshot(db, "artists");
   for (const record of scanned.records) {
     try { await applyRecord(db, sourceId, record, artists, result, venueResolutions.get(venueResolutionKey({ sourceName: record.normalized.venue.name }))); }
-    catch { result.errors.push({ externalId: record.raw.id, message: "Record apply failed safely" }); }
+    catch (caught) {
+      const failure = caught && typeof caught === "object" && "stage" in caught
+        ? caught as ReturnType<typeof safeRecordApplyFailure>
+        : safeRecordApplyFailure("relations", caught);
+      result.errors.push({ externalId: record.raw.id, ...failure });
+    }
   }
   if (options.backfillExisting) {
     const selectedIds = new Set(scanned.records.map((record) => record.raw.id));
