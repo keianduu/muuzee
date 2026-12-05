@@ -50,6 +50,8 @@ describe("exhibition-driven Master resolution safety contract", () => {
   it("hard-binds the remote E2E canary to the approved STG project", () => {
     expect(e2eRunner).toContain('process.argv.includes("--stg")');
     expect(e2eRunner).toContain('process.env.MUUZEE_STG_PROJECT_REF !== "steibqgeoqcsfsafaqcv"');
+    expect(e2eRunner).toContain('fixture.startsWith("order34426-")');
+    expect(e2eRunner).toContain('like("slug", "order34426-%")');
     expect(e2eRunner).toContain('url !== "https://steibqgeoqcsfsafaqcv.supabase.co"');
     expect(e2eRunner).not.toContain("lqinmolonctddovltujy");
   });

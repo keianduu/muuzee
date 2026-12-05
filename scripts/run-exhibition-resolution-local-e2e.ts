@@ -31,6 +31,8 @@ const created = {
   sources: [] as string[],
   runs: [] as string[],
 };
+const CONTROLLED_VENUE_QIDS = ["Q990344261", "Q990344262", "Q990344263", "Q990344264"];
+const CONTROLLED_ARTIST_QIDS = ["Q990344271", "Q990344272"];
 
 function invariant(value: unknown, message: string): asserts value {
   if (!value) throw new Error(message);
@@ -205,7 +207,31 @@ async function cleanup() {
   if (created.runs.length) await db.from("import_runs").delete().in("id", created.runs);
 }
 
+async function cleanupStaleSyntheticFixture() {
+  const controlledQids = [...CONTROLLED_VENUE_QIDS, ...CONTROLLED_ARTIST_QIDS];
+  const { data: rows, error } = await db
+    .from("source_records")
+    .select("id,venue_id,artist_id,raw_payload")
+    .in("external_id", controlledQids);
+  if (error) throw error;
+  const stale = (rows || []).filter((row) => {
+    const fixture = row.raw_payload && typeof row.raw_payload === "object"
+      ? (row.raw_payload as { fixture?: unknown }).fixture
+      : null;
+    return typeof fixture === "string" && fixture.startsWith("order34426-");
+  });
+  const sourceIds = stale.map((row) => row.id);
+  const venueIds = stale.flatMap((row) => row.venue_id ? [row.venue_id] : []);
+  const artistIds = stale.flatMap((row) => row.artist_id ? [row.artist_id] : []);
+
+  await db.from("exhibitions").delete().like("slug", "order34426-%");
+  if (sourceIds.length) await db.from("source_records").delete().in("id", sourceIds);
+  if (artistIds.length) await db.from("artists").delete().in("id", artistIds);
+  if (venueIds.length) await db.from("venues").delete().in("id", venueIds);
+}
+
 async function main() {
+  await cleanupStaleSyntheticFixture();
   const beforeMedia = await db.from("media_assets").select("id", { count: "exact", head: true });
   const existingVenue = await one<{ id: string }>("venues", {
     slug: `${prefix}-existing-venue`, name: `${prefix} Existing Venue`, normalized_name: `${prefix} existing venue`, venue_type: "museum", publication_status: "draft",
