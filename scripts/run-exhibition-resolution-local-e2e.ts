@@ -310,12 +310,13 @@ async function main() {
 }
 
 function safeError(error: unknown) {
-  if (error instanceof Error) return error.message;
-  if (error && typeof error === "object") {
-    const row = error as Record<string, unknown>;
-    return [row.code, row.message, row.details, row.hint].filter((value) => typeof value === "string").join(" | ") || "Unknown fixture error";
-  }
-  return String(error);
+  const code = error && typeof error === "object" && typeof (error as { code?: unknown }).code === "string"
+    ? (error as { code: string }).code
+    : null;
+  const safeCodes = new Set(["ECONNABORTED", "ECONNREFUSED", "ECONNRESET", "ETIMEDOUT"]);
+  return code && safeCodes.has(code)
+    ? `Exhibition resolution E2E failed (${code}); provider details suppressed`
+    : "Exhibition resolution E2E failed; provider details suppressed";
 }
 
 let failure: unknown = null;

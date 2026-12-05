@@ -55,6 +55,7 @@
     "db:acquire:works:local": "node --env-file=.env.local node_modules/vite-node/vite-node.mjs -c vitest.config.ts scripts/run-work-acquisition.ts",
     "db:acquire:works:prod": "vite-node -c vitest.config.ts scripts/run-work-acquisition.ts --prod",
     "vercel:env:metadata": "node scripts/safe-vercel-env-metadata.mjs",
+    "security:stg-secret-bridge": "node scripts/safe-stg-secret-bridge.mjs",
     "db:docs": "node scripts/generate-database-docs.mjs",
     "db:docs:check": "node scripts/generate-database-docs.mjs --check"
   },
