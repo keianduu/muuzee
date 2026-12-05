@@ -35,10 +35,15 @@ function run(command, args, options = {}) {
       stdio: ["pipe", "pipe", "pipe"],
     });
     const stdout = [];
+    const stderr = [];
     child.stdout.on("data", (chunk) => stdout.push(chunk));
-    child.stderr.on("data", () => {});
+    child.stderr.on("data", (chunk) => stderr.push(chunk));
     child.on("error", reject);
-    child.on("close", (code) => resolve({ code, stdout: Buffer.concat(stdout).toString("utf8") }));
+    child.on("close", (code) => resolve({
+      code,
+      stdout: Buffer.concat(stdout).toString("utf8"),
+      stderr: Buffer.concat(stderr).toString("utf8"),
+    }));
     child.stdin.end(options.stdin || "");
   });
 }
@@ -74,7 +79,10 @@ async function main() {
     const result = await run("npx", [
       "vite-node", "-c", "vitest.config.ts", "scripts/run-exhibition-resolution-local-e2e.ts", "--stg",
     ], { env });
-    if (result.code !== 0) throw Object.assign(new Error("STG canary failed."), { code: "PROVIDER_FAILURE" });
+    if (result.code !== 0) {
+      const classification = result.stderr.match(/Exhibition resolution E2E failed \[([A-Z_]+)\]/)?.[1] || "PROCESS_EXIT";
+      throw Object.assign(new Error("STG canary failed."), { code: classification });
+    }
     let parsed;
     try {
       parsed = JSON.parse(result.stdout.trim());

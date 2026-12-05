@@ -310,6 +310,25 @@ async function main() {
 }
 
 function safeError(error: unknown) {
+  const message = error instanceof Error ? error.message : "";
+  const knownAssertions: Array<[string, string]> = [
+    ["fixture insert failed", "FIXTURE_INSERT"],
+    ["Fixture runner failed", "RESOLUTION_RUNNER"],
+    ["resolved mentions", "RESOLUTION_COUNT"],
+    ["matrix failed", "RESOLUTION_MATRIX"],
+    ["settlement matrix failed", "RELATION_SETTLEMENT"],
+    ["idempotent", "IDEMPOTENCY"],
+    ["evidence was not isolated", "ELIGIBILITY_ISOLATION"],
+    ["collision was not isolated", "IDENTITY_ISOLATION"],
+    ["partial failure", "RETRY_RESUME"],
+    ["expanded unexpectedly", "SCOPE_GUARD"],
+    ["continuation boundary", "CONTINUATION_BOUNDARY"],
+    ["resume lost or duplicated", "CONTINUATION_RESUME"],
+    ["Media mutation", "MEDIA_GUARD"],
+    ["provenance was overwritten", "PROVENANCE_GUARD"],
+  ];
+  const assertion = knownAssertions.find(([fragment]) => message.includes(fragment));
+  if (assertion) return `Exhibition resolution E2E failed [${assertion[1]}]; provider details suppressed`;
   const code = error && typeof error === "object" && typeof (error as { code?: unknown }).code === "string"
     ? (error as { code: string }).code
     : null;

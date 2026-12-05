@@ -18,6 +18,16 @@ describe("safe provider error boundary", () => {
     expect(output).not.toContain(secret);
   });
 
+  it("reports only an allowlisted internal failure code", () => {
+    const secret = "sb_secret_synthetic_internal_error";
+    const output = safeProviderError("Safe STG credential operation", Object.assign(
+      new Error(`unsafe detail ${secret}`),
+      { code: "CONTINUATION_BOUNDARY" },
+    ));
+    expect(output).toBe("Safe STG credential operation failed (CONTINUATION_BOUNDARY). Provider output was suppressed.");
+    expect(output).not.toContain(secret);
+  });
+
   it("extracts exactly one named secret without returning surrounding provider data", () => {
     const secret = "sb_secret_synthetic_bridge_value";
     const payload = [
