@@ -22,7 +22,7 @@ const MAX_EXPLICIT_EXTERNAL_IDS = 30;
 
 export type DailySyncOptions = { dryRun?: boolean; keyword?: string; dateFrom?: string; dateTo?: string; sampleLimit?: number; backfillExisting?: boolean; externalIds?: string[] };
 export type DailySyncResult = {
-  dryRun: boolean; runId: string | null; dateFrom: string; dateTo: string; sourceHitCount: number; scanned: number; discovered: number; externalIds: string[];
+  dryRun: boolean; runId: string | null; dateFrom: string; dateTo: string; sourceHitCount: number; scanned: number; discovered: number; externalIds: string[]; durationMs: number;
   newExhibitions: number; changedExhibitions: number; unchangedExhibitions: number; ended: number; stale: number; errors: Array<{ externalId?: string; message: string }>;
   venueResolved: number; venueUnresolved: number; venueAmbiguous: number; venueTargetedHandoffs: number; newVenues: number;
   artistMentions: number; artistResolved: number; artistUnresolved: number; artistAmbiguous: number; artistTargetedHandoffs: number; newArtists: number;
@@ -255,13 +255,14 @@ async function applyRecord(db: SupabaseClient, sourceId: string, scanned: Scanne
 }
 
 export async function runExhibitionDailySync(options: DailySyncOptions = {}, db: SupabaseClient = createSupabaseAdminClient()): Promise<DailySyncResult> {
+  const startedAt = Date.now();
   const explicitIds = normalizeExplicitDailySyncScope(options.externalIds);
   const sampleLimit = normalizeDailySyncSampleLimit(options.sampleLimit);
   if (explicitIds && explicitIds.length > sampleLimit) throw new Error("Explicit Exhibition scope exceeds sample limit");
   if (explicitIds && options.backfillExisting) throw new Error("Explicit Exhibition scope cannot be combined with existing-record backfill");
   const sourceId = await dataSourceId(db);
   const scanned = await scan({ ...options, sampleLimit, externalIds: explicitIds }, db, sourceId);
-  const result: DailySyncResult = { dryRun: Boolean(options.dryRun), runId: null, dateFrom: scanned.dateFrom, dateTo: scanned.dateTo, sourceHitCount: scanned.sourceHitCount, scanned: scanned.scanned, discovered: scanned.records.length, externalIds: scanned.records.map((record) => record.raw.id), newExhibitions: 0, changedExhibitions: 0, unchangedExhibitions: 0, ended: 0, stale: 0, errors: [], venueResolved: 0, venueUnresolved: 0, venueAmbiguous: 0, venueTargetedHandoffs: 0, newVenues: 0, artistMentions: 0, artistResolved: 0, artistUnresolved: 0, artistAmbiguous: 0, artistTargetedHandoffs: 0, newArtists: 0, occurrenceCreated: 0, artistRelationsCreated: 0, relationDuplicates: 0, backfilled: 0, venueTierChanges: 0, artistTierChanges: 0, resolutionMentionIds: { venue: [], artist: [] } };
+  const result: DailySyncResult = { dryRun: Boolean(options.dryRun), runId: null, dateFrom: scanned.dateFrom, dateTo: scanned.dateTo, sourceHitCount: scanned.sourceHitCount, scanned: scanned.scanned, discovered: scanned.records.length, externalIds: scanned.records.map((record) => record.raw.id), durationMs: 0, newExhibitions: 0, changedExhibitions: 0, unchangedExhibitions: 0, ended: 0, stale: 0, errors: [], venueResolved: 0, venueUnresolved: 0, venueAmbiguous: 0, venueTargetedHandoffs: 0, newVenues: 0, artistMentions: 0, artistResolved: 0, artistUnresolved: 0, artistAmbiguous: 0, artistTargetedHandoffs: 0, newArtists: 0, occurrenceCreated: 0, artistRelationsCreated: 0, relationDuplicates: 0, backfilled: 0, venueTierChanges: 0, artistTierChanges: 0, resolutionMentionIds: { venue: [], artist: [] } };
   for (const record of scanned.records) {
     if (record.classification === "new") result.newExhibitions += 1;
     else if (record.classification === "changed") result.changedExhibitions += 1;
@@ -282,6 +283,7 @@ export async function runExhibitionDailySync(options: DailySyncOptions = {}, db:
         for (const mention of mentions) { const matchArtist = matchArtistMention(mention.name, artists); if (matchArtist.status === "matched") { result.artistResolved += 1; result.artistTierChanges += 1; } else if (matchArtist.status === "ambiguous") { result.artistAmbiguous += 1; result.artistTargetedHandoffs += 1; } else { result.artistUnresolved += 1; result.artistTargetedHandoffs += 1; } }
       } else await resolveRelations(db, exhibitionId, record.existing!.id, record.normalized, record.raw, artists, result, true, venueResolutions.get(venueResolutionKey({ sourceName: record.normalized.venue.name })));
     }
+    result.durationMs = Date.now() - startedAt;
     return result;
   }
   const { data: run, error: runError } = await db.from("import_runs").insert({ data_source_id: sourceId, operation_type: "exhibition_daily_sync", status: "running", requested_count: scanned.records.length, date_from: scanned.dateFrom, date_to: scanned.dateTo, include_past: false }).select("id").single();
@@ -318,6 +320,7 @@ export async function runExhibitionDailySync(options: DailySyncOptions = {}, db:
   result.resolutionMentionIds.venue = [...new Set(result.resolutionMentionIds.venue)];
   result.resolutionMentionIds.artist = [...new Set(result.resolutionMentionIds.artist)];
   const status = result.errors.length ? "partial" : "completed";
+  result.durationMs = Date.now() - startedAt;
   await db.from("import_runs").update({ status, fetched_count: result.discovered, created_count: result.newExhibitions, updated_count: result.changedExhibitions, skipped_count: result.unchangedExhibitions, error_count: result.errors.length, errors: result.errors.length ? result.errors : null, source_hit_count: result.sourceHitCount, scanned_count: result.scanned, metrics: result, finished_at: new Date().toISOString() }).eq("id", result.runId);
   return result;
 }

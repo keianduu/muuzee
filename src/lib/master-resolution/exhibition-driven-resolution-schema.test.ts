@@ -6,6 +6,7 @@ const worker = readFileSync("src/lib/master-resolution/worker.ts", "utf8");
 const dailySyncRoute = readFileSync("src/app/api/admin/imports/daily-sync/route.ts", "utf8");
 const targetedResolutionRoute = readFileSync("src/app/api/admin/imports/targeted-resolution/route.ts", "utf8");
 const safeOperationalError = readFileSync("src/lib/security/safe-operational-error.ts", "utf8");
+const dailySync = readFileSync("src/lib/exhibition-sync/daily-sync.ts", "utf8");
 const dailySyncForm = readFileSync("src/components/admin/daily-sync-form.tsx", "utf8");
 const e2eRunner = readFileSync("scripts/run-exhibition-resolution-local-e2e.ts", "utf8");
 
@@ -49,6 +50,12 @@ describe("exhibition-driven Master resolution safety contract", () => {
     expect(dailySyncForm).toContain("targetedResolutionPending");
     expect(dailySyncForm).toContain("未処理");
     expect(dailySyncForm).toContain('/api/admin/imports/targeted-resolution');
+    expect(dailySyncForm).toContain("sampleLimit: 5");
+    expect(dailySyncForm).toContain("externalIds: approvedExternalIds");
+    expect(dailySyncForm).toContain('result.externalIds.join(", ")');
+    expect(dailySync).toContain("durationMs: number");
+    expect(dailySyncForm).toContain("backfillExisting: false");
+    expect(dailySyncForm).toContain("!approvedExternalIds.length");
     expect(worker).toContain("normalizeResolutionScope");
     expect(worker).not.toContain("slice(0, MAX_RESOLUTION_BATCH_SIZE)");
   });

@@ -94,11 +94,13 @@ describe("Data Acquisition availability", () => {
     for (const value of ["12", "4", "7", "5"]) expect(html).toContain(`<dd>${value}</dd>`);
   });
 
-  it("shows unavailable Exhibition values without disabling actions", () => {
+  it("keeps Exhibition review available while requiring it before Apply", () => {
     const html = renderToStaticMarkup(<ExhibitionDataOperationCard overview={automaticOverview} metricOverview={{ total: null, published: null, unpublished: null, ended: null }} metricError="一部の件数を取得できませんでした。" actionsEnabled/>);
     expect(html.match(/<dd>—<\/dd>/g)).toHaveLength(4);
     expect(html).toContain("一部の件数を取得できませんでした。");
-    expect(html).not.toContain('disabled=""');
+    expect(html).toContain('<button class="button secondary" type="button">変更内容を確認</button>');
+    expect(html).toContain('<button class="button" type="button" disabled="">展示会データを更新する</button>');
+    expect(html).toContain("先に変更内容を確認してください。確認した展示会だけを更新します。");
   });
 
   it("preserves normal configured nonzero counts", () => {
