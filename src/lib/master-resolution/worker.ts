@@ -11,6 +11,7 @@ import { importWikidataVenues } from "@/lib/wikidata/venue-importer";
 import { importWikidataArtists } from "@/lib/wikidata/artist-importer";
 import { getVenueEligibilityGate } from "@/lib/wikidata/venue-eligibility-ledger";
 import type { VenueEligibilityV3Input } from "@/lib/wikidata/venue-eligibility-v3";
+import { safeTargetedResolutionError } from "@/lib/security/safe-operational-error";
 import { randomUUID } from "node:crypto";
 
 export const DEFAULT_RESOLUTION_BATCH_SIZE = 10;
@@ -133,13 +134,7 @@ function updatedCount(data: unknown) {
 }
 
 function resolutionErrorMessage(error: unknown, fallback = "Targeted resolution failed") {
-  if (error instanceof Error && error.message) return error.message;
-  if (error && typeof error === "object") {
-    const row = error as Record<string, unknown>;
-    const message = [row.message, row.details, row.hint].find((value) => typeof value === "string" && value.trim());
-    if (typeof message === "string") return message;
-  }
-  return fallback;
+  return safeTargetedResolutionError(error, fallback);
 }
 
 async function pendingMentions(db: SupabaseClient, entity: ResolutionEntity, limit: number, mentionIds?: string[], workerId?: string) {
@@ -414,7 +409,7 @@ export async function runTargetedMasterResolution(options: { dryRun?: boolean; b
   } finally {
     if (!dryRun && runId) {
       const release = await db.rpc("release_exhibition_resolution_claims", { p_worker_id: workerId });
-      if (release.error && !result.fatalError) result.fatalError = release.error.message;
+      if (release.error && !result.fatalError) result.fatalError = safeTargetedResolutionError(release.error, "Resolution claim release failed safely");
     }
     try {
       result.continuation.remaining = await remainingMentions(db, entityType, mentionIds);
@@ -428,7 +423,7 @@ export async function runTargetedMasterResolution(options: { dryRun?: boolean; b
       const resolved = result.venue.resolved_existing + result.venue.resolved_new_master + result.artist.resolved_existing + result.artist.resolved_new_master;
       const status = result.fatalError ? (result.scanned ? "partial" : "failed") : result.continuation.hasMore || failed ? "partial" : "completed";
       const { error } = await db.from("import_runs").update({ status, fetched_count: result.scanned, created_count: result.venue.resolved_new_master + result.artist.resolved_new_master, updated_count: resolved, skipped_count: result.venue.skipped + result.artist.skipped, error_count: failed, errors: result.fatalError ? [{ message: result.fatalError }] : null, metrics: result, finished_at: new Date().toISOString() }).eq("id", runId);
-      if (error && !result.fatalError) result.fatalError = error.message;
+      if (error && !result.fatalError) result.fatalError = safeTargetedResolutionError(error, "Resolution run settlement failed safely");
     }
   }
   return result;

@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 const migration = readFileSync("supabase/migrations/202612040001_exhibition_resolution_leases.sql", "utf8");
 const worker = readFileSync("src/lib/master-resolution/worker.ts", "utf8");
 const dailySyncRoute = readFileSync("src/app/api/admin/imports/daily-sync/route.ts", "utf8");
+const targetedResolutionRoute = readFileSync("src/app/api/admin/imports/targeted-resolution/route.ts", "utf8");
+const safeOperationalError = readFileSync("src/lib/security/safe-operational-error.ts", "utf8");
 const dailySyncForm = readFileSync("src/components/admin/daily-sync-form.tsx", "utf8");
 const e2eRunner = readFileSync("scripts/run-exhibition-resolution-local-e2e.ts", "utf8");
 
@@ -38,8 +40,12 @@ describe("exhibition-driven Master resolution safety contract", () => {
     expect(worker).toContain("skipImageDiscovery: true");
     expect(dailySyncRoute).toContain("resolutionMentionIds");
     expect(dailySyncRoute).toContain("mentionIds");
+    expect(dailySyncRoute).toContain("externalIds: body.externalIds");
     expect(dailySyncRoute).not.toContain("runTargetedMasterResolution");
     expect(dailySyncRoute).toContain("resolutionHandoff");
+    expect(dailySyncRoute).toContain("safeDailySyncRouteError");
+    expect(targetedResolutionRoute).toContain("safeTargetedResolutionError");
+    expect(safeOperationalError).not.toContain(".details");
     expect(dailySyncForm).toContain("targetedResolutionPending");
     expect(dailySyncForm).toContain("未処理");
     expect(dailySyncForm).toContain('/api/admin/imports/targeted-resolution');

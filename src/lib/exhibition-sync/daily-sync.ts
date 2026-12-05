@@ -18,15 +18,32 @@ type ExistingSource = { id: string; exhibition_id: string | null; checksum: stri
 type Scanned = { raw: ArtCommonsItem; normalized: NormalizedArtCommonsItem; checksum: string; existing: ExistingSource | null; classification: "new" | "changed" | "unchanged" };
 type TierSnapshot = Map<string, string | null>;
 
-export type DailySyncOptions = { dryRun?: boolean; keyword?: string; dateFrom?: string; dateTo?: string; sampleLimit?: number; backfillExisting?: boolean };
+const MAX_EXPLICIT_EXTERNAL_IDS = 30;
+
+export type DailySyncOptions = { dryRun?: boolean; keyword?: string; dateFrom?: string; dateTo?: string; sampleLimit?: number; backfillExisting?: boolean; externalIds?: string[] };
 export type DailySyncResult = {
-  dryRun: boolean; runId: string | null; dateFrom: string; dateTo: string; sourceHitCount: number; scanned: number; discovered: number;
+  dryRun: boolean; runId: string | null; dateFrom: string; dateTo: string; sourceHitCount: number; scanned: number; discovered: number; externalIds: string[];
   newExhibitions: number; changedExhibitions: number; unchangedExhibitions: number; ended: number; stale: number; errors: Array<{ externalId?: string; message: string }>;
   venueResolved: number; venueUnresolved: number; venueAmbiguous: number; venueTargetedHandoffs: number; newVenues: number;
   artistMentions: number; artistResolved: number; artistUnresolved: number; artistAmbiguous: number; artistTargetedHandoffs: number; newArtists: number;
   occurrenceCreated: number; artistRelationsCreated: number; relationDuplicates: number; backfilled: number; venueTierChanges: number; artistTierChanges: number;
   resolutionMentionIds: { venue: string[]; artist: string[] };
 };
+
+export function normalizeExplicitDailySyncScope(externalIds: unknown): string[] | undefined {
+  if (externalIds == null) return undefined;
+  if (!Array.isArray(externalIds)) throw new Error("Explicit Exhibition scope must be an array");
+  const normalized = [...new Set(externalIds.map((value) => typeof value === "string" ? value.trim() : ""))];
+  if (!normalized.length || normalized.some((value) => !value)) throw new Error("Explicit Exhibition scope contains an invalid external ID");
+  if (normalized.length > MAX_EXPLICIT_EXTERNAL_IDS) throw new Error(`Explicit Exhibition scope exceeds ${MAX_EXPLICIT_EXTERNAL_IDS} records`);
+  return normalized;
+}
+
+function normalizeDailySyncSampleLimit(sampleLimit: number | undefined) {
+  return typeof sampleLimit === "number" && Number.isFinite(sampleLimit)
+    ? Math.max(1, Math.min(500, Math.floor(sampleLimit)))
+    : 20;
+}
 
 async function dataSourceId(db: SupabaseClient) {
   const { data, error } = await db.from("data_sources").select("id").eq("key", DATA_SOURCE_KEY).single();
@@ -61,29 +78,49 @@ async function scan(options: DailySyncOptions, db: SupabaseClient, sourceId: str
   const defaults = dailySyncWindow();
   const dateFrom = options.dateFrom || defaults.dateFrom;
   const dateTo = options.dateTo || defaults.dateTo;
-  const max = Math.max(1, Math.min(500, options.sampleLimit || 20));
-  const summaries: ArtCommonsItem[] = [];
+  const explicitIds = normalizeExplicitDailySyncScope(options.externalIds);
+  const max = normalizeDailySyncSampleLimit(options.sampleLimit);
+  const recordsById = new Map<string, ArtCommonsItem>();
   let sourceHitCount = 0;
   let scanned = 0;
-  outer: for await (const page of scrollArtCommons({ keyword: options.keyword || "", yearFrom: Number(dateFrom.slice(0, 4)), yearTo: Number(dateTo.slice(0, 4)) })) {
-    sourceHitCount = page.hit;
-    for (const item of page.list) {
-      scanned += 1;
-      if (hasMinimumImportFields(item) && matchesImportDateRange(item, dateFrom, dateTo)) summaries.push(item);
-      if (summaries.length >= max) break outer;
+  if (explicitIds) {
+    for (let index = 0; index < explicitIds.length; index += 1) {
+      if (index) await wait(getJapanSearchRequestDelayMs());
+      const raw = await getArtCommonsItem(explicitIds[index]);
+      if (raw.id !== explicitIds[index]) throw new Error(`Explicit Exhibition scope identity mismatch: ${explicitIds[index]}`);
+      if (!hasMinimumImportFields(raw) || !matchesImportDateRange(raw, dateFrom, dateTo)) {
+        throw new Error(`Explicit Exhibition scope record is outside the approved date/field boundary: ${raw.id}`);
+      }
+      recordsById.set(raw.id, raw);
     }
-    if (page.scrollId) await wait(getJapanSearchRequestDelayMs());
+    sourceHitCount = explicitIds.length;
+    scanned = explicitIds.length;
+  } else {
+    const summaries: ArtCommonsItem[] = [];
+    outer: for await (const page of scrollArtCommons({ keyword: options.keyword || "", yearFrom: Number(dateFrom.slice(0, 4)), yearTo: Number(dateTo.slice(0, 4)) })) {
+      sourceHitCount = page.hit;
+      for (const item of page.list) {
+        scanned += 1;
+        if (hasMinimumImportFields(item) && matchesImportDateRange(item, dateFrom, dateTo)) summaries.push(item);
+        if (summaries.length >= max) break outer;
+      }
+      if (page.scrollId) await wait(getJapanSearchRequestDelayMs());
+    }
+    for (let index = 0; index < summaries.length; index += 1) {
+      if (index) await wait(getJapanSearchRequestDelayMs());
+      const raw = await getArtCommonsItem(summaries[index].id);
+      recordsById.set(raw.id, raw);
+    }
   }
-  const ids = summaries.map((item) => item.id);
+  const raws = explicitIds ? explicitIds.map((id) => recordsById.get(id)!) : [...recordsById.values()];
+  const ids = raws.map((item) => item.id);
   const { data: existingRows, error } = ids.length ? await db.from("source_records").select("id,external_id,exhibition_id,checksum,last_changed_at").eq("data_source_id", sourceId).in("external_id", ids) : { data: [], error: null };
   if (error) throw error;
   const existing = new Map((existingRows || []).map((row) => [String(row.external_id || ""), row as ExistingSource]));
   // external_id is not selected by old generated clients in some environments;
   // fetch individually when the bulk row cannot be keyed safely.
   const records: Scanned[] = [];
-  for (let index = 0; index < summaries.length; index += 1) {
-    if (index) await wait(getJapanSearchRequestDelayMs());
-    const raw = await getArtCommonsItem(summaries[index].id);
+  for (const raw of raws) {
     const checksum = checksumPayload(raw);
     let prior = existing.get(raw.id) || null;
     if (!prior) {
@@ -218,9 +255,13 @@ async function applyRecord(db: SupabaseClient, sourceId: string, scanned: Scanne
 }
 
 export async function runExhibitionDailySync(options: DailySyncOptions = {}, db: SupabaseClient = createSupabaseAdminClient()): Promise<DailySyncResult> {
+  const explicitIds = normalizeExplicitDailySyncScope(options.externalIds);
+  const sampleLimit = normalizeDailySyncSampleLimit(options.sampleLimit);
+  if (explicitIds && explicitIds.length > sampleLimit) throw new Error("Explicit Exhibition scope exceeds sample limit");
+  if (explicitIds && options.backfillExisting) throw new Error("Explicit Exhibition scope cannot be combined with existing-record backfill");
   const sourceId = await dataSourceId(db);
-  const scanned = await scan(options, db, sourceId);
-  const result: DailySyncResult = { dryRun: Boolean(options.dryRun), runId: null, dateFrom: scanned.dateFrom, dateTo: scanned.dateTo, sourceHitCount: scanned.sourceHitCount, scanned: scanned.scanned, discovered: scanned.records.length, newExhibitions: 0, changedExhibitions: 0, unchangedExhibitions: 0, ended: 0, stale: 0, errors: [], venueResolved: 0, venueUnresolved: 0, venueAmbiguous: 0, venueTargetedHandoffs: 0, newVenues: 0, artistMentions: 0, artistResolved: 0, artistUnresolved: 0, artistAmbiguous: 0, artistTargetedHandoffs: 0, newArtists: 0, occurrenceCreated: 0, artistRelationsCreated: 0, relationDuplicates: 0, backfilled: 0, venueTierChanges: 0, artistTierChanges: 0, resolutionMentionIds: { venue: [], artist: [] } };
+  const scanned = await scan({ ...options, sampleLimit, externalIds: explicitIds }, db, sourceId);
+  const result: DailySyncResult = { dryRun: Boolean(options.dryRun), runId: null, dateFrom: scanned.dateFrom, dateTo: scanned.dateTo, sourceHitCount: scanned.sourceHitCount, scanned: scanned.scanned, discovered: scanned.records.length, externalIds: scanned.records.map((record) => record.raw.id), newExhibitions: 0, changedExhibitions: 0, unchangedExhibitions: 0, ended: 0, stale: 0, errors: [], venueResolved: 0, venueUnresolved: 0, venueAmbiguous: 0, venueTargetedHandoffs: 0, newVenues: 0, artistMentions: 0, artistResolved: 0, artistUnresolved: 0, artistAmbiguous: 0, artistTargetedHandoffs: 0, newArtists: 0, occurrenceCreated: 0, artistRelationsCreated: 0, relationDuplicates: 0, backfilled: 0, venueTierChanges: 0, artistTierChanges: 0, resolutionMentionIds: { venue: [], artist: [] } };
   for (const record of scanned.records) {
     if (record.classification === "new") result.newExhibitions += 1;
     else if (record.classification === "changed") result.changedExhibitions += 1;
@@ -250,12 +291,12 @@ export async function runExhibitionDailySync(options: DailySyncOptions = {}, db:
   const artistBefore = await tierSnapshot(db, "artists");
   for (const record of scanned.records) {
     try { await applyRecord(db, sourceId, record, artists, result, venueResolutions.get(venueResolutionKey({ sourceName: record.normalized.venue.name }))); }
-    catch (error) { result.errors.push({ externalId: record.raw.id, message: error instanceof Error ? error.message : typeof error === "object" && error && "message" in error ? String(error.message) : "Record apply failed" }); }
+    catch { result.errors.push({ externalId: record.raw.id, message: "Record apply failed safely" }); }
   }
   if (options.backfillExisting) {
     const selectedIds = new Set(scanned.records.map((record) => record.raw.id));
     const { data: rows, error } = await db.from("source_records").select("id,exhibition_id,raw_payload,checksum,last_changed_at").eq("data_source_id", sourceId);
-    if (error) result.errors.push({ message: error.message });
+    if (error) result.errors.push({ message: "Existing Exhibition source load failed safely" });
     for (const row of rows || []) {
       const raw = row.raw_payload as ArtCommonsItem;
       if (!raw?.id || selectedIds.has(raw.id)) continue;
@@ -265,13 +306,13 @@ export async function runExhibitionDailySync(options: DailySyncOptions = {}, db:
         else await applyRecord(db, sourceId, { raw, normalized: mapArtCommonsItem(raw), checksum: row.checksum || checksumPayload(raw), existing: row as ExistingSource, classification: "new" }, artists, result);
         result.backfilled += 1;
       }
-      catch (error) { result.errors.push({ externalId: raw.id, message: error instanceof Error ? error.message : "Backfill failed" }); }
+      catch { result.errors.push({ externalId: raw.id, message: "Backfill failed safely" }); }
     }
   }
   const today = tokyoDate();
   const [venueRefresh, artistRefresh] = await Promise.all([db.rpc("refresh_venue_priority_tiers", { p_as_of: today }), db.rpc("refresh_artist_priority_tiers", { p_as_of: today })]);
-  if (venueRefresh.error) result.errors.push({ message: venueRefresh.error.message });
-  if (artistRefresh.error) result.errors.push({ message: artistRefresh.error.message });
+  if (venueRefresh.error) result.errors.push({ message: "Venue priority refresh failed safely" });
+  if (artistRefresh.error) result.errors.push({ message: "Artist priority refresh failed safely" });
   result.venueTierChanges = countTierChanges(venueBefore, await tierSnapshot(db, "venues"));
   result.artistTierChanges = countTierChanges(artistBefore, await tierSnapshot(db, "artists"));
   result.resolutionMentionIds.venue = [...new Set(result.resolutionMentionIds.venue)];

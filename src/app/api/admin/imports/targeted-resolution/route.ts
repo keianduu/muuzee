@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { runTargetedMasterResolution } from "@/lib/master-resolution/worker";
+import { safeTargetedResolutionError } from "@/lib/security/safe-operational-error";
 
 export const maxDuration = 300;
 
@@ -14,6 +15,6 @@ export async function POST(request: Request) {
     });
     return NextResponse.json(result);
   } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Targeted resolution failed" }, { status: 500 });
+    return NextResponse.json({ error: safeTargetedResolutionError(error) }, { status: 500 });
   }
 }
