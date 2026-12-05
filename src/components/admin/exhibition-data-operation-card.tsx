@@ -8,7 +8,7 @@ type ResolutionOverview = {
   items: Array<Record<string, unknown>>;
 };
 
-export function ExhibitionDataOperationCard({ overview, metricOverview, metricError, actionsEnabled }: { overview: ResolutionOverview | null; metricOverview: ExhibitionOperatorOverview; metricError: string | null; actionsEnabled: boolean }) {
+export function ExhibitionDataOperationCard({ overview, metricOverview, metricError, actionsEnabled, explicitExternalIds = [] }: { overview: ResolutionOverview | null; metricOverview: ExhibitionOperatorOverview; metricError: string | null; actionsEnabled: boolean; explicitExternalIds?: string[] }) {
   return <DataAcquisitionDetailTrigger as="section" className="card data-acquisition-operation exhibition-data-operation" id="exhibition-data-update" entity="exhibitions" label="Exhibitionデータ取得サマリを開く">
     <div className="data-acquisition-card-head">
       <div><p className="eyebrow">Exhibition</p><h2>展示会データを更新する</h2></div>
@@ -23,7 +23,7 @@ export function ExhibitionDataOperationCard({ overview, metricOverview, metricEr
       </dl>
       {metricError && <p className="data-acquisition-empty-state">{metricError}</p>}
     </div>
-    <DailySyncForm actionsEnabled={actionsEnabled}/>
+    <DailySyncForm actionsEnabled={actionsEnabled} explicitExternalIds={explicitExternalIds}/>
     <TargetedResolutionForm overview={overview} actionsEnabled={actionsEnabled}/>
   </DataAcquisitionDetailTrigger>;
 }

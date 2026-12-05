@@ -7,11 +7,13 @@ import { getExhibitionOperatorOverview, getMasterOperatorOverviews } from "@/lib
 import { getDataAcquisitionSummary } from "@/lib/admin/data-acquisition-summary";
 import { getVenueInitialAcquisitionState } from "@/lib/admin/venue-initial-acquisition-state";
 import { isVenueInitialAcquisitionEnabled } from "@/lib/admin/venue-initial-acquisition-capability";
+import { normalizeAdminExplicitExhibitionScope } from "@/lib/exhibition-sync/admin-explicit-scope";
 import { getResolutionOverview } from "@/lib/master-resolution/worker";
 
 export default async function ImportsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams;
   const detailEntity = normalizeDataAcquisitionDetail(typeof params.detail === "string" ? params.detail : undefined);
+  const exhibitionExternalIds = normalizeAdminExplicitExhibitionScope(params.exhibitionIds);
   const [masters, exhibitions, venueAcquisition, detailSummary] = await Promise.all([
     getMasterOperatorOverviews(),
     getExhibitionOperatorOverview(),
@@ -39,7 +41,7 @@ export default async function ImportsPage({ searchParams }: { searchParams: Prom
         venueAcquisition={venueAcquisition}
         initialAcquisitionEnabled={isVenueInitialAcquisitionEnabled()}
       />
-      <ExhibitionDataOperationCard overview={overview} metricOverview={exhibitions.data} metricError={exhibitions.error} actionsEnabled={masters.configured}/>
+      <ExhibitionDataOperationCard overview={overview} metricOverview={exhibitions.data} metricError={exhibitions.error} actionsEnabled={masters.configured} explicitExternalIds={exhibitionExternalIds}/>
     </div>
     {detailEntity && detailSummary && <DataAcquisitionSummaryDrawer entity={detailEntity}><DataAcquisitionSummaryContent summary={detailSummary}/></DataAcquisitionSummaryDrawer>}
   </>;
