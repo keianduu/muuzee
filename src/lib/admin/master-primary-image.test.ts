@@ -4,6 +4,7 @@ import { mediaAssetMetadataFromCandidate, chooseAutoPrimaryCandidate } from "./p
 import { autoSetPreferredMasterCandidatePrimary, setMasterPrimaryFromCandidate, type ImageOwnerEntity } from "./master-primary-image";
 
 function imageSelectionDb(ownerKey = "venue_id") {
+  const orderCalls: Array<[string, { ascending?: boolean } | undefined]> = [];
   const state = {
     sourceRecords: [{ id: "source-1", [ownerKey]: "venue-1" }] as Array<Record<string, unknown>>,
     candidates: [
@@ -29,7 +30,7 @@ function imageSelectionDb(ownerKey = "venue_id") {
     query.neq = (key: string, value: unknown) => { filters.push(["neq", key, value]); return query; };
     query.in = (key: string, value: unknown[]) => { filters.push(["in", key, value]); return query; };
     query.limit = () => query;
-    query.order = () => query;
+    query.order = (column: string, options?: { ascending?: boolean }) => { orderCalls.push([column, options]); return query; };
     query.maybeSingle = async () => ({ data: rows().find((row) => matches(row as Record<string, unknown>)) || null, error: null });
     query.single = async () => ({ data: rows().find((row) => matches(row as Record<string, unknown>)) || null, error: null });
     query.then = (resolve: (value: { data?: unknown; error: null }) => unknown) => {
@@ -38,7 +39,7 @@ function imageSelectionDb(ownerKey = "venue_id") {
     };
     return query;
   } } as unknown as SupabaseClient;
-  return { db, state };
+  return { db, state, orderCalls };
 }
 
 describe("shared Venue / Artist primary image policy", () => {
@@ -117,5 +118,18 @@ describe("shared Venue / Artist primary image policy", () => {
     expect(result).toMatchObject({ changed: true, reason: "primary_set", assetId: "asset-a" });
     expect(state.media.filter((asset) => asset.is_primary)).toEqual([expect.objectContaining({ id: "asset-a", [ownerKey]: "venue-1", rights_status: "approved" })]);
     expect(state.candidates[0]).toMatchObject({ review_status: "accepted", is_active: true, rights_status: "approved" });
+  });
+
+  it("uses the real candidate timestamp and id for deterministic primary selection", async () => {
+    const { db, state, orderCalls } = imageSelectionDb("exhibition_id");
+    state.candidates.splice(0, state.candidates.length, state.candidates[0]);
+    state.media.forEach((asset) => { asset.is_primary = false; });
+
+    await autoSetPreferredMasterCandidatePrimary("exhibitions", "venue-1", db);
+
+    expect(orderCalls).toEqual([
+      ["first_seen_at", { ascending: true }],
+      ["id", { ascending: true }],
+    ]);
   });
 });

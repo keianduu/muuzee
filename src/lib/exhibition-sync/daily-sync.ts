@@ -86,6 +86,26 @@ function countTierChanges(before: TierSnapshot, after: TierSnapshot) {
   return changed;
 }
 
+export async function refreshDailySyncPriorityTiers(db: SupabaseClient, today: string, result: DailySyncResult) {
+  const eligibilityState = await db.rpc("venue_eligibility_isolation_active");
+  if (eligibilityState.error) {
+    const code = safeDatabaseCode(eligibilityState.error);
+    result.errors.push({ message: "Venue eligibility state check failed safely", stage: "venue_eligibility_state", ...(code ? { code } : {}) });
+  } else if (eligibilityState.data !== true) {
+    const venueRefresh = await db.rpc("refresh_venue_priority_tiers", { p_as_of: today });
+    if (venueRefresh.error) {
+      const code = safeDatabaseCode(venueRefresh.error);
+      result.errors.push({ message: "Venue priority refresh failed safely", stage: "venue_priority_refresh", ...(code ? { code } : {}) });
+    }
+  }
+
+  const artistRefresh = await db.rpc("refresh_artist_priority_tiers", { p_as_of: today });
+  if (artistRefresh.error) {
+    const code = safeDatabaseCode(artistRefresh.error);
+    result.errors.push({ message: "Artist priority refresh failed safely", stage: "artist_priority_refresh", ...(code ? { code } : {}) });
+  }
+}
+
 async function scan(options: DailySyncOptions, db: SupabaseClient, sourceId: string) {
   const defaults = dailySyncWindow();
   const dateFrom = options.dateFrom || defaults.dateFrom;
@@ -341,15 +361,7 @@ export async function runExhibitionDailySync(options: DailySyncOptions = {}, db:
     }
   }
   const today = tokyoDate();
-  const [venueRefresh, artistRefresh] = await Promise.all([db.rpc("refresh_venue_priority_tiers", { p_as_of: today }), db.rpc("refresh_artist_priority_tiers", { p_as_of: today })]);
-  if (venueRefresh.error) {
-    const code = safeDatabaseCode(venueRefresh.error);
-    result.errors.push({ message: "Venue priority refresh failed safely", stage: "venue_priority_refresh", ...(code ? { code } : {}) });
-  }
-  if (artistRefresh.error) {
-    const code = safeDatabaseCode(artistRefresh.error);
-    result.errors.push({ message: "Artist priority refresh failed safely", stage: "artist_priority_refresh", ...(code ? { code } : {}) });
-  }
+  await refreshDailySyncPriorityTiers(db, today, result);
   result.venueTierChanges = countTierChanges(venueBefore, await tierSnapshot(db, "venues"));
   result.artistTierChanges = countTierChanges(artistBefore, await tierSnapshot(db, "artists"));
   result.resolutionMentionIds.venue = [...new Set(result.resolutionMentionIds.venue)];

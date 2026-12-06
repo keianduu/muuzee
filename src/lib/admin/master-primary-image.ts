@@ -59,7 +59,7 @@ export async function autoSetPreferredMasterCandidatePrimary(entity: ImageOwnerE
   const [{ data: primary }, { data: sources }] = await Promise.all([db.from("media_assets").select("id").eq(owner, masterId).eq("is_primary", true).limit(1), db.from("source_records").select("id").eq(owner, masterId)]);
   if (primary?.length) return { changed: false, reason: "primary_exists" as const };
   const ids = (sources || []).map((row) => row.id); if (!ids.length) return { changed: false, reason: "no_candidates" as const };
-  const { data, error } = await db.from("source_image_candidates").select("id,discovery_source,is_active,review_status,rights_status").in("source_record_id", ids).order("created_at", { ascending: true });
+  const { data, error } = await db.from("source_image_candidates").select("id,discovery_source,is_active,review_status,rights_status").in("source_record_id", ids).order("first_seen_at", { ascending: true }).order("id", { ascending: true });
   if (error) throw error;
   const decision = chooseAutoPrimaryCandidate({ primaryCount: 0, candidates: data || [] });
   return decision.candidateId
