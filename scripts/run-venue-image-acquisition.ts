@@ -17,9 +17,9 @@ const APPROVED_VENUE_IMAGE_PRODUCTION_REF = "lqinmolonctddovltujy";
 const APPROVED_VENUE_IMAGE_STG_REF = "steibqgeoqcsfsafaqcv";
 const APPROVED_VENUE_IMAGE_POLICY = "2026-12-03.10";
 const APPROVED_VENUE_IMAGE_ELIGIBILITY_CHECKSUM = "a2ccf2b315504a0ca392ea142eebb2124f8ced100aa835eae49ab3b6bd31083a";
-const APPROVED_VENUE_IMAGE_SCOPE_CHECKSUM = "4f470acb71e4093a81c4427e40fe23aa0c38fde481cb301e101668b093ea2251";
+const APPROVED_VENUE_IMAGE_SCOPE_CHECKSUM = "6f8450aa3325be404e1dcab1d410079fea0a020640e06f61ee998b324070ed87";
 const APPROVED_VENUE_IMAGE_SCOPE_COUNT = 599;
-const APPROVED_VENUE_IMAGE_SCOPE_VERSION = "2026-12-03.10.venue-images.v1";
+const APPROVED_VENUE_IMAGE_SCOPE_VERSION = "2026-12-03.10.venue-images.v2";
 
 function option(name: string, fallback: string) {
   const index = process.argv.indexOf(name);
@@ -142,7 +142,7 @@ const scopeContent = canonicalVenueImageScopeContent({
   venues: ids.map((venueId) => ({ venueId, qids: qids.get(venueId) || [] })),
 });
 const scopeChecksum = venueImageScopeChecksum(scopeContent);
-const scopeVersion = option("--scope-version", `${policy.policy_version}.venue-images.v1`);
+const scopeVersion = option("--scope-version", `${policy.policy_version}.venue-images.v2`);
 if (target.production && (
   policy.policy_version !== APPROVED_VENUE_IMAGE_POLICY
   || policy.manifest_checksum !== APPROVED_VENUE_IMAGE_ELIGIBILITY_CHECKSUM

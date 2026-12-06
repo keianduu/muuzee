@@ -145,7 +145,8 @@ describe("Venue image acquisition contract", () => {
   it("hard-binds remote execution and the candidate-only run contract", () => {
     expect(runner).toContain('APPROVED_VENUE_IMAGE_PRODUCTION_REF = "lqinmolonctddovltujy"');
     expect(runner).toContain('APPROVED_VENUE_IMAGE_STG_REF = "steibqgeoqcsfsafaqcv"');
-    expect(runner).toContain('APPROVED_VENUE_IMAGE_SCOPE_CHECKSUM = "4f470acb71e4093a81c4427e40fe23aa0c38fde481cb301e101668b093ea2251"');
+    expect(runner).toContain('APPROVED_VENUE_IMAGE_SCOPE_CHECKSUM = "6f8450aa3325be404e1dcab1d410079fea0a020640e06f61ee998b324070ed87"');
+    expect(runner).toContain('APPROVED_VENUE_IMAGE_SCOPE_VERSION = "2026-12-03.10.venue-images.v2"');
     expect(runner).toContain("--execution-limit");
     expect(runner).toContain("ordinalLimit: executionLimit");
     expect(runner).toContain("canonicalVenueImageScopeContent");
