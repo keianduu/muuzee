@@ -32,9 +32,13 @@ export type DailySyncResult = {
 
 type RecordApplyStage = "source_record" | "source_images" | "exhibition" | "provenance" | "source_link" | "primary_image" | "relations";
 
-export function safeRecordApplyFailure(stage: RecordApplyStage, caught: unknown) {
+function safeDatabaseCode(caught: unknown) {
   const candidate = caught && typeof caught === "object" && "code" in caught ? String((caught as { code?: unknown }).code || "") : "";
-  const code = /^[A-Z0-9]{5}$/.test(candidate) ? candidate : undefined;
+  return /^[A-Z0-9]{5}$/.test(candidate) ? candidate : undefined;
+}
+
+export function safeRecordApplyFailure(stage: RecordApplyStage, caught: unknown) {
+  const code = safeDatabaseCode(caught);
   return { message: "Record apply failed safely", stage, ...(code ? { code } : {}) };
 }
 
@@ -338,8 +342,14 @@ export async function runExhibitionDailySync(options: DailySyncOptions = {}, db:
   }
   const today = tokyoDate();
   const [venueRefresh, artistRefresh] = await Promise.all([db.rpc("refresh_venue_priority_tiers", { p_as_of: today }), db.rpc("refresh_artist_priority_tiers", { p_as_of: today })]);
-  if (venueRefresh.error) result.errors.push({ message: "Venue priority refresh failed safely" });
-  if (artistRefresh.error) result.errors.push({ message: "Artist priority refresh failed safely" });
+  if (venueRefresh.error) {
+    const code = safeDatabaseCode(venueRefresh.error);
+    result.errors.push({ message: "Venue priority refresh failed safely", stage: "venue_priority_refresh", ...(code ? { code } : {}) });
+  }
+  if (artistRefresh.error) {
+    const code = safeDatabaseCode(artistRefresh.error);
+    result.errors.push({ message: "Artist priority refresh failed safely", stage: "artist_priority_refresh", ...(code ? { code } : {}) });
+  }
   result.venueTierChanges = countTierChanges(venueBefore, await tierSnapshot(db, "venues"));
   result.artistTierChanges = countTierChanges(artistBefore, await tierSnapshot(db, "artists"));
   result.resolutionMentionIds.venue = [...new Set(result.resolutionMentionIds.venue)];
