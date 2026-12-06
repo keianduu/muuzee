@@ -31,7 +31,7 @@ Japan Search / Art Commons scan
 
 Venueは既存Occurrenceを最優先で保護し、その次にShared Venue ResolverでDB側のindexed exact searchを行う。Daily Syncのscan batch内で入力名をdeduplicateし、Venue Master全件をApplicationへ読み込まない。文字列だけからVenueを作らない。0件または複数候補は`exhibition_venue_mentions`へ候補ID・method・reasonと`pending / ambiguous`を保存し、Targeted Venue workerへ渡す。
 
-Artistは構造化Artist fieldだけをTargeted Resolution対象として扱う。Title / Description推測、fuzzy/partial nameによるRelation作成、Global Artist Syncは行わない。`exhibition_artist_mentions`が監査とTargeted Artist handoffを保持する。既存`exhibition_artists`はdelete/recreateせず、追加またはlast-seen更新のみ行う。
+Artistは構造化Artist fieldだけをTargeted Resolution対象として扱う。Title / Description推測、fuzzy/partial nameによるRelation作成、Global Artist Syncは行わない。Art Commons / Japan Searchの`common.contributor`および主催者表記は主催・提供機関のmetadataであり、参加Artistとして扱わない。Source detailに構造化Artist fieldがない場合、Artist mentionが0件でも正常なSource制約として保持する。`exhibition_artist_mentions`が監査とTargeted Artist handoffを保持する。既存`exhibition_artists`はdelete/recreateせず、追加またはlast-seen更新のみ行う。
 
 SourceからMentionが一時的に消えてもRelationを即削除しない。`last_seen_at`と`relation_status`を使い、stale化は完全で成功したsource snapshotに対する別の明示Jobでのみ行う。
 

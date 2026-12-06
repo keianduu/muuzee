@@ -68,6 +68,16 @@ Security remains mandatory. This policy means **automate safely and avoid unnece
 
 Codex instructions should therefore default to zero user-preparation steps. A user-preparation step may appear only when it is genuinely unavoidable or when the user has approved it after the consultation above.
 
+### Browser and approval minimization
+
+- Work autonomously through implementation, tests, safe retry, and cleanup while the Task, exact target, and approved Mutation Boundary remain unchanged.
+- Prefer an already-authenticated CLI, provider API, MCP connector, or repository automation. Browser UI is reserved for GUI-only provider actions and Human visual review.
+- Reuse the same authenticated tab/session/origin for unavoidable browser work. Once an authoritative screen or metadata signal has verified a fact, do not repeat the navigation or request the same approval again.
+- If one step is waiting on a Human-only gate, complete every independent read-only, LOCAL, validation, documentation, and cleanup step first. Combine the remaining Human-only actions into one bounded handoff whenever practical.
+- A runtime's supported automatic-review / “approve for me” mode may handle eligible approvals and can persist with the resumed session. It does not override network restrictions, browser-origin approval, login/MFA, Computer Use confirmation rules, or Task-specific security gates.
+- Do not assume that a global persistent browser-origin approval exists. When the client offers a reusable origin or command approval, use only the narrowest safe target and duration; otherwise keep browser origin/sign-in confirmation explicit.
+- Never use this policy to bypass credential handling, an unapproved Production mutation, destructive change, security incident response, or any existing STOP condition.
+
 ## Approval Envelope / Autonomous Retry Policy
 
 Human approval applies to the combination of the Task, target Environment / Project, approved Mutation Boundary, and cleanup obligations—not to each individual setup or provider call.

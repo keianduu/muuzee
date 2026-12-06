@@ -97,6 +97,12 @@ Rules:
 - Do not create a recurring manual operational dependency when an existing authenticated agent/CLI path can perform the same operation safely.
 - Defer **non-blocking release-hardening or credential-management work** to an explicit pre-release task when the current phase can be completed safely without it. Never use this rule to bypass an existing mandatory security control, expose a secret, weaken RLS/access control, or ignore a currently material security risk.
 - Codex instructions must not introduce a new user-preparation prerequisite unless the prerequisite has already been explicitly approved by the user under this policy.
+- Within an approved Task, target Environment / Project, and Mutation Boundary, continue implementation, validation, safe retry, and cleanup autonomously. Do not request another Human approval merely because the safe implementation method or retry sequence changed inside that same boundary.
+- Prefer already-authorized CLI, API, MCP, and provider tooling over browser UI. Use a browser only when the operation is genuinely GUI-only or when visible Human review is the purpose of the Task.
+- Reuse an existing authenticated browser tab, session, and origin when browser work is unavoidable. Do not repeat the same navigation or approval request after the required state has already been verified.
+- If a Human-only gate blocks one step, continue all independent read-only, LOCAL, validation, documentation, and cleanup work first. Batch the remaining unavoidable Human actions into the smallest practical handoff.
+- Use supported automatic-review or narrowly scoped reusable approvals when the runtime offers them, but never assume that browser-origin access, sign-in, credential transmission, destructive actions, or Production mutations are persistently approved. Browser origin/sign-in gates and all system/security confirmations remain authoritative and must not be bypassed.
+- Do not create broad browser or command allowlists solely to avoid prompts. Any reusable approval must be the narrowest safe scope exposed by the runtime, and the Task's stricter STOP conditions still take precedence.
 
 ### Provider metadata output safety
 
