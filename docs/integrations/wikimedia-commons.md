@@ -12,6 +12,14 @@ Candidates are external research references. Candidate relevance begins `unrevie
 
 Venue Image DiscoveryではCommons File TitleをStable Identifierとして、Wikidata P18、Commons Category、Wikipedia Article間の重複を除く。確定QIDのP18を最優先にし、追加候補は施設写真らしいFile名だけに絞り、Venueあたり最大3件保存する。`discovery_source`は候補がどの経路で見つかったかを示すもので、ライセンス判断やRights Approvedを意味しない。
 
+## Eligibility-bound Venue acquisition
+
+Production Venue image acquisitionは、active Venue Eligibility Policyの`Keep`集合をexact content / checksum付きのimmutable Scopeとして確定してから実行する。ScopeはVenue UUIDと、その時点で当該Canonicalに紐付く全confirmed Wikidata QIDを保持する。処理開始後にEligibilityが変わったVenueはfail closedとし、Review / Excludeを探索対象へ混入させない。
+
+この段階の書き込みは`source_records`と`source_image_candidates`のreference metadataだけである。新規Candidateは`unreviewed / needs_review`で開始し、既存Candidateのreview / Rights stateを維持する。`media_assets`、Storage、Primary、Rights approval、Publicationは変更しない。CandidateからPrimary・Rights・公開へ進める判断はOrder 344.5が所有する。
+
+処理は`venue_image_discovery_inventory`のlease付きbounded claimを使う。標準値は1 batch 20 Venue、concurrency 3、1 Venue最大3 Candidate、最大3 attempt。P18 → Commons category → Wikipedia articleの順に候補を集め、同じCommons File TitleをVenue単位でdeduplicateする。confirmed Wikidata QIDがないKeep Venueは外部APIを推測実行せず`official_research`として分離する。Provider failureは`retry`、正常な空結果は`no_candidate`として区別する。
+
 Official references:
 
 - https://www.mediawiki.org/wiki/API:Imageinfo/en

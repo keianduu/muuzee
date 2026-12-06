@@ -1,6 +1,6 @@
 // GENERATED FILE — DO NOT EDIT DIRECTLY
 // Source of Truth: supabase/migrations/*.sql
-// Applied migrations: 202609040001_admin_v0.sql .. 202612040001_exhibition_resolution_leases.sql
+// Applied migrations: 202609040001_admin_v0.sql .. 202612060001_venue_image_discovery_inventory.sql
 // Regenerate: npm run db:docs
 
 Table artist_discovery_inventory {
@@ -754,6 +754,56 @@ Table venue_field_sources {
   updated_at timestamptz [not null, default: `now()`]
   ai_confidence text
   transformation_notes text
+}
+
+Table venue_image_discovery_inventory {
+  id uuid [pk, default: `gen_random_uuid()`]
+  scope_id uuid [not null, ref: > venue_image_discovery_scope_items.scope_id]
+  ordinal integer [not null, ref: > venue_image_discovery_scope_items.ordinal]
+  venue_id uuid [not null, ref: > venues.id]
+  state text [not null, default: `'pending'`]
+  claimed_run_id uuid [ref: > import_runs.id]
+  lease_expires_at timestamptz
+  attempt_count integer [not null, default: 0]
+  next_attempt_at timestamptz
+  last_attempt_at timestamptz
+  last_error text
+  candidate_count integer [not null, default: 0]
+  provider_request_count integer [not null, default: 0]
+  provider_response_bytes bigint [not null, default: 0]
+  discovery_trace jsonb [not null, default: `'[]'::jsonb`]
+  completed_at timestamptz
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (scope_id, ordinal) [unique]
+    (scope_id, venue_id) [unique]
+  }
+}
+
+Table venue_image_discovery_scope_items {
+  scope_id uuid [not null, ref: > venue_image_discovery_scopes.id]
+  ordinal integer [not null]
+  venue_id uuid [not null, ref: > venues.id]
+  wikidata_qids text[] [not null, default: `'{}'::text[]`]
+
+  indexes {
+    (scope_id, ordinal) [pk]
+    (scope_id, venue_id) [unique]
+  }
+}
+
+Table venue_image_discovery_scopes {
+  id uuid [pk, default: `gen_random_uuid()`]
+  scope_version text [not null, unique]
+  eligibility_policy_version text [not null]
+  eligibility_manifest_checksum text [not null]
+  scope_checksum text [not null, unique]
+  item_count integer [not null]
+  candidate_limit integer [not null, default: 3]
+  expected_target text [not null]
+  created_at timestamptz [not null, default: `now()`]
 }
 
 Table venue_merge_audit {

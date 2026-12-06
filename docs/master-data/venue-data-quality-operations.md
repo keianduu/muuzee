@@ -40,9 +40,13 @@ LOCALでは5→20→必要時50件までのSampleに留める。Productionでの
 
 ## Image targeting
 
-A〜Cかつ有効Image CandidateなしだけをTargeted Image Search対象とする。Wikidata P18 / Wikimedia Commonsを先に試し、取得不能時は既存の施設画像調査Promptを使う。
+active Venue Eligibility PolicyのKeepだけをVenue Image Discovery対象とする。Priority Tierは処理順の補助には使えるが、Eligibilityの代用にしない。Wikidata P18 / Wikimedia Commonsを先に試し、取得不能時はWikipedia article、さらに必要な施設だけをOfficial Website researchへ送る。
+
+初回全量探索はimmutable Keep Scope / checksum、lease付きInventory、bounded batch、checkpoint / retry / resumeを必須とする。標準budgetは20 Venue/claim、concurrency 3、最大3 Candidate/Venue、最大3 attempt。Candidate Discoveryはmetadata settlementまでで停止し、Primary / Storage / Rights / Publicationへ自動的に進めない。
 
 Venue / Artist / Works / Exhibition共通Policyとして、既存Primaryを最優先で維持する。Primaryなしでusable Candidateがちょうど1件だけなら取得経路を問わず自動Primary化し、2件以上ならP18を含んでいても人が選択する。inactive、Candidate review rejected、Rights rejectedは除外する。画像選択とRights判断は分離し、Discovery Source / Commons File Title / Author / Credit / Reported License / License URL / Usage Terms / Source URL / Rights Statusを保持し、Rightsを自動Approvedにはしない。
+
+上記のPrimary選択PolicyはCandidate discovery完了後の独立工程に適用する。Discovery worker自身は、既存PrimaryとHuman/Rights判断を件数guardで保護し、Primary選択関数を呼ばない。
 
 ## Human work queue
 

@@ -101,6 +101,10 @@ Work titleは日本語、英語、原題、原言語を`title_ja` / `title_en` /
 
 An external image candidate keeps its reported rights and begins without an automatic Muuzee approval. Venue and Artist use one shared Primary policy: preserve an existing Primary; otherwise auto-select only when exactly one usable candidate exists; leave every multiple-candidate set to human single selection without preferring P18. Inactive or rejected candidates are excluded. Copying to Storage and selecting Primary never changes `rights_status` or approves rights. An explicit winner becomes accepted/active and the other active candidates become rejected/inactive while remaining available as audit rows.
 
+Venueの初回Image Candidate取得は、active Eligibility Keep集合を`venue_image_discovery_scopes` / `venue_image_discovery_scope_items`へimmutableに固定し、`venue_image_discovery_inventory`でlease / retry / resumeを管理する。Scope作成時と各settlement時にactive policy / manifest checksum / Keep decisionを再検証する。Candidate metadata settlementは`media_assets`、Storage、Primary、Rights approval、Publicationを変更せず、後続のHuman review / Order 344.5へ引き渡す。
+
+実行手順とProduction read-only baselineは[`docs/integrations/venue-image-acquisition.md`](./integrations/venue-image-acquisition.md)を参照する。
+
 Venue Priority Tier uses `auto_priority_tier`, optional `manual_priority_tier`, and generated `effective_priority_tier = coalesce(manual, auto)`. The Draft calculation is centralized in `refresh_venue_priority_tiers`; Tier and data completeness never publish content by themselves.
 
 ## 8. Master update frequency
