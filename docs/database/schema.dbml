@@ -770,7 +770,9 @@ Table venue_image_discovery_inventory {
   last_error text
   candidate_count integer [not null, default: 0]
   provider_request_count integer [not null, default: 0]
-  provider_response_bytes bigint [not null, default: 0]
+  provider_request_count_kind text [not null, default: `'estimated'`]
+  provider_response_bytes bigint
+  provider_failure_count integer [not null, default: 0]
   discovery_trace jsonb [not null, default: `'[]'::jsonb`]
   completed_at timestamptz
   created_at timestamptz [not null, default: `now()`]

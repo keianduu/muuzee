@@ -111,6 +111,6 @@ describe("Venue image discovery persistence", () => {
     expect(result.added).toBe(2);
     expect(result.saved).toHaveLength(2);
     expect(candidateWrites).toHaveLength(2);
-    expect(result.errors).toEqual([expect.objectContaining({ stage: "metadata", message: "Commons unavailable" })]);
+    expect(result.errors).toEqual([expect.objectContaining({ stage: "metadata", message: "Commons metadata lookup failed" })]);
   });
 });

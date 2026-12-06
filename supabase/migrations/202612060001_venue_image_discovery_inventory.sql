@@ -42,7 +42,9 @@ create table public.venue_image_discovery_inventory (
   last_error text,
   candidate_count integer not null default 0 check (candidate_count between 0 and 3),
   provider_request_count integer not null default 0 check (provider_request_count >= 0),
-  provider_response_bytes bigint not null default 0 check (provider_response_bytes >= 0),
+  provider_request_count_kind text not null default 'estimated' check (provider_request_count_kind in ('measured', 'estimated', 'not_measured')),
+  provider_response_bytes bigint check (provider_response_bytes is null or provider_response_bytes >= 0),
+  provider_failure_count integer not null default 0 check (provider_failure_count >= 0),
   discovery_trace jsonb not null default '[]'::jsonb check (jsonb_typeof(discovery_trace) = 'array'),
   completed_at timestamptz,
   created_at timestamptz not null default now(),
@@ -138,9 +140,16 @@ begin
   from public.venue_eligibility_policy_activations
   where is_active and activated_at is not null;
   if v_policy.policy_version is distinct from v_payload ->> 'policyVersion'
-    or v_policy.manifest_checksum is distinct from v_payload ->> 'manifestChecksum'
-    or v_policy.expected_keep is distinct from p_expected_count then
+    or v_policy.manifest_checksum is distinct from v_payload ->> 'manifestChecksum' then
     raise exception 'Venue image discovery active Eligibility contract mismatch';
+  end if;
+
+  if (
+    select count(*)
+    from public.venue_eligibility_decisions decision
+    where decision.is_current and decision.decision = 'keep' and decision.venue_id is not null
+  ) <> p_expected_count then
+    raise exception 'Venue image discovery effective Keep count mismatch';
   end if;
 
   if exists (
@@ -235,6 +244,7 @@ create or replace function public.claim_venue_image_discovery_inventory(
   p_scope_checksum text,
   p_run_id uuid,
   p_limit integer default 20,
+  p_ordinal_limit integer default null,
   p_lease_seconds integer default 300,
   p_now timestamptz default now()
 )
@@ -246,7 +256,9 @@ as $$
 declare
   v_scope public.venue_image_discovery_scopes%rowtype;
 begin
-  if p_limit not between 1 and 50 or p_lease_seconds not between 30 and 900 then
+  if p_limit not between 1 and 50
+    or (p_ordinal_limit is not null and p_ordinal_limit < 1)
+    or p_lease_seconds not between 30 and 900 then
     raise exception 'Venue image discovery claim boundary is invalid';
   end if;
   select * into v_scope from public.venue_image_discovery_scopes
@@ -272,7 +284,9 @@ begin
     where target.scope_id = p_scope_id and (
       (target.state in ('pending', 'retry') and (target.next_attempt_at is null or target.next_attempt_at <= coalesce(p_now, now())))
       or (target.state = 'processing' and target.lease_expires_at < coalesce(p_now, now()))
-    ) order by target.ordinal for update skip locked limit p_limit
+    ) and target.attempt_count < 3
+      and (p_ordinal_limit is null or target.ordinal <= p_ordinal_limit)
+    order by target.ordinal for update skip locked limit p_limit
   )
   update public.venue_image_discovery_inventory target
   set state = 'processing', claimed_run_id = p_run_id,
@@ -290,7 +304,9 @@ create or replace function public.settle_venue_image_discovery_inventory(
   p_candidates jsonb default '[]'::jsonb,
   p_trace jsonb default '[]'::jsonb,
   p_provider_request_count integer default 0,
-  p_provider_response_bytes bigint default 0,
+  p_provider_request_count_kind text default 'estimated',
+  p_provider_response_bytes bigint default null,
+  p_provider_failure_count integer default 0,
   p_now timestamptz default now()
 )
 returns jsonb
@@ -318,7 +334,9 @@ begin
     or jsonb_array_length(coalesce(p_candidates, '[]'::jsonb)) > 3
     or jsonb_typeof(coalesce(p_trace, '[]'::jsonb)) <> 'array'
     or coalesce(p_provider_request_count, -1) < 0
-    or coalesce(p_provider_response_bytes, -1) < 0 then
+    or p_provider_request_count_kind not in ('measured', 'estimated', 'not_measured')
+    or (p_provider_response_bytes is not null and p_provider_response_bytes < 0)
+    or coalesce(p_provider_failure_count, -1) < 0 then
     raise exception 'Venue image discovery settlement payload is invalid';
   end if;
   if (p_outcome = 'completed' and jsonb_array_length(p_candidates) < 1)
@@ -398,14 +416,25 @@ begin
     order by candidate.first_seen_at, candidate.id limit 1 for update of candidate;
 
     if v_existing_candidate.id is not null then
-      update public.source_image_candidates candidate set
-        image_url = v_candidate ->> 'imageUrl', thumbnail_url = v_candidate ->> 'thumbnailUrl',
-        source_url = v_candidate ->> 'sourceUrl', author = v_candidate ->> 'author',
-        credit = v_candidate ->> 'credit', license_short_name = v_candidate ->> 'licenseShortName',
-        license_url = v_candidate ->> 'licenseUrl', usage_terms = v_candidate ->> 'usageTerms',
-        contents_rights_type = v_candidate ->> 'licenseShortName',
-        contents_access = v_candidate ->> 'usageTerms', last_seen_at = coalesce(p_now, now())
-      where candidate.id = v_existing_candidate.id;
+      -- Never carry a Human relevance/Rights decision onto changed image or
+      -- license metadata. Human-touched, approved, rejected, or inactive rows
+      -- are immutable in this discovery phase; only last-seen is refreshed.
+      if v_existing_candidate.review_status = 'unreviewed'
+        and v_existing_candidate.rights_status = 'needs_review'
+        and v_existing_candidate.is_active then
+        update public.source_image_candidates candidate set
+          image_url = v_candidate ->> 'imageUrl', thumbnail_url = v_candidate ->> 'thumbnailUrl',
+          source_url = v_candidate ->> 'sourceUrl', author = v_candidate ->> 'author',
+          credit = v_candidate ->> 'credit', license_short_name = v_candidate ->> 'licenseShortName',
+          license_url = v_candidate ->> 'licenseUrl', usage_terms = v_candidate ->> 'usageTerms',
+          contents_rights_type = v_candidate ->> 'licenseShortName',
+          contents_access = v_candidate ->> 'usageTerms', last_seen_at = coalesce(p_now, now())
+        where candidate.id = v_existing_candidate.id;
+      else
+        update public.source_image_candidates candidate
+        set last_seen_at = coalesce(p_now, now())
+        where candidate.id = v_existing_candidate.id;
+      end if;
     else
       insert into public.source_records(
         data_source_id, external_id, venue_id, source_url, raw_payload, checksum, fetched_at
@@ -459,7 +488,9 @@ begin
     next_attempt_at = null, last_error = null,
     candidate_count = jsonb_array_length(p_candidates),
     provider_request_count = p_provider_request_count,
+    provider_request_count_kind = p_provider_request_count_kind,
     provider_response_bytes = p_provider_response_bytes,
+    provider_failure_count = p_provider_failure_count,
     discovery_trace = p_trace, completed_at = coalesce(p_now, now())
   where id = v_inventory.id;
 
@@ -586,14 +617,14 @@ end;
 $$;
 
 revoke all on function public.prepare_venue_image_discovery_scope(text, text, text, integer, integer, text, timestamptz) from public, anon, authenticated;
-revoke all on function public.claim_venue_image_discovery_inventory(uuid, text, text, uuid, integer, integer, timestamptz) from public, anon, authenticated;
-revoke all on function public.settle_venue_image_discovery_inventory(uuid, uuid, text, jsonb, jsonb, integer, bigint, timestamptz) from public, anon, authenticated;
+revoke all on function public.claim_venue_image_discovery_inventory(uuid, text, text, uuid, integer, integer, integer, timestamptz) from public, anon, authenticated;
+revoke all on function public.settle_venue_image_discovery_inventory(uuid, uuid, text, jsonb, jsonb, integer, text, bigint, integer, timestamptz) from public, anon, authenticated;
 revoke all on function public.retry_venue_image_discovery_inventory(uuid, uuid, text, integer, integer, boolean, timestamptz) from public, anon, authenticated;
 revoke all on function public.release_venue_image_discovery_claims(uuid, text, timestamptz) from public, anon, authenticated;
 revoke all on function public.recover_stale_venue_image_discovery_run(uuid, timestamptz) from public, anon, authenticated;
 grant execute on function public.prepare_venue_image_discovery_scope(text, text, text, integer, integer, text, timestamptz) to service_role;
-grant execute on function public.claim_venue_image_discovery_inventory(uuid, text, text, uuid, integer, integer, timestamptz) to service_role;
-grant execute on function public.settle_venue_image_discovery_inventory(uuid, uuid, text, jsonb, jsonb, integer, bigint, timestamptz) to service_role;
+grant execute on function public.claim_venue_image_discovery_inventory(uuid, text, text, uuid, integer, integer, integer, timestamptz) to service_role;
+grant execute on function public.settle_venue_image_discovery_inventory(uuid, uuid, text, jsonb, jsonb, integer, text, bigint, integer, timestamptz) to service_role;
 grant execute on function public.retry_venue_image_discovery_inventory(uuid, uuid, text, integer, integer, boolean, timestamptz) to service_role;
 grant execute on function public.release_venue_image_discovery_claims(uuid, text, timestamptz) to service_role;
 grant execute on function public.recover_stale_venue_image_discovery_run(uuid, timestamptz) to service_role;

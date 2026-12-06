@@ -3,10 +3,18 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { getWikidataEntities } from "@/lib/wikidata/client";
 import { getCommonsImageMetadata, listCommonsCategoryFiles, listWikipediaArticleImages } from "@/lib/wikimedia-commons/client";
 import { autoSetPreferredVenueCandidatePrimary } from "@/lib/admin/venue-primary-image";
+import {
+  classifyVenueImageProviderFailure,
+  type VenueImageProviderFailureKind,
+} from "@/lib/security/safe-operational-error";
 
 export type VenueImageDiscoverySource = "wikidata_p18" | "commons_category" | "wikipedia_article";
 export type DiscoveredVenueImage = { fileTitle: string; discoverySource: VenueImageDiscoverySource; score: number };
 export type VenueImageDiscoveryError = { fileTitle?: string; stage: string; message: string };
+export type VenueImageDiscoveryStageFailure = {
+  source: "wikidata" | "commons_category" | "wikipedia_article" | "commons_metadata";
+  kind: VenueImageProviderFailureKind;
+};
 
 const SOURCE_PRIORITY: Record<VenueImageDiscoverySource, number> = { wikidata_p18: 3, commons_category: 2, wikipedia_article: 1 };
 const EXCLUDED = /(?:\blogo\b|\bicon\b|\bmap\b|\bdiagram\b|\bposter\b|\bpainting\b|\bsculpture\b|\bartwork\b|collection[ _-]?object|commons-logo|wikimedia-logo|question_book|replace_this_image)/i;
@@ -65,23 +73,38 @@ export function selectVenueImageFiles(input: {
 }
 
 export async function discoverVenueImageFiles(input: { qid: string; venueName: string; venueNameEn?: string | null }) {
-  const [entity] = await getWikidataEntities([input.qid]);
-  if (!entity) return { qid: input.qid, files: [] as DiscoveredVenueImage[], trace: [{ source: "wikidata", result: "qid_missing" }] };
+  let entity: Awaited<ReturnType<typeof getWikidataEntities>>[number] | undefined;
+  try {
+    [entity] = await getWikidataEntities([input.qid]);
+  } catch (error) {
+    const failure = { source: "wikidata" as const, kind: classifyVenueImageProviderFailure(error) };
+    return { qid: input.qid, files: [] as DiscoveredVenueImage[], trace: [{ source: "wikidata", status: failure.kind }], failures: [failure] };
+  }
+  if (!entity) return { qid: input.qid, files: [] as DiscoveredVenueImage[], trace: [{ source: "wikidata", status: "qid_missing" }], failures: [] as VenueImageDiscoveryStageFailure[] };
   const trace: Array<Record<string, unknown>> = [];
+  const failures: VenueImageDiscoveryStageFailure[] = [];
   let commonsFiles: string[] = [];
   let wikipediaFiles: string[] = [];
   if (entity.commonsCategory) {
-    try { commonsFiles = await listCommonsCategoryFiles(entity.commonsCategory); trace.push({ source: "commons_category", category: entity.commonsCategory, found: commonsFiles.length }); }
-    catch (error) { trace.push({ source: "commons_category", category: entity.commonsCategory, error: error instanceof Error ? error.message : "lookup failed" }); }
-  } else trace.push({ source: "commons_category", result: "category_missing" });
+    try { commonsFiles = await listCommonsCategoryFiles(entity.commonsCategory); trace.push({ source: "commons_category", status: "success", category: entity.commonsCategory, found: commonsFiles.length }); }
+    catch (error) {
+      const failure = { source: "commons_category" as const, kind: classifyVenueImageProviderFailure(error) };
+      failures.push(failure);
+      trace.push({ source: failure.source, status: failure.kind, category: entity.commonsCategory });
+    }
+  } else trace.push({ source: "commons_category", status: "category_missing" });
   if (entity.wikipediaArticleTitle) {
     const language = entity.raw && typeof entity.raw === "object" && "sitelinks" in entity.raw && (entity.raw as { sitelinks?: Record<string, unknown> }).sitelinks?.jawiki ? "ja" : "en";
-    try { wikipediaFiles = await listWikipediaArticleImages(entity.wikipediaArticleTitle, language); trace.push({ source: "wikipedia_article", article: entity.wikipediaArticleTitle, language, found: wikipediaFiles.length }); }
-    catch (error) { trace.push({ source: "wikipedia_article", article: entity.wikipediaArticleTitle, error: error instanceof Error ? error.message : "lookup failed" }); }
-  } else trace.push({ source: "wikipedia_article", result: "article_missing" });
+    try { wikipediaFiles = await listWikipediaArticleImages(entity.wikipediaArticleTitle, language); trace.push({ source: "wikipedia_article", status: "success", article: entity.wikipediaArticleTitle, language, found: wikipediaFiles.length }); }
+    catch (error) {
+      const failure = { source: "wikipedia_article" as const, kind: classifyVenueImageProviderFailure(error) };
+      failures.push(failure);
+      trace.push({ source: failure.source, status: failure.kind, article: entity.wikipediaArticleTitle, language });
+    }
+  } else trace.push({ source: "wikipedia_article", status: "article_missing" });
   const files = selectVenueImageFiles({ p18: entity.imageFileTitle, commonsFiles, wikipediaFiles, venueNames: [input.venueName, input.venueNameEn || "", entity.labelJa || "", entity.labelEn || ""] });
-  trace.unshift({ source: "wikidata_p18", fileTitle: entity.imageFileTitle, found: Boolean(entity.imageFileTitle) });
-  return { qid: entity.id, entity, files, trace };
+  trace.unshift({ source: "wikidata_p18", status: "success", fileTitle: entity.imageFileTitle, found: Boolean(entity.imageFileTitle) });
+  return { qid: entity.id, entity, files, trace, failures };
 }
 
 async function dataSourceId(db: SupabaseClient, key: string) {
@@ -95,14 +118,20 @@ function preferredDiscoverySource(current: string | null | undefined, incoming: 
   return SOURCE_PRIORITY[incoming] > SOURCE_PRIORITY[current as VenueImageDiscoverySource] ? incoming : current;
 }
 
-function errorMessage(error: unknown, fallback: string) {
-  return error instanceof Error ? error.message : fallback;
+function errorMessage(_error: unknown, fallback: string) {
+  return fallback;
 }
 
 function discoveryTraceErrors(trace: Array<Record<string, unknown>>) {
-  return trace.flatMap((entry): VenueImageDiscoveryError[] => typeof entry.error === "string"
-    ? [{ stage: String(entry.source || "discovery"), message: entry.error }]
-    : []);
+  return trace.flatMap((entry): VenueImageDiscoveryError[] => {
+    if (typeof entry.error === "string") {
+      return [{ stage: String(entry.source || "discovery"), message: "Venue image provider operation failed safely" }];
+    }
+    if (["retryable_provider_failure", "permanent_provider_failure"].includes(String(entry.status))) {
+      return [{ stage: String(entry.source || "discovery"), message: "Venue image provider operation failed safely" }];
+    }
+    return [];
+  });
 }
 
 export async function saveVenueImageDiscovery(db: SupabaseClient, input: { venueId: string; qid: string; venueName: string; venueNameEn?: string | null }) {

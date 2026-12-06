@@ -2,6 +2,11 @@ import { createHash, randomUUID } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { discoverVenueImageFiles, type DiscoveredVenueImage } from "./image-discovery";
 import { getCommonsImageMetadata } from "@/lib/wikimedia-commons/client";
+import {
+  classifyVenueImageProviderFailure,
+  safeVenueImageOperationalError,
+  type VenueImageProviderFailureKind,
+} from "@/lib/security/safe-operational-error";
 
 export const VENUE_IMAGE_DISCOVERY_BATCH_LIMIT = 20;
 export const VENUE_IMAGE_DISCOVERY_CONCURRENCY = 3;
@@ -49,13 +54,18 @@ type CandidateSettlement = {
   checksum: string;
 };
 
-function cleanError(error: unknown, fallback: string) {
-  const message = error instanceof Error ? error.message : fallback;
-  return message.replace(/[\r\n\t]+/g, " ").slice(0, 500);
+export class VenueImageProviderFailure extends Error {
+  readonly kind: VenueImageProviderFailureKind;
+
+  constructor(kind: VenueImageProviderFailureKind) {
+    super(`Venue image provider failed (${kind}). Provider output was suppressed.`);
+    this.name = "VenueImageProviderFailure";
+    this.kind = kind;
+  }
 }
 
 function assertRpc(error: unknown, fallback: string) {
-  if (error) throw new Error(cleanError(error, fallback));
+  if (error) throw new Error(safeVenueImageOperationalError(error, fallback));
 }
 
 export function canonicalVenueImageScopeContent(input: {
@@ -97,7 +107,7 @@ export async function createVenueImageDiscoveryRun(
       publicationMutation: false,
     },
   });
-  if (error) throw new Error(`Venue image discovery run creation failed: ${cleanError(error, "database error")}`);
+  if (error) throw new Error(safeVenueImageOperationalError(error, "Venue image discovery run creation"));
   return id;
 }
 
@@ -110,7 +120,7 @@ export async function recoverExpiredVenueImageDiscoveryRun(
     .eq("operation_type", "wikimedia_venue_image_discovery")
     .eq("status", "running")
     .limit(2);
-  if (error) throw new Error(`Check running Venue image discovery: ${cleanError(error, "database error")}`);
+  if (error) throw new Error(safeVenueImageOperationalError(error, "Check running Venue image discovery"));
   const running = (data || []) as Array<{ id: string; metrics: Record<string, unknown> | null }>;
   if (running.length > 1) throw new Error("Multiple running Venue image discoveries violate the execution contract.");
   if (!running.length) return { recovered: false, releasedClaims: 0 };
@@ -128,14 +138,14 @@ export async function recoverExpiredVenueImageDiscoveryRun(
   const { data: recovered, error: recoveryError } = await db.rpc("recover_stale_venue_image_discovery_run", {
     p_run_id: running[0].id,
   });
-  if (recoveryError) throw new Error(`Venue image discovery is active or not safely recoverable: ${cleanError(recoveryError, "recovery failed")}`);
+  if (recoveryError) throw new Error(safeVenueImageOperationalError(recoveryError, "Venue image discovery recovery"));
   const result = recovered as { releasedClaims?: number } | null;
   return { recovered: true, releasedClaims: Number(result?.releasedClaims || 0) };
 }
 
 export async function claimVenueImageDiscoveryInventory(
   db: SupabaseClient,
-  input: VenueImageScopeContract & { runId: string; limit?: number },
+  input: VenueImageScopeContract & { runId: string; limit?: number; ordinalLimit?: number },
 ) {
   const { data, error } = await db.rpc("claim_venue_image_discovery_inventory", {
     p_scope_id: input.scopeId,
@@ -143,6 +153,7 @@ export async function claimVenueImageDiscoveryInventory(
     p_scope_checksum: input.scopeChecksum,
     p_run_id: input.runId,
     p_limit: Math.max(1, Math.min(50, Math.floor(input.limit ?? VENUE_IMAGE_DISCOVERY_BATCH_LIMIT))),
+    p_ordinal_limit: input.ordinalLimit ?? null,
     p_lease_seconds: 300,
   });
   assertRpc(error, "Venue image discovery claim failed");
@@ -150,9 +161,9 @@ export async function claimVenueImageDiscoveryInventory(
 }
 
 export function isTransientVenueImageProviderError(error: unknown) {
-  if (!(error instanceof Error)) return false;
-  if (["AbortError", "TimeoutError"].includes(error.name) || error instanceof TypeError) return true;
-  return /(?:HTTP\s+(?:408|425|429|5\d\d)\b|timed?\s*out|timeout|ECONN|ENET|EAI_AGAIN|socket|fetch failed|temporar(?:y|ily)|rate limit)/i.test(error.message);
+  return error instanceof VenueImageProviderFailure
+    ? error.kind === "retryable_provider_failure"
+    : classifyVenueImageProviderFailure(error) === "retryable_provider_failure";
 }
 
 export async function mapVenueImageDiscoveryFailClosed<T, R>(
@@ -186,7 +197,7 @@ async function loadClaimedVenues(db: SupabaseClient, rows: VenueImageDiscoveryIn
       .in("venue_id", venueIds)
       .in("scope_id", [...new Set(rows.map((row) => row.scope_id))]),
   ]);
-  if (venueError || itemError) throw new Error(cleanError(venueError || itemError, "Venue image Scope load failed"));
+  if (venueError || itemError) throw new Error(safeVenueImageOperationalError(venueError || itemError, "Venue image Scope load"));
   const venueMap = new Map((venues || []).map((venue) => [venue.id as string, venue as ClaimedVenue["venue"]]));
   const itemMap = new Map((items || []).map((item) => [`${item.scope_id}:${item.ordinal}`, item]));
   return rows.map((row): ClaimedVenue => {
@@ -201,16 +212,33 @@ async function loadClaimedVenues(db: SupabaseClient, rows: VenueImageDiscoveryIn
 
 export async function discoverVenueImageCandidates(
   claimed: Pick<ClaimedVenue, "venue" | "qids">,
+  dependencies: {
+    discoverFiles?: typeof discoverVenueImageFiles;
+    getMetadata?: typeof getCommonsImageMetadata;
+  } = {},
 ) {
   if (!claimed.qids.length) {
-    return { outcome: "official_research" as const, candidates: [], trace: [{ source: "official_research", result: "wikidata_identity_missing" }], providerRequests: 0, providerResponseBytes: 0 };
+    return {
+      outcome: "official_research" as const,
+      candidates: [],
+      trace: [{ source: "official_research", result: "wikidata_identity_missing" }],
+      providerRequests: 0,
+      providerRequestCountKind: "estimated" as const,
+      providerResponseBytes: null,
+      providerFailureCount: 0,
+    };
   }
+  const discoverFiles = dependencies.discoverFiles ?? discoverVenueImageFiles;
+  const getMetadata = dependencies.getMetadata ?? getCommonsImageMetadata;
   const selected = new Map<string, { qid: string; file: DiscoveredVenueImage }>();
   const trace: Array<Record<string, unknown>> = [];
   let providerRequests = 0;
+  const failures: VenueImageProviderFailureKind[] = [];
   for (const qid of claimed.qids) {
-    const result = await discoverVenueImageFiles({ qid, venueName: claimed.venue.name, venueNameEn: claimed.venue.name_en });
-    providerRequests += 1 + result.trace.filter((entry) => entry.source !== "wikidata_p18").length;
+    const result = await discoverFiles({ qid, venueName: claimed.venue.name, venueNameEn: claimed.venue.name_en });
+    providerRequests += 1 + result.trace.filter((entry) => ["commons_category", "wikipedia_article"].includes(String(entry.source))
+      && !["category_missing", "article_missing"].includes(String(entry.status))).length;
+    failures.push(...result.failures.map((failure) => failure.kind));
     trace.push({ qid, stages: result.trace });
     for (const file of result.files) {
       const key = file.fileTitle.replace(/^File:/i, "").toLowerCase();
@@ -223,9 +251,21 @@ export async function discoverVenueImageCandidates(
     .slice(0, VENUE_IMAGE_DISCOVERY_CANDIDATE_LIMIT);
   const candidates: CandidateSettlement[] = [];
   for (const { qid, file } of files) {
-    const metadata = await getCommonsImageMetadata(file.fileTitle);
     providerRequests += 1;
-    if (!metadata?.sourceUrl) continue;
+    let metadata: Awaited<ReturnType<typeof getCommonsImageMetadata>>;
+    try {
+      metadata = await getMetadata(file.fileTitle);
+    } catch (error) {
+      const kind = classifyVenueImageProviderFailure(error);
+      failures.push(kind);
+      trace.push({ qid, source: "commons_metadata", fileTitle: file.fileTitle, status: kind });
+      continue;
+    }
+    if (!metadata?.sourceUrl) {
+      failures.push("permanent_provider_failure");
+      trace.push({ qid, source: "commons_metadata", fileTitle: file.fileTitle, status: "permanent_provider_failure" });
+      continue;
+    }
     candidates.push({
       qid,
       fileTitle: metadata.fileTitle,
@@ -243,12 +283,19 @@ export async function discoverVenueImageCandidates(
       checksum: createHash("sha256").update(JSON.stringify(metadata.raw)).digest("hex"),
     });
   }
+  if (!candidates.length && failures.length) {
+    throw new VenueImageProviderFailure(
+      failures.includes("retryable_provider_failure") ? "retryable_provider_failure" : "permanent_provider_failure",
+    );
+  }
   return {
     outcome: candidates.length ? "completed" as const : "no_candidate" as const,
     candidates,
     trace,
     providerRequests,
-    providerResponseBytes: 0,
+    providerRequestCountKind: "estimated" as const,
+    providerResponseBytes: null,
+    providerFailureCount: failures.length,
   };
 }
 
@@ -261,7 +308,7 @@ async function retryVenueImageDiscovery(db: SupabaseClient, input: {
   const { data, error } = await db.rpc("retry_venue_image_discovery_inventory", {
     p_inventory_id: input.inventoryId,
     p_run_id: input.runId,
-    p_error: cleanError(input.error, "Venue image provider failure"),
+    p_error: safeVenueImageOperationalError(input.error, "Venue image provider operation"),
     p_retry_after_seconds: 60,
     p_max_attempts: VENUE_IMAGE_DISCOVERY_MAX_ATTEMPTS,
     p_permanent: input.permanent,
@@ -275,12 +322,13 @@ export async function consumeVenueImageDiscoveryBatch(
   input: VenueImageScopeContract & {
     runId: string;
     limit?: number;
+    ordinalLimit?: number;
     concurrency?: number;
     discover?: typeof discoverVenueImageCandidates;
   },
 ) {
   const claimedRows = await claimVenueImageDiscoveryInventory(db, input);
-  if (!claimedRows.length) return { claimed: 0, completed: 0, noCandidate: 0, officialResearch: 0, retry: 0, permanentFailure: 0, candidatesAdded: 0, providerRequests: 0 };
+  if (!claimedRows.length) return { claimed: 0, completed: 0, noCandidate: 0, officialResearch: 0, retry: 0, permanentFailure: 0, partialSuccess: 0, candidatesAdded: 0, providerRequests: 0, providerFailures: 0 };
   const claimed = await loadClaimedVenues(db, claimedRows);
   const discover = input.discover ?? discoverVenueImageCandidates;
   const results = await mapVenueImageDiscoveryFailClosed(
@@ -297,7 +345,7 @@ export async function consumeVenueImageDiscoveryBatch(
           error,
           permanent: !isTransientVenueImageProviderError(error),
         });
-        return { kind: retried.state, candidatesAdded: 0, providerRequests: 0 };
+        return { kind: retried.state, candidatesAdded: 0, providerRequests: 0, providerFailures: 1 };
       }
       const { data, error } = await db.rpc("settle_venue_image_discovery_inventory", {
         p_run_id: input.runId,
@@ -306,14 +354,16 @@ export async function consumeVenueImageDiscoveryBatch(
         p_candidates: discovery.candidates,
         p_trace: discovery.trace,
         p_provider_request_count: discovery.providerRequests,
+        p_provider_request_count_kind: discovery.providerRequestCountKind,
         p_provider_response_bytes: discovery.providerResponseBytes,
+        p_provider_failure_count: discovery.providerFailureCount,
       });
       assertRpc(error, "Venue image discovery settlement failed");
       const settled = data as { added?: number; primaryChanged?: boolean; storageObjectsWritten?: number; rightsApproved?: number; publicationChanged?: boolean };
       if (settled.primaryChanged || settled.storageObjectsWritten || settled.rightsApproved || settled.publicationChanged) {
         throw new Error("Venue image discovery Candidate-only postcondition failed");
       }
-      return { kind: discovery.outcome, candidatesAdded: Number(settled.added || 0), providerRequests: discovery.providerRequests };
+      return { kind: discovery.outcome, candidatesAdded: Number(settled.added || 0), providerRequests: discovery.providerRequests, providerFailures: discovery.providerFailureCount };
     },
   );
   return results.reduce((summary, result) => {
@@ -322,16 +372,18 @@ export async function consumeVenueImageDiscoveryBatch(
     else if (result.kind === "retry") summary.retry += 1;
     else if (result.kind === "permanent_failure") summary.permanentFailure += 1;
     else summary.completed += 1;
+    if (result.kind === "completed" && result.providerFailures > 0) summary.partialSuccess += 1;
     summary.candidatesAdded += result.candidatesAdded;
     summary.providerRequests += result.providerRequests;
+    summary.providerFailures += result.providerFailures;
     return summary;
-  }, { claimed: claimed.length, completed: 0, noCandidate: 0, officialResearch: 0, retry: 0, permanentFailure: 0, candidatesAdded: 0, providerRequests: 0 });
+  }, { claimed: claimed.length, completed: 0, noCandidate: 0, officialResearch: 0, retry: 0, permanentFailure: 0, partialSuccess: 0, candidatesAdded: 0, providerRequests: 0, providerFailures: 0 });
 }
 
 export async function releaseVenueImageDiscoveryClaims(db: SupabaseClient, input: { runId: string; error: unknown }) {
   const { data, error } = await db.rpc("release_venue_image_discovery_claims", {
     p_run_id: input.runId,
-    p_error: cleanError(input.error, "Venue image discovery run interrupted"),
+    p_error: safeVenueImageOperationalError(input.error, "Venue image discovery interruption"),
   });
   assertRpc(error, "Venue image discovery claim release failed");
   return Number(data || 0);

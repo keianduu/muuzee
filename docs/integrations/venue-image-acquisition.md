@@ -1,6 +1,6 @@
 # Venue Image Candidate Acquisition
 
-Status: Order 344.3 Phase A readiness. Production Candidate acquisition has not started.
+Status: Order 344.3 Phase B execution contract.
 
 ## Approved boundary
 
@@ -36,6 +36,12 @@ The saved-hint lower bound is 465 / 599 (77.6%). This is not a final usable-imag
 
 Claims are resumable. A stale running job can be recovered only after its grace period and after every lease expires. A changed Scope, Eligibility decision, ownership, or run contract fails closed.
 
+The Production runner additionally hard-binds the approved policy version, eligibility checksum, exact 599-Venue membership checksum, count, and Scope version. `--execution-limit=20` restricts every claim and reconciliation query to ordinals 1–20; retry or resume cannot spill into ordinal 21 or later. The continuation run reuses the same immutable Scope and settles only non-terminal rows.
+
+Provider failures are classified separately from valid empty results. Transient failures retry with bounded backoff and a maximum of three attempts; permanent or exhausted failures remain reviewable terminal failures. A Venue with at least one valid Candidate may complete as partial success while retaining the provider-failure count. Operational output and persisted errors are allowlisted summaries only: provider response bodies, request headers, environment values, tokens, and raw exception messages are never emitted.
+
+Provider request counts are currently estimates derived from invoked discovery stages. Provider response bytes are not measured and remain `null`; neither value may be reported as a measured metric. Existing Human-reviewed, Rights-approved/rejected, or inactive Candidates are immutable in this phase. Only an active `unreviewed / needs_review` Candidate may receive refreshed provider metadata, while Human-touched rows receive `last_seen_at` only.
+
 ## Request budget and rollout proposal
 
 - Candidate limit: 3 / Venue
@@ -45,7 +51,7 @@ Claims are resumable. A stale running job can be recovered only after its grace 
 - Initial remote canary: 20 Keep Venues
 - Scale gate: reconcile canary Candidate count, no-candidate vs provider-failure classification, dedupe, Rights state, Primary/Storage zero, and runtime/request metrics before continuing
 - Full immutable Scope upper bound: 599 Venue
-- Approximate provider request range: minimum 571 Wikidata entity requests; additional Commons/Wikipedia and up to three Commons metadata requests per QID-bearing Venue. Use measured canary metrics for the final estimate rather than treating this bound as an expected total.
+- Approximate provider request range: minimum 571 Wikidata entity requests; additional Commons/Wikipedia and up to three Commons metadata requests per QID-bearing Venue. Current runtime request counts are explicitly `estimated`; use the canary as an operational estimate and do not describe it as provider-measured telemetry.
 
 ## Next Approval Envelope
 

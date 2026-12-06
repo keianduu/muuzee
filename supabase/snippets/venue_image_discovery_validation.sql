@@ -90,7 +90,7 @@ from venue_image_fixture;
 create temporary table venue_image_claimed as
 select claim.* from venue_image_fixture fixture,
 lateral public.claim_venue_image_discovery_inventory(
-  fixture.scope_id, 'venue-image-test.v1', fixture.scope_checksum, fixture.run_id, 20, 300, now()
+  fixture.scope_id, 'venue-image-test.v1', fixture.scope_checksum, fixture.run_id, 20, 20, 300, now()
 ) claim;
 
 select public.settle_venue_image_discovery_inventory(
@@ -104,13 +104,13 @@ select public.settle_venue_image_discovery_inventory(
     'licenseShortName', 'CC BY 4.0', 'licenseUrl', 'https://creativecommons.org/licenses/by/4.0/',
     'usageTerms', 'Attribution', 'venueName', 'Venue Image Keep',
     'discoverySource', 'wikidata_p18', 'raw', '{}'::jsonb, 'checksum', repeat('b', 64)
-  )), '[]', 2, 0, now()
+  )), '[]', 2, 'estimated', null, 0, now()
 ) from venue_image_fixture fixture
 join venue_image_claimed claimed on claimed.venue_id = '60000000-0000-4000-8000-000000000011';
 
 select public.settle_venue_image_discovery_inventory(
   fixture.run_id, claimed.id, 'official_research', '[]',
-  '[{"source":"official_research","result":"wikidata_identity_missing"}]', 0, 0, now()
+  '[{"source":"official_research","result":"wikidata_identity_missing"}]', 0, 'estimated', null, 0, now()
 ) from venue_image_fixture fixture
 join venue_image_claimed claimed on claimed.venue_id = '60000000-0000-4000-8000-000000000012';
 

@@ -8,6 +8,7 @@ import {
   mapVenueImageDiscoveryFailClosed,
   venueImageScopeChecksum,
 } from "./image-acquisition";
+import { safeVenueImageOperationalError } from "@/lib/security/safe-operational-error";
 
 const migration = readFileSync(
   join(process.cwd(), "supabase/migrations/202612060001_venue_image_discovery_inventory.sql"),
@@ -46,8 +47,68 @@ describe("Venue image acquisition contract", () => {
       candidates: [],
       trace: [{ source: "official_research", result: "wikidata_identity_missing" }],
       providerRequests: 0,
-      providerResponseBytes: 0,
+      providerRequestCountKind: "estimated",
+      providerResponseBytes: null,
+      providerFailureCount: 0,
     });
+  });
+
+  it("does not settle an all-provider failure as a normal empty result", async () => {
+    await expect(discoverVenueImageCandidates({
+      venue: { id: "venue", name: "Provider failure venue", name_en: null },
+      qids: ["Q1"],
+    }, {
+      discoverFiles: async () => ({
+        qid: "Q1",
+        files: [],
+        trace: [{ source: "wikidata", status: "retryable_provider_failure" }],
+        failures: [{ source: "wikidata", kind: "retryable_provider_failure" }],
+      }),
+    })).rejects.toMatchObject({ kind: "retryable_provider_failure" });
+  });
+
+  it("records partial provider failure without discarding a successful Candidate", async () => {
+    const result = await discoverVenueImageCandidates({
+      venue: { id: "venue", name: "Partial Venue", name_en: null },
+      qids: ["Q1"],
+    }, {
+      discoverFiles: async () => ({
+        qid: "Q1",
+        files: [{ fileTitle: "File:Partial Venue.jpg", discoverySource: "wikidata_p18", score: 30 }],
+        trace: [
+          { source: "wikidata_p18", status: "success", found: true },
+          { source: "commons_category", status: "retryable_provider_failure" },
+        ],
+        failures: [{ source: "commons_category", kind: "retryable_provider_failure" }],
+      }),
+      getMetadata: async () => ({
+        fileTitle: "File:Partial Venue.jpg",
+        imageUrl: "https://upload.wikimedia.org/partial.jpg",
+        thumbnailUrl: null,
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Partial_Venue.jpg",
+        author: "Author",
+        credit: "Credit",
+        licenseShortName: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+        usageTerms: "Attribution",
+        raw: { query: { pages: {} } },
+      }),
+    });
+    expect(result.outcome).toBe("completed");
+    expect(result.candidates).toHaveLength(1);
+    expect(result.providerFailureCount).toBe(1);
+    expect(result.providerRequestCountKind).toBe("estimated");
+    expect(result.providerResponseBytes).toBeNull();
+  });
+
+  it("suppresses synthetic secrets from provider and cleanup errors", () => {
+    const secret = "sb_secret_synthetic_venue_image_must_not_escape";
+    const safe = safeVenueImageOperationalError(Object.assign(new Error(`failed with ${secret}`), {
+      request: { headers: { authorization: `Bearer ${secret}` } },
+      response: { body: secret },
+    }));
+    expect(safe).not.toContain(secret);
+    expect(safe).toContain("Provider output was suppressed");
   });
 
   it("binds persistence to active Keep membership and candidate-only side effects", () => {
@@ -56,12 +117,15 @@ describe("Venue image acquisition contract", () => {
     expect(migration).toContain("eligibility changed after Scope creation");
     expect(migration).toContain("for update skip locked");
     expect(migration).toContain("target.attempt_count >= p_max_attempts");
+    expect(migration).toContain("target.attempt_count < 3");
+    expect(migration).toContain("p_ordinal_limit");
     expect(migration).toContain("recover_stale_venue_image_discovery_run");
     expect(migration).toContain("active recovery grace period");
     expect(migration).toContain("still owns an active lease");
     expect(migration).toContain("official_research");
     expect(migration).toContain("candidate_count between 0 and 3");
     expect(migration).toContain("existing Candidate for the same Venue/Commons file");
+    expect(migration).toContain("Human relevance/Rights decision");
     expect(migration).toContain("'unreviewed', 'needs_review'");
     expect(migration).toContain("v_primary_after <> v_primary_before");
     expect(migration).toContain("v_approved_after <> v_approved_before");
@@ -81,6 +145,9 @@ describe("Venue image acquisition contract", () => {
   it("hard-binds remote execution and the candidate-only run contract", () => {
     expect(runner).toContain('APPROVED_VENUE_IMAGE_PRODUCTION_REF = "lqinmolonctddovltujy"');
     expect(runner).toContain('APPROVED_VENUE_IMAGE_STG_REF = "steibqgeoqcsfsafaqcv"');
+    expect(runner).toContain('APPROVED_VENUE_IMAGE_SCOPE_CHECKSUM = "4f470acb71e4093a81c4427e40fe23aa0c38fde481cb301e101668b093ea2251"');
+    expect(runner).toContain("--execution-limit");
+    expect(runner).toContain("ordinalLimit: executionLimit");
     expect(runner).toContain("canonicalVenueImageScopeContent");
     expect(runner).toContain("venueImageScopeChecksum");
     expect(runner).toContain("recoverExpiredVenueImageDiscoveryRun");
