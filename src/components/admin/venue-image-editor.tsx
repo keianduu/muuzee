@@ -3,7 +3,7 @@
 import type { MediaAssetRow, SourceImageCandidateRow, VenueRow } from "@/lib/admin/types";
 import { AdminImageManager } from "./admin-image-manager";
 
-export function VenueImageEditor({ venue, busy, candidates, onUpload, onRemove, onApproveRights, onOpenImageCandidate, onSetPrimary }: {
+export function VenueImageEditor({ venue, busy, candidates, onUpload, onRemove, onApproveRights, onOpenImageCandidate }: {
   venue: VenueRow;
   busy: boolean;
   candidates: SourceImageCandidateRow[];
@@ -11,7 +11,7 @@ export function VenueImageEditor({ venue, busy, candidates, onUpload, onRemove, 
   onRemove: (asset: MediaAssetRow) => void;
   onApproveRights: (asset: MediaAssetRow) => void;
   onOpenImageCandidate?: (candidateId: string | null) => void;
-  onSetPrimary: (candidate: SourceImageCandidateRow, approveRights: boolean) => void;
+  onSetPrimary?: (candidate: SourceImageCandidateRow, approveRights: boolean) => void;
 }) {
   return <AdminImageManager
     entity="venues"
@@ -24,6 +24,5 @@ export function VenueImageEditor({ venue, busy, candidates, onUpload, onRemove, 
     onRemove={onRemove}
     onApproveRights={onApproveRights}
     onOpenImageCandidate={onOpenImageCandidate}
-    onSetPrimary={onSetPrimary}
   />;
 }

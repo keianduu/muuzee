@@ -8,6 +8,9 @@ vi.mock("@/lib/supabase/admin", () => ({
   createSupabaseAdminClient: () => harness.db,
   hasSupabaseAdminEnvironment: () => true,
 }));
+vi.mock("@/lib/admin/admin-actor", () => ({
+  currentAdminActorId: vi.fn(async () => "32590000-0000-4325-8325-000000000001"),
+}));
 vi.mock("@/lib/admin/candidate-image", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/admin/candidate-image")>();
   return {
@@ -88,6 +91,29 @@ function authoritativeExhibitionDb() {
   };
 
   const db = {
+    async rpc(name: string, args: Record<string, unknown>) {
+      if (name === "admin_register_media_asset") {
+        const ownerKey = args.p_entity === "exhibitions" ? "exhibition_id" : `${String(args.p_entity).replace(/s$/, "")}_id`;
+        const candidate = state.candidates.find((row) => row.id === args.p_candidate_id);
+        if (candidate) Object.assign(candidate, { review_status: "accepted", is_active: true });
+        if (args.p_make_primary) state.media.forEach((row) => { row.is_primary = false; });
+        const asset = {
+          id: "32590000-0000-4325-8325-030000000999",
+          created_at: "2026-10-20T00:00:00Z",
+          valid_until: null,
+          ...(args.p_asset as Record<string, unknown>),
+          [ownerKey]: args.p_owner_id,
+          is_primary: Boolean(args.p_make_primary),
+        };
+        state.media.push(asset);
+        return { data: { id: asset.id, inserted: true, primaryChanged: Boolean(args.p_make_primary) }, error: null };
+      }
+      if (name === "admin_set_media_primary") {
+        state.media.forEach((row) => { row.is_primary = row.id === args.p_media_asset_id; });
+        return { data: { id: args.p_media_asset_id, primaryChanged: true }, error: null };
+      }
+      return { data: null, error: new Error(`Unexpected RPC: ${name}`) };
+    },
     from(table: string) {
       let operation: "select" | "update" | "insert" = "select";
       let payload: Record<string, unknown> = {};

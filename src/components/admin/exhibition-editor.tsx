@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { ExhibitionRow, MediaAssetRow, OccurrenceRow, SourceImageCandidateRow, VenueRow } from "@/lib/admin/types";
+import type { ExhibitionRow, MediaAssetRow, OccurrenceRow, VenueRow } from "@/lib/admin/types";
 import type { PublicationRequirement } from "@/lib/admin/publication";
 import { exhibitionRequirementTarget } from "@/lib/admin/exhibition-requirement-target";
 import { completeExhibitionMutation, EXHIBITION_REFRESH_FAILED_MESSAGE } from "@/lib/admin/exhibition-mutation";
@@ -121,11 +121,6 @@ export function ExhibitionEditor({ exhibition, occurrence, venue, requirements, 
       if (body.asset) dispatchAdminMediaMutation({ entity: "exhibitions", ownerId: exhibition.id, asset: body.asset as MediaAssetRow });
     });
   }
-  async function setPrimaryCandidate(candidate: SourceImageCandidateRow, approveRights: boolean) {
-    await request(`/api/admin/masters/exhibitions/${exhibition.id}/image-candidates/${candidate.id}/set-primary`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ approveRights }) }, (body) => {
-      if (body.asset) dispatchAdminMediaMutation({ entity: "exhibitions", ownerId: exhibition.id, asset: body.asset as MediaAssetRow });
-    });
-  }
 
   async function retryRefresh() {
     setBusy(true); setMessage("");
@@ -150,7 +145,7 @@ export function ExhibitionEditor({ exhibition, occurrence, venue, requirements, 
         <AdminTabs tabs={EDIT_TABS} value={editTab} onChange={setEditTab} label="Exhibition編集セクション" variant="edit" returnAnchor="image"/>
         <div role="tabpanel">
           {editTab === "basic" && <ExhibitionBasicEditor exhibition={exhibition} occurrence={occurrence} venue={venue} busy={busy} onSave={save}/>}
-          {editTab === "image" && <AdminImageManager entity="exhibitions" ownerId={exhibition.id} subjectLabel={exhibition.title} initialAssets={exhibition.media_assets} busy={busy} candidates={imageCandidates} onUpload={upload} onRemove={remove} onApproveRights={approveRights} onOpenImageCandidate={onOpenImageCandidate} onSetPrimary={setPrimaryCandidate} sourceTypeOptions={EXHIBITION_SOURCE_TYPES} defaultSourceType="official_press"/>}
+          {editTab === "image" && <AdminImageManager entity="exhibitions" ownerId={exhibition.id} subjectLabel={exhibition.title} initialAssets={exhibition.media_assets} busy={busy} candidates={imageCandidates} onUpload={upload} onRemove={remove} onApproveRights={approveRights} onOpenImageCandidate={onOpenImageCandidate} sourceTypeOptions={EXHIBITION_SOURCE_TYPES} defaultSourceType="official_press"/>}
           {editTab === "relations" && <ExhibitionRelations exhibition={exhibition} occurrence={occurrence} venue={venue}/>}
         </div>
       </div>}

@@ -13,11 +13,25 @@ function imageSelectionDb(ownerKey = "venue_id") {
       { id: "candidate-c", source_record_id: "source-1", source_url: "https://source.example/c", image_url: "https://image.example/c.jpg", is_active: true, review_status: "unreviewed", rights_status: "approved" },
     ] as Array<Record<string, unknown> & { id: string; is_active: boolean; review_status: string; rights_status: string | null }>,
     media: [
-      { id: "asset-a", [ownerKey]: "venue-1", source_url: "https://source.example/a", is_primary: true },
-      { id: "asset-b", [ownerKey]: "venue-1", source_url: "https://source.example/b", is_primary: false },
+      { id: "asset-a", [ownerKey]: "venue-1", source_url: "https://source.example/a", rights_status: "approved", is_primary: true },
+      { id: "asset-b", [ownerKey]: "venue-1", source_url: "https://source.example/b", rights_status: "approved", is_primary: false },
     ] as Array<Record<string, unknown>>,
   };
-  const db = { from(table: string) {
+  const db = { async rpc(name: string, args: Record<string, unknown>) {
+    if (name === "admin_review_image_candidates") {
+      const ids = args.p_candidate_ids as string[];
+      state.candidates.filter((candidate) => ids.includes(candidate.id)).forEach((candidate) => { candidate.rights_status = String(args.p_rights_status); });
+      return { data: { reviewed: ids.length, candidateIds: ids }, error: null };
+    }
+    if (name === "admin_set_media_primary") {
+      const assetId = String(args.p_media_asset_id);
+      state.media.forEach((asset) => { if (asset[ownerKey] === args.p_owner_id) asset.is_primary = asset.id === assetId; });
+      const candidateId = args.p_candidate_id;
+      if (candidateId) state.candidates.filter((candidate) => candidate.id === candidateId).forEach((candidate) => { candidate.review_status = "accepted"; candidate.is_active = true; });
+      return { data: assetId, error: null };
+    }
+    throw new Error(`Unexpected RPC ${name}`);
+  }, from(table: string) {
     let operation: "select" | "update" = "select";
     let payload: Record<string, unknown> = {};
     const filters: Array<["eq" | "neq" | "in", string, unknown]> = [];
@@ -72,10 +86,10 @@ describe("shared Venue / Artist primary image policy", () => {
   it("requires explicit approval before a needs-review candidate can become Registered", async () => {
     const { db, state } = imageSelectionDb();
     await expect(setMasterPrimaryFromCandidate("venues", "venue-1", "candidate-b", { replaceExisting: true }, db)).rejects.toThrow("明示的な承認");
-    await setMasterPrimaryFromCandidate("venues", "venue-1", "candidate-b", { replaceExisting: true, approveRights: true }, db);
+    await setMasterPrimaryFromCandidate("venues", "venue-1", "candidate-b", { replaceExisting: true, approveRights: true, actorId: "00000000-0000-4000-8000-000000000001" }, db);
     expect(state.media.filter((asset) => asset.is_primary)).toEqual([expect.objectContaining({ id: "asset-b" })]);
     expect(state.candidates.map(({ id, review_status, is_active }) => [id, review_status, is_active])).toEqual([
-      ["candidate-a", "rejected", false], ["candidate-b", "accepted", true], ["candidate-c", "rejected", false],
+      ["candidate-a", "unreviewed", true], ["candidate-b", "accepted", true], ["candidate-c", "unreviewed", true],
     ]);
     expect(state.candidates.find(({ id }) => id === "candidate-b")).toMatchObject({ rights_status: "approved" });
     expect(state.media.find(({ id }) => id === "asset-b")).toMatchObject({ rights_status: "approved" });
@@ -84,10 +98,10 @@ describe("shared Venue / Artist primary image policy", () => {
   it("requires explicit approval for null Rights and persists only approved Candidate / Media state", async () => {
     const { db, state } = imageSelectionDb();
     state.candidates.push({ id: "candidate-null", source_record_id: "source-1", source_url: "https://source.example/null", image_url: "https://image.example/null.jpg", is_active: true, review_status: "unreviewed", rights_status: null });
-    state.media.push({ id: "asset-null", venue_id: "venue-1", source_url: "https://source.example/null", is_primary: false });
+    state.media.push({ id: "asset-null", venue_id: "venue-1", source_url: "https://source.example/null", rights_status: "approved", is_primary: false });
 
     await expect(setMasterPrimaryFromCandidate("venues", "venue-1", "candidate-null", { replaceExisting: true }, db)).rejects.toThrow("明示的な承認");
-    await setMasterPrimaryFromCandidate("venues", "venue-1", "candidate-null", { replaceExisting: true, approveRights: true }, db);
+    await setMasterPrimaryFromCandidate("venues", "venue-1", "candidate-null", { replaceExisting: true, approveRights: true, actorId: "00000000-0000-4000-8000-000000000001" }, db);
 
     expect(state.candidates.find(({ id }) => id === "candidate-null")).toMatchObject({ rights_status: "approved", review_status: "accepted", is_active: true });
     expect(state.media.find(({ id }) => id === "asset-null")).toMatchObject({ rights_status: "approved", is_primary: true });

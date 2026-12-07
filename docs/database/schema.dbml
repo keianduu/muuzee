@@ -1,6 +1,6 @@
 // GENERATED FILE — DO NOT EDIT DIRECTLY
 // Source of Truth: supabase/migrations/*.sql
-// Applied migrations: 202609040001_admin_v0.sql .. 202612060001_venue_image_discovery_inventory.sql
+// Applied migrations: 202609040001_admin_v0.sql .. 202612070001_image_management_safety.sql
 // Regenerate: npm run db:docs
 
 Table artist_discovery_inventory {
@@ -421,6 +421,21 @@ Table media_assets {
   reported_license_url text
   reported_author text
   reported_usage_terms text
+}
+
+Table media_management_events {
+  id uuid [pk, default: `gen_random_uuid()`]
+  exhibition_id uuid [ref: > exhibitions.id]
+  venue_id uuid [ref: > venues.id]
+  artist_id uuid [ref: > artists.id]
+  work_id uuid [ref: > works.id]
+  media_asset_id uuid [ref: > media_assets.id]
+  source_image_candidate_id uuid [ref: > source_image_candidates.id]
+  event_type text [not null]
+  actor_id uuid
+  policy_version text [not null]
+  details jsonb [not null, default: `'{}'::jsonb`]
+  created_at timestamptz [not null, default: `now()`]
 }
 
 Table official_venue_crawl_results {

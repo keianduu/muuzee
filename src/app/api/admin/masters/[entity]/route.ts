@@ -14,6 +14,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ enti
       type: query.get("type") || undefined,
       active: query.get("active") || undefined,
       image: query.get("image") || undefined,
+      imageIssue: query.get("imageIssue") || undefined,
       coordinates: query.get("coordinates") || undefined,
       source: query.get("source") || undefined,
       match: query.get("match") || undefined,
@@ -23,6 +24,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ enti
       artistRelation: query.get("artistRelation") || undefined,
       holdingRelation: query.get("holdingRelation") || undefined,
       presentation: query.get("presentation") || undefined,
+      eligibility: query.get("eligibility") || undefined,
       page: Number(query.get("page")),
       pageSize: Number(query.get("pageSize")),
     });

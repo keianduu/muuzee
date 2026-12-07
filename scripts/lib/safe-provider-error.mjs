@@ -37,10 +37,9 @@ export function parseSupabaseSecretKeyPayload(payload, expectedName) {
     throw new Error("Supabase key metadata was invalid.");
   }
 
-  const matches = payload.filter((record) => record && typeof record === "object" && record.name === expectedName);
+  const matches = payload.filter((record) => record && typeof record === "object" && record.name === expectedName && record.type === "secret");
   if (matches.length !== 1) throw new Error("Expected Supabase secret key metadata was not present exactly once.");
   const record = matches[0];
-  if (record.type !== "secret") throw new Error("Expected Supabase key was not a secret key.");
   const value = typeof record.api_key === "string"
     ? record.api_key
     : typeof record.value === "string"

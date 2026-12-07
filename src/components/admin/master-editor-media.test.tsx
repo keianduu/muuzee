@@ -16,7 +16,7 @@ function record(mediaAssets: MediaAssetRow[]) {
 }
 
 describe.each(["artists", "works"] as const)("%s media acquisition visibility", (entity) => {
-  it("shows candidate and manual registration only at zero registered assets", () => {
+  it("keeps Candidate and additional registration available after Media exists", () => {
     const empty = renderToStaticMarkup(<MasterEditor entity={entity} record={record([])} view="edit" embeddedInList/>);
     expect(empty).toContain("No Image");
     expect(empty).toContain("画像候補");
@@ -24,7 +24,7 @@ describe.each(["artists", "works"] as const)("%s media acquisition visibility", 
 
     const registered = renderToStaticMarkup(<MasterEditor entity={entity} record={record([asset()])} view="edit" embeddedInList/>);
     expect(registered).toContain("registered.jpg");
-    expect(registered).not.toContain("画像候補");
-    expect(registered).not.toContain("画像登録");
+    expect(registered).toContain("画像候補");
+    expect(registered).toContain("画像登録");
   });
 });

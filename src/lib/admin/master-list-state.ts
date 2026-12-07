@@ -142,6 +142,7 @@ const LIST_FILTER_KEYS = [
   "q",
   "type",
   "image",
+  "imageIssue",
   "coordinates",
   "eligibility",
   "artistRelation",
@@ -242,6 +243,7 @@ export type ListFilterValues = {
   q?: string;
   type?: string[];
   image?: string;
+  imageIssue?: string;
   coordinates?: string;
   artistRelation?: string;
   holdingRelation?: string;
@@ -263,6 +265,7 @@ export function listFilterQuery(current: string, entity: AdminListEntity, values
 
   setValue("q", values.q);
   setValue("image", values.image);
+  setValue("imageIssue", values.imageIssue);
   if (entity === "venues") {
     if (values.type?.length) params.set("type", [...new Set(values.type)].join(","));
     setValue("coordinates", values.coordinates);

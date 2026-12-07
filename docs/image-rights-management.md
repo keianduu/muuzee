@@ -1,0 +1,76 @@
+# Image Management / Rights / Publication Safety
+
+Status: Order 344.5 Phase B implementation contract.
+
+## Decision boundaries
+
+Image Candidate relevance, Rights approval, Media registration, Primary selection, and Master Publication are independent decisions.
+
+- Candidate relevance answers whether the image depicts the intended Master.
+- Rights approval is an explicit Human decision backed by attributable evidence.
+- Media registration copies an approved Candidate or a reviewed manual upload into managed Storage and `media_assets`.
+- Primary selection chooses one registered Media asset for presentation. It does not reject sibling Candidates.
+- Venue / Artist / Works Publication follows the existing entity requirements and does not require an image. Works still require a title, Artist relation, and Holding Venue.
+- Public delivery uses only Primary Media whose `rights_status` is `approved` and whose `valid_until` has not passed. Losing image eligibility stops image delivery without unpublishing the Master.
+
+Exhibition Publication retains its separately approved publication requirements.
+
+Rejected or inactive Candidates cannot be approved, registered, or selected. An existing Human-selected Primary is never replaced by automatic maintenance. Automatic Primary selection remains limited to: no existing Primary, exactly one usable Candidate, Rights already approved, and no image-identity contradiction.
+
+## Atomic transition contract
+
+Migration `202612070001_image_management_safety.sql` owns the transactional transitions for Venue / Artist / Works:
+
+- Candidate Rights review;
+- Candidate-to-Media registration;
+- registered Media Rights review or revocation;
+- Primary demotion and promotion;
+- append-only audit event creation.
+
+Transitions lock one owner with a transaction-scoped advisory lock. Primary promotion validates the new asset before demoting the current Primary, so a failed transition leaves the previous Primary intact. Candidate registration never auto-rejects sibling Candidates and is idempotent by owner/source URL.
+
+Storage and PostgreSQL cannot share a transaction. Upload follows this sequence: validate metadata, upload a unique object, call the atomic DB registration function, then remove the uploaded object if DB registration fails or resolves to an existing Media row. The synthetic canary verifies compensation and absence of orphan Media/Storage objects.
+
+## Rights pre-assessment
+
+The Admin may display deterministic advisory classes, but the advisory never writes `rights_status`:
+
+- **A** — recognized, clearly permissive license evidence; still requires explicit Human approval.
+- **B** — recognized license with attribution, share-alike, or another condition requiring review.
+- **C** — unknown, incomplete, or ambiguous terms requiring research.
+- **D** — inactive/rejected Candidate, expired permission, forbidden commercial use, or explicit unavailability.
+
+The evidence summary carries the original source, license identifier/version and URL, author, credit, attribution, commercial-use, modification, share-alike, expiration, additional restrictions, evidence URL, and assessment reason. AI or heuristic output is advisory only and cannot approve Rights.
+
+## Bounded Human approval proposal
+
+Policy-based batch approval is limited to an explicit set of at most 100 Candidate IDs. Each request records the authenticated Human actor, timestamp, policy version, reason, evidence summary, exact entity, and exact owner. The server revalidates ownership and rejects mixed-owner, inactive, rejected, expired, or identity-mismatched rows.
+
+The first eligible policy proposal is a reviewed subset of class A only. It excludes unknown licenses, conditional licenses, expiring/expired evidence, inactive or rejected Candidates, identity mismatch, and any Candidate whose source evidence has changed. Class B/C/D remain individual exceptions. Revocation moves affected Media/Candidates out of approved delivery without changing Master Publication; audit history remains append-only.
+
+This phase validates the mechanism in STG. It does not authorize Production batch Rights approval.
+
+## Exception filters
+
+Existing Venue / Artist / Works lists expose server-side filters for:
+
+- no image;
+- Rights needs review;
+- multiple Candidates;
+- Primary missing;
+- Rights expired or changed;
+- identity mismatch.
+
+The database function applies the existing filters before stable ordering and pagination, and returns only the requested page. No separate Queue table or full-Master client load is introduced.
+
+## Works source feasibility
+
+The bounded LOCAL sample uses only Art Platform Japan (APJ) official collection pages and at most 20 Works. On the 2026-12-07 run, 20/20 pages provided strong identity evidence through the exact source ID, title, Artist, and Holding Venue. After excluding APJ's generic OGP artwork, 0/20 exposed a Work image and 0/20 exposed explicit image-license metadata. Provider failures were 0 and automatic Rights approvals were 0.
+
+APJ therefore remains useful as the identity anchor, but the sample does not support a general APJ image importer. A later approved phase should inspect the exact Holding Venue's official collection API/page, then explicit Open Access/Public Domain sources, and finally exact-work Commons matches. Artwork copyright and reproduction-image rights must remain separate.
+
+## Rollout
+
+Phase B applies migration `202612070001` to STG only. The STG database canary runs Venue / Artist / Works transitions inside one rollback-only transaction and verifies two Candidates, two registered Media, one Primary, sibling preservation, failed-transition Primary preservation, Publish → Unpublish, and eight audit events per entity. A separate exact-path Storage lifecycle uploads and removes one synthetic object and verifies that the prefix is empty afterward. Existing STG rows are therefore preserved.
+
+The 2026-12-07 Production preflight was read-only. It confirmed 4,974 Venues, 599 current Keep decisions, 1,162 active Venue Candidates across 495 Venues plus one isolated Candidate, 4,548 Artists, 3,213 Artist Candidates, three approved Artist Media/Primary rows, 2,840 Works, 30 Exhibitions, and zero Published Masters. `202612070001` is absent from Production as required. A later explicit Production approval must recheck migration history, deploy the exact reviewed SHA, apply only the approved migration, and perform a bounded canary before any Human Rights decisions.

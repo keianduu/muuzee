@@ -38,6 +38,14 @@ describe("safe provider error boundary", () => {
     expect(() => parseSupabaseSecretKeyPayload(payload, "missing")).toThrow("Expected Supabase secret key metadata was not present exactly once.");
   });
 
+  it("selects the secret record when publishable and secret keys share a name", () => {
+    const secret = "sb_secret_synthetic_default";
+    expect(parseSupabaseSecretKeyPayload([
+      { id: "public", name: "default", type: "publishable", api_key: "sb_publishable_public" },
+      { id: "secret", name: "default", type: "secret", api_key: secret },
+    ], "default")).toBe(secret);
+  });
+
   it("projects canary output through a fixed allowlist", () => {
     const secret = "sb_secret_synthetic_result_value";
     const output = allowlistedCanaryResult({

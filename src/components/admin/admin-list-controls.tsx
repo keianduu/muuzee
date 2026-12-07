@@ -31,6 +31,16 @@ const VENUE_TYPES = [
   ["other", "その他"],
 ] as const;
 
+const IMAGE_EXCEPTIONS = [
+  ["", "指定なし"],
+  ["no_image", "画像なし"],
+  ["rights_needs_review", "Rights要確認"],
+  ["multiple_candidates", "候補が複数"],
+  ["primary_missing", "Primary未設定"],
+  ["rights_expired_changed", "Rights失効・変更"],
+  ["identity_mismatch", "Identity不一致"],
+] as const;
+
 function navigate(router: ReturnType<typeof useRouter>, pathname: string, query: string) {
   router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
 }
@@ -130,6 +140,7 @@ export function AdminListControls({ entity, params, publicationStatus, publicati
   const [keyword, setKeyword] = useState(params.q ?? "");
   const [venueTypes, setVenueTypes] = useState(() => splitListValue(params.type));
   const [image, setImage] = useState(() => initialBinary(params.image));
+  const [imageIssue, setImageIssue] = useState(params.imageIssue ?? "");
   const [coordinates, setCoordinates] = useState(() => initialBinary(params.coordinates));
   const [artistRelation, setArtistRelation] = useState(() => initialBinary(params.artistRelation));
   const [holdingRelation, setHoldingRelation] = useState(() => initialBinary(params.holdingRelation));
@@ -143,6 +154,7 @@ export function AdminListControls({ entity, params, publicationStatus, publicati
     setKeyword(current.get("q") ?? "");
     setVenueTypes(splitListValue(current.get("type")));
     setImage(initialBinary(current.get("image") ?? undefined));
+    setImageIssue(current.get("imageIssue") ?? "");
     setCoordinates(initialBinary(current.get("coordinates") ?? undefined));
     setArtistRelation(initialBinary(current.get("artistRelation") ?? undefined));
     setHoldingRelation(initialBinary(current.get("holdingRelation") ?? undefined));
@@ -166,6 +178,7 @@ export function AdminListControls({ entity, params, publicationStatus, publicati
       q: keyword,
       type: venueTypes,
       image: binaryListValue(image.present, image.missing),
+      imageIssue,
       coordinates: binaryListValue(coordinates.present, coordinates.missing),
       artistRelation: binaryListValue(artistRelation.present, artistRelation.missing),
       holdingRelation: binaryListValue(holdingRelation.present, holdingRelation.missing),
@@ -181,6 +194,7 @@ export function AdminListControls({ entity, params, publicationStatus, publicati
     setKeyword("");
     setVenueTypes([]);
     setImage({ present: true, missing: true });
+    setImageIssue("");
     setCoordinates({ present: true, missing: true });
     setArtistRelation({ present: true, missing: true });
     setHoldingRelation({ present: true, missing: true });
@@ -217,6 +231,7 @@ export function AdminListControls({ entity, params, publicationStatus, publicati
               {VENUE_TYPES.map(([value, label]) => <label className="admin-filter-check" key={value}><input type="checkbox" checked={venueTypes.includes(value)} onChange={(event) => toggleVenueType(value, event.target.checked)}/>{label}</label>)}
             </fieldset>}
             <BinaryCheckboxes legend="Image（画像）" value={image} onChange={setImage}/>
+            {entity !== "exhibitions" && <div className="field"><label htmlFor="admin-filter-image-issue">画像の要確認項目</label><select id="admin-filter-image-issue" value={imageIssue} onChange={(event) => setImageIssue(event.target.value)}>{IMAGE_EXCEPTIONS.map(([value, label]) => <option value={value} key={value || "none"}>{label}</option>)}</select></div>}
             {entity === "venues" && <BinaryCheckboxes legend="Coordinates（座標）" value={coordinates} onChange={setCoordinates}/>}
             {entity === "venues" && <div className="field"><label htmlFor="admin-filter-eligibility">Eligibility（対象判定）</label><select id="admin-filter-eligibility" value={eligibility} onChange={(event) => setEligibility(event.target.value)}><option value="keep">Keep</option><option value="review">Review</option><option value="exclude">Exclude</option><option value="all">すべて</option></select></div>}
             {entity === "works" && <>

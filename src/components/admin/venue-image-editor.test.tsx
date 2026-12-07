@@ -60,16 +60,17 @@ describe("VenueImageEditor", () => {
 
   it("keeps inline candidate actions for consumers without a secondary drawer", () => {
     const markup = renderToStaticMarkup(<VenueImageEditor venue={venue} busy={false} candidates={[candidate("a"), candidate("b")]} onUpload={vi.fn()} onRemove={vi.fn()} onApproveRights={vi.fn()} onSetPrimary={vi.fn()}/>);
-    expect(markup.match(/この画像を設定/g)).toHaveLength(2);
+    expect(markup.match(/Rightsを確認/g)).toHaveLength(2);
+    expect(markup.match(/登録画像へ追加/g)).toHaveLength(2);
     expect(markup).not.toContain("画像候補を選択");
   });
 
-  it("shows only registered images once an asset exists", () => {
+  it("keeps remaining Candidates and additional registration after an asset exists", () => {
     const withAsset = { ...venue, media_assets: [{ id: "asset-1", is_primary: true, signedUrl: "https://example.com/asset.jpg", original_filename: "asset.jpg", rights_status: "approved" }] } as unknown as VenueRow;
     const markup = renderToStaticMarkup(<VenueImageEditor venue={withAsset} busy={false} candidates={[candidate("a"), candidate("b")]} onUpload={vi.fn()} onRemove={vi.fn()} onApproveRights={vi.fn()} onOpenImageCandidate={vi.fn()} onSetPrimary={vi.fn()}/>);
     expect(markup).toContain("asset.jpg");
-    expect(markup).not.toContain('data-admin-image-section="candidates"');
-    expect(markup).not.toContain('data-admin-image-section="registration"');
+    expect(markup).toContain('data-admin-image-section="candidates"');
+    expect(markup).toContain('data-admin-image-section="registration"');
     expect(markup).not.toContain("メイン画像</label>");
   });
 

@@ -18,7 +18,7 @@ export async function MasterIndexPage({ entity, searchParams }: { entity: Master
     ...(entity === "venues" ? { eligibility: rawParams.eligibility || "keep" } : {}),
   };
   const result = await listMasters(entity, {
-    q: params.q, status: params.status, type: entity === "venues" ? params.type : undefined, image: params.image,
+    q: params.q, status: params.status, type: entity === "venues" ? params.type : undefined, image: params.image, imageIssue: params.imageIssue,
     coordinates: entity === "venues" ? params.coordinates : undefined,
     active: params.active, source: params.source, match: params.match, completeness: params.completeness,
     tier: params.tier, nationality: params.nationality,

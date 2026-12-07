@@ -4,6 +4,7 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { MASTER_CONFIGS, type MasterEntity } from "./master-config";
 import { candidateRightsDecision, canRegisterPrimaryCandidate, chooseAutoPrimaryCandidate, isPrimaryCandidateUsable, mediaAssetMetadataFromCandidate } from "./primary-image-policy";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { IMAGE_MANAGEMENT_POLICY_VERSION, reviewCandidateRights } from "./image-management-transition";
 
 export const IMAGE_OWNER_CONFIGS = {
   venues: { ownerKey: "venue_id" },
@@ -18,40 +19,95 @@ export function isImageOwnerEntity(value: string): value is ImageOwnerEntity {
   return Object.prototype.hasOwnProperty.call(IMAGE_OWNER_CONFIGS, value);
 }
 
-export async function setMasterPrimaryFromCandidate(entity: ImageOwnerEntity, masterId: string, candidateId: string, options: { replaceExisting?: boolean; approveRights?: boolean } = {}, db: SupabaseClient = createSupabaseAdminClient()) {
+async function loadOwnedCandidate(entity: ImageOwnerEntity, masterId: string, candidateId: string, db: SupabaseClient) {
   const owner = IMAGE_OWNER_CONFIGS[entity].ownerKey;
-  const { data: current, error: currentError } = await db.from("media_assets").select("id").eq(owner, masterId).eq("is_primary", true).maybeSingle();
-  if (currentError) throw currentError; if (current && !options.replaceExisting) return { changed: false, reason: "primary_exists" as const };
   const { data: sources, error: sourceError } = await db.from("source_records").select("id").eq(owner, masterId); if (sourceError) throw sourceError;
   const sourceIds = (sources || []).map((row) => row.id); if (!sourceIds.length) throw new Error("画像Candidateが見つかりません。");
   const { data: candidate, error: candidateError } = await db.from("source_image_candidates").select("*").eq("id", candidateId).in("source_record_id", sourceIds).single();
   if (candidateError || !candidate) throw candidateError || new Error("画像Candidateが見つかりません。");
+  return { owner, sourceIds, candidate };
+}
+
+export async function registerMasterCandidateMedia(
+  entity: ImageOwnerEntity,
+  masterId: string,
+  candidateId: string,
+  options: { makePrimary?: boolean; replaceExistingPrimary?: boolean; approveRights?: boolean; actorId?: string | null } = {},
+  db: SupabaseClient = createSupabaseAdminClient(),
+) {
+  const { owner, candidate } = await loadOwnedCandidate(entity, masterId, candidateId, db);
+  if (candidateRightsDecision(candidate) === "review_required" && options.approveRights) {
+    if (!options.actorId) throw new Error("Rights承認者を確認できません。");
+    await reviewCandidateRights(db, entity, [candidateId], "approved", options.actorId, {
+      reason: "explicit_single_candidate_review",
+    });
+    candidate.rights_status = "approved";
+  }
   if (!canRegisterPrimaryCandidate(candidate, options.approveRights)) {
     if (candidateRightsDecision(candidate) === "review_required") throw new Error("利用条件の確認と明示的な承認が必要です。");
     throw new Error("利用できない候補です。");
   }
-  const rightsCheckedAt = new Date().toISOString();
   const sourceUrl = candidate.source_url || candidate.image_url;
   const { data: existing } = await db.from("media_assets").select("id").eq(owner, masterId).eq("source_url", sourceUrl).maybeSingle();
-  let assetId = existing?.id as string | undefined; let storagePath: string | null = null;
-  if (!assetId) {
-    const url = assertCandidateImageUrl(candidate.image_url, candidate.provider);
-    const { bytes, contentType, extension } = await downloadCandidateImage(url); storagePath = `${entity}/${masterId}/${randomUUID()}.${extension}`;
-    const { error: uploadError } = await db.storage.from("exhibition-images").upload(storagePath, bytes, { contentType }); if (uploadError) throw uploadError;
-    const owners = { exhibition_id: null, venue_id: null, artist_id: null, work_id: null, [owner]: masterId };
-    const { data: asset, error } = await db.from("media_assets").insert({ ...owners, kind: "image", storage_path: storagePath, original_filename: candidate.stable_identifier || `candidate-${candidate.id}.${extension}`, ...mediaAssetMetadataFromCandidate(candidate), rights_checked_at: rightsCheckedAt, is_primary: false }).select("id").single();
-    if (error || !asset) { await db.storage.from("exhibition-images").remove([storagePath]); throw error || new Error("候補画像を保存できませんでした。"); } assetId = asset.id;
+  if (existing?.id) {
+    if (options.makePrimary) {
+      const { error } = await db.rpc("admin_set_media_primary", {
+        p_entity: entity,
+        p_owner_id: masterId,
+        p_media_asset_id: existing.id,
+        p_candidate_id: candidateId,
+        p_actor_id: options.actorId || null,
+        p_policy_version: IMAGE_MANAGEMENT_POLICY_VERSION,
+      });
+      if (error) throw error;
+    }
+    return { changed: Boolean(options.makePrimary), reason: options.makePrimary ? "primary_set" as const : "already_registered" as const, assetId: existing.id as string, inserted: false };
   }
-  if (options.replaceExisting) {
-    const { error: demoteError } = await db.from("media_assets").update({ is_primary: false }).eq(owner, masterId).eq("is_primary", true).neq("id", assetId);
-    if (demoteError) throw demoteError;
+
+  const url = assertCandidateImageUrl(candidate.image_url, candidate.provider);
+  const { bytes, contentType, extension } = await downloadCandidateImage(url);
+  const storagePath = `${entity}/${masterId}/${randomUUID()}.${extension}`;
+  const { error: uploadError } = await db.storage.from("exhibition-images").upload(storagePath, bytes, { contentType });
+  if (uploadError) throw uploadError;
+  try {
+    const { data, error } = await db.rpc("admin_register_media_asset", {
+      p_entity: entity,
+      p_owner_id: masterId,
+      p_asset: {
+        kind: "image",
+        storage_path: storagePath,
+        original_filename: candidate.stable_identifier || `candidate-${candidate.id}.${extension}`,
+        ...mediaAssetMetadataFromCandidate(candidate),
+        valid_until: candidate.valid_until || null,
+      },
+      p_candidate_id: candidateId,
+      p_make_primary: Boolean(options.makePrimary),
+      p_replace_primary: Boolean(options.replaceExistingPrimary),
+      p_actor_id: options.actorId || null,
+      p_policy_version: IMAGE_MANAGEMENT_POLICY_VERSION,
+    });
+    if (error) throw error;
+    const result = data as { id?: string; inserted?: boolean; primaryChanged?: boolean };
+    if (!result?.id) throw new Error("候補画像を保存できませんでした。");
+    if (result.inserted === false) await db.storage.from("exhibition-images").remove([storagePath]);
+    return { changed: true, reason: result.primaryChanged ? "primary_set" as const : "media_registered" as const, assetId: result.id, inserted: result.inserted !== false };
+  } catch (error) {
+    await db.storage.from("exhibition-images").remove([storagePath]);
+    throw error;
   }
-  const { error } = await db.from("media_assets").update({ is_primary: true, rights_status: "approved", rights_checked_at: rightsCheckedAt }).eq("id", assetId).eq(owner, masterId); if (error) throw error;
-  const { error: selectedError } = await db.from("source_image_candidates").update({ review_status: "accepted", rights_status: "approved", is_active: true }).eq("id", candidateId).in("source_record_id", sourceIds);
-  if (selectedError) throw selectedError;
-  const { error: excludedError } = await db.from("source_image_candidates").update({ review_status: "rejected", is_active: false }).in("source_record_id", sourceIds).neq("id", candidateId).eq("is_active", true);
-  if (excludedError) throw excludedError;
-  return { changed: true, reason: "primary_set" as const, assetId };
+}
+
+export async function setMasterPrimaryFromCandidate(entity: ImageOwnerEntity, masterId: string, candidateId: string, options: { replaceExisting?: boolean; approveRights?: boolean; actorId?: string | null } = {}, db: SupabaseClient = createSupabaseAdminClient()) {
+  const owner = IMAGE_OWNER_CONFIGS[entity].ownerKey;
+  const { data: current, error: currentError } = await db.from("media_assets").select("id").eq(owner, masterId).eq("is_primary", true).maybeSingle();
+  if (currentError) throw currentError;
+  if (current && !options.replaceExisting) return { changed: false, reason: "primary_exists" as const };
+  return registerMasterCandidateMedia(entity, masterId, candidateId, {
+    makePrimary: true,
+    replaceExistingPrimary: Boolean(options.replaceExisting),
+    approveRights: options.approveRights,
+    actorId: options.actorId,
+  }, db);
 }
 
 export async function autoSetPreferredMasterCandidatePrimary(entity: ImageOwnerEntity, masterId: string, db: SupabaseClient = createSupabaseAdminClient()) {

@@ -180,6 +180,17 @@ export type MediaAssetRow = {
   signedUrl?: string | null;
 };
 
+export type MediaManagementEventRow = {
+  id: string;
+  event_type: string;
+  media_asset_id: string | null;
+  source_image_candidate_id: string | null;
+  actor_id: string | null;
+  policy_version: string;
+  details: Record<string, unknown>;
+  created_at: string;
+};
+
 export type SourceRecordRow = {
   id: string;
   external_id: string;

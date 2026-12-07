@@ -9,6 +9,8 @@ import { signedMediaAsset } from "@/lib/admin/media-asset-response";
 import { shouldSetManualMediaPrimary } from "@/lib/admin/media-asset-state";
 import { assertManualImageRightsConfirmed } from "@/lib/admin/primary-image-policy";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { currentAdminActorId } from "@/lib/admin/admin-actor";
+import { IMAGE_MANAGEMENT_POLICY_VERSION } from "@/lib/admin/image-management-transition";
 
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 const MAX_BYTES = 20 * 1024 * 1024;
@@ -64,10 +66,22 @@ export async function POST(request: Request, { params }: { params: Promise<{ ent
     const { error: uploadError } = await db.storage.from("exhibition-images").upload(uploadedPath, uploadBody, { contentType, upsert: false });
     if (uploadError) throw uploadError;
     const primary = shouldSetManualMediaPrimary(registeredCount);
-    const ownership = { exhibition_id: null, venue_id: null, artist_id: null, work_id: null, [config.ownerKey]: id };
-    const { data: inserted, error } = await db.from("media_assets").insert({ ...ownership, kind: "image", storage_path: uploadedPath, original_filename: originalFilename, source_type: sourceType, source_url: sourceUrl, credit: nullableText(form.get("credit")), usage_note: nullableText(form.get("usage_note")), rights_status: rightsStatus, rights_checked_at: new Date().toISOString(), valid_until: nullableText(form.get("valid_until")), is_primary: primary }).select("id").single();
-    if (error || !inserted) throw error || new Error("画像を保存できませんでした。");
-    const asset = await signedMediaAsset(db, inserted.id);
+    const { data: transition, error } = await db.rpc("admin_register_media_asset", {
+      p_entity: entity,
+      p_owner_id: id,
+      p_asset: { kind: "image", storage_path: uploadedPath, original_filename: originalFilename, source_type: sourceType, source_url: sourceUrl, credit: nullableText(form.get("credit")), usage_note: nullableText(form.get("usage_note")), rights_status: rightsStatus, valid_until: nullableText(form.get("valid_until")) },
+      p_candidate_id: null,
+      p_make_primary: primary,
+      p_replace_primary: false,
+      p_actor_id: await currentAdminActorId(),
+      p_policy_version: IMAGE_MANAGEMENT_POLICY_VERSION,
+    });
+    if (error) throw error;
+    const result = transition as { id?: string; inserted?: boolean };
+    if (!result?.id) throw new Error("画像を保存できませんでした。");
+    if (result.inserted === false) await db.storage.from("exhibition-images").remove([uploadedPath]);
+    uploadedPath = null;
+    const asset = await signedMediaAsset(db, result.id);
     revalidatePath(`/admin/${entity}`); revalidatePath(`/admin/${entity}/${id}`);
     return NextResponse.json({ message: `${config.label}画像を保存しました。`, asset });
   } catch (error) {

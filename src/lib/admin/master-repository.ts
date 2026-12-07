@@ -27,6 +27,7 @@ export type MasterListOptions = {
   type?: string;
   active?: string;
   image?: string;
+  imageIssue?: string;
   coordinates?: string;
   source?: string;
   match?: string;
@@ -266,9 +267,11 @@ export async function listMasters(entity: MasterEntity, options: MasterListOptio
     );
     delete rpcOptions.page;
     delete rpcOptions.pageSize;
-    let { data: pageData, error: pageError } = entity === "venues"
-      ? await db.rpc("admin_list_venue_ids", { p_options: rpcOptions, p_page: page, p_page_size: pageSize })
-      : await db.rpc("admin_list_master_ids", { p_entity: entity, p_options: rpcOptions, p_page: page, p_page_size: pageSize });
+    let { data: pageData, error: pageError } = options.imageIssue
+      ? await db.rpc("admin_list_image_exception_ids", { p_entity: entity, p_options: rpcOptions, p_page: page, p_page_size: pageSize })
+      : entity === "venues"
+        ? await db.rpc("admin_list_venue_ids", { p_options: rpcOptions, p_page: page, p_page_size: pageSize })
+        : await db.rpc("admin_list_master_ids", { p_entity: entity, p_options: rpcOptions, p_page: page, p_page_size: pageSize });
     if (entity === "venues" && pageError && isVenueEligibilitySchemaMissing(pageError)) {
       ({ data: pageData, error: pageError } = await db.rpc("admin_list_master_ids", { p_entity: entity, p_options: rpcOptions, p_page: page, p_page_size: pageSize }));
     }

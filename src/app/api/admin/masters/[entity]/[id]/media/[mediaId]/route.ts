@@ -2,21 +2,24 @@ import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { validUuid } from "@/lib/admin/http";
 import { isMasterEntity, MASTER_CONFIGS } from "@/lib/admin/master-config";
-import { signedMediaAsset } from "@/lib/admin/media-asset-response";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { currentAdminActorId } from "@/lib/admin/admin-actor";
+import { reviewRegisteredMediaRights, setRegisteredMediaPrimary } from "@/lib/admin/image-management-transition";
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ entity: string; id: string; mediaId: string }> }) {
   try {
     const { entity, id, mediaId } = await params;
     if (!isMasterEntity(entity) || !validUuid(id) || !validUuid(mediaId)) throw new Error("Invalid ID");
-    const body = await request.json() as { action?: string };
-    if (body.action !== "approve_rights") throw new Error("Unsupported action");
-    const config = MASTER_CONFIGS[entity]; const db = createSupabaseAdminClient();
-    const { data, error } = await db.from("media_assets").update({ rights_status: "approved", rights_checked_at: new Date().toISOString() }).eq("id", mediaId).eq(config.ownerKey, id).eq("rights_status", "needs_review").select("id").maybeSingle();
-    if (error) throw error;
-    if (!data) throw new Error("Rights確認待ちの登録画像ではありません。");
+    const body = await request.json() as { action?: string; reason?: string };
+    const db = createSupabaseAdminClient();
+    const actorId = await currentAdminActorId();
+    let asset;
+    if (body.action === "approve_rights") asset = await reviewRegisteredMediaRights(db, entity, id, mediaId, "approved", actorId, body.reason || "explicit_admin_review");
+    else if (body.action === "revoke_rights") asset = await reviewRegisteredMediaRights(db, entity, id, mediaId, "needs_review", actorId, body.reason || "rights_revalidation_required");
+    else if (body.action === "set_primary") asset = await setRegisteredMediaPrimary(db, entity, id, mediaId, actorId);
+    else throw new Error("Unsupported action");
     revalidatePath(`/admin/${entity}`); revalidatePath(`/admin/${entity}/${id}`);
-    return NextResponse.json({ message: "Rightsを確認済みにしました。", asset: await signedMediaAsset(db, mediaId) });
+    return NextResponse.json({ message: body.action === "set_primary" ? "メイン画像を変更しました。" : "Rights状態を更新しました。", asset });
   } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Rights approval failed" }, { status: 400 }); }
 }
 
