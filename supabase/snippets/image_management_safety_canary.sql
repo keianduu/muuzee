@@ -22,6 +22,10 @@ declare
   v_asset_one uuid;
   v_asset_two uuid;
   v_transition jsonb;
+  v_created jsonb;
+  v_venue_id uuid;
+  v_policy_version text;
+  v_manifest_checksum text;
   v_publication text;
   v_count integer;
 begin
@@ -35,8 +39,37 @@ begin
     'Synthetic transaction fixture only'
   );
 
-  insert into public.venues (id, slug, name, normalized_name, venue_type, publication_status)
-  values ('34450000-0000-4445-8445-000000000011', 'order3445-stg-db-venue', 'Order 344.5 STG DB Venue', 'order3445stgdbvenue', 'museum', 'draft');
+  select policy_version, manifest_checksum
+  into v_policy_version, v_manifest_checksum
+  from public.venue_eligibility_policy_activations
+  where is_active and activated_at is not null;
+  if v_policy_version is null then
+    insert into public.venues (id, slug, name, normalized_name, venue_type, publication_status)
+    values ('34450000-0000-4445-8445-000000000011', 'order3445-stg-db-venue', 'Order 344.5 STG DB Venue', 'order3445stgdbvenue', 'museum', 'draft');
+    v_venue_id := '34450000-0000-4445-8445-000000000011'::uuid;
+  else
+    if v_manifest_checksum is null then
+      raise exception 'Active Venue eligibility policy is incomplete';
+    end if;
+    v_created := public.create_venue_with_eligibility(
+      jsonb_build_object(
+        'slug', 'order3445-stg-db-venue',
+        'name', 'Order 344.5 STG DB Venue',
+        'normalized_name', 'order3445stgdbvenue',
+        'venue_type', 'museum',
+        'publication_status', 'draft'
+      ),
+      'order3445-stg-db-canary',
+      'order3445-stg-db-venues',
+      'synthetic_image_management_canary',
+      jsonb_build_object('fixture', true, 'order', '344.5'),
+      v_policy_version,
+      v_manifest_checksum,
+      'manual_admin_creation',
+      'order3445:image-management:venue'
+    );
+    v_venue_id := (v_created ->> 'id')::uuid;
+  end if;
   insert into public.artists (id, slug, name, publication_status)
   values ('34450000-0000-4445-8445-000000000012', 'order3445-stg-db-artist', 'Order 344.5 STG DB Artist', 'draft');
   insert into public.works (id, slug, title, publication_status)
@@ -45,10 +78,10 @@ begin
   insert into public.work_artists (work_id, artist_id, role, source, visibility_status)
   values ('34450000-0000-4445-8445-000000000013', '34450000-0000-4445-8445-000000000012', 'artist', 'manual', 'public');
   insert into public.collection_holdings (work_id, venue_id, holding_type, source, visibility_status)
-  values ('34450000-0000-4445-8445-000000000013', '34450000-0000-4445-8445-000000000011', 'collection', 'manual', 'public');
+  values ('34450000-0000-4445-8445-000000000013', v_venue_id, 'collection', 'manual', 'public');
 
   insert into public.source_records (id, data_source_id, external_id, venue_id, source_url, raw_payload, checksum)
-  values ('34450000-0000-4445-8445-000000000021', v_source, 'order3445-stg-db-venues', '34450000-0000-4445-8445-000000000011', 'https://commons.wikimedia.org/wiki/Category:Order3445Venue', '{"fixture":true}'::jsonb, 'order3445-stg-db-venues');
+  values ('34450000-0000-4445-8445-000000000021', v_source, 'order3445-stg-db-venues', v_venue_id, 'https://commons.wikimedia.org/wiki/Category:Order3445Venue', '{"fixture":true}'::jsonb, 'order3445-stg-db-venues');
   insert into public.source_records (id, data_source_id, external_id, artist_id, source_url, raw_payload, checksum)
   values ('34450000-0000-4445-8445-000000000022', v_source, 'order3445-stg-db-artists', '34450000-0000-4445-8445-000000000012', 'https://commons.wikimedia.org/wiki/Category:Order3445Artist', '{"fixture":true}'::jsonb, 'order3445-stg-db-artists');
   insert into public.source_records (id, data_source_id, external_id, work_id, source_url, raw_payload, checksum)
@@ -68,7 +101,7 @@ begin
 
   foreach v_entity in array array['venues', 'artists', 'works'] loop
     v_owner := case v_entity
-      when 'venues' then '34450000-0000-4445-8445-000000000011'::uuid
+      when 'venues' then v_venue_id
       when 'artists' then '34450000-0000-4445-8445-000000000012'::uuid
       else '34450000-0000-4445-8445-000000000013'::uuid
     end;
