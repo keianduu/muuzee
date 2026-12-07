@@ -26,6 +26,36 @@ function fail(message: string): never {
   throw new Error(message);
 }
 
+function safeDatabaseFailureCategory(output: string) {
+  const approvedGuardMessages = [
+    "Venue identity correction global baseline mismatch",
+    "Venue identity correction active policy mismatch",
+    "Whitney Canonical precondition mismatch",
+    "Whitney eligibility precondition mismatch",
+    "Incorrect QID precondition mismatch",
+    "Correct QID is owned by another Canonical",
+    "Correct QID source ownership conflict",
+    "Incorrect image Candidate precondition mismatch",
+    "Correct image source ownership conflict",
+    "Correct image Candidate carries a Human or Rights decision",
+    "Venue identity correction postcondition failed",
+    "Correct image Candidate postcondition failed",
+    "Incorrect active image Candidate remains",
+    "Venue identity correction crossed the approved mutation boundary",
+  ];
+  const guard = approvedGuardMessages.find((message) => output.includes(message));
+  if (guard) return `guard:${guard}`;
+  if (/unknown (?:flag|option)|unexpected argument/i.test(output)) return "cli_argument_mismatch";
+  if (/column .* does not exist/i.test(output)) return "schema_column_mismatch";
+  if (/relation .* does not exist/i.test(output)) return "schema_relation_mismatch";
+  if (/operator does not exist/i.test(output)) return "schema_operator_mismatch";
+  if (/invalid input value for enum/i.test(output)) return "schema_enum_mismatch";
+  if (/duplicate key value violates unique constraint/i.test(output)) return "uniqueness_conflict";
+  if (/permission denied|insufficient privilege/i.test(output)) return "database_permission_denied";
+  if (/timed? ?out|deadline exceeded/i.test(output)) return "database_timeout";
+  return "database_query_failed_unclassified";
+}
+
 function remoteSecret() {
   const result = spawnSync("npx", [
     "supabase", "projects", "api-keys", `--remote=${TARGET_REF}`,
@@ -220,7 +250,10 @@ const sql = buildVenueImageIdentityCorrectionSql({
 const applied = spawnSync("npx", [
   "supabase", "db", "query", `--remote=${TARGET_REF}`, "--yes", "--output", "json", sql,
 ], { encoding: "utf8", maxBuffer: 2 * 1024 * 1024 });
-if (applied.status !== 0) fail("Whitney correction transaction failed safely");
+if (applied.status !== 0) {
+  const category = safeDatabaseFailureCategory(`${applied.stdout}\n${applied.stderr}`);
+  fail(`Whitney correction transaction failed safely (${category})`);
+}
 
 const [{ data: matches, error: matchError }, { data: imageRows, error: imageError }] = await Promise.all([
   db.from("venue_external_match_candidates").select("external_id,status")
