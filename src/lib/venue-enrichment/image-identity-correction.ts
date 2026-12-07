@@ -163,7 +163,6 @@ begin
     where is_active and activated_at is not null
       and policy_version = ${sqlText(input.policyVersion)}
       and manifest_checksum = ${sqlText(input.eligibilityChecksum)}
-      and expected_keep = ${input.expectedKeepCount}
   ) then raise exception 'Venue identity correction active policy mismatch'; end if;
   if not exists (
     select 1 from public.venues venue

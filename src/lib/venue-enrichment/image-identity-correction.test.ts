@@ -47,6 +47,7 @@ describe("Venue image identity correction artifact", () => {
     expect(sql).toContain("begin;");
     expect(sql).toContain("commit;");
     expect(sql).toContain("Venue identity correction global baseline mismatch");
+    expect(sql).not.toContain("expected_keep");
     expect(sql).toContain("Correct QID is owned by another Canonical");
     expect(sql).toContain("status = 'rejected'");
     expect(sql).toContain("review_status = 'rejected', is_active = false");
