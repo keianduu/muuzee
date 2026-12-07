@@ -52,6 +52,9 @@ describe("image management transaction contract", () => {
     expect(migration).toContain("limit v_page_size offset v_offset");
     expect(migration).toContain("rights_expired_changed");
     expect(migration).toContain("identity_mismatch");
+    expect(masterRepository).toContain("safeProviderErrorCode(error)");
+    expect(masterRepository).toContain('operation: options.imageIssue ? "image_exception_rpc" : "master_list_rpc"');
+    expect(masterRepository).not.toContain("console.error(error)");
   });
 
   it("keeps Master publication independent from images while preserving Work relations", () => {

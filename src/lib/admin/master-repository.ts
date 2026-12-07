@@ -105,6 +105,12 @@ export const MASTER_LIST_COMPATIBILITY_SELECTS: Record<MasterEntity, string> = {
 function asRecords(value: unknown) { return (value || []) as MasterRecord[]; }
 function asRecord(value: unknown) { return value as MasterRecord; }
 
+function safeProviderErrorCode(error: unknown) {
+  if (!error || typeof error !== "object") return "unknown";
+  const code = (error as { code?: unknown }).code;
+  return typeof code === "string" && /^[A-Z0-9_]{2,32}$/.test(code) ? code : "unknown";
+}
+
 function normalizeCompatibilityListRows(entity: MasterEntity, rows: MasterRecord[]) {
   if (entity === "venues") {
     return rows.map((row) => ({
@@ -294,6 +300,11 @@ export async function listMasters(entity: MasterEntity, options: MasterListOptio
     const rows = await signPrimaryImages(rawRows);
     return { rows, total, allTotal, page, pageSize, totalPages: Math.max(1, Math.ceil(total / pageSize)), configured: true, error: null };
   } catch (error) {
+    console.error("Admin master list query failed", {
+      entity,
+      operation: options.imageIssue ? "image_exception_rpc" : "master_list_rpc",
+      code: safeProviderErrorCode(error),
+    });
     return { ...fallback, configured: true, error: error instanceof Error ? error.message : "Master listの取得に失敗しました。" };
   }
 }
