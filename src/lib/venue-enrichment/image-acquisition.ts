@@ -33,7 +33,14 @@ export type VenueImageDiscoveryInventoryRow = {
 };
 
 type ClaimedVenue = VenueImageDiscoveryInventoryRow & {
-  venue: { id: string; name: string; name_en: string | null };
+  venue: {
+    id: string;
+    name: string;
+    name_en: string | null;
+    official_url?: string | null;
+    latitude?: number | null;
+    longitude?: number | null;
+  };
   qids: string[];
 };
 
@@ -190,21 +197,37 @@ export async function mapVenueImageDiscoveryFailClosed<T, R>(
 
 async function loadClaimedVenues(db: SupabaseClient, rows: VenueImageDiscoveryInventoryRow[]) {
   const venueIds = rows.map((row) => row.venue_id);
-  const [{ data: venues, error: venueError }, { data: items, error: itemError }] = await Promise.all([
-    db.from("venues").select("id,name,name_en").in("id", venueIds),
+  const [{ data: venues, error: venueError }, { data: items, error: itemError }, { data: identities, error: identityError }] = await Promise.all([
+    db.from("venues").select("id,name,name_en,official_url,latitude,longitude").in("id", venueIds),
     db.from("venue_image_discovery_scope_items")
       .select("scope_id,ordinal,venue_id,wikidata_qids")
       .in("venue_id", venueIds)
       .in("scope_id", [...new Set(rows.map((row) => row.scope_id))]),
+    db.from("venue_external_match_candidates")
+      .select("venue_id,external_id")
+      .in("venue_id", venueIds)
+      .eq("provider", "wikidata")
+      .eq("status", "matched"),
   ]);
-  if (venueError || itemError) throw new Error(safeVenueImageOperationalError(venueError || itemError, "Venue image Scope load"));
+  if (venueError || itemError || identityError) {
+    throw new Error(safeVenueImageOperationalError(venueError || itemError || identityError, "Venue image Scope load"));
+  }
   const venueMap = new Map((venues || []).map((venue) => [venue.id as string, venue as ClaimedVenue["venue"]]));
   const itemMap = new Map((items || []).map((item) => [`${item.scope_id}:${item.ordinal}`, item]));
+  const identityMap = new Map<string, string[]>();
+  for (const identity of identities || []) {
+    identityMap.set(identity.venue_id, [...(identityMap.get(identity.venue_id) || []), identity.external_id].sort());
+  }
   return rows.map((row): ClaimedVenue => {
     const venue = venueMap.get(row.venue_id);
     const item = itemMap.get(`${row.scope_id}:${row.ordinal}`) as { venue_id: string; wikidata_qids: string[] } | undefined;
     if (!venue || !item || item.venue_id !== row.venue_id) {
       throw new Error("Venue image discovery Scope ownership mismatch");
+    }
+    const scopeQids = [...(item.wikidata_qids || [])].sort();
+    const liveQids = identityMap.get(row.venue_id) || [];
+    if (JSON.stringify(scopeQids) !== JSON.stringify(liveQids)) {
+      throw new Error("Venue image discovery live identity ownership mismatch");
     }
     return { ...row, venue, qids: item.wikidata_qids || [] };
   });
@@ -235,7 +258,14 @@ export async function discoverVenueImageCandidates(
   let providerRequests = 0;
   const failures: VenueImageProviderFailureKind[] = [];
   for (const qid of claimed.qids) {
-    const result = await discoverFiles({ qid, venueName: claimed.venue.name, venueNameEn: claimed.venue.name_en });
+    const result = await discoverFiles({
+      qid,
+      venueName: claimed.venue.name,
+      venueNameEn: claimed.venue.name_en,
+      officialUrl: claimed.venue.official_url,
+      latitude: claimed.venue.latitude,
+      longitude: claimed.venue.longitude,
+    });
     providerRequests += 1 + result.trace.filter((entry) => ["commons_category", "wikipedia_article"].includes(String(entry.source))
       && !["category_missing", "article_missing"].includes(String(entry.status))).length;
     failures.push(...result.failures.map((failure) => failure.kind));

@@ -7,6 +7,7 @@ import {
   classifyVenueImageProviderFailure,
   type VenueImageProviderFailureKind,
 } from "@/lib/security/safe-operational-error";
+import { validateVenueImageIdentity, VenueImageIdentityMismatchError } from "./image-identity";
 
 export type VenueImageDiscoverySource = "wikidata_p18" | "commons_category" | "wikipedia_article";
 export type DiscoveredVenueImage = { fileTitle: string; discoverySource: VenueImageDiscoverySource; score: number };
@@ -17,7 +18,7 @@ export type VenueImageDiscoveryStageFailure = {
 };
 
 const SOURCE_PRIORITY: Record<VenueImageDiscoverySource, number> = { wikidata_p18: 3, commons_category: 2, wikipedia_article: 1 };
-const EXCLUDED = /(?:\blogo\b|\bicon\b|\bmap\b|\bdiagram\b|\bposter\b|\bpainting\b|\bsculpture\b|\bartwork\b|collection[ _-]?object|commons-logo|wikimedia-logo|question_book|replace_this_image)/i;
+const EXCLUDED = /(?:\blogo\b|\bicon\b|\bmap\b|\bdiagram\b|\bposter\b|\bpainting\b|\bsculpture\b|\bartwork\b|\bportrait\b|\bgala\b|\bred[ _-]?carpet\b|\baward\b|collection[ _-]?object|commons-logo|wikimedia-logo|question_book|replace_this_image)/i;
 const FACILITY = /(?:museum|gallery|building|exterior|interior|entrance|facade|hall|lobby|atrium|美術館|博物館|外観|内観|入口|エントランス|ギャラリー)/i;
 
 function normalized(value: string) {
@@ -72,7 +73,14 @@ export function selectVenueImageFiles(input: {
   return [...p18, ...rest].slice(0, Math.max(1, Math.min(3, input.limit || 3)));
 }
 
-export async function discoverVenueImageFiles(input: { qid: string; venueName: string; venueNameEn?: string | null }) {
+export async function discoverVenueImageFiles(input: {
+  qid: string;
+  venueName: string;
+  venueNameEn?: string | null;
+  officialUrl?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+}) {
   let entity: Awaited<ReturnType<typeof getWikidataEntities>>[number] | undefined;
   try {
     [entity] = await getWikidataEntities([input.qid]);
@@ -81,6 +89,14 @@ export async function discoverVenueImageFiles(input: { qid: string; venueName: s
     return { qid: input.qid, files: [] as DiscoveredVenueImage[], trace: [{ source: "wikidata", status: failure.kind }], failures: [failure] };
   }
   if (!entity) return { qid: input.qid, files: [] as DiscoveredVenueImage[], trace: [{ source: "wikidata", status: "qid_missing" }], failures: [] as VenueImageDiscoveryStageFailure[] };
+  const identity = validateVenueImageIdentity({
+    name: input.venueName,
+    nameEn: input.venueNameEn,
+    officialUrl: input.officialUrl,
+    latitude: input.latitude,
+    longitude: input.longitude,
+  }, entity);
+  if (!identity.valid) throw new VenueImageIdentityMismatchError(identity.reason);
   const trace: Array<Record<string, unknown>> = [];
   const failures: VenueImageDiscoveryStageFailure[] = [];
   let commonsFiles: string[] = [];
@@ -103,7 +119,8 @@ export async function discoverVenueImageFiles(input: { qid: string; venueName: s
     }
   } else trace.push({ source: "wikipedia_article", status: "article_missing" });
   const files = selectVenueImageFiles({ p18: entity.imageFileTitle, commonsFiles, wikipediaFiles, venueNames: [input.venueName, input.venueNameEn || "", entity.labelJa || "", entity.labelEn || ""] });
-  trace.unshift({ source: "wikidata_p18", status: "success", fileTitle: entity.imageFileTitle, found: Boolean(entity.imageFileTitle) });
+  trace.unshift({ source: "identity", status: "aligned", signals: identity.signals });
+  trace.push({ source: "wikidata_p18", status: "success", fileTitle: entity.imageFileTitle, found: Boolean(entity.imageFileTitle) });
   return { qid: entity.id, entity, files, trace, failures };
 }
 
@@ -134,7 +151,15 @@ function discoveryTraceErrors(trace: Array<Record<string, unknown>>) {
   });
 }
 
-export async function saveVenueImageDiscovery(db: SupabaseClient, input: { venueId: string; qid: string; venueName: string; venueNameEn?: string | null }) {
+export async function saveVenueImageDiscovery(db: SupabaseClient, input: {
+  venueId: string;
+  qid: string;
+  venueName: string;
+  venueNameEn?: string | null;
+  officialUrl?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+}) {
   let discovery: Awaited<ReturnType<typeof discoverVenueImageFiles>>;
   try {
     discovery = await discoverVenueImageFiles(input);

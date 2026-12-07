@@ -8,6 +8,8 @@ import {
   mapVenueImageDiscoveryFailClosed,
   venueImageScopeChecksum,
 } from "./image-acquisition";
+import { validateVenueImageIdentity } from "./image-identity";
+import { scoreVenueImageTitle } from "./image-discovery";
 import { safeVenueImageOperationalError } from "@/lib/security/safe-operational-error";
 
 const migration = readFileSync(
@@ -17,6 +19,84 @@ const migration = readFileSync(
 const runner = readFileSync(join(process.cwd(), "scripts/run-venue-image-acquisition.ts"), "utf8");
 
 describe("Venue image acquisition contract", () => {
+  it("does not retain gala or portrait files as Venue facility Candidates", () => {
+    expect(scoreVenueImageTitle(
+      "File:Aby Rosen and Samantha Boardman Whitney Museum gala.jpg",
+      ["Whitney Museum of American Art"],
+      "commons_category",
+    )).toBeNull();
+    expect(scoreVenueImageTitle(
+      "File:Whitney Museum of American Art exterior.jpg",
+      ["Whitney Museum of American Art"],
+      "commons_category",
+    )).not.toBeNull();
+  });
+
+  it("rejects a Human QID before image discovery even when stored labels claim a Venue", () => {
+    const result = validateVenueImageIdentity({
+      name: "Whitney Museum of American Art",
+      officialUrl: "https://whitney.org/",
+    }, {
+      id: "Q1065207",
+      labelJa: null,
+      labelEn: "Tom Richards",
+      aliases: [],
+      description: "American artist",
+      officialUrl: null,
+      latitude: null,
+      longitude: null,
+      imageFileTitle: "Thomas Richards.jpg",
+      commonsCategory: null,
+      wikipediaArticleTitle: "Tom Richards",
+      countryId: "Q30",
+      raw: { claims: { P31: [{ mainsnak: { datavalue: { value: { id: "Q5" } } } }] } },
+    });
+    expect(result).toEqual({ valid: false, reason: "human_identity", signals: [] });
+  });
+
+  it("accepts a facility identity using independent name and official-domain evidence", () => {
+    const result = validateVenueImageIdentity({
+      name: "ホイットニー美術館",
+      nameEn: "Whitney Museum of American Art",
+      officialUrl: "https://whitney.org/visit",
+    }, {
+      id: "Q639791",
+      labelJa: "ホイットニー美術館",
+      labelEn: "Whitney Museum of American Art",
+      aliases: ["The Whitney Museum"],
+      description: "art museum in New York City",
+      officialUrl: "https://whitney.org/",
+      latitude: 40.739588,
+      longitude: -74.008863,
+      imageFileTitle: "Whitney Museum of American Art (49051573133).jpg",
+      commonsCategory: "Whitney Museum of American Art",
+      wikipediaArticleTitle: "Whitney Museum of American Art",
+      countryId: "Q30",
+      raw: { claims: { P31: [{ mainsnak: { datavalue: { value: { id: "Q207694" } } } }] } },
+    });
+    expect(result.valid).toBe(true);
+    expect(result.signals).toEqual(expect.arrayContaining(["name_or_alias", "official_domain"]));
+  });
+
+  it("routes an identity with no Canonical alignment to review instead of using its image", () => {
+    const result = validateVenueImageIdentity({ name: "Example Museum", officialUrl: "https://example-museum.test/" }, {
+      id: "Q999",
+      labelJa: null,
+      labelEn: "Unrelated Institution",
+      aliases: [],
+      description: null,
+      officialUrl: "https://unrelated.test/",
+      latitude: null,
+      longitude: null,
+      imageFileTitle: "Unrelated.jpg",
+      commonsCategory: null,
+      wikipediaArticleTitle: null,
+      countryId: null,
+      raw: { claims: {} },
+    });
+    expect(result).toMatchObject({ valid: false, reason: "official_domain_conflict" });
+  });
+
   it("creates a deterministic immutable Keep Scope checksum", () => {
     const first = canonicalVenueImageScopeContent({
       policyVersion: "2026-12-03.10",

@@ -103,6 +103,8 @@ An external image candidate keeps its reported rights and begins without an auto
 
 Venueの初回Image Candidate取得は、active Eligibility Keep集合を`venue_image_discovery_scopes` / `venue_image_discovery_scope_items`へimmutableに固定し、`venue_image_discovery_inventory`でlease / retry / resumeを管理する。Scope作成時と各settlement時にactive policy / manifest checksum / Keep decisionを再検証する。Candidate metadata settlementは`media_assets`、Storage、Primary、Rights approval、Publicationを変更せず、後続のHuman review / Order 344.5へ引き渡す。
 
+画像取得時は保存済み`matched` QIDだけをidentity proofとして扱わない。claim時にimmutable Scopeとlive `matched` ownershipの一致を確認し、Provider entityがHumanでないこと、Canonicalとの名称・Alias・公式domain・座標の少なくとも1つに独立した整合signalがあることを再確認する。明確な矛盾は画像を保存せずIdentity Reviewへfail closedし、過去の誤QID・Candidateは物理削除せずrejected/inactive監査履歴として保持する。
+
 実行手順とProduction read-only baselineは[`docs/integrations/venue-image-acquisition.md`](./integrations/venue-image-acquisition.md)を参照する。
 
 Venue Priority Tier uses `auto_priority_tier`, optional `manual_priority_tier`, and generated `effective_priority_tier = coalesce(manual, auto)`. The Draft calculation is centralized in `refresh_venue_priority_tiers`; Tier and data completeness never publish content by themselves.

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "scope": "order3443-venue-image-identity-corrections",
+  "corrections": [
+    {
+      "canonicalVenueId": "013f5846-b98f-4888-98d5-828f589a9534",
+      "canonicalName": "Whitney Museum of American Art",
+      "sourceManifest": "venue-acquisition-manifest.v2.json",
+      "wrongQid": "Q1065207",
+      "correctQid": "Q639791",
+      "reason": "The stored item is a Human identity; the corrected item is the Whitney Museum facility identity.",
+      "evidenceUrls": [
+        "https://www.wikidata.org/wiki/Q1065207",
+        "https://www.wikidata.org/wiki/Q639791",
+        "https://whitney.org/visit"
+      ],
+      "preserveCanonical": true,
+      "preserveHistoricalManifest": true
+    }
+  ]
+}
