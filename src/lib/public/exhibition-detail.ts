@@ -2,7 +2,9 @@ import { cache } from "react";
 import { createSupabaseAdminClient, hasSupabaseAdminEnvironment } from "@/lib/supabase/admin";
 
 const MEDIA_BUCKET = "exhibition-images";
-const SIGNED_URL_TTL_SECONDS = 60 * 60;
+// Rights revocation blocks new delivery immediately. Already-issued private
+// bucket URLs are intentionally short-lived to bound residual access.
+const SIGNED_URL_TTL_SECONDS = 60;
 
 export type PublicMediaDTO = {
   url: string;

@@ -5,6 +5,7 @@ import { MASTER_CONFIGS, type MasterEntity } from "./master-config";
 import { candidateRightsDecision, canRegisterPrimaryCandidate, chooseAutoPrimaryCandidate, isPrimaryCandidateUsable, mediaAssetMetadataFromCandidate } from "./primary-image-policy";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { IMAGE_MANAGEMENT_POLICY_VERSION, reviewCandidateRights } from "./image-management-transition";
+import { compensateUncertainMediaUpload } from "./media-storage-compensation";
 
 export const IMAGE_OWNER_CONFIGS = {
   venues: { ownerKey: "venue_id" },
@@ -92,7 +93,7 @@ export async function registerMasterCandidateMedia(
     if (result.inserted === false) await db.storage.from("exhibition-images").remove([storagePath]);
     return { changed: true, reason: result.primaryChanged ? "primary_set" as const : "media_registered" as const, assetId: result.id, inserted: result.inserted !== false };
   } catch (error) {
-    await db.storage.from("exhibition-images").remove([storagePath]);
+    await compensateUncertainMediaUpload(db, { ownerKey: owner, ownerId: masterId, storagePath });
     throw error;
   }
 }

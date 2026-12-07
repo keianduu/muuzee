@@ -88,28 +88,35 @@ begin
       array[v_candidate_one, v_candidate_two],
       'approved',
       v_actor,
-      '2026-12-07.1-stg-canary',
-      jsonb_build_object('fixture', true, 'ownerId', v_owner, 'exactScope', array[v_candidate_one, v_candidate_two])
+      '2026-12-07.1',
+      jsonb_build_object(
+        'fixture', true,
+        'ownerId', v_owner,
+        'reason', 'explicit_scoped_bulk_review',
+        'assessmentClass', 'A',
+        'evidenceFingerprints', jsonb_build_object(v_candidate_one::text, 'synthetic-one', v_candidate_two::text, 'synthetic-two'),
+        'exactScope', array[v_candidate_one, v_candidate_two]
+      )
     );
     if (v_transition ->> 'reviewed')::integer <> 2 then raise exception 'STG Rights scope mismatch'; end if;
 
     v_transition := public.admin_register_media_asset(
       v_entity, v_owner,
       jsonb_build_object('kind', 'image', 'storage_path', 'order3445-stg-storage-canary/' || v_entity || '-1.png', 'source_type', 'wikimedia', 'source_url', 'https://commons.wikimedia.org/wiki/File:order3445-stg-db-' || v_entity || '-1.png', 'credit', 'Synthetic', 'rights_status', 'approved'),
-      v_candidate_one, true, false, v_actor, '2026-12-07.1-stg-canary'
+      v_candidate_one, true, false, v_actor, '2026-12-07.1'
     );
     v_asset_one := (v_transition ->> 'id')::uuid;
     v_transition := public.admin_register_media_asset(
       v_entity, v_owner,
       jsonb_build_object('kind', 'image', 'storage_path', 'order3445-stg-storage-canary/' || v_entity || '-2.png', 'source_type', 'wikimedia', 'source_url', 'https://commons.wikimedia.org/wiki/File:order3445-stg-db-' || v_entity || '-2.png', 'credit', 'Synthetic', 'rights_status', 'approved'),
-      v_candidate_two, false, false, v_actor, '2026-12-07.1-stg-canary'
+      v_candidate_two, false, false, v_actor, '2026-12-07.1'
     );
     v_asset_two := (v_transition ->> 'id')::uuid;
 
-    perform public.admin_set_media_primary(v_entity, v_owner, v_asset_two, v_candidate_two, v_actor, '2026-12-07.1-stg-canary');
-    perform public.admin_review_media_rights(v_entity, v_owner, v_asset_one, 'needs_review', v_actor, '2026-12-07.1-stg-canary', 'failed_transition_probe');
+    perform public.admin_set_media_primary(v_entity, v_owner, v_asset_two, v_candidate_two, v_actor, '2026-12-07.1');
+    perform public.admin_review_media_rights(v_entity, v_owner, v_asset_one, 'needs_review', v_actor, '2026-12-07.1', 'failed_transition_probe');
     begin
-      perform public.admin_set_media_primary(v_entity, v_owner, v_asset_one, v_candidate_one, v_actor, '2026-12-07.1-stg-canary');
+      perform public.admin_set_media_primary(v_entity, v_owner, v_asset_one, v_candidate_one, v_actor, '2026-12-07.1');
       raise exception 'ineligible Primary transition unexpectedly succeeded';
     exception when others then
       null;
@@ -119,7 +126,17 @@ begin
     end if;
 
     execute format('update public.%I set publication_status = ''published'' where id = $1', v_entity) using v_owner;
-    perform public.admin_review_media_rights(v_entity, v_owner, v_asset_two, 'needs_review', v_actor, '2026-12-07.1-stg-canary', 'source_withdrawal_probe');
+    perform public.admin_review_image_candidates(
+      v_entity,
+      array[v_candidate_two],
+      'needs_review',
+      v_actor,
+      '2026-12-07.1',
+      jsonb_build_object('fixture', true, 'ownerId', v_owner, 'reason', 'source_withdrawal_probe')
+    );
+    if not exists (select 1 from public.media_assets where id = v_asset_two and rights_status = 'needs_review') then
+      raise exception 'Candidate Rights revocation did not stop registered Media delivery';
+    end if;
     execute format('select publication_status from public.%I where id = $1', v_entity) into v_publication using v_owner;
     if v_publication <> 'published' then raise exception 'Master Publication changed with image Rights'; end if;
     execute format('update public.%I set publication_status = ''draft'' where id = $1', v_entity) using v_owner;

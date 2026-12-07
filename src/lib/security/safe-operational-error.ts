@@ -19,6 +19,25 @@ export function safeTargetedResolutionError(_error: unknown, fallback = "Targete
   return fallback;
 }
 
+const SAFE_IMAGE_MANAGEMENT_ERRORS = new Set([
+  "対象集合の明示的な確認が必要です。",
+  "Candidate scope must contain 1 to 100 explicit IDs",
+  "Rights Policy versionが更新されています。再読み込みしてください。",
+  "表示時のRights Evidenceを確認できません。再読み込みしてください。",
+  "Rights Evidence scopeに重複があります。",
+  "Candidate ownershipが一致しません。",
+  "非activeまたは非採用Candidateは一括承認できません。",
+  "Identity要確認Candidateは一括承認できません。",
+  "A判定以外のCandidateは一括承認できません。",
+  "現在のLicense Evidenceが不足しています。",
+  "Rights Evidenceが表示時から変更されています。再読み込みしてください。",
+]);
+
+export function safeImageManagementRouteError(error: unknown, fallback = "Image management operation failed safely") {
+  const message = rawMessage(error);
+  return message && SAFE_IMAGE_MANAGEMENT_ERRORS.has(message) ? message : fallback;
+}
+
 export type VenueImageProviderFailureKind = "retryable_provider_failure" | "permanent_provider_failure";
 
 function errorCode(error: unknown) {

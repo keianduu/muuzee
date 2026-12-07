@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 const STG_PROJECT_REF = "steibqgeoqcsfsafaqcv";
 const BUCKET = "exhibition-images";
 const ACTOR_ID = "34450000-0000-4445-8445-000000000001";
-const POLICY_VERSION = "2026-12-07.1-canary";
+const POLICY_VERSION = "2026-12-07.1";
 const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZcVwAAAAASUVORK5CYII=", "base64");
 
 function exactTarget(target, rawUrl, projectRef) {
@@ -86,7 +86,21 @@ export async function runImageManagementSafetyCanary({ db, target }) {
       }))).select("id");
       assertResult(candidateError, `${entity} Candidate insert failed`);
       const candidateIds = candidates.map((candidate) => candidate.id);
-      const reviewed = await rpc(db, "admin_review_image_candidates", { p_entity: entity, p_candidate_ids: candidateIds, p_rights_status: "approved", p_actor_id: ACTOR_ID, p_policy_version: POLICY_VERSION, p_evidence: { fixture: true, ownerId: ownerIds[entity], exactScope: candidateIds } });
+      const reviewed = await rpc(db, "admin_review_image_candidates", {
+        p_entity: entity,
+        p_candidate_ids: candidateIds,
+        p_rights_status: "approved",
+        p_actor_id: ACTOR_ID,
+        p_policy_version: POLICY_VERSION,
+        p_evidence: {
+          fixture: true,
+          ownerId: ownerIds[entity],
+          exactScope: candidateIds,
+          reason: "explicit_scoped_bulk_review",
+          assessmentClass: "A",
+          evidenceFingerprints: Object.fromEntries(candidateIds.map((id) => [id, `synthetic-${id}`])),
+        },
+      });
       if (reviewed.reviewed !== 2) throw new Error(`${entity} scoped Rights review count mismatch`);
 
       const assetIds = [];

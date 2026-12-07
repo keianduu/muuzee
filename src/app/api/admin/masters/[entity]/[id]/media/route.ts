@@ -11,6 +11,8 @@ import { assertManualImageRightsConfirmed } from "@/lib/admin/primary-image-poli
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { currentAdminActorId } from "@/lib/admin/admin-actor";
 import { IMAGE_MANAGEMENT_POLICY_VERSION } from "@/lib/admin/image-management-transition";
+import { compensateUncertainMediaUpload } from "@/lib/admin/media-storage-compensation";
+import { safeImageManagementRouteError } from "@/lib/security/safe-operational-error";
 
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 const MAX_BYTES = 20 * 1024 * 1024;
@@ -29,6 +31,8 @@ export async function GET(_: Request, { params }: { params: Promise<{ entity: st
 
 export async function POST(request: Request, { params }: { params: Promise<{ entity: string; id: string }> }) {
   let uploadedPath: string | null = null;
+  let uploadOwner: { ownerKey: string; ownerId: string } | null = null;
+  let db: ReturnType<typeof createSupabaseAdminClient> | null = null;
   try {
     const { entity, id } = await params;
     if (!isMasterEntity(entity) || !validUuid(id)) throw new Error("Invalid master");
@@ -60,7 +64,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ ent
     const rightsStatus = assertManualImageRightsConfirmed(form.get("rights_confirmed"));
     const sourceUrl = nullableText(form.get("source_url")) || (!file ? imageUrlValue : null); assertHttpUrl(sourceUrl, "Source URL");
     uploadedPath = `${entity}/${id}/${randomUUID()}.${extension}`;
-    const db = createSupabaseAdminClient();
+    db = createSupabaseAdminClient();
+    uploadOwner = { ownerKey: config.ownerKey, ownerId: id };
     const { count: registeredCount, error: countError } = await db.from("media_assets").select("id", { count: "exact", head: true }).eq(config.ownerKey, id);
     if (countError) throw countError;
     const { error: uploadError } = await db.storage.from("exhibition-images").upload(uploadedPath, uploadBody, { contentType, upsert: false });
@@ -85,7 +90,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ ent
     revalidatePath(`/admin/${entity}`); revalidatePath(`/admin/${entity}/${id}`);
     return NextResponse.json({ message: `${config.label}画像を保存しました。`, asset });
   } catch (error) {
-    if (uploadedPath) { try { await createSupabaseAdminClient().storage.from("exhibition-images").remove([uploadedPath]); } catch {} }
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Upload failed" }, { status: 400 });
+    if (uploadedPath && uploadOwner && db) {
+      await compensateUncertainMediaUpload(db, { ...uploadOwner, storagePath: uploadedPath });
+    }
+    return NextResponse.json({ error: safeImageManagementRouteError(error, "Upload failed safely") }, { status: 400 });
   }
 }

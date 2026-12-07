@@ -5,6 +5,7 @@ import { validUuid } from "@/lib/admin/http";
 import { isImageOwnerEntity, registerMasterCandidateMedia } from "@/lib/admin/master-primary-image";
 import { signedMediaAsset } from "@/lib/admin/media-asset-response";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { safeImageManagementRouteError } from "@/lib/security/safe-operational-error";
 
 export async function POST(_: Request, { params }: { params: Promise<{ entity: string; id: string; candidateId: string }> }) {
   try {
@@ -17,6 +18,6 @@ export async function POST(_: Request, { params }: { params: Promise<{ entity: s
     revalidatePath(`/admin/${entity}/${id}`);
     return NextResponse.json({ message: result.inserted ? "候補を登録画像へ追加しました。" : "この候補は登録済みです。", asset });
   } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Candidate registration failed" }, { status: 400 });
+    return NextResponse.json({ error: safeImageManagementRouteError(error, "Candidate registration failed safely") }, { status: 400 });
   }
 }

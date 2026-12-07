@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { safeDailySyncRouteError, safeTargetedResolutionError } from "./safe-operational-error";
+import { safeDailySyncRouteError, safeImageManagementRouteError, safeTargetedResolutionError } from "./safe-operational-error";
 
 describe("safe operational error boundary", () => {
   it("preserves only allowlisted fixed-scope validation messages", () => {
@@ -13,5 +13,12 @@ describe("safe operational error boundary", () => {
       .toBe("Daily Sync failed safely");
     expect(safeTargetedResolutionError({ message: secret, details: secret, hint: secret }))
       .toBe("Targeted resolution failed safely");
+    expect(safeImageManagementRouteError(new Error(`Authorization=${secret}`)))
+      .toBe("Image management operation failed safely");
+  });
+
+  it("preserves only fixed image-management validation messages", () => {
+    expect(safeImageManagementRouteError(new Error("A判定以外のCandidateは一括承認できません。")))
+      .toBe("A判定以外のCandidateは一括承認できません。");
   });
 });

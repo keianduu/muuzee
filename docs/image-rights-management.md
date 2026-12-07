@@ -1,6 +1,6 @@
 # Image Management / Rights / Publication Safety
 
-Status: Order 344.5 Phase B implementation contract.
+Status: Order 344.5 Phase C rollout contract.
 
 ## Decision boundaries
 
@@ -31,6 +31,8 @@ Transitions lock one owner with a transaction-scoped advisory lock. Primary prom
 
 Storage and PostgreSQL cannot share a transaction. Upload follows this sequence: validate metadata, upload a unique object, call the atomic DB registration function, then remove the uploaded object if DB registration fails or resolves to an existing Media row. The synthetic canary verifies compensation and absence of orphan Media/Storage objects.
 
+If the DB commit result is ambiguous, the caller re-reads `media_assets` by exact owner and `storage_path` before compensation. A referenced object is retained. If DB state cannot be confirmed, the object is retained for reconciliation rather than deleted. Only an object proven unreferenced is removed.
+
 ## Rights pre-assessment
 
 The Admin may display deterministic advisory classes, but the advisory never writes `rights_status`:
@@ -47,6 +49,8 @@ The evidence summary carries the original source, license identifier/version and
 Policy-based batch approval is limited to an explicit set of at most 100 Candidate IDs. Each request records the authenticated Human actor, timestamp, policy version, reason, evidence summary, exact entity, and exact owner. The server revalidates ownership and rejects mixed-owner, inactive, rejected, expired, or identity-mismatched rows.
 
 The first eligible policy proposal is a reviewed subset of class A only. It excludes unknown licenses, conditional licenses, expiring/expired evidence, inactive or rejected Candidates, identity mismatch, and any Candidate whose source evidence has changed. Class B/C/D remain individual exceptions. Revocation moves affected Media/Candidates out of approved delivery without changing Master Publication; audit history remains append-only.
+
+Bulk approval is server constrained to one exact owner and at most 100 explicit Candidate IDs. The current server Policy version and a per-Candidate Evidence fingerprint must match the state shown to the operator. Client-provided Policy/Evidence cannot override the server snapshot. Candidate Rights revocation propagates to registered Media linked through the append-only registration audit; existing Primary selection and Master Publication remain unchanged while new public delivery stops.
 
 This phase validates the mechanism in STG. It does not authorize Production batch Rights approval.
 
@@ -74,3 +78,5 @@ APJ therefore remains useful as the identity anchor, but the sample does not sup
 Phase B applies migration `202612070001` to STG only. The STG database canary runs Venue / Artist / Works transitions inside one rollback-only transaction and verifies two Candidates, two registered Media, one Primary, sibling preservation, failed-transition Primary preservation, Publish → Unpublish, and eight audit events per entity. A separate exact-path Storage lifecycle uploads and removes one synthetic object and verifies that the prefix is empty afterward. Existing STG rows are therefore preserved.
 
 The 2026-12-07 Production preflight was read-only. It confirmed 4,974 Venues, 599 current Keep decisions, 1,162 active Venue Candidates across 495 Venues plus one isolated Candidate, 4,548 Artists, 3,213 Artist Candidates, three approved Artist Media/Primary rows, 2,840 Works, 30 Exhibitions, and zero Published Masters. `202612070001` is absent from Production as required. A later explicit Production approval must recheck migration history, deploy the exact reviewed SHA, apply only the approved migration, and perform a bounded canary before any Human Rights decisions.
+
+Forward migration `202612070002_image_management_rollout_safety.sql` adds the final rollout guard without editing the STG-applied Phase B migration. The Storage bucket is private. Public DTOs issue a signed URL only for approved, unexpired Primary Media; newly revoked Media no longer receives a URL, and an already-issued URL has a bounded 60-second expiry.
