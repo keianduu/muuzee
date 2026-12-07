@@ -111,6 +111,155 @@ function safeProviderErrorCode(error: unknown) {
   return typeof code === "string" && /^[A-Z0-9_]{2,32}$/.test(code) ? code : "unknown";
 }
 
+type ImageIssueMedia = {
+  is_primary?: boolean | null;
+  rights_status?: string | null;
+  valid_until?: string | null;
+};
+
+type ImageIssueCandidate = {
+  id?: string | null;
+  is_active?: boolean | null;
+  review_status?: string | null;
+  rights_status?: string | null;
+  notes?: string | null;
+};
+
+export function masterHasImageIssue(
+  issue: string,
+  media: ImageIssueMedia[],
+  candidates: ImageIssueCandidate[],
+  identityMismatchCandidateIds: ReadonlySet<string> = new Set(),
+  today = new Date().toISOString().slice(0, 10),
+) {
+  const relevantCandidates = candidates.filter((candidate) =>
+    candidate.is_active === true
+    && candidate.review_status !== null
+    && candidate.review_status !== "rejected"
+    && candidate.rights_status !== null
+    && candidate.rights_status !== "rejected");
+  switch (issue) {
+    case "no_image":
+      return media.length === 0 && relevantCandidates.length === 0;
+    case "rights_needs_review":
+      return media.some((asset) => asset.rights_status === "needs_review")
+        || relevantCandidates.some((candidate) => candidate.rights_status === "needs_review");
+    case "multiple_candidates":
+      return relevantCandidates.length > 1;
+    case "primary_missing":
+      return !media.some((asset) => asset.is_primary === true);
+    case "rights_expired_changed":
+      return media.some((asset) => asset.is_primary === true
+        && (asset.rights_status !== "approved" || (asset.valid_until !== null && asset.valid_until !== undefined && asset.valid_until < today)));
+    case "identity_mismatch":
+      return candidates.some((candidate) => candidate.notes?.toLowerCase().includes("identity_mismatch") === true)
+        || candidates.some((candidate) => typeof candidate.id === "string" && identityMismatchCandidateIds.has(candidate.id));
+    default:
+      return false;
+  }
+}
+
+async function mapInBatches<T, R>(values: T[], batchSize: number, mapper: (value: T) => Promise<R>) {
+  const results: R[] = [];
+  for (let index = 0; index < values.length; index += batchSize) {
+    results.push(...await Promise.all(values.slice(index, index + batchSize).map(mapper)));
+  }
+  return results;
+}
+
+async function listImageExceptionPage(
+  db: ReturnType<typeof createSupabaseAdminClient>,
+  entity: MasterEntity,
+  rpcOptions: Record<string, unknown>,
+  page: number,
+  pageSize: number,
+) {
+  const imageIssue = String(rpcOptions.imageIssue || "");
+  const baseOptions = { ...rpcOptions };
+  delete baseOptions.imageIssue;
+  const fetchBasePage = async (basePage: number) => {
+    let result = entity === "venues"
+      ? await db.rpc("admin_list_venue_ids", { p_options: baseOptions, p_page: basePage, p_page_size: 100 })
+      : await db.rpc("admin_list_master_ids", { p_entity: entity, p_options: baseOptions, p_page: basePage, p_page_size: 100 });
+    if (entity === "venues" && result.error && isVenueEligibilitySchemaMissing(result.error)) {
+      result = await db.rpc("admin_list_master_ids", { p_entity: entity, p_options: baseOptions, p_page: basePage, p_page_size: 100 });
+    }
+    if (result.error) throw result.error;
+    const payload = (result.data || {}) as { ids?: unknown; total?: unknown; allTotal?: unknown };
+    return {
+      ids: Array.isArray(payload.ids) ? payload.ids.filter((id): id is string => typeof id === "string") : [],
+      total: Number(payload.total) || 0,
+      allTotal: Number(payload.allTotal) || 0,
+    };
+  };
+
+  const first = await fetchBasePage(1);
+  if (first.total > 10_000) throw Object.assign(new Error("Image exception scope exceeds the safe bound."), { code: "SCOPE_BOUND" });
+  const remainingPages = Array.from({ length: Math.max(0, Math.ceil(first.total / 100) - 1) }, (_, index) => index + 2);
+  const rest = await mapInBatches(remainingPages, 8, fetchBasePage);
+  const orderedIds = [...first.ids, ...rest.flatMap((result) => result.ids)];
+  const ownerKey = MASTER_CONFIGS[entity].ownerKey;
+  const mediaByOwner = new Map<string, ImageIssueMedia[]>();
+  const candidatesByOwner = new Map<string, ImageIssueCandidate[]>();
+  const candidateOwner = new Map<string, string>();
+  const chunks = Array.from({ length: Math.ceil(orderedIds.length / 250) }, (_, index) => orderedIds.slice(index * 250, (index + 1) * 250));
+
+  await mapInBatches(chunks, 4, async (ids) => {
+    const [{ data: mediaData, error: mediaError }, { data: sourceData, error: sourceError }] = await Promise.all([
+      db.from("media_assets").select(`${ownerKey},is_primary,rights_status,valid_until`).in(ownerKey, ids),
+      db.from("source_records").select(`${ownerKey},source_image_candidates(id,is_active,review_status,rights_status,notes)`).in(ownerKey, ids),
+    ]);
+    if (mediaError) throw mediaError;
+    if (sourceError) throw sourceError;
+    for (const row of (mediaData || []) as Array<Record<string, unknown>>) {
+      const ownerId = row[ownerKey];
+      if (typeof ownerId !== "string") continue;
+      const values = mediaByOwner.get(ownerId) || [];
+      values.push({ is_primary: row.is_primary as boolean | null, rights_status: row.rights_status as string | null, valid_until: row.valid_until as string | null });
+      mediaByOwner.set(ownerId, values);
+    }
+    for (const row of (sourceData || []) as Array<Record<string, unknown>>) {
+      const ownerId = row[ownerKey];
+      if (typeof ownerId !== "string") continue;
+      const nested = Array.isArray(row.source_image_candidates) ? row.source_image_candidates as ImageIssueCandidate[] : [];
+      if (!nested.length) continue;
+      const values = candidatesByOwner.get(ownerId) || [];
+      values.push(...nested);
+      candidatesByOwner.set(ownerId, values);
+      for (const candidate of nested) if (typeof candidate.id === "string") candidateOwner.set(candidate.id, ownerId);
+    }
+  });
+
+  const mismatchCandidateIds = new Set<string>();
+  if (imageIssue === "identity_mismatch" && candidateOwner.size) {
+    const candidateIds = [...candidateOwner.keys()];
+    const eventChunks = Array.from({ length: Math.ceil(candidateIds.length / 500) }, (_, index) => candidateIds.slice(index * 500, (index + 1) * 500));
+    await mapInBatches(eventChunks, 4, async (ids) => {
+      const { data, error } = await db.from("media_management_events")
+        .select("source_image_candidate_id")
+        .in("source_image_candidate_id", ids)
+        .eq("details->>reason", "identity_mismatch");
+      if (error) throw error;
+      for (const row of (data || []) as Array<{ source_image_candidate_id?: string | null }>) {
+        if (typeof row.source_image_candidate_id === "string") mismatchCandidateIds.add(row.source_image_candidate_id);
+      }
+    });
+  }
+
+  const matchingIds = orderedIds.filter((id) => masterHasImageIssue(
+    imageIssue,
+    mediaByOwner.get(id) || [],
+    candidatesByOwner.get(id) || [],
+    mismatchCandidateIds,
+  ));
+  const offset = (page - 1) * pageSize;
+  return {
+    ids: matchingIds.slice(offset, offset + pageSize),
+    total: matchingIds.length,
+    allTotal: first.allTotal,
+  };
+}
+
 function normalizeCompatibilityListRows(entity: MasterEntity, rows: MasterRecord[]) {
   if (entity === "venues") {
     return rows.map((row) => ({
@@ -274,7 +423,7 @@ export async function listMasters(entity: MasterEntity, options: MasterListOptio
     delete rpcOptions.page;
     delete rpcOptions.pageSize;
     let { data: pageData, error: pageError } = options.imageIssue
-      ? await db.rpc("admin_list_image_exception_ids", { p_entity: entity, p_options: rpcOptions, p_page: page, p_page_size: pageSize })
+      ? { data: await listImageExceptionPage(db, entity, rpcOptions, page, pageSize), error: null }
       : entity === "venues"
         ? await db.rpc("admin_list_venue_ids", { p_options: rpcOptions, p_page: page, p_page_size: pageSize })
         : await db.rpc("admin_list_master_ids", { p_entity: entity, p_options: rpcOptions, p_page: page, p_page_size: pageSize });
