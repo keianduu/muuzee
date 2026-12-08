@@ -14,6 +14,7 @@ export type ExhibitionListRow = {
   } | null;
   venue_resolution_status: string;
   artist_count: number;
+  image_candidate_count: number;
   has_unresolved_artist: boolean;
   image: {
     kind: "primary" | "candidate" | "missing";

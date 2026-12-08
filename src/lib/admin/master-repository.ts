@@ -12,6 +12,7 @@ import { hasWorkTitle } from "@/lib/work-title";
 import { resolveVenue } from "@/lib/venue-resolution/shared";
 import { normalizePublicationStatus } from "./master-list-state";
 import { createVenueWithEligibility, isVenueEligibilitySchemaMissing } from "@/lib/wikidata/venue-eligibility-ledger";
+import { countImageCandidatesByOwner, countRowsByOwner } from "./admin-list-relations";
 
 export type MasterRecord = Record<string, unknown> & {
   id: string;
@@ -278,6 +279,34 @@ function normalizeCompatibilityListRows(entity: MasterEntity, rows: MasterRecord
   return rows;
 }
 
+async function hydrateListRelationCounts(
+  db: ReturnType<typeof createSupabaseAdminClient>,
+  entity: MasterEntity,
+  rows: MasterRecord[],
+) {
+  if (!rows.length || (entity !== "venues" && entity !== "artists")) return rows;
+  const ownerKey = MASTER_CONFIGS[entity].ownerKey;
+  const workOwnerKey = entity === "venues" ? "matched_venue_id" : "artist_id";
+  const ids = rows.map((row) => row.id);
+  const [sources, workCandidates] = await Promise.all([
+    db.from("source_records")
+      .select(`${ownerKey},source_image_candidates(id,is_active,review_status,rights_status)`)
+      .in(ownerKey, ids),
+    db.from("work_import_candidates")
+      .select(workOwnerKey)
+      .in(workOwnerKey, ids),
+  ]);
+  if (sources.error) throw sources.error;
+  if (workCandidates.error) throw workCandidates.error;
+  const imageCounts = countImageCandidatesByOwner((sources.data || []) as Array<Record<string, unknown>>, ownerKey);
+  const workCandidateCounts = countRowsByOwner((workCandidates.data || []) as Array<Record<string, unknown>>, workOwnerKey);
+  return rows.map((row) => ({
+    ...row,
+    image_candidate_count: imageCounts.get(row.id) || 0,
+    work_candidate_count: workCandidateCounts.get(row.id) || 0,
+  }));
+}
+
 type SignedMasterRecord = MasterRecord & { media_assets: Array<Record<string, unknown>>; signedImageUrl: string | null };
 
 async function signMediaAssets(assets: Array<Record<string, unknown>>, primaryOnly: boolean) {
@@ -446,7 +475,7 @@ export async function listMasters(entity: MasterEntity, options: MasterListOptio
     } else {
       rawRows = [];
     }
-    const rows = await signPrimaryImages(rawRows);
+    const rows = await signPrimaryImages(await hydrateListRelationCounts(db, entity, rawRows));
     return { rows, total, allTotal, page, pageSize, totalPages: Math.max(1, Math.ceil(total / pageSize)), configured: true, error: null };
   } catch (error) {
     console.error("Admin master list query failed", {
@@ -511,7 +540,7 @@ export async function getMasterListRow(entity: MasterEntity, id: string) {
     } else {
       throw error;
     }
-    const [row] = await signPrimaryImages(rawRows);
+    const [row] = await signPrimaryImages(await hydrateListRelationCounts(db, entity, rawRows));
     if (!row) return { data: null, error: "一覧行が見つかりません。", configured: true };
     return { data: row, error: null, configured: true };
   } catch (error) { return { data: null, error: error instanceof Error ? error.message : "一覧行の取得に失敗しました。", configured: true }; }

@@ -48,6 +48,8 @@ Venue一覧は実効Tier Badgeを表示し、Tier Filterを`?tier=A` / `?tier=A-
 
 初回50件、以後50件ずつAPIから追加取得する。Venue / Artist / Worksの通常一覧は`created_at DESC, id DESC`を共通の安定順序とし、`updated_at`、Priority、CompletenessをデフォルトSort Keyにしない。Client側でもID重複を除外する。上部にFilter後のTotalと全件数、現在の表示数を示し、下端にLoading / 完了 / Error + Retryを表示する。Filter変更時は一覧とpageをresetする。基本情報、Priority、Source / Relation、画像等の通常Mutationでは、取得済み行・順序・Scroll・Pagination・Selection・Drawerを維持し、対象rowだけを同じ位置で置換する。Mutationによって現在のFilter条件から外れる場合に限り、対象rowを除外して件数を更新し、その理由を画面上で明示する。
 
+一覧の`関連`はoperatorが次に確認する候補件数を表示する。Venue / Artistは`work_import_candidates`に紐づく作品候補と、activeかつreviewで却下されていない画像候補を表示し、展覧会関連件数は表示しない。Exhibitionは既存Artist relationと同じ条件の画像候補を表示する。画像アイコン・件数は新しいsurfaceを増やさず、現在のFilterを保持したまま既存Detail Drawerの`編集 > 画像登録`へ直接遷移する。一覧取得は現在のpageに限定したboundedな集計を使い、stable ordering、pagination、局所row更新の契約を維持する。
+
 ## Status / Edit / Data IA
 
 - `状態`: 取得過程ではなく、現在利用できる情報を示す。Master共通はPublication、画像の可用性、実際に紐づく外部Source名、Requirementsを表示し、Venueだけ位置情報を追加する。Completeness percentage、独立したRights、不足Field text、API照合、crawl診断は表示しない。

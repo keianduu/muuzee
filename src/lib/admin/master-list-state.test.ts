@@ -139,8 +139,13 @@ describe("master list URL and append state", () => {
     expect(selectedQuery("q=tokyo&selected=venue-1&venueEdit=relations", null)).toBe("q=tokyo");
   });
 
+  it("clears every entity image editor sub-state when its drawer closes", () => {
+    expect(selectedQuery("q=tokyo&selected=artist-1&artistEdit=image", null)).toBe("q=tokyo");
+    expect(selectedQuery("q=tokyo&selected=exhibition-1&exhibitionEdit=image", null)).toBe("q=tokyo");
+  });
+
   it("keeps server pagination internal to the API request", () => {
-    expect(pageQuery("q=tokyo&tier=A-C&selected=venue-1&panel=image&candidate=candidate-1", 2)).toBe("q=tokyo&tier=A-C&page=2&pageSize=50");
+    expect(pageQuery("q=tokyo&tier=A-C&selected=venue-1&panel=image&candidate=candidate-1&venueEdit=image&artistEdit=image&exhibitionEdit=image", 2)).toBe("q=tokyo&tier=A-C&page=2&pageSize=50");
   });
 
   it("maps legacy and absent publication states to the unpublished operations queue", () => {

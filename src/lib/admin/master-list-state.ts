@@ -82,6 +82,8 @@ export function selectedQuery(current: string, selectedId: string | null) {
     params.delete("run");
     params.delete("targetUrl");
     params.delete("venueEdit");
+    params.delete("artistEdit");
+    params.delete("exhibitionEdit");
   }
   return params.toString();
 }
@@ -121,6 +123,8 @@ export function pageQuery(current: string, page: number, pageSize = 50) {
   params.delete("run");
   params.delete("targetUrl");
   params.delete("venueEdit");
+  params.delete("artistEdit");
+  params.delete("exhibitionEdit");
   params.set("page", String(page));
   params.set("pageSize", String(pageSize));
   return params.toString();
@@ -167,6 +171,8 @@ function clearListNavigationState(params: URLSearchParams) {
   params.delete("run");
   params.delete("targetUrl");
   params.delete("venueEdit");
+  params.delete("artistEdit");
+  params.delete("exhibitionEdit");
 }
 
 export function normalizePublicationStatus(value?: string | null): PublicationListStatus {

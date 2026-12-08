@@ -11,6 +11,7 @@ function row(id: string, publication_status = "draft"): ExhibitionListRow {
     occurrence: null,
     venue_resolution_status: "pending",
     artist_count: 0,
+    image_candidate_count: 0,
     has_unresolved_artist: false,
     image: { kind: "missing", rights_status: null, thumbnail_url: null },
   };

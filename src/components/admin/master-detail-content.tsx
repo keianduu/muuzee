@@ -15,6 +15,7 @@ import { AdminTabs } from "./admin-tabs";
 import { ArtistDataReview } from "./artist-data-review";
 import { AdminFeedback } from "./admin-feedback";
 import { deferredMasterScopes, type ArtistEditTab, type DeferredMasterScope, type MasterDetailTab } from "@/lib/admin/master-detail-loading";
+import { requestedImageEditor } from "@/lib/admin/admin-list-relations";
 
 export type DetailRecord = MasterRecord & Record<string, unknown> & {
   completeness: { percent: number; items: Array<{ key: string; label: string; met: boolean }> };
@@ -34,8 +35,11 @@ export function MasterDetailContent({ entity, record, deferredReady, deferredErr
   onOpenReviewPanel?: (panel: DetailPanel, options?: { candidateId?: string | null; runId?: string | null; targetUrl?: string | null }) => void;
 }) {
   const searchParams = useSearchParams();
-  const [tab, setTab] = useState<MasterDetailTab>(() => entity === "venues" && searchParams.has("venueEdit") ? "edit" : "status");
-  const [artistEditTab, setArtistEditTab] = useState<ArtistEditTab>("basic");
+  const [tab, setTab] = useState<MasterDetailTab>(() => (
+    (entity === "venues" && searchParams.has("venueEdit"))
+    || (entity === "artists" && requestedImageEditor(searchParams, "artists"))
+  ) ? "edit" : "status");
+  const [artistEditTab, setArtistEditTab] = useState<ArtistEditTab>(() => requestedImageEditor(searchParams, "artists") ? "image" : "basic");
   const config = MASTER_CONFIGS[entity];
   const requiredScopes = deferredMasterScopes(entity, tab, artistEditTab, searchParams.get("venueEdit"));
   const requiredKey = requiredScopes.join(",");

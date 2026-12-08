@@ -1,6 +1,7 @@
 import { createSupabaseAdminClient, hasSupabaseAdminEnvironment } from "@/lib/supabase/admin";
 import { normalizeExhibitionSchedule, normalizePublicationStatus, type ExhibitionSchedule } from "./master-list-state";
 import { exhibitionListRowMatchesFilters, occurrenceMatchesSchedule, type ExhibitionListResult, type ExhibitionListRow, type ExhibitionListRowMembershipResult } from "./exhibition-list-state";
+import { isActiveImageCandidate } from "./admin-list-relations";
 
 export type ExhibitionListOptions = {
   q?: string;
@@ -85,7 +86,7 @@ async function hydrateRows(baseRows: BaseRow[], schedule: ExhibitionSchedule = "
     db.from("exhibition_artists").select("exhibition_id").in("exhibition_id", ids).neq("relation_status", "stale"),
     db.from("exhibition_artist_mentions").select("exhibition_id,resolution_status").in("exhibition_id", ids).eq("is_active", true).in("resolution_status", ["pending", "ambiguous"]),
     db.from("media_assets").select("exhibition_id,storage_path,rights_status").in("exhibition_id", ids).eq("is_primary", true),
-    db.from("source_image_candidates").select("id,thumbnail_url,image_url,source_records!inner(exhibition_id)").eq("is_active", true).in("source_records.exhibition_id", ids).order("last_seen_at", { ascending: false }),
+    db.from("source_image_candidates").select("id,thumbnail_url,image_url,is_active,review_status,rights_status,source_records!inner(exhibition_id)").eq("is_active", true).in("source_records.exhibition_id", ids).order("last_seen_at", { ascending: false }),
   ]);
   for (const result of [occurrences, venueMentions, artistRelations, artistMentions, primaryImages, candidates]) {
     if (result.error) throw result.error;
@@ -101,9 +102,12 @@ async function hydrateRows(baseRows: BaseRow[], schedule: ExhibitionSchedule = "
   const primaryById = new Map<string, PrimaryImageRow>();
   for (const row of (primaryImages.data || []) as PrimaryImageRow[]) primaryById.set(row.exhibition_id, row);
   const candidateById = new Map<string, string>();
+  const candidateCounts = new Map<string, number>();
   for (const row of candidates.data || []) {
     const source = firstLinked(row.source_records as { exhibition_id: string } | Array<{ exhibition_id: string }> | null);
-    if (source?.exhibition_id && !candidateById.has(source.exhibition_id)) candidateById.set(source.exhibition_id, row.thumbnail_url || row.image_url);
+    if (!source?.exhibition_id || !isActiveImageCandidate(row)) continue;
+    candidateCounts.set(source.exhibition_id, (candidateCounts.get(source.exhibition_id) || 0) + 1);
+    if (!candidateById.has(source.exhibition_id)) candidateById.set(source.exhibition_id, row.thumbnail_url || row.image_url);
   }
   const signedPrimary = new Map<string, string | null>();
   await Promise.all([...primaryById.entries()].map(async ([id, asset]) => {
@@ -122,6 +126,7 @@ async function hydrateRows(baseRows: BaseRow[], schedule: ExhibitionSchedule = "
       occurrence: occurrence ? { start_date: occurrence.start_date, end_date: occurrence.end_date, venue: venue ? { id: venue.id, name: venue.name } : null } : null,
       venue_resolution_status: venueStatusById.get(row.id) || (venue ? "resolved" : "pending"),
       artist_count: artistCounts.get(row.id) || 0,
+      image_candidate_count: candidateCounts.get(row.id) || 0,
       has_unresolved_artist: unresolvedArtists.has(row.id),
       image: primary
         ? { kind: "primary" as const, rights_status: primary.rights_status, thumbnail_url: signedPrimary.get(row.id) || null }

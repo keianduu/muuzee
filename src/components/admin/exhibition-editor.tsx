@@ -23,13 +23,14 @@ export type ExhibitionDetailData = {
   canPublish: boolean;
 };
 
+type DetailTab = "status" | "edit" | "data";
+type EditTab = "basic" | "image" | "relations";
+
 export type ExhibitionEditorProps = ExhibitionDetailData & {
   onOpenImageCandidate?: (candidateId: string | null) => void;
   onMutationCommitted: () => Promise<void>;
+  initialEditTab?: EditTab;
 };
-
-type DetailTab = "status" | "edit" | "data";
-type EditTab = "basic" | "image" | "relations";
 
 const DETAIL_TABS = [{ id: "status", label: "状態" }, { id: "edit", label: "編集" }, { id: "data", label: "データ" }] as const;
 const EDIT_TABS = [{ id: "basic", label: "基本情報" }, { id: "image", label: "画像登録" }, { id: "relations", label: "関連情報" }] as const;
@@ -43,9 +44,9 @@ const EXHIBITION_SOURCE_TYPES = [
   { value: "other", label: "Other" },
 ] as const;
 
-export function ExhibitionEditor({ exhibition, occurrence, venue, requirements, canPublish, onOpenImageCandidate, onMutationCommitted }: ExhibitionEditorProps) {
-  const [tab, setTab] = useState<DetailTab>("status");
-  const [editTab, setEditTab] = useState<EditTab>("basic");
+export function ExhibitionEditor({ exhibition, occurrence, venue, requirements, canPublish, onOpenImageCandidate, onMutationCommitted, initialEditTab }: ExhibitionEditorProps) {
+  const [tab, setTab] = useState<DetailTab>(initialEditTab ? "edit" : "status");
+  const [editTab, setEditTab] = useState<EditTab>(initialEditTab || "basic");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [refreshFailed, setRefreshFailed] = useState(false);

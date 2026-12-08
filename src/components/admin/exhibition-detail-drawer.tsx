@@ -7,6 +7,7 @@ import { EXHIBITION_REFRESH_FAILED_MESSAGE } from "@/lib/admin/exhibition-mutati
 import { canonicalizeExhibitionScheduleQuery, detailPanelQuery, selectedQuery } from "@/lib/admin/master-list-state";
 import { ExhibitionEditor, type ExhibitionDetailData } from "./exhibition-editor";
 import { MasterImageCandidatePicker } from "./master-image-candidate";
+import { requestedImageEditor } from "@/lib/admin/admin-list-relations";
 
 export function ExhibitionDetailDrawer({ selectedId, onRequestClose }: { selectedId?: string; onRequestClose?: () => void }) {
   const router = useRouter();
@@ -127,7 +128,7 @@ export function ExhibitionDetailDrawer({ selectedId, onRequestClose }: { selecte
     <button type="button" className="master-drawer-scrim" aria-label="一覧へ戻る" tabIndex={-1} onClick={close}/>
     <aside className="master-drawer master-drawer--primary" role="dialog" aria-modal={secondaryRequested ? undefined : "true"} aria-hidden={secondaryRequested || undefined} aria-labelledby="exhibition-drawer-title">
       <header className="master-drawer-header"><div><p className="eyebrow">Exhibition</p><h1 id="exhibition-drawer-title">{detail?.exhibition.title || "展覧会詳細"}</h1>{detail && <span className={`status ${detail.exhibition.publication_status}`}>{displayStatus(detail.exhibition.publication_status)}</span>}</div><button ref={closeButton} className="drawer-close" type="button" aria-label="詳細を閉じる" onClick={close}>×</button></header>
-      <div className="master-drawer-body">{loading && <p className="drawer-loading">読み込み中...</p>}{error && <div className="error">{error}</div>}{detail && !loading && <ExhibitionEditor {...detail} onOpenImageCandidate={openImageCandidate} onMutationCommitted={refreshDetail}/>}</div>
+      <div className="master-drawer-body">{loading && <p className="drawer-loading">読み込み中...</p>}{error && <div className="error">{error}</div>}{detail && !loading && <ExhibitionEditor {...detail} initialEditTab={requestedImageEditor(searchParams, "exhibitions") ? "image" : undefined} onOpenImageCandidate={openImageCandidate} onMutationCommitted={refreshDetail}/>}</div>
     </aside>
     {secondaryRequested && <aside className="master-drawer master-drawer--secondary" role="dialog" aria-modal="true" aria-labelledby="exhibition-secondary-drawer-title">
       <header className="master-drawer-header"><div><p className="eyebrow">Image Candidate</p><h1 id="exhibition-secondary-drawer-title">画像候補を確認</h1><p className="muted">{detail?.exhibition.title || "展覧会"}</p></div><button ref={secondaryCloseButton} className="drawer-close" type="button" aria-label="画像候補を閉じる" onClick={closeSecondary}>×</button></header>

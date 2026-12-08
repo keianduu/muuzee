@@ -10,6 +10,7 @@ import { canonicalizeExhibitionScheduleQuery, mergeUniqueRows, normalizePublicat
 import { formatAdminDateTime } from "@/lib/admin/admin-date-time";
 import { AdminRelationCount } from "./admin-relation-count";
 import { ExhibitionDetailDrawer } from "./exhibition-detail-drawer";
+import { imageEditorQuery } from "@/lib/admin/admin-list-relations";
 
 export function ExhibitionList({ result, queryString, selectionQueryString, initialSelectedId }: { result: ExhibitionListResult; queryString: string; selectionQueryString?: string; initialSelectedId?: string }) {
   const pathname = usePathname();
@@ -30,6 +31,10 @@ export function ExhibitionList({ result, queryString, selectionQueryString, init
   rowsRef.current = rows;
   latestResult.current = result;
   const activeStatus = useMemo(() => normalizePublicationStatus(new URLSearchParams(queryString).get("status")), [queryString]);
+  const imageEditorBaseQuery = useMemo(
+    () => canonicalizeExhibitionScheduleQuery(selectionQueryString || queryString),
+    [queryString, selectionQueryString],
+  );
   const hasMore = rows.length < total;
 
   useEffect(() => {
@@ -103,6 +108,12 @@ export function ExhibitionList({ result, queryString, selectionQueryString, init
     const query = selectedQuery(current, id);
     window.history.pushState(null, "", `${pathname}${query ? `?${query}` : ""}`);
   }, [pathname]);
+
+  const openImageEditor = useCallback((id: string) => {
+    setActiveSelectedId(id);
+    const query = imageEditorQuery(imageEditorBaseQuery, "exhibitions", id);
+    window.history.pushState(null, "", `${pathname}?${query}`);
+  }, [imageEditorBaseQuery, pathname]);
 
   useEffect(() => {
     const syncSelection = () => setActiveSelectedId(new URLSearchParams(window.location.search).get("selected") || undefined);
@@ -193,7 +204,10 @@ export function ExhibitionList({ result, queryString, selectionQueryString, init
         <td><strong>{item.title}</strong></td>
         <td>{item.occurrence?.venue?.name || "-"}<br/><span className="muted">{item.occurrence?.start_date || "?"} – {item.occurrence?.end_date || "?"}</span></td>
         <td><span className={`status ${item.venue_resolution_status}`}>{item.venue_resolution_status}</span></td>
-        <td><AdminRelationCount items={[{ kind: "artists", count: item.artist_count }]}/>{item.has_unresolved_artist ? <><br/><small className="muted">未解決候補あり</small></> : null}</td>
+        <td><AdminRelationCount items={[
+          { kind: "artists", count: item.artist_count },
+          { kind: "images", count: item.image_candidate_count, href: `${pathname}?${imageEditorQuery(imageEditorBaseQuery, "exhibitions", item.id)}`, onActivate: () => openImageEditor(item.id) },
+        ]}/>{item.has_unresolved_artist ? <><br/><small className="muted">未解決候補あり</small></> : null}</td>
         <td><span className={`status ${item.image.rights_status || ""}`}>{item.image.kind === "primary" ? item.image.rights_status : item.image.kind === "candidate" ? "API candidate" : "missing"}</span></td>
         <td>{formatAdminDateTime(item.updated_at)}</td>
       </tr>)}

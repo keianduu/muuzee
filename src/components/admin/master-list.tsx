@@ -14,6 +14,7 @@ import { MASTER_LIST_COLUMNS, venueCoordinatePresentation } from "@/lib/admin/ad
 import { formatAdminDateTime } from "@/lib/admin/admin-date-time";
 import { hasWorkTitle, workDisplayTitleJa } from "@/lib/work-title";
 import { workCandidateAdoptionReasons } from "@/lib/work-collection/adoption-policy";
+import { imageEditorQuery } from "@/lib/admin/admin-list-relations";
 
 type ListRow = MasterListResult["rows"][number];
 type WorkCandidateRow = { id: string; artist_id: string | null; matched_work_id: string | null; title: string; title_ja: string | null; title_en: string | null; title_original: string | null; original_language: string | null; year_text: string | null; source_artist_name: string | null; source_venue_name: string | null; matched_venue_id: string | null; holding_type: string | null; presentation_type: string | null; presentation_status: string | null; match_status: string; representative_reason: string; source_url: string | null; data_sources?: { name?: string; key?: string } | Array<{ name?: string; key?: string }> };
@@ -28,9 +29,10 @@ function relationLabel(value: unknown, relation: string, key: string) {
   }).filter(Boolean).join(" / ") || "未設定";
 }
 
-function rowsFor(entity: MasterEntity, rows: ListRow[]) {
+function rowsFor(entity: MasterEntity, rows: ListRow[], imageEditorLink: (id: string) => { href: string; onActivate: () => void }) {
   if (entity === "venues") return rows.map((row) => {
     const coordinates = venueCoordinatePresentation(row.latitude, row.longitude);
+    const imageEditor = imageEditorLink(row.id);
     return {
       row,
       cells: [String(row.name || "未設定"), String(row.venue_type || "未設定"),
@@ -38,19 +40,22 @@ function rowsFor(entity: MasterEntity, rows: ListRow[]) {
           ? <a key="coordinates" className="admin-coordinate-link" href={coordinates.href} target="_blank" rel="noreferrer" aria-label={`${String(row.name || "会場")}をGoogle Mapsで開く`} onClick={(event) => event.stopPropagation()}>{coordinates.label} <span aria-hidden="true">↗</span></a>
           : "—",
         <AdminRelationCount key="relations" items={[
-          { kind: "exhibitions", count: Number(row.exhibition_count) || 0 },
-          { kind: "works", count: Number(row.work_count) || 0 },
+          { kind: "work_candidates", count: Number(row.work_candidate_count) || 0 },
+          { kind: "images", count: Number(row.image_candidate_count) || 0, ...imageEditor },
         ]}/>],
     };
   });
-  if (entity === "artists") return rows.map((row) => ({
-    row,
-    cells: [String(row.name || "未設定"), String(row.name_en || "未設定"), String(row.nationality_country_code || "未設定"), [row.birth_year || row.birth_date || "?", row.death_year || row.death_date || "?"].join(" – "),
-      <AdminRelationCount key="relations" items={[
-        { kind: "exhibitions", count: Number(row.exhibition_count) || 0 },
-        { kind: "works", count: Number(row.work_count) || 0 },
-      ]}/>],
-  }));
+  if (entity === "artists") return rows.map((row) => {
+    const imageEditor = imageEditorLink(row.id);
+    return {
+      row,
+      cells: [String(row.name || "未設定"), String(row.name_en || "未設定"), String(row.nationality_country_code || "未設定"), [row.birth_year || row.birth_date || "?", row.death_year || row.death_date || "?"].join(" – "),
+        <AdminRelationCount key="relations" items={[
+          { kind: "work_candidates", count: Number(row.work_candidate_count) || 0 },
+          { kind: "images", count: Number(row.image_candidate_count) || 0, ...imageEditor },
+        ]}/>],
+    };
+  });
   return rows.map((row) => ({
     row,
     cells: [workDisplayTitleJa(row) || "未設定", relationLabel(row.work_artists, "artists", "name"), String(row.year_text || row.created_year_from || "未設定"), relationLabel(row.collection_holdings, "venues", "name")],
@@ -91,7 +96,18 @@ export function MasterList({ entity, result, queryString, workView = "adopted" }
   const [workCandidateSelected, setWorkCandidateSelected] = useState<string[]>([]);
   const [workCandidatesLoading, setWorkCandidatesLoading] = useState(entity === "works");
   const [workCandidatesError, setWorkCandidatesError] = useState("");
-  const displayRows = useMemo(() => rowsFor(entity, rows), [entity, rows]);
+  const openImageEditor = useCallback((id: string) => {
+    if (entity === "works") return;
+    setActiveSelectedId(id);
+    const query = imageEditorQuery(searchParams.toString(), entity, id);
+    window.history.pushState(null, "", `${pathname}?${query}`);
+  }, [entity, pathname, searchParams]);
+  const imageEditorLink = useCallback((id: string) => {
+    if (entity === "works") return { href: `${pathname}?${selectedQuery(searchParams.toString(), id)}`, onActivate: () => undefined };
+    const query = imageEditorQuery(searchParams.toString(), entity, id);
+    return { href: `${pathname}?${query}`, onActivate: () => openImageEditor(id) };
+  }, [entity, openImageEditor, pathname, searchParams]);
+  const displayRows = useMemo(() => rowsFor(entity, rows, imageEditorLink), [entity, imageEditorLink, rows]);
   const hasMore = rows.length < total;
   const bulkAvailable = entity !== "works" || workView === "adopted";
 

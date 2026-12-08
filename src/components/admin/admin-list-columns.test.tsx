@@ -23,12 +23,17 @@ describe("Admin simplified list columns", () => {
     expect(MASTER_LIST_COLUMNS.works).not.toEqual(expect.arrayContaining(["Completeness", "Publication", "関連"]));
   });
 
-  it("renders compact accessible relation counts", () => {
-    const html = renderToStaticMarkup(<AdminRelationCount items={[{ kind: "exhibitions", count: 2 }, { kind: "works", count: 7 }]}/>);
-    expect(html).toContain('aria-label="展覧会 2件"');
-    expect(html).toContain('aria-label="作品 7件"');
+  it("renders distinct Work and image candidate counts with a direct image editor link", () => {
+    const html = renderToStaticMarkup(<AdminRelationCount items={[
+      { kind: "work_candidates", count: 7 },
+      { kind: "images", count: 3, href: "/admin/venues?selected=venue-1&amp;venueEdit=image" },
+    ]}/>);
+    expect(html).toContain('aria-label="作品候補 7件"');
+    expect(html).toContain('aria-label="画像候補 3件。画像登録を開く"');
     expect(html).toContain('data-icon="artwork"');
-    expect(html).not.toContain("2 exhibitions / 7 works");
+    expect(html).toContain('data-icon="image-candidate"');
+    expect(html).toContain('href="/admin/venues?selected=venue-1&amp;amp;venueEdit=image"');
+    expect(html).not.toContain("exhibitions");
   });
 
   it("builds Google Maps links from exact coordinates while presenting four decimals", () => {
@@ -52,6 +57,15 @@ describe("Admin simplified list columns", () => {
     expect(list).not.toContain("<th>Source / sync</th>");
     expect(list).not.toContain("<th>Publication</th>");
     expect(page).toContain("canonicalizeExhibitionScheduleQuery");
-    expect(list).toContain('<AdminRelationCount items={[{ kind: "artists"');
+    expect(list).toContain('{ kind: "artists", count: item.artist_count }');
+    expect(list).toContain('{ kind: "images", count: item.image_candidate_count');
+    expect(list).toContain('imageEditorQuery(imageEditorBaseQuery, "exhibitions", item.id)');
+  });
+
+  it("replaces Exhibition relation counts with Work and image candidate counts for Venue and Artist", () => {
+    const list = read("./master-list.tsx");
+    expect(list).toContain('{ kind: "work_candidates", count: Number(row.work_candidate_count) || 0 }');
+    expect(list).toContain('{ kind: "images", count: Number(row.image_candidate_count) || 0');
+    expect(list).not.toContain('{ kind: "exhibitions", count: Number(row.exhibition_count)');
   });
 });
