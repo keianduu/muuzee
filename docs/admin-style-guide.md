@@ -126,7 +126,7 @@ Status: Canonical v1.1 visual contract. Notion `09 Admin Style Guide` is the app
 - 所蔵作品、関連展覧会、タグは`関連情報`へまとめ、所蔵作品 → 関連展覧会 → タグの順にquietなrelation listとして置く。追加Search、公開/非表示、削除は同じvisual hierarchyで扱い、Technical statusは必要な補助情報に留める。
 - 画像登録は`登録画像 → 画像候補 → 画像登録`の順に並べる。登録Media Assetが存在しても残Candidateと追加登録Formを保持し、複数Mediaの追加・比較を可能にする。0件では正方形の`No Image` placeholderを表示する。最後のAsset削除時もDrawerを閉じず即時に0件状態へ戻す。新規Previewはfileまたは有効なURLが選択されるまで表示せず、URL取得失敗時は空の固定frameを残さずErrorを示す。
 - 0件状態からの手動登録はserverが自動的にPrimaryへ設定し、HumanへPrimary checkboxを出さない。Upload / Delete / Candidate選択は返却Assetを局所stateへ即時反映し、一覧は対象rowだけを同じ位置で置換する。
-- 画像候補はVenue / Artist / Works / Exhibition共通で、Candidate relevance、Rights approval、Media登録、Primary selectionを別判断として扱う。Rights未承認Candidateは明示的なHuman確認後にのみ登録でき、登録後のMedia間でPrimaryを切り替える。Primary選定で他Candidateをreject / inactive化しない。既存Primaryは、新しいPrimary遷移がtransaction内で成功するまで維持する。usable候補が1件・Primaryなし・Rights approved・Identity矛盾なしの場合に限る既存Auto Primary条件は維持し、複数候補からP18だけを自動優先しない。
+- 画像候補はVenue / Artist / Works / Exhibition共通で、Candidate relevance、Rights approval、Media登録、Primary selectionを内部状態・監査上は別判断として維持する。通常操作は、Rights未承認Candidateでは明示的なHuman確認checkboxを必須とし、単一の`画像を登録`ActionでRights承認、Media登録または再利用、選択MediaのPrimary設定まで実行する。Rights承認済みCandidateには再確認を求めない。すべて成功した場合だけSecondary Drawerを閉じ、失敗時は現在のPrimaryを保持してDrawer内に再試行可能なErrorを示す。明示的に選択した画像が新Primaryとなり、旧Primaryは代替の登録画像として保持する。Primary選定で他Candidateをreject / inactive化しない。usable候補が1件・Primaryなし・Rights approved・Identity矛盾なしの場合に限る既存Auto Primary条件は維持し、複数候補からP18だけを自動優先しない。
 - Rights pre-assessmentの`A / B / C / D`はLicense Evidenceを整理するdeterministic advisoryであり、authoritativeな`rights_status`ではない。A判定もHuman承認なしに`approved`へ変更しない。一括承認は対象Candidate ID集合、承認者、日時、Policy version、Evidenceを監査記録へ残す。
 
 ### Detail data review composition

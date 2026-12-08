@@ -28,12 +28,11 @@ export function LicenseSummary({ candidate }: { candidate: SourceImageCandidateR
   </div>;
 }
 
-export function MasterImageCandidateCard({ candidate, subjectLabel, busy, onApproveRights, onRegister }: {
+export function MasterImageCandidateCard({ candidate, subjectLabel, busy, onRegister }: {
   candidate: SourceImageCandidateRow;
   subjectLabel: string;
   busy: boolean;
-  onApproveRights: () => void;
-  onRegister: () => void;
+  onRegister: (approveRights: boolean) => void;
 }) {
   const [rightsConfirmed, setRightsConfirmed] = useState(false);
   const rightsDecision = candidateRightsDecision(candidate);
@@ -54,8 +53,7 @@ export function MasterImageCandidateCard({ candidate, subjectLabel, busy, onAppr
     <p className="muted"><strong>Author:</strong> {candidate.author || "記載なし"}<br/><strong>Credit:</strong> {candidate.credit || "記載なし"}<br/><strong>Usage terms:</strong> {candidate.usage_terms || "記載なし"}{candidate.source_url && <><br/><a className="candidate-source-link" href={candidate.source_url} target="_blank" rel="noreferrer">データ元 ↗</a></>}</p>
     {needsConfirmation && !rejected && <label className="admin-rights-confirmation"><input type="checkbox" checked={rightsConfirmed} onChange={(event) => setRightsConfirmed(event.target.checked)}/><span>Evidenceと利用条件を確認し、このCandidateを利用可能と判断しました</span></label>}
     <div className="actions">
-      {needsConfirmation && !rejected && <button type="button" className="button secondary" disabled={busy || !rightsConfirmed} onClick={onApproveRights}>Rightsを確認</button>}
-      <button type="button" className="button" disabled={busy || rejected || candidate.rights_status !== "approved"} onClick={onRegister}>登録画像へ追加</button>
+      <button type="button" className="button" disabled={busy || rejected || (needsConfirmation && !rightsConfirmed)} onClick={() => onRegister(needsConfirmation)}>画像を登録</button>
     </div>
     {rejected && <p className="muted">利用不可と記録された候補はRegistered Imageへ登録できません。</p>}
   </article>;
@@ -77,22 +75,14 @@ export function MasterImageCandidatePicker({ entity, ownerId, candidates, subjec
     setMessage("");
   }
 
-  async function approveRights(candidate: SourceImageCandidateRow) {
+  async function register(candidate: SourceImageCandidateRow, approveRights: boolean) {
     setBusy(true); setMessage("");
     try {
-      const response = await fetch(`/api/admin/masters/${entity}/${ownerId}/image-candidates/${candidate.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "approve_rights", evidenceUrl: candidate.source_url }) });
-      const body = await response.json();
-      if (!response.ok) throw new Error(body.error || "Candidate Rights確認に失敗しました。");
-      setMessage("Rightsを確認済みにしました。最新状態を再取得します。");
-      await completeSelection();
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Candidate Rights確認に失敗しました。");
-    } finally { setBusy(false); }
-  }
-  async function register(candidate: SourceImageCandidateRow) {
-    setBusy(true); setMessage("");
-    try {
-      const response = await fetch(`/api/admin/masters/${entity}/${ownerId}/image-candidates/${candidate.id}/register`, { method: "POST" });
+      const response = await fetch(`/api/admin/masters/${entity}/${ownerId}/image-candidates/${candidate.id}/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ approveRights }),
+      });
       const body = await response.json();
       if (!response.ok) throw new Error(body.error || "候補画像の登録に失敗しました。");
       if (body.asset) dispatchAdminMediaMutation({ entity, ownerId, asset: body.asset });
@@ -100,7 +90,8 @@ export function MasterImageCandidatePicker({ entity, ownerId, candidates, subjec
       if (entity !== "exhibitions") window.dispatchEvent(new CustomEvent("muuzee:master-updated", { detail: { entity, id: ownerId, preserveListOrder: true } }));
       await completeSelection();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "候補画像の登録に失敗しました。");
+      const reason = error instanceof Error ? error.message : "候補画像の登録に失敗しました。";
+      setMessage(`${reason} 内容を確認し、もう一度「画像を登録」を押してください。`);
     } finally { setBusy(false); }
   }
   async function retryCompletion() {
@@ -111,5 +102,5 @@ export function MasterImageCandidatePicker({ entity, ownerId, candidates, subjec
       setMessage(error instanceof Error ? error.message : "最新状態の取得に失敗しました。");
     } finally { setBusy(false); }
   }
-  return <div className="candidate-picker"><p className="candidate-picker-count">確認できる候補 {candidates.length}件</p><div className="media-grid">{candidates.map((candidate) => <MasterImageCandidateCard key={candidate.id} candidate={candidate} subjectLabel={subjectLabel} busy={busy || selectionCommitted} onApproveRights={() => approveRights(candidate)} onRegister={() => register(candidate)}/>)}</div><AdminFeedback variant="error" message={message}/>{selectionCommitted && message && <div className="actions"><button type="button" className="button secondary" disabled={busy} onClick={retryCompletion}>最新状態を再取得</button></div>}</div>;
+  return <div className="candidate-picker"><p className="candidate-picker-count">確認できる候補 {candidates.length}件</p><div className="media-grid">{candidates.map((candidate) => <MasterImageCandidateCard key={candidate.id} candidate={candidate} subjectLabel={subjectLabel} busy={busy || selectionCommitted} onRegister={(approveRights) => register(candidate, approveRights)}/>)}</div><AdminFeedback variant="error" message={message}/>{selectionCommitted && message && <div className="actions"><button type="button" className="button secondary" disabled={busy} onClick={retryCompletion}>最新状態を再取得</button></div>}</div>;
 }

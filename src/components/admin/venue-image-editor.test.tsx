@@ -60,8 +60,8 @@ describe("VenueImageEditor", () => {
 
   it("keeps inline candidate actions for consumers without a secondary drawer", () => {
     const markup = renderToStaticMarkup(<VenueImageEditor venue={venue} busy={false} candidates={[candidate("a"), candidate("b")]} onUpload={vi.fn()} onRemove={vi.fn()} onApproveRights={vi.fn()} onSetPrimary={vi.fn()}/>);
-    expect(markup.match(/Rightsを確認/g)).toHaveLength(2);
-    expect(markup.match(/登録画像へ追加/g)).toHaveLength(2);
+    expect(markup.match(/>画像を登録<\/button>/g)).toHaveLength(2);
+    expect(markup).not.toContain("Rightsを確認</button>");
     expect(markup).not.toContain("画像候補を選択");
   });
 

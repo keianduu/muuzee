@@ -17,6 +17,19 @@ Exhibition Publication retains its separately approved publication requirements.
 
 Rejected or inactive Candidates cannot be approved, registered, or selected. An existing Human-selected Primary is never replaced by automatic maintenance. Automatic Primary selection remains limited to: no existing Primary, exactly one usable Candidate, Rights already approved, and no image-identity contradiction.
 
+## Operator registration workflow
+
+The Admin keeps Candidate relevance, Rights approval, Media registration, and Primary selection as separate persisted decisions and audit events, but does not require separate buttons for the normal Candidate registration flow.
+
+- A Candidate whose Rights are not yet approved requires an explicit Human confirmation checkbox.
+- One `画像を登録` action then requests Rights approval when needed, registers or reuses the managed Media asset, and promotes that asset to Primary.
+- A Candidate whose Rights are already approved skips the confirmation checkbox and is not approved a second time.
+- Choosing `画像を登録` is the explicit Human intent to replace the current Primary. The former Primary remains registered as an alternative image, and sibling Candidates remain unchanged.
+- The Secondary Drawer closes only after the registration response succeeds and the parent state refresh completes. Any failure leaves it open with a retryable error. If the final refresh fails after the server commit, retry refreshes state without repeating the Human decision.
+- The registration boundary remains idempotent. A retry after an ambiguous response reuses the existing owner/source Media row and preserves the single-Primary invariant.
+
+Manual image registration and later Primary changes between registered Media remain available as separate workflows. This UI simplification does not combine Master Publication with image registration and does not allow unapproved Media into public delivery.
+
 ## Atomic transition contract
 
 Migration `202612070001_image_management_safety.sql` owns the transactional transitions for Venue / Artist / Works:

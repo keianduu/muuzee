@@ -94,6 +94,8 @@ describe("Exhibition shared detail architecture", () => {
     expect(manager).toContain('name="rights_confirmed"');
     expect(manager).not.toContain('name="rights_status"');
     expect(manager).toContain("Rightsを確認して利用可能にする");
+    expect(manager).toContain("registerCandidate");
+    expect(manager).not.toContain('action: "approve_rights", evidenceUrl: candidate.source_url');
     expect(manager).toContain("data-admin-rights-remediation");
     expect(route).toContain('form.get("image_url")');
     expect(route).toContain("downloadCandidateImage");

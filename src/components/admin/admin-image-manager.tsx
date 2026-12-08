@@ -68,21 +68,24 @@ export function AdminImageManager({ entity, ownerId, subjectLabel, initialAssets
     .map((candidate) => candidateRights[candidate.id] ? { ...candidate, rights_status: candidateRights[candidate.id] } : candidate);
   const inlineCandidates = reviewCandidates.length === 1 || !onOpenImageCandidate ? reviewCandidates : [];
 
-  async function candidateAction(candidate: SourceImageCandidateRow, action: "approve" | "register") {
+  async function registerCandidate(candidate: SourceImageCandidateRow, approveRights: boolean) {
     setOperationBusy(true); setOperationMessage("");
     try {
-      const response = await fetch(action === "approve"
-        ? `/api/admin/masters/${entity}/${ownerId}/image-candidates/${candidate.id}`
-        : `/api/admin/masters/${entity}/${ownerId}/image-candidates/${candidate.id}/register`, action === "approve"
-        ? { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "approve_rights", evidenceUrl: candidate.source_url }) }
-        : { method: "POST" });
+      const response = await fetch(`/api/admin/masters/${entity}/${ownerId}/image-candidates/${candidate.id}/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ approveRights }),
+      });
       const body = await response.json();
       if (!response.ok) throw new Error(body.error || "画像操作に失敗しました。");
-      if (action === "approve") setCandidateRights((current) => ({ ...current, [candidate.id]: "approved" }));
+      setCandidateRights((current) => ({ ...current, [candidate.id]: "approved" }));
       if (body.asset) dispatchAdminMediaMutation({ entity, ownerId, asset: body.asset as MediaAssetRow });
       setOperationMessage(body.message || "完了しました。");
       window.dispatchEvent(new CustomEvent("muuzee:master-updated", { detail: { entity, id: ownerId, preserveListOrder: true, invalidateCore: false } }));
-    } catch (error) { setOperationMessage(error instanceof Error ? error.message : "画像操作に失敗しました。"); }
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : "画像操作に失敗しました。";
+      setOperationMessage(`${reason} 内容を確認し、もう一度「画像を登録」を押してください。`);
+    }
     finally { setOperationBusy(false); }
   }
 
@@ -108,7 +111,7 @@ export function AdminImageManager({ entity, ownerId, subjectLabel, initialAssets
 
   return <div className="admin-image-manager">
     <section data-admin-image-section="registered"><h2>登録画像</h2>{assets.length ? <div className="media-grid">{assets.map((asset, index) => <RegisteredMediaCard key={asset.id} asset={asset} index={index} busy={busy || operationBusy} onRemove={() => onRemove(asset)} onApproveRights={() => onApproveRights(asset)} onSetPrimary={() => setMediaPrimary(asset)}/>)}</div> : <div className="admin-image-placeholder" role="img" aria-label="登録画像なし">No Image</div>}</section>
-    <section className="candidate-section" data-admin-image-section="candidates"><div className="section-heading-row"><div><h2>画像候補</h2><p className="muted">確認できる候補 {reviewCandidates.length}件 · Rights確認と登録は別操作です</p></div>{reviewCandidates.length > 1 && onOpenImageCandidate && <AdminPanelButton data-secondary-trigger="image" onClick={() => onOpenImageCandidate(null)}>画像候補を選択</AdminPanelButton>}</div>{inlineCandidates.length > 0 && <div className="media-grid">{inlineCandidates.map((candidate) => <MasterImageCandidateCard key={candidate.id} candidate={candidate} subjectLabel={subjectLabel} busy={busy || operationBusy} onApproveRights={() => candidateAction(candidate, "approve")} onRegister={() => candidateAction(candidate, "register")}/>)}</div>}{!reviewCandidates.length && <p className="empty-state">画像候補はありません。</p>}</section>
+    <section className="candidate-section" data-admin-image-section="candidates"><div className="section-heading-row"><div><h2>画像候補</h2><p className="muted">確認できる候補 {reviewCandidates.length}件 · 利用条件を確認して画像を登録します</p></div>{reviewCandidates.length > 1 && onOpenImageCandidate && <AdminPanelButton data-secondary-trigger="image" onClick={() => onOpenImageCandidate(null)}>画像候補を選択</AdminPanelButton>}</div>{inlineCandidates.length > 0 && <div className="media-grid">{inlineCandidates.map((candidate) => <MasterImageCandidateCard key={candidate.id} candidate={candidate} subjectLabel={subjectLabel} busy={busy || operationBusy} onRegister={(approveRights) => registerCandidate(candidate, approveRights)}/>)}</div>}{!reviewCandidates.length && <p className="empty-state">画像候補はありません。</p>}</section>
     <form className="card admin-image-registration" data-admin-image-section="registration" onSubmit={submit}>
       <h2>画像登録</h2>
       {showPreview && <div className="admin-image-preview" aria-live="polite"><img src={previewUrl} alt="登録前プレビュー" onLoad={() => { setPreviewError(""); setPreviewFailed(false); }} onError={() => { setPreviewFailed(true); setPreviewError("画像をPreviewできません。URL側でhotlinkが制限されている可能性があります。"); }}/></div>}
