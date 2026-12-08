@@ -83,6 +83,35 @@ describe("shared Venue / Artist primary image policy", () => {
     expect(metadata).toEqual({ source_type: "wikimedia", source_url: "https://commons.test/file", credit: "Credit", usage_note: "Attribution", reported_license: "CC BY 4.0", reported_license_url: "https://license.test", reported_author: "Author", reported_usage_terms: "Attribution", rights_status: "approved" });
   });
 
+  it("preserves the public attribution evidence without requiring a new schema field", () => {
+    const metadata = mediaAssetMetadataFromCandidate({
+      provider: "wikimedia_commons",
+      source_url: "https://commons.test/file",
+      credit: "Photo credit",
+      author: "Photographer",
+      license_short_name: "CC BY 4.0",
+      license_url: "https://license.test/by-4.0",
+      usage_terms: "Credit the photographer.",
+      attribution_requirement: "required",
+      commercial_use: "allowed",
+      modification_crop: "allowed_with_notice",
+      valid_until: "2099-12-31",
+    });
+
+    expect(metadata).toMatchObject({
+      credit: "Photo credit",
+      source_url: "https://commons.test/file",
+      reported_author: "Photographer",
+      reported_license: "CC BY 4.0",
+      reported_license_url: "https://license.test/by-4.0",
+      reported_usage_terms: "Credit the photographer.",
+      rights_status: "approved",
+    });
+    expect(metadata.usage_note).toContain("Attribution: required");
+    expect(metadata.usage_note).toContain("Modification / crop: allowed_with_notice");
+    expect(metadata.usage_note).toContain("Valid until: 2099-12-31");
+  });
+
   it("requires explicit approval before a needs-review candidate can become Registered", async () => {
     const { db, state } = imageSelectionDb();
     await expect(setMasterPrimaryFromCandidate("venues", "venue-1", "candidate-b", { replaceExisting: true }, db)).rejects.toThrow("明示的な承認");

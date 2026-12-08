@@ -16,6 +16,20 @@ export const IMAGE_OWNER_CONFIGS = {
 
 export type ImageOwnerEntity = keyof typeof IMAGE_OWNER_CONFIGS;
 
+export type CandidateRegistrationTimings = {
+  candidateLookupMs: number;
+  rightsApprovalMs: number;
+  existingMediaLookupMs: number;
+  externalDownloadMs: number;
+  storageUploadMs: number;
+  mediaPrimaryTransactionMs: number;
+  totalMs: number;
+};
+
+function durationMs(startedAt: number) {
+  return Math.round((performance.now() - startedAt) * 100) / 100;
+}
+
 export function isImageOwnerEntity(value: string): value is ImageOwnerEntity {
   return Object.prototype.hasOwnProperty.call(IMAGE_OWNER_CONFIGS, value);
 }
@@ -36,12 +50,26 @@ export async function registerMasterCandidateMedia(
   options: { makePrimary?: boolean; replaceExistingPrimary?: boolean; approveRights?: boolean; actorId?: string | null } = {},
   db: SupabaseClient = createSupabaseAdminClient(),
 ) {
+  const totalStartedAt = performance.now();
+  const timings: CandidateRegistrationTimings = {
+    candidateLookupMs: 0,
+    rightsApprovalMs: 0,
+    existingMediaLookupMs: 0,
+    externalDownloadMs: 0,
+    storageUploadMs: 0,
+    mediaPrimaryTransactionMs: 0,
+    totalMs: 0,
+  };
+  const candidateLookupStartedAt = performance.now();
   const { owner, candidate } = await loadOwnedCandidate(entity, masterId, candidateId, db);
+  timings.candidateLookupMs = durationMs(candidateLookupStartedAt);
   if (candidateRightsDecision(candidate) === "review_required" && options.approveRights) {
     if (!options.actorId) throw new Error("Rights承認者を確認できません。");
+    const rightsApprovalStartedAt = performance.now();
     await reviewCandidateRights(db, entity, [candidateId], "approved", options.actorId, {
       reason: "explicit_single_candidate_review",
     });
+    timings.rightsApprovalMs = durationMs(rightsApprovalStartedAt);
     candidate.rights_status = "approved";
   }
   if (!canRegisterPrimaryCandidate(candidate, options.approveRights)) {
@@ -49,9 +77,12 @@ export async function registerMasterCandidateMedia(
     throw new Error("利用できない候補です。");
   }
   const sourceUrl = candidate.source_url || candidate.image_url;
+  const existingMediaLookupStartedAt = performance.now();
   const { data: existing } = await db.from("media_assets").select("id").eq(owner, masterId).eq("source_url", sourceUrl).maybeSingle();
+  timings.existingMediaLookupMs = durationMs(existingMediaLookupStartedAt);
   if (existing?.id) {
     if (options.makePrimary) {
+      const mediaPrimaryStartedAt = performance.now();
       const { error } = await db.rpc("admin_set_media_primary", {
         p_entity: entity,
         p_owner_id: masterId,
@@ -61,16 +92,23 @@ export async function registerMasterCandidateMedia(
         p_policy_version: IMAGE_MANAGEMENT_POLICY_VERSION,
       });
       if (error) throw error;
+      timings.mediaPrimaryTransactionMs = durationMs(mediaPrimaryStartedAt);
     }
-    return { changed: Boolean(options.makePrimary), reason: options.makePrimary ? "primary_set" as const : "already_registered" as const, assetId: existing.id as string, inserted: false };
+    timings.totalMs = durationMs(totalStartedAt);
+    return { changed: Boolean(options.makePrimary), reason: options.makePrimary ? "primary_set" as const : "already_registered" as const, assetId: existing.id as string, inserted: false, timings };
   }
 
   const url = assertCandidateImageUrl(candidate.image_url, candidate.provider);
+  const externalDownloadStartedAt = performance.now();
   const { bytes, contentType, extension } = await downloadCandidateImage(url);
+  timings.externalDownloadMs = durationMs(externalDownloadStartedAt);
   const storagePath = `${entity}/${masterId}/${randomUUID()}.${extension}`;
+  const storageUploadStartedAt = performance.now();
   const { error: uploadError } = await db.storage.from("exhibition-images").upload(storagePath, bytes, { contentType });
   if (uploadError) throw uploadError;
+  timings.storageUploadMs = durationMs(storageUploadStartedAt);
   try {
+    const mediaPrimaryStartedAt = performance.now();
     const { data, error } = await db.rpc("admin_register_media_asset", {
       p_entity: entity,
       p_owner_id: masterId,
@@ -88,10 +126,12 @@ export async function registerMasterCandidateMedia(
       p_policy_version: IMAGE_MANAGEMENT_POLICY_VERSION,
     });
     if (error) throw error;
+    timings.mediaPrimaryTransactionMs = durationMs(mediaPrimaryStartedAt);
     const result = data as { id?: string; inserted?: boolean; primaryChanged?: boolean };
     if (!result?.id) throw new Error("候補画像を保存できませんでした。");
     if (result.inserted === false) await db.storage.from("exhibition-images").remove([storagePath]);
-    return { changed: true, reason: result.primaryChanged ? "primary_set" as const : "media_registered" as const, assetId: result.id, inserted: result.inserted !== false };
+    timings.totalMs = durationMs(totalStartedAt);
+    return { changed: true, reason: result.primaryChanged ? "primary_set" as const : "media_registered" as const, assetId: result.id, inserted: result.inserted !== false, timings };
   } catch (error) {
     await compensateUncertainMediaUpload(db, { ownerKey: owner, ownerId: masterId, storagePath });
     throw error;

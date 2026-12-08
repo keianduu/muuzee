@@ -15,6 +15,7 @@ import { formatAdminDateTime } from "@/lib/admin/admin-date-time";
 import { hasWorkTitle, workDisplayTitleJa } from "@/lib/work-title";
 import { workCandidateAdoptionReasons } from "@/lib/work-collection/adoption-policy";
 import { imageEditorQuery } from "@/lib/admin/admin-list-relations";
+import { applyPrimaryMediaToListRows, type AdminMediaListUpdate } from "@/lib/admin/media-asset-state";
 
 type ListRow = MasterListResult["rows"][number];
 type WorkCandidateRow = { id: string; artist_id: string | null; matched_work_id: string | null; title: string; title_ja: string | null; title_en: string | null; title_original: string | null; original_language: string | null; year_text: string | null; source_artist_name: string | null; source_venue_name: string | null; matched_venue_id: string | null; holding_type: string | null; presentation_type: string | null; presentation_status: string | null; match_status: string; representative_reason: string; source_url: string | null; data_sources?: { name?: string; key?: string } | Array<{ name?: string; key?: string }> };
@@ -174,8 +175,11 @@ export function MasterList({ entity, result, queryString, workView = "adopted" }
       return true;
     };
     const reloadList = async (event: Event) => {
-      const detail = event instanceof CustomEvent ? event.detail as { entity?: MasterEntity; id?: string; preserveListOrder?: boolean } : null;
+      const detail = event instanceof CustomEvent ? event.detail as Partial<AdminMediaListUpdate> : null;
       if (detail?.entity && detail.entity !== entity) return;
+      if (detail?.id && detail.asset) {
+        setRows((current) => applyPrimaryMediaToListRows(current, detail.id!, detail.asset));
+      }
       const requestVersion = mutationRequestVersion.current + 1;
       mutationRequestVersion.current = requestVersion;
       try {

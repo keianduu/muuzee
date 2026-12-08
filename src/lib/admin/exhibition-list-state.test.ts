@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { applyExhibitionPublicationUpdate, exhibitionListRowMatchesFilters, exhibitionMatchesSchedule, isExhibitionListUpdate, nextFocusIdAfterRemoval, occurrenceMatchesSchedule, type ExhibitionListRow } from "./exhibition-list-state";
+import { applyExhibitionPrimaryMediaUpdate, applyExhibitionPublicationUpdate, exhibitionListRowMatchesFilters, exhibitionMatchesSchedule, isExhibitionListUpdate, nextFocusIdAfterRemoval, occurrenceMatchesSchedule, type ExhibitionListRow } from "./exhibition-list-state";
 import { mergeUniqueRows, rebuildLoadedRows } from "./master-list-state";
+import type { MediaAssetRow } from "./types";
 
 function row(id: string, publication_status = "draft"): ExhibitionListRow {
   return {
@@ -18,6 +19,22 @@ function row(id: string, publication_status = "draft"): ExhibitionListRow {
 }
 
 describe("Exhibition list update state", () => {
+  it("shows a newly registered Primary immediately without changing row order", () => {
+    const asset = {
+      id: "asset-1",
+      exhibition_id: "b",
+      is_primary: true,
+      rights_status: "approved",
+      signedUrl: "https://signed.example/exhibition.jpg",
+    } as MediaAssetRow;
+    const current = [row("a"), row("b"), row("c")];
+    const next = applyExhibitionPrimaryMediaUpdate(current, { id: "b", asset });
+
+    expect(next.map((item) => item.id)).toEqual(["a", "b", "c"]);
+    expect(next[1].image).toEqual({ kind: "primary", rights_status: "approved", thumbnail_url: asset.signedUrl });
+    expect(next[0]).toBe(current[0]);
+  });
+
   it("removes a newly published row from the unpublished queue immediately", () => {
     const current = [row("a"), row("b"), row("c")];
     const result = applyExhibitionPublicationUpdate(current, { id: "b", publication_status: "published" }, "unpublished");

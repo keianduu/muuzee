@@ -13,7 +13,7 @@ import { AdminFieldLabel } from "./admin-field-label";
 import { AdminFeedback } from "./admin-feedback";
 import { AdminPanelButton } from "./admin-panel-button";
 import { EMPTY_MEDIA_ASSETS, useImmediateMediaAssets } from "./use-immediate-media-assets";
-import { dispatchAdminMediaMutation } from "@/lib/admin/media-asset-state";
+import { dispatchAdminMediaListUpdate, dispatchAdminMediaMutation } from "@/lib/admin/media-asset-state";
 
 const DEFAULT_SOURCE_TYPE_OPTIONS = [
   { value: "official_press", label: "Official press" },
@@ -79,9 +79,10 @@ export function AdminImageManager({ entity, ownerId, subjectLabel, initialAssets
       const body = await response.json();
       if (!response.ok) throw new Error(body.error || "画像操作に失敗しました。");
       setCandidateRights((current) => ({ ...current, [candidate.id]: "approved" }));
-      if (body.asset) dispatchAdminMediaMutation({ entity, ownerId, asset: body.asset as MediaAssetRow });
+      const asset = body.asset as MediaAssetRow | undefined;
+      if (asset) dispatchAdminMediaMutation({ entity, ownerId, asset });
       setOperationMessage(body.message || "完了しました。");
-      window.dispatchEvent(new CustomEvent("muuzee:master-updated", { detail: { entity, id: ownerId, preserveListOrder: true, invalidateCore: false } }));
+      dispatchAdminMediaListUpdate(entity, ownerId, asset);
     } catch (error) {
       const reason = error instanceof Error ? error.message : "画像操作に失敗しました。";
       setOperationMessage(`${reason} 内容を確認し、もう一度「画像を登録」を押してください。`);
@@ -95,9 +96,10 @@ export function AdminImageManager({ entity, ownerId, subjectLabel, initialAssets
       const response = await fetch(`/api/admin/masters/${entity}/${ownerId}/media/${asset.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "set_primary" }) });
       const body = await response.json();
       if (!response.ok) throw new Error(body.error || "メイン画像の変更に失敗しました。");
-      if (body.asset) dispatchAdminMediaMutation({ entity, ownerId, asset: body.asset as MediaAssetRow });
+      const returnedAsset = body.asset as MediaAssetRow | undefined;
+      if (returnedAsset) dispatchAdminMediaMutation({ entity, ownerId, asset: returnedAsset });
       setOperationMessage(body.message || "メイン画像を変更しました。");
-      window.dispatchEvent(new CustomEvent("muuzee:master-updated", { detail: { entity, id: ownerId, preserveListOrder: true, invalidateCore: false } }));
+      dispatchAdminMediaListUpdate(entity, ownerId, returnedAsset);
     } catch (error) { setOperationMessage(error instanceof Error ? error.message : "メイン画像の変更に失敗しました。"); }
     finally { setOperationBusy(false); }
   }
@@ -109,7 +111,7 @@ export function AdminImageManager({ entity, ownerId, subjectLabel, initialAssets
     await onUpload(new FormData(event.currentTarget));
   }
 
-  return <div className="admin-image-manager">
+  return <div className="admin-image-manager" aria-busy={operationBusy || undefined}>
     <section data-admin-image-section="registered"><h2>登録画像</h2>{assets.length ? <div className="media-grid">{assets.map((asset, index) => <RegisteredMediaCard key={asset.id} asset={asset} index={index} busy={busy || operationBusy} onRemove={() => onRemove(asset)} onApproveRights={() => onApproveRights(asset)} onSetPrimary={() => setMediaPrimary(asset)}/>)}</div> : <div className="admin-image-placeholder" role="img" aria-label="登録画像なし">No Image</div>}</section>
     <section className="candidate-section" data-admin-image-section="candidates"><div className="section-heading-row"><div><h2>画像候補</h2><p className="muted">確認できる候補 {reviewCandidates.length}件 · 利用条件を確認して画像を登録します</p></div>{reviewCandidates.length > 1 && onOpenImageCandidate && <AdminPanelButton data-secondary-trigger="image" onClick={() => onOpenImageCandidate(null)}>画像候補を選択</AdminPanelButton>}</div>{inlineCandidates.length > 0 && <div className="media-grid">{inlineCandidates.map((candidate) => <MasterImageCandidateCard key={candidate.id} candidate={candidate} subjectLabel={subjectLabel} busy={busy || operationBusy} onRegister={(approveRights) => registerCandidate(candidate, approveRights)}/>)}</div>}{!reviewCandidates.length && <p className="empty-state">画像候補はありません。</p>}</section>
     <form className="card admin-image-registration" data-admin-image-section="registration" onSubmit={submit}>

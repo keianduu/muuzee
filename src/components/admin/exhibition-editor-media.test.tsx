@@ -44,13 +44,13 @@ describe("Exhibition shared detail architecture", () => {
     expect(drawer).toContain("aria-hidden={secondaryRequested || undefined}");
     expect(list).toContain("data-exhibition-detail-trigger={item.id}");
     expect(drawer).toContain("element.dataset.exhibitionDetailTrigger === selectedId");
-    expect(drawer).toContain("await refreshDetail()");
+    expect(drawer.indexOf("closeSecondary();")).toBeLessThan(drawer.indexOf("void refreshDetail()"));
     expect(drawer).toContain("onSelected={completeCandidateSelection}");
     expect(drawer).not.toContain('window.addEventListener("muuzee:exhibition-updated"');
     expect(drawer).not.toContain('window.addEventListener("muuzee:master-updated"');
   });
 
-  it("awaits one canonical Detail refresh before notifying the Exhibition list", () => {
+  it("keeps canonical mutation refreshes while Candidate registration reconciles after immediate UI feedback", () => {
     const editor = read("./exhibition-editor.tsx");
     const mutation = read("../../lib/admin/exhibition-mutation.ts");
     const picker = read("./master-image-candidate.tsx");
@@ -60,8 +60,10 @@ describe("Exhibition shared detail architecture", () => {
     expect(editor).not.toContain("router.refresh");
     expect(mutation.indexOf("options.applyImmediate?.()")).toBeLessThan(mutation.indexOf("await options.refreshDetail()"));
     expect(mutation.indexOf("await options.refreshDetail()")).toBeLessThan(mutation.indexOf("options.notifyList()"));
-    expect(picker).toContain("onSelected: () => void | Promise<void>");
-    expect(picker).toContain("await completeSelection()");
+    expect(picker).toContain("onSelected: (asset?: MediaAssetRow) => void | Promise<void>");
+    expect(picker).toContain("dispatchAdminMediaListUpdate(entity, ownerId, asset)");
+    expect(picker).toContain("await completeSelection(asset)");
+    expect(picker.indexOf("dispatchAdminMediaListUpdate(entity, ownerId, asset)")).toBeLessThan(picker.indexOf("await completeSelection(asset)"));
   });
 
   it("keeps Exhibition selection in local History state without Router navigation", () => {

@@ -8,7 +8,8 @@ import { candidateRightsDecision } from "@/lib/admin/primary-image-policy";
 import { assessImageCandidateRights } from "@/lib/admin/image-rights-advisory";
 import { AdminFeedback } from "./admin-feedback";
 import { useState } from "react";
-import { dispatchAdminMediaMutation, type AdminMediaEntity } from "@/lib/admin/media-asset-state";
+import { dispatchAdminMediaListUpdate, dispatchAdminMediaMutation, type AdminMediaEntity } from "@/lib/admin/media-asset-state";
+import type { MediaAssetRow } from "@/lib/admin/types";
 
 function candidateMatchSummary(candidate: SourceImageCandidateRow) {
   const confirmedQid = candidate.candidate_match_confidence === 1 && /^Q\d+$/.test(candidate.candidate_entity_id || "");
@@ -53,7 +54,7 @@ export function MasterImageCandidateCard({ candidate, subjectLabel, busy, onRegi
     <p className="muted"><strong>Author:</strong> {candidate.author || "記載なし"}<br/><strong>Credit:</strong> {candidate.credit || "記載なし"}<br/><strong>Usage terms:</strong> {candidate.usage_terms || "記載なし"}{candidate.source_url && <><br/><a className="candidate-source-link" href={candidate.source_url} target="_blank" rel="noreferrer">データ元 ↗</a></>}</p>
     {needsConfirmation && !rejected && <label className="admin-rights-confirmation"><input type="checkbox" checked={rightsConfirmed} onChange={(event) => setRightsConfirmed(event.target.checked)}/><span>Evidenceと利用条件を確認し、このCandidateを利用可能と判断しました</span></label>}
     <div className="actions">
-      <button type="button" className="button" disabled={busy || rejected || (needsConfirmation && !rightsConfirmed)} onClick={() => onRegister(needsConfirmation)}>画像を登録</button>
+      <button type="button" className="button" disabled={busy || rejected || (needsConfirmation && !rightsConfirmed)} aria-busy={busy || undefined} onClick={() => onRegister(needsConfirmation)}>{busy ? "画像を登録中…" : "画像を登録"}</button>
     </div>
     {rejected && <p className="muted">利用不可と記録された候補はRegistered Imageへ登録できません。</p>}
   </article>;
@@ -64,14 +65,14 @@ export function MasterImageCandidatePicker({ entity, ownerId, candidates, subjec
   ownerId: string;
   candidates: SourceImageCandidateRow[];
   subjectLabel: string;
-  onSelected: () => void | Promise<void>;
+  onSelected: (asset?: MediaAssetRow) => void | Promise<void>;
 }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [selectionCommitted, setSelectionCommitted] = useState(false);
 
-  async function completeSelection() {
-    await onSelected();
+  async function completeSelection(asset?: MediaAssetRow) {
+    await onSelected(asset);
     setMessage("");
   }
 
@@ -85,10 +86,11 @@ export function MasterImageCandidatePicker({ entity, ownerId, candidates, subjec
       });
       const body = await response.json();
       if (!response.ok) throw new Error(body.error || "候補画像の登録に失敗しました。");
-      if (body.asset) dispatchAdminMediaMutation({ entity, ownerId, asset: body.asset });
+      const asset = body.asset as MediaAssetRow | undefined;
+      if (asset) dispatchAdminMediaMutation({ entity, ownerId, asset });
       setSelectionCommitted(true);
-      if (entity !== "exhibitions") window.dispatchEvent(new CustomEvent("muuzee:master-updated", { detail: { entity, id: ownerId, preserveListOrder: true } }));
-      await completeSelection();
+      dispatchAdminMediaListUpdate(entity, ownerId, asset);
+      await completeSelection(asset);
     } catch (error) {
       const reason = error instanceof Error ? error.message : "候補画像の登録に失敗しました。";
       setMessage(`${reason} 内容を確認し、もう一度「画像を登録」を押してください。`);

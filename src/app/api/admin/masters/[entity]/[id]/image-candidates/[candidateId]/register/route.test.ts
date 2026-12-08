@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({
   actorId: "34450000-0000-4000-8000-000000000001",
   db: { marker: "db" },
   register: vi.fn(),
-  signedAsset: vi.fn(),
+  signedAssetWithTimings: vi.fn(),
 }));
 
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
@@ -14,7 +14,7 @@ vi.mock("@/lib/admin/master-primary-image", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/admin/master-primary-image")>();
   return { ...actual, registerMasterCandidateMedia: mocks.register };
 });
-vi.mock("@/lib/admin/media-asset-response", () => ({ signedMediaAsset: mocks.signedAsset }));
+vi.mock("@/lib/admin/media-asset-response", () => ({ signedMediaAssetWithTimings: mocks.signedAssetWithTimings }));
 
 import { POST } from "./route";
 
@@ -27,8 +27,15 @@ const params = Promise.resolve({
 describe("candidate image registration route", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.register.mockResolvedValue({ assetId: "34450000-0000-4000-8000-000000000030", inserted: true });
-    mocks.signedAsset.mockResolvedValue({ id: "34450000-0000-4000-8000-000000000030", is_primary: true, rights_status: "approved" });
+    mocks.register.mockResolvedValue({
+      assetId: "34450000-0000-4000-8000-000000000030",
+      inserted: true,
+      timings: { candidateLookupMs: 1, rightsApprovalMs: 2, existingMediaLookupMs: 3, externalDownloadMs: 4, storageUploadMs: 5, mediaPrimaryTransactionMs: 6, totalMs: 21 },
+    });
+    mocks.signedAssetWithTimings.mockResolvedValue({
+      asset: { id: "34450000-0000-4000-8000-000000000030", is_primary: true, rights_status: "approved" },
+      timings: { assetLookupMs: 7, signedUrlMs: 8 },
+    });
   });
 
   it("combines explicit Rights approval, Media registration, and Primary selection", async () => {
@@ -55,6 +62,10 @@ describe("candidate image registration route", () => {
       asset: { is_primary: true, rights_status: "approved" },
       message: "画像を登録し、メイン画像に設定しました。",
     });
+    expect(response.headers.get("server-timing")).toContain("rights;dur=2.00");
+    expect(response.headers.get("server-timing")).toContain("download;dur=4.00");
+    expect(response.headers.get("server-timing")).toContain("storage;dur=5.00");
+    expect(response.headers.get("server-timing")).toContain("signed-url;dur=8.00");
   });
 
   it("does not request a second Rights approval for an already-approved Candidate", async () => {

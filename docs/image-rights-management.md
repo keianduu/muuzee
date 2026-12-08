@@ -25,10 +25,32 @@ The Admin keeps Candidate relevance, Rights approval, Media registration, and Pr
 - One `画像を登録` action then requests Rights approval when needed, registers or reuses the managed Media asset, and promotes that asset to Primary.
 - A Candidate whose Rights are already approved skips the confirmation checkbox and is not approved a second time.
 - Choosing `画像を登録` is the explicit Human intent to replace the current Primary. The former Primary remains registered as an alternative image, and sibling Candidates remain unchanged.
-- The Secondary Drawer closes only after the registration response succeeds and the parent state refresh completes. Any failure leaves it open with a retryable error. If the final refresh fails after the server commit, retry refreshes state without repeating the Human decision.
+- The Secondary Drawer closes after the registration response succeeds and the returned signed Primary asset has been applied to the loaded detail/list state. Authoritative Detail and list-row reconciliation continue in the background; they must not delay the successful operator feedback. A persistence failure leaves the Drawer open with a retryable error. A background reconciliation failure is surfaced without repeating the Human Rights decision or registration.
 - The registration boundary remains idempotent. A retry after an ambiguous response reuses the existing owner/source Media row and preserves the single-Primary invariant.
 
 Manual image registration and later Primary changes between registered Media remain available as separate workflows. This UI simplification does not combine Master Publication with image registration and does not allow unapproved Media into public delivery.
+
+## Registration performance contract
+
+Candidate registration returns the signed Primary `media_assets` row in the successful response. The Admin applies that row immediately to the open Detail cache and the stable list row, closes the Secondary Drawer, and then reconciles the authoritative Detail/list-row in the background. Background reconciliation preserves the current list order, filters, loaded page depth, and scroll position.
+
+The registration response exposes only safe duration metadata through `Server-Timing`: `candidate`, `rights`, `existing-media`, `download`, `storage`, `media-primary`, `asset`, `signed-url`, and `total`. No URL, credential, header, Candidate metadata, or Provider exception is included. These timings separate external transfer/Storage persistence from post-save UI reconciliation when investigating latency.
+
+## Public attribution contract
+
+The existing `media_assets` schema is sufficient for the shared public-image attribution contract. Candidate registration preserves:
+
+- `credit` for the display-ready credit line;
+- `reported_author` for the reported creator/photographer;
+- `source_url` for the attributable source page;
+- `reported_license` and `reported_license_url` for the license label and link;
+- `reported_usage_terms` for the original reported terms;
+- `usage_note` for the composed operational conditions, including attribution requirement, commercial-use status, modification/crop status, expiry, and reviewer notes;
+- `valid_until` for time-bounded permission.
+
+The Candidate's `attribution_requirement` is currently serialized into `usage_note` together with the other reviewed conditions. No new database column is required for the current contract. A future shared User Front image component must accept the full attribution DTO and render the fields required by the approved terms: credit, author, source link, license label/link, and any required transformation or usage disclosure. It must not infer missing attribution text.
+
+The current public Exhibition detail is only a partial implementation: it selects approved, unexpired Primary Media but exposes and renders only `credit`. Before the shared component is adopted across Exhibition / Venue / Artist / Works, the public DTO must include the remaining attribution metadata. Even when `rights_status = approved`, an image whose mandatory attribution cannot be composed from stored evidence is not eligible for public delivery. This is a User Front implementation requirement, not authorization to broaden the current Admin/Production rollout.
 
 ## Atomic transition contract
 

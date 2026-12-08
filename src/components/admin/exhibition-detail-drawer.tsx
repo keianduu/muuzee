@@ -115,14 +115,9 @@ export function ExhibitionDetailDrawer({ selectedId, onRequestClose }: { selecte
   const candidates = detail?.exhibition.source_records
     ?.flatMap((source) => source.source_image_candidates || [])
     .filter((candidate) => candidate.is_active !== false) || [];
-  const completeCandidateSelection = async () => {
-    try {
-      await refreshDetail();
-      window.dispatchEvent(new CustomEvent("muuzee:exhibition-updated", { detail: { id: selectedId } }));
-      closeSecondary();
-    } catch {
-      throw new Error(EXHIBITION_REFRESH_FAILED_MESSAGE);
-    }
+  const completeCandidateSelection = () => {
+    closeSecondary();
+    void refreshDetail().catch(() => setError(EXHIBITION_REFRESH_FAILED_MESSAGE));
   };
   return <div className={`master-drawer-layer${secondaryRequested ? " has-secondary" : ""}`}>
     <button type="button" className="master-drawer-scrim" aria-label="一覧へ戻る" tabIndex={-1} onClick={close}/>

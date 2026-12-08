@@ -9,6 +9,15 @@ export type AdminMediaMutation = {
   removedAssetId?: string;
 };
 
+export type AdminMediaListUpdate = {
+  entity: AdminMediaEntity;
+  id: string;
+  asset?: MediaAssetRow;
+  preserveListOrder: true;
+  invalidateCore: false;
+  invalidateData: false;
+};
+
 export type LoadedMediaCache = {
   id: string;
   media_assets?: MediaAssetRow[];
@@ -40,6 +49,35 @@ export function applyMediaMutationToLoadedCache<T extends LoadedMediaCache>(
   };
 }
 
+export function applyPrimaryMediaToListRows<T extends LoadedMediaCache & { signedImageUrl?: string | null }>(
+  rows: T[],
+  ownerId: string,
+  asset: MediaAssetRow | undefined,
+) {
+  if (!asset?.is_primary) return rows;
+  return rows.map((row) => row.id === ownerId ? {
+    ...row,
+    signedImageUrl: asset.signedUrl || row.signedImageUrl || null,
+    media_assets: applyMediaAssetMutation(row.media_assets || [], { asset }),
+  } : row);
+}
+
 export function dispatchAdminMediaMutation(mutation: AdminMediaMutation) {
   window.dispatchEvent(new CustomEvent(ADMIN_MEDIA_UPDATED_EVENT, { detail: mutation }));
+}
+
+export function dispatchAdminMediaListUpdate(entity: AdminMediaEntity, ownerId: string, asset?: MediaAssetRow) {
+  if (entity === "exhibitions") {
+    window.dispatchEvent(new CustomEvent("muuzee:exhibition-updated", { detail: { id: ownerId, asset } }));
+    return;
+  }
+  const detail: AdminMediaListUpdate = {
+    entity,
+    id: ownerId,
+    asset,
+    preserveListOrder: true,
+    invalidateCore: false,
+    invalidateData: false,
+  };
+  window.dispatchEvent(new CustomEvent("muuzee:master-updated", { detail }));
 }

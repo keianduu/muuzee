@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { MediaAssetRow } from "./types";
-import { applyMediaAssetMutation, applyMediaMutationToLoadedCache, shouldSetManualMediaPrimary } from "./media-asset-state";
+import { applyMediaAssetMutation, applyMediaMutationToLoadedCache, applyPrimaryMediaToListRows, shouldSetManualMediaPrimary } from "./media-asset-state";
 
 function asset(id: string, primary = false): MediaAssetRow {
   return { id, exhibition_id: null, venue_id: "venue-1", artist_id: null, work_id: null, kind: "image", storage_path: `${id}.jpg`, original_filename: `${id}.jpg`, source_type: "other", source_url: null, credit: null, usage_note: null, reported_license: null, reported_license_url: null, reported_author: null, reported_usage_terms: null, rights_status: "needs_review", rights_checked_at: null, valid_until: null, is_primary: primary, created_at: "2026-10-04T00:00:00Z", signedUrl: `https://signed.example/${id}.jpg` };
@@ -42,6 +42,19 @@ describe("immediate media asset state", () => {
       ownerId: "venue-1",
       asset: asset("new", true),
     })?.media_assets).toEqual([asset("new", true), asset("old"), asset("other")]);
+  });
+
+  it("updates the list thumbnail immediately without changing row order", () => {
+    const rows = [
+      { id: "venue-1", signedImageUrl: null, media_assets: [asset("old")] },
+      { id: "venue-2", signedImageUrl: "https://signed.example/other.jpg", media_assets: [] },
+    ];
+    const next = applyPrimaryMediaToListRows(rows, "venue-1", asset("new", true));
+
+    expect(next.map((row) => row.id)).toEqual(["venue-1", "venue-2"]);
+    expect(next[0]).toMatchObject({ signedImageUrl: "https://signed.example/new.jpg" });
+    expect(next[0].media_assets).toEqual([asset("new", true), asset("old")]);
+    expect(next[1]).toBe(rows[1]);
   });
 
   it.each([

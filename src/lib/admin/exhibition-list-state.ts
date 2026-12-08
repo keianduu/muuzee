@@ -1,4 +1,5 @@
 import { normalizeExhibitionSchedule, normalizePublicationStatus, publicationMatches, type ExhibitionSchedule, type PublicationListStatus } from "./master-list-state";
+import type { MediaAssetRow } from "./types";
 
 export const EXHIBITION_LIST_UPDATED_EVENT = "muuzee:exhibition-updated";
 
@@ -38,6 +39,7 @@ export type ExhibitionListUpdate = {
   id: string;
   publication_status?: string;
   row?: ExhibitionListRow;
+  asset?: MediaAssetRow;
 };
 
 export type ExhibitionListRowMembershipResult =
@@ -83,6 +85,21 @@ export function isExhibitionListUpdate(value: unknown): value is ExhibitionListU
   const detail = value as Record<string, unknown>;
   return typeof detail.id === "string"
     && (detail.publication_status === undefined || typeof detail.publication_status === "string");
+}
+
+export function applyExhibitionPrimaryMediaUpdate(
+  rows: ExhibitionListRow[],
+  update: Pick<ExhibitionListUpdate, "id" | "asset">,
+) {
+  if (!update.asset?.is_primary) return rows;
+  return rows.map((row) => row.id === update.id ? {
+    ...row,
+    image: {
+      kind: "primary" as const,
+      rights_status: update.asset?.rights_status || null,
+      thumbnail_url: update.asset?.signedUrl || row.image.thumbnail_url,
+    },
+  } : row);
 }
 
 export function applyExhibitionPublicationUpdate(

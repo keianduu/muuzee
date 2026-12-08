@@ -4,7 +4,7 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { applyExhibitionPublicationUpdate, EXHIBITION_LIST_UPDATED_EVENT, isExhibitionListUpdate, nextFocusIdAfterRemoval, type ExhibitionListResult, type ExhibitionListRow, type ExhibitionListRowMembershipResult } from "@/lib/admin/exhibition-list-state";
+import { applyExhibitionPrimaryMediaUpdate, applyExhibitionPublicationUpdate, EXHIBITION_LIST_UPDATED_EVENT, isExhibitionListUpdate, nextFocusIdAfterRemoval, type ExhibitionListResult, type ExhibitionListRow, type ExhibitionListRowMembershipResult } from "@/lib/admin/exhibition-list-state";
 import { isCurrentExhibitionListRequest } from "@/lib/admin/exhibition-publication-client-state";
 import { canonicalizeExhibitionScheduleQuery, mergeUniqueRows, normalizePublicationStatus, pageQuery, rebuildLoadedRows, replaceRowInPlace, selectedQuery, shouldActivateListRowFromKeyboard } from "@/lib/admin/master-list-state";
 import { formatAdminDateTime } from "@/lib/admin/admin-date-time";
@@ -125,6 +125,11 @@ export function ExhibitionList({ result, queryString, selectionQueryString, init
     const updateList = async (event: Event) => {
       const detail = event instanceof CustomEvent ? event.detail : null;
       if (!isExhibitionListUpdate(detail)) return;
+      if (detail.asset) {
+        const nextRows = applyExhibitionPrimaryMediaUpdate(rowsRef.current, detail);
+        rowsRef.current = nextRows;
+        setRows(nextRows);
+      }
       if (detail.publication_status) {
         const next = applyExhibitionPublicationUpdate(rowsRef.current, detail, activeStatus);
         if (next.removed) {
