@@ -57,8 +57,9 @@ describe("Admin simplified list columns", () => {
     expect(list).not.toContain("<th>Source / sync</th>");
     expect(list).not.toContain("<th>Publication</th>");
     expect(page).toContain("canonicalizeExhibitionScheduleQuery");
-    expect(list).toContain('{ kind: "artists", count: item.artist_count }');
+    expect(list).not.toContain('{ kind: "artists", count: item.artist_count }');
     expect(list).toContain('{ kind: "images", count: item.image_candidate_count');
+    expect(list).not.toContain("has_unresolved_artist");
     expect(list).toContain('imageEditorQuery(imageEditorBaseQuery, "exhibitions", item.id)');
   });
 

@@ -202,6 +202,7 @@ export function ExhibitionList({ result, queryString, selectionQueryString, init
   }, [hasMore, loadingMore, loadError, page, queryString, retryKey]);
 
   return <>
+    <div className="admin-list-results">
     <div className="list-summary"><strong>{total}</strong>件{result.allTotal !== total ? `（全${result.allTotal}件中）` : ""} · 表示中 {rows.length}件</div>
     <div className="table-wrap"><table className="admin-exhibition-table"><thead><tr><th>画像</th><th>展示会</th><th>会場 / 会期</th><th>会場照合</th><th>関連</th><th>画像状態</th><th>更新</th></tr></thead><tbody>
       {rows.map((item) => <tr className="master-row" tabIndex={0} role="button" aria-label={`${item.title}の詳細を開く`} key={item.id} data-exhibition-detail-trigger={item.id} onClick={() => openDrawer(item.id)} onKeyDown={(event) => { if (shouldActivateListRowFromKeyboard(event.key, event.target === event.currentTarget)) { event.preventDefault(); openDrawer(item.id); } }}>
@@ -210,15 +211,15 @@ export function ExhibitionList({ result, queryString, selectionQueryString, init
         <td>{item.occurrence?.venue?.name || "-"}<br/><span className="muted">{item.occurrence?.start_date || "?"} – {item.occurrence?.end_date || "?"}</span></td>
         <td><span className={`status ${item.venue_resolution_status}`}>{item.venue_resolution_status}</span></td>
         <td><AdminRelationCount items={[
-          { kind: "artists", count: item.artist_count },
           { kind: "images", count: item.image_candidate_count, href: `${pathname}?${imageEditorQuery(imageEditorBaseQuery, "exhibitions", item.id)}`, onActivate: () => openImageEditor(item.id) },
-        ]}/>{item.has_unresolved_artist ? <><br/><small className="muted">未解決候補あり</small></> : null}</td>
+        ]}/></td>
         <td><span className={`status ${item.image.rights_status || ""}`}>{item.image.kind === "primary" ? item.image.rights_status : item.image.kind === "candidate" ? "API candidate" : "missing"}</span></td>
         <td>{formatAdminDateTime(item.updated_at)}</td>
       </tr>)}
       {!rows.length && <tr><td colSpan={7} className="empty-state">条件に合う展覧会はありません。</td></tr>}
     </tbody></table></div>
     <div ref={sentinel} className="infinite-scroll-status" aria-live="polite">{loadingMore ? "追加読み込み中..." : loadError ? <><span>{loadError}</span><button className="button secondary" onClick={() => { setLoadError(""); setRetryKey((value) => value + 1); }}>再試行</button></> : hasMore ? "下へスクロールすると次の50件を読み込みます" : `全${total}件を表示しました`}</div>
+    </div>
     <ExhibitionDetailDrawer selectedId={activeSelectedId} onRequestClose={() => setActiveSelectedId(undefined)}/>
   </>;
 }

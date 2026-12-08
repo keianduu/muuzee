@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { AdminPage, AdminPageHeader } from "@/components/admin/admin-layout";
 import { ExhibitionListShell } from "@/components/admin/exhibition-list-shell";
 import { canonicalizeExhibitionScheduleQuery, normalizeExhibitionSchedule, normalizePublicationStatus } from "@/lib/admin/master-list-state";
 import { listExhibitions } from "@/lib/admin/exhibition-list-repository";
@@ -20,9 +21,9 @@ export default async function ExhibitionsPage({ searchParams }: { searchParams: 
   if (schedule === "current_upcoming") delete listParams.schedule;
   const queryString = new URLSearchParams(listParams).toString();
   const result = await listExhibitions({ status, image, schedule, q: queryValue, page: 1, pageSize: 50 });
-  return <>
-    <div className="page-head"><div><p className="eyebrow">Editorial queue</p><h1>Exhibitions</h1></div></div>
+  return <AdminPage>
+    <AdminPageHeader eyebrow="Editorial queue" title="Exhibitions"/>
     {!result.configured && <div className="notice">Supabase環境変数が未設定です。</div>}{result.error && result.configured && <div className="error">{result.error}</div>}
-    <ExhibitionListShell initialResult={result} initialQueryString={queryString} initialSelectedId={selectedId}/>
-  </>;
+    <div className="admin-list-stack"><ExhibitionListShell initialResult={result} initialQueryString={queryString} initialSelectedId={selectedId}/></div>
+  </AdminPage>;
 }

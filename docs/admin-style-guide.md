@@ -54,6 +54,8 @@ Status: Canonical v1.1 visual contract. Notion `09 Admin Style Guide` is the app
 - Spacing scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64px.
 - Field label → control uses 8px; control → supporting action or feedback uses 8–12px; section heading/action → first row uses 12–16px; card group → card group uses 16–24px; section → section uses 24–32px. Shared Admin containers own this rhythm so heading rows and child components do not add duplicate vertical margins.
 - Desktop content gutter: approximately 44px.
+- `--admin-page-gutter` owns horizontal page inset only; it must not be reused as a vertical section gap. `AdminPage` owns the 24px page rhythm, `AdminPageHeader` owns header copy/action alignment, `admin-list-stack` owns the 20px list-control rhythm, and `admin-list-results` owns summary/table/status spacing.
+- A parent layout or a child component owns a boundary, never both. Reusable children must not add outer margin when they are rendered inside one of the shared layout containers. Drawer edit sub-tabs and publication cards follow the same rule.
 - Control radius: 8px; grouped/tab surface: 12px; card: 16px; pill: 999px.
 - `shadow-1`: `0 1px 1px rgba(29,29,24,.04), 0 5px 14px rgba(29,29,24,.05)`; subtle card, selected tab, or light elevation only.
 - `shadow-2`: `0 8px 28px rgba(29,29,24,.08)`; drawer, popover, or comparable floating layer only.
@@ -105,6 +107,7 @@ Status: Canonical v1.1 visual contract. Notion `09 Admin Style Guide` is the app
 ### Drawer
 
 - Primary and secondary drawers retain the Order 325 stacked interaction and exploratory widths.
+- Entity drawers share `AdminDrawerHeader` and `AdminDrawerBody`; screens supply content and behavior but do not duplicate header/body padding or close-control markup.
 - Drawer surfaces use the warm neutral Admin palette, subtle lines, and `shadow-2` only at the floating boundary.
 - Drawer tabs, controls, cards, and statuses reuse the shared styles above.
 - URL state, Back behavior, top-most Escape close, focus trap, focus return, scroll lock, and narrow full-width fallback are behavioral contracts owned by `docs/admin-ux-v2.md`.

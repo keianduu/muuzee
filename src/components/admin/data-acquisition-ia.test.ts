@@ -96,7 +96,8 @@ describe("Data Acquisition unified IA", () => {
     const master = read("./master-data-operation-card.tsx");
     expect(styles).toContain(".data-acquisition-operation-stack { display: grid; gap: var(--admin-space-section); }");
     expect(styles).toContain(".data-acquisition-operation-stack > .data-acquisition-operation { background: var(--white); }");
-    expect(styles).toContain("--admin-space-section: 32px");
+    expect(styles).toContain("--admin-space-8: 32px");
+    expect(styles).toContain("--admin-space-section: var(--admin-space-8)");
     expect(master.match(/className=\"card /g)).toHaveLength(1);
     expect(master).not.toContain("Order 150");
     expect(master).not.toContain("Order 160");

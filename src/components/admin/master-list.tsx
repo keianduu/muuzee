@@ -304,14 +304,14 @@ export function MasterList({ entity, result, queryString, workView = "adopted" }
     }
   }
 
-  const masterTable = <>
+  const masterTable = <div className="admin-list-results">
     <div className="list-summary"><strong>{total}</strong>件{result.allTotal !== total ? `（全${result.allTotal}件中）` : ""} · 表示中 {rows.length}件</div>
     <div className="table-wrap"><table className={`admin-master-table admin-master-table--${entity}`}><thead><tr><th><input aria-label="表示中の項目をすべて選択" type="checkbox" checked={Boolean(displayRows.length) && displayRows.every(({ row }) => selected.includes(row.id))} onChange={(event) => setSelected(event.target.checked ? displayRows.map(({ row }) => row.id) : [])}/></th><th>画像</th>{headings[entity].map((heading) => <th key={heading}>{heading}</th>)}<th>更新</th></tr></thead><tbody>
       {displayRows.map(({ row, cells }) => <tr className="master-row" tabIndex={0} role="button" aria-label={`${String(row[config.titleKey] || row.id)}の詳細を開く`} key={row.id} onClick={() => openDrawer(row.id)} onKeyDown={(event) => { if (shouldActivateListRowFromKeyboard(event.key, event.target === event.currentTarget)) { event.preventDefault(); openDrawer(row.id); } }}><td><input aria-label={`Select ${String(row[config.titleKey] || row.id)}`} type="checkbox" checked={selected.includes(row.id)} onClick={(event) => event.stopPropagation()} onChange={(event) => setSelected(event.target.checked ? [...selected, row.id] : selected.filter((id) => id !== row.id))}/></td><td>{row.signedImageUrl ? <img className="thumb" src={row.signedImageUrl} alt=""/> : <span className="thumb"/>}</td>{(cells as ReactNode[]).map((cell, index) => <td key={`${row.id}-${headings[entity][index]}`}>{index === 0 ? <strong>{cell}</strong> : cell}</td>)}<td>{formatAdminDateTime(row.updated_at)}</td></tr>)}
       {!displayRows.length && <tr><td colSpan={headings[entity].length + 3} className="empty-state">条件に合う{config.label}はありません。絞り込みを変更するか、新規追加 / CSVから追加できます。</td></tr>}
     </tbody></table></div>
     <div ref={sentinel} className="infinite-scroll-status" aria-live="polite">{loadingMore ? "追加読み込み中..." : loadError ? <><span>{loadError}</span><button className="button secondary" onClick={() => { setLoadError(""); setRetryKey((value) => value + 1); }}>再試行</button></> : hasMore ? "下へスクロールすると次の50件を読み込みます" : `全${total}件を表示しました`}</div>
-  </>;
+  </div>;
 
   return <>
     {bulkAvailable && <AdminFloatingBulkActions selectedCount={selected.length} busy={busy} onPublish={() => bulk("publish")} onUnpublish={() => bulk("unpublish")} onClear={() => setSelected([])}/>}

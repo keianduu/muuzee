@@ -35,3 +35,14 @@ Tailwind Preflight is intentionally disabled. `globals.css` imports only `tailwi
 6. Verify keyboard/focus behavior, responsive layout, existing selector contracts, and build impact.
 
 Business logic, API contracts, data access, authorization, and publication behavior are outside a UI primitive migration.
+
+## Representative layout layer (Order 345)
+
+Order 345 keeps shadcn as an optional primitive source rather than a visual goal. The first representative migration uses project-owned layout wrappers in `src/components/admin/admin-layout.tsx`:
+
+- `AdminPage` owns the page-level vertical rhythm.
+- `AdminPageHeader` owns heading copy and page actions.
+- `AdminSection` owns an optional Muuzee surface without importing shadcn defaults.
+- `AdminDrawerHeader` and `AdminDrawerBody` own shared Drawer padding and close-control composition.
+
+These wrappers deliberately preserve existing selectors, URL state, focus behavior, and business components. Future screen migration should reuse them before adding another layout abstraction. A shadcn primitive should be introduced only when it reduces an actual control-level duplication and can remain behind a Muuzee wrapper.

@@ -8,6 +8,7 @@ import { canonicalizeExhibitionScheduleQuery, detailPanelQuery, selectedQuery } 
 import { ExhibitionEditor, type ExhibitionDetailData } from "./exhibition-editor";
 import { MasterImageCandidatePicker } from "./master-image-candidate";
 import { requestedImageEditor } from "@/lib/admin/admin-list-relations";
+import { AdminDrawerBody, AdminDrawerHeader } from "./admin-layout";
 
 export function ExhibitionDetailDrawer({ selectedId, onRequestClose }: { selectedId?: string; onRequestClose?: () => void }) {
   const router = useRouter();
@@ -122,12 +123,12 @@ export function ExhibitionDetailDrawer({ selectedId, onRequestClose }: { selecte
   return <div className={`master-drawer-layer${secondaryRequested ? " has-secondary" : ""}`}>
     <button type="button" className="master-drawer-scrim" aria-label="一覧へ戻る" tabIndex={-1} onClick={close}/>
     <aside className="master-drawer master-drawer--primary" role="dialog" aria-modal={secondaryRequested ? undefined : "true"} aria-hidden={secondaryRequested || undefined} aria-labelledby="exhibition-drawer-title">
-      <header className="master-drawer-header"><div><p className="eyebrow">Exhibition</p><h1 id="exhibition-drawer-title">{detail?.exhibition.title || "展覧会詳細"}</h1>{detail && <span className={`status ${detail.exhibition.publication_status}`}>{displayStatus(detail.exhibition.publication_status)}</span>}</div><button ref={closeButton} className="drawer-close" type="button" aria-label="詳細を閉じる" onClick={close}>×</button></header>
-      <div className="master-drawer-body">{loading && <p className="drawer-loading">読み込み中...</p>}{error && <div className="error">{error}</div>}{detail && !loading && <ExhibitionEditor {...detail} initialEditTab={requestedImageEditor(searchParams, "exhibitions") ? "image" : undefined} onOpenImageCandidate={openImageCandidate} onMutationCommitted={refreshDetail}/>}</div>
+      <AdminDrawerHeader eyebrow="Exhibition" title={detail?.exhibition.title || "展覧会詳細"} titleId="exhibition-drawer-title" status={detail ? <span className={`status ${detail.exhibition.publication_status}`}>{displayStatus(detail.exhibition.publication_status)}</span> : undefined} closeLabel="詳細を閉じる" closeRef={closeButton} onClose={close}/>
+      <AdminDrawerBody>{loading && <p className="drawer-loading">読み込み中...</p>}{error && <div className="error">{error}</div>}{detail && !loading && <ExhibitionEditor {...detail} initialEditTab={requestedImageEditor(searchParams, "exhibitions") ? "image" : undefined} onOpenImageCandidate={openImageCandidate} onMutationCommitted={refreshDetail}/>}</AdminDrawerBody>
     </aside>
     {secondaryRequested && <aside className="master-drawer master-drawer--secondary" role="dialog" aria-modal="true" aria-labelledby="exhibition-secondary-drawer-title">
-      <header className="master-drawer-header"><div><p className="eyebrow">Image Candidate</p><h1 id="exhibition-secondary-drawer-title">画像候補を確認</h1><p className="muted">{detail?.exhibition.title || "展覧会"}</p></div><button ref={secondaryCloseButton} className="drawer-close" type="button" aria-label="画像候補を閉じる" onClick={closeSecondary}>×</button></header>
-      <div className="master-drawer-body master-drawer-body--secondary">{detail ? candidates.length ? <MasterImageCandidatePicker entity="exhibitions" ownerId={detail.exhibition.id} candidates={candidates} subjectLabel={detail.exhibition.title} onSelected={completeCandidateSelection}/> : <p className="empty-state">画像候補はありません。</p> : <p className="drawer-loading">読み込み中…</p>}</div>
+      <AdminDrawerHeader eyebrow="Image Candidate" title="画像候補を確認" titleId="exhibition-secondary-drawer-title" description={detail?.exhibition.title || "展覧会"} closeLabel="画像候補を閉じる" closeRef={secondaryCloseButton} onClose={closeSecondary}/>
+      <AdminDrawerBody secondary>{detail ? candidates.length ? <MasterImageCandidatePicker entity="exhibitions" ownerId={detail.exhibition.id} candidates={candidates} subjectLabel={detail.exhibition.title} onSelected={completeCandidateSelection}/> : <p className="empty-state">画像候補はありません。</p> : <p className="drawer-loading">読み込み中…</p>}</AdminDrawerBody>
     </aside>}
   </div>;
 }
